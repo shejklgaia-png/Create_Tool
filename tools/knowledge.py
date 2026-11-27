@@ -14,7 +14,7 @@ def main():
     a = p.parse_args()
     root = a.knowledge_root.resolve()
     args = a.args[1:] if a.args[:1] == ["--"] else a.args
-    if not args or args[0] not in ("search", "index", "synthesis", "feedback", "analytics", "usage-log"):
+    if not args or args[0] not in ("search", "index", "synthesis", "feedback", "analytics", "usage-log", "decision"):
         p.error("supply a knowledge command after --")
     if not (root / "tools/knowledge.py").is_file():
         p.error("SERA_knowledge CLI missing")
@@ -30,7 +30,7 @@ def main():
             p.error("knowledge checkout is stale or main could not be verified; update it first")
         if git("status", "--porcelain", "--untracked-files=all"):
             p.error("knowledge checkout must be clean")
-        path = {"analytics":"tools/analytics.py","usage-log":"tools/usage_log.py"}.get(args[0],"tools/knowledge.py")
+        path = {"analytics":"tools/analytics.py","usage-log":"tools/usage_log.py","decision":"tools/decision.py"}.get(args[0],"tools/knowledge.py")
         if git("ls-files", "--error-unmatch", path) != path:
             p.error("knowledge CLI is not tracked")
     except (OSError, subprocess.SubprocessError) as e:
@@ -38,7 +38,7 @@ def main():
     # Prevent overriding the verified data root via forwarded arguments.
     if any(x == "--root" or x.startswith("--root=") for x in args):
         p.error("root overrides are not supported")
-    forwarded=args[1:] if args[0] in ("analytics","usage-log") else args
+    forwarded=args[1:] if args[0] in ("analytics","usage-log","decision") else args
     return subprocess.call([sys.executable, str(root/path), *forwarded],
                            cwd=str(root), env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
 
