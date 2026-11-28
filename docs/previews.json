@@ -1,0 +1,20 @@
+{
+  "schema": "sera.preview.portal.v1",
+  "projects": [
+    {
+      "id": "birdleg",
+      "tool": "motion",
+      "title": "鳥脚 360°走行",
+      "latest": "R18",
+      "versions": [
+        {
+          "version": "R18",
+          "path": "previews/motion/birdleg/r18.html",
+          "status": "承認前・未検証",
+          "description": "短接地・滞空延長。R07〜R17とR06待機の比較機能を内蔵。ゲーム本編には未反映。",
+          "git_blob_sha": "5014161e6593cddd3e258f6d9b7d3d399066c83e"
+        }
+      ]
+    }
+  ]
+}

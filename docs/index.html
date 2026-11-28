@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101820"><title>SERA Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e7edf1;font:15px system-ui,sans-serif;line-height:1.55}main{max-width:840px;margin:auto;padding:24px 18px 56px}header{border-bottom:1px solid #384b58;padding-bottom:22px}small,.muted{color:#a3b8c5}h1{font-size:30px;letter-spacing:.05em;margin:5px 0}h2{font-size:17px;margin:25px 0 12px}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}button,select,a.action{font:inherit;color:#e7edf1;background:#233744;border:1px solid #506a78;padding:10px 14px;min-height:44px;border-radius:8px;text-decoration:none}button[aria-pressed=true],a.primary{background:#42677b;border-color:#89a8b7}article{background:#182631;border:1px solid #354956;border-radius:12px;padding:18px;margin:12px 0}h3{font-size:19px;margin:0 0 6px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta{font-size:13px;color:#a3b8c5}a{color:#a6d4e9}footer{margin-top:30px;border-top:1px solid #384b58;padding-top:16px;font-size:13px}#status{min-height:1.5em}.empty{padding:20px;border:1px dashed #506a78;border-radius:10px;color:#a3b8c5}
+</style></head><body><main>
+<header><small>CREATE TOOL / SERA</small><h1>PREVIEW PORTAL</h1><p>制作成果物をブラウザで直接確認。最新版と過去版を同じ入口から開けます。</p></header>
+<nav id="filters" aria-label="制作ツール"></nav>
+<h2 id="sectionTitle">制作プレビュー</h2><p class="meta" id="status" role="status">登録一覧を読み込み中…</p>
+<div id="cards"><article><h3>鳥脚 360°走行</h3><p class="meta">モーラボ / R18 / 承認前の比較候補</p><div class="actions"><a class="action primary" href="previews/motion/birdleg/r18.html">R18を開く</a></div></article></div>
+<footer>プレビューは制作・比較用です。本編への採用とは別です。公開可能な成果物のみ登録します。<br><a href="https://github.com/shejklgaia-png/Create_Tool">Create_Tool / GitHub</a></footer>
+</main><script>
+'use strict';
+const groups={all:'すべて',motion:'モーラボ',modeling:'モデスタ',texture:'テクスタ',parts:'パーファク'};
+const $=id=>document.getElementById(id);
+let projects=[],filter='all';
+const query=new URLSearchParams(location.search);
+function safePath(path){return typeof path==='string'&&/^previews\/[a-z0-9_-]+\/[a-z0-9_-]+\/[a-z0-9_.-]+\.html$/.test(path)&&!path.includes('..')}
+function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
+function link(text,path,cls){let a=el('a',text,cls);a.href=path;return a}
+function render(){
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.group===filter));
+ const selected=projects.filter(p=>filter==='all'||p.tool===filter);
+ $('cards').replaceChildren();
+ $('sectionTitle').textContent=groups[filter]+' / '+selected.length+'件';
+ if(!selected.length)$('cards').append(el('p','まだ登録されたプレビューはありません。','empty'));
+ for(const p of selected){
+   let c=el('article'),latest=p.versions.find(v=>v.version===p.latest);
+   c.append(el('h3',p.title),el('p',groups[p.tool]+' / '+latest.version+' / '+latest.status,'meta'),el('p',latest.description||''));
+   const actions=el('div',undefined,'actions');actions.append(link('最新版を開く',latest.path,'action primary'));
+   if(p.versions.length>1){let select=el('select');select.setAttribute('aria-label','過去版を選択');for(const v of p.versions){let option=el('option',v.version+' / '+v.status);option.value=v.path;select.append(option)}let old=link('選択版を開く',select.value,'action');select.onchange=()=>old.href=select.value;actions.append(select,old)}
+   c.append(actions);$('cards').append(c);
+ }
+}
+for(const [key,name] of Object.entries(groups)){let b=el('button',name);b.dataset.group=key;b.onclick=()=>{filter=key;render()};$('filters').append(b)}
+fetch('previews.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+ if(data.schema!=='sera.preview.portal.v1'||!Array.isArray(data.projects))throw Error('manifest');
+ projects=data.projects.filter(p=>typeof p.id==='string'&&Object.hasOwn(groups,p.tool)&&p.tool!=='all'&&Array.isArray(p.versions)&&p.versions.length&&p.versions.every(v=>safePath(v.path))&&p.versions.some(v=>v.version===p.latest));
+ const open=query.get('open');if(open){let p=projects.find(p=>p.id===open);if(p){location.replace(p.versions.find(v=>v.version===p.latest).path);return}}
+ filter=Object.hasOwn(groups,query.get('tool'))?query.get('tool'):'all';$('status').textContent='公開登録済みのプレビュー。';render();
+}).catch(()=>{$('status').textContent='一覧の読み込みに失敗しました。下の登録済みR18リンクを使用できます。';$('filters').replaceChildren()});
+</script></body></html>
