@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R18",
+      "latest": "R19",
       "versions": [
+        {
+          "version": "R19",
+          "path": "previews/motion/birdleg/r19.html",
+          "status": "承認前・比較候補",
+          "description": "24方向の周期FKベイク。毎フレームの接地・IK補正を廃止し、関節軌道の急変を低減。床への軽微な入り込みを許容。R18以前との比較内蔵。",
+          "git_blob_sha": "681294f2caa3d6c9922e8d4beebad505e1e0aec3"
+        },
         {
           "version": "R18",
           "path": "previews/motion/birdleg/r18.html",
