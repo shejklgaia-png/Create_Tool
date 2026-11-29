@@ -442,8 +442,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V45B",
+      "latest": "V46B",
       "versions": [
+        {
+          "version": "V46B",
+          "path": "previews/modeling/grave/v46b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "顎マスク154頂点・152四角面に再構築。頬接合・鼻顎先維持、中央くびれ緩和、グレー暗色化。実GLB・Godot・HTTPS未確認。",
+          "git_blob_sha": "07ce2b4b09d665257bf39c5c7cddec0f74aa6fc2"
+        },
         {
           "version": "V45B",
           "path": "previews/modeling/grave/v45b.html",
