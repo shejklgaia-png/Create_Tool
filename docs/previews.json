@@ -280,8 +280,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V34",
+      "latest": "V35",
       "versions": [
+        {
+          "version": "V35",
+          "path": "previews/modeling/grave/v35.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "レンズ下縁まで顎マスク延長、鼻・くびれ・顎先を連続化。鼻部分に横長の段差が残る。レンズ交差18、眼窩交差82、接合36/37、干渉候補92。採用保留。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "f906aafc9b75ae74924c91683a84b3572bff125f"
+        },
         {
           "version": "V34",
           "path": "previews/modeling/grave/v34.html",
