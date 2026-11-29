@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S07",
+      "latest": "S08",
       "versions": [
+        {
+          "version": "S08",
+          "path": "previews/motion/slideleg/s08.html",
+          "status": "8項目統合初稿・遷移座標診断済み（実描画未確認）",
+          "description": "始動・制動・切返し・旋回、膝ヒンジ補正、胸頭独立追従、速度連動足幅、火花/粉塵を追加。骨盤55ms/脚170ms補間。移動処理維持。24方向×3切返し×240フレーム診断。残課題：急反転時の脚移動、微小床貫通/浮き、装甲干渉、実描画。S07比較。",
+          "git_blob_sha": "950b8cb0cd366a48a96035842584c14a5978bee2"
+        },
         {
           "version": "S07",
           "path": "previews/motion/slideleg/s07.html",
