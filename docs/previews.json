@@ -62,8 +62,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V17",
+      "latest": "V19",
       "versions": [
+        {
+          "version": "V19",
+          "path": "previews/modeling/grave/v19.html",
+          "status": "実モデル・承認前",
+          "description": "V17〜V19の実GLB比較、8方向レンダー、全55部品単体、陰影・稜線・分解・GLB保存。残存干渉は未解決。",
+          "git_blob_sha": "1b73b1340308926f0428453e4f23aca40a1520ed"
+        },
         {
           "version": "V17",
           "path": "previews/modeling/grave/v17.html",
