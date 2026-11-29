@@ -42,6 +42,10 @@ def main():
             needed.update(p+str(i) for p in ("Spine_Anchor_Lower_","Spine_Anchor_Upper_","Spine_Guide_","Spine_Slide_"))
         if not needed.issubset(set(origin.get("articulation_nodes",[]))):
             raise SystemExit("Missing articulated GLB nodes")
+    if req.get("require_inner_closure"):
+        needed={f"Core_Collar_{kind}_{i}" for kind in ("Outer","Inner") for i in range(3)}
+        if not needed.issubset(set(origin.get("inner_closure_nodes",[]))):
+            raise SystemExit("Missing inner closure meshes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -87,6 +91,8 @@ def main():
         shutil.copy2(src/name,dest/name)
     wrapper.write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url='+leaf+'/index.html"><title>SERA Native Model Preview</title><p><a href="'+leaf+'/index.html">Godot 3Dプレビューを開く</a></p></html>\n',encoding="utf-8")
     description="4節フレーム・背骨3組スライド機構。前後左右屈曲、個別関節、内部表示、重なり量表示。実描画・干渉・可動域は未確認。" if req.get("require_articulation") else "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。"
+    if req.get("require_inner_closure"):
+        description="内部支持板・可動節二重カバー追加。屈曲・内部表示・カバー表示切替。実描画・可動干渉未確認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

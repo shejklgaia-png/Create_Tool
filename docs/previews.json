@@ -583,8 +583,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R05-N1",
+      "latest": "R06-N1",
       "versions": [
+        {
+          "version": "R06-N1",
+          "path": "previews/modeling/torso/r06-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "内部支持板・可動節二重カバー追加。屈曲・内部表示・カバー表示切替。実描画・可動干渉未確認。",
+          "git_blob_sha": "967fdebb23cd5f2258cd9862aa545ba789b161eb",
+          "source_glb_sha256": "c5b8e38152d55d88062b71aa8587211845725838e75143a5f6d16db029c15163",
+          "native_export_commit": "3282a576f1606ceb92c0cb3ab80ce09e12180b4c",
+          "native_receipt_sha256": "88e06a868ad56bdbb8a64d5dce8251a3e1a4c6f2805e868e731573235f8f9ada"
+        },
         {
           "version": "R05-N1",
           "path": "previews/modeling/torso/r05-n1.html",
