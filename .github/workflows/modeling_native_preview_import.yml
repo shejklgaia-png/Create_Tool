@@ -11,7 +11,7 @@ jobs:
   import:
     if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'native-preview-import/')
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +23,7 @@ jobs:
           source=$(jq -er .source_repository "$req")
           branch=$(jq -er .source_branch "$req")
           [[ "$source" == 'https://github.com/shejklgaia-png/-.git' && "$branch" =~ ^native-preview-output/[a-z0-9-]+$ ]]
-          for attempt in $(seq 1 72); do
+          for attempt in $(seq 1 120); do
             if git ls-remote --exit-code --heads "$source" "refs/heads/$branch" >/dev/null; then
               git clone --depth 1 --no-tags --single-branch --branch "$branch" "$source" "$RUNNER_TEMP/native-export"
               break
@@ -35,6 +35,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/native_preview_import/import.py --source "$RUNNER_TEMP/native-export" --portal "$GITHUB_WORKSPACE" --request tools/native_preview_import/request.json
-          git add docs/previews.json docs/previews/modeling/torso/r04-n1.html docs/previews/modeling/torso/r04-n1
-          git -c user.name='SERA native preview authoring' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import exact R04 native Godot Web export and portal entry'
+          project=$(jq -er .project tools/native_preview_import/request.json)
+          version=$(jq -er .preview_version tools/native_preview_import/request.json | tr '[:upper:]' '[:lower:]')
+          [[ "$project" =~ ^[a-z0-9_-]+$ && "$version" =~ ^[a-z0-9-]+$ ]]
+          git add docs/previews.json "docs/previews/modeling/$project/$version.html" "docs/previews/modeling/$project/$version"
+          git -c user.name='SERA native preview authoring' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import native Godot Web export and portal entry'
           git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"

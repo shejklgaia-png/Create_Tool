@@ -28,11 +28,20 @@ def main():
     source_commit = subprocess.check_output(["git","-C",str(src),"rev-parse","HEAD"],text=True).strip()
     if receipt.get("format") != "SERA_NATIVE_PREVIEW_V2" or receipt.get("exported") is not True:
         raise SystemExit("Not a completed native export")
-    if receipt.get("model_sha256") != req["model_sha256"] or origin.get("source_model_sha256") != req["model_sha256"]:
+    model_sha=receipt.get("model_sha256","")
+    if not re.fullmatch("[0-9a-f]{64}",model_sha) or origin.get("source_model_sha256") != model_sha:
         raise SystemExit("Original model identity mismatch")
-    for key in ("project","model_version","preview_version","artifact_id","source_run_id"):
-        if origin.get(key) != req[key]:
+    if req.get("model_sha256") and req["model_sha256"]!=model_sha:
+        raise SystemExit("Pinned model SHA mismatch")
+    for key in ("project","model_version","preview_version","artifact_id","source_run_id","source_commit"):
+        if key in req and origin.get(key) != req[key]:
             raise SystemExit("Export request mismatch: "+key)
+    if req.get("require_articulation"):
+        needed={"Frame_Pelvis","Frame_Lower","Frame_Middle","Frame_Thorax"}
+        for i in range(3):
+            needed.update(p+str(i) for p in ("Spine_Anchor_Lower_","Spine_Anchor_Upper_","Spine_Guide_","Spine_Slide_"))
+        if not needed.issubset(set(origin.get("articulation_nodes",[]))):
+            raise SystemExit("Missing articulated GLB nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -60,10 +69,11 @@ def main():
     manifest_path=portal/"docs/previews.json"
     manifest=json.loads(manifest_path.read_text())
     item=next(p for p in manifest["projects"] if p["id"]==project and p["tool"]=="modeling")
-    if item["latest"]!=req["model_version"] or any(v["version"]==version for v in item["versions"]):
+    baseline=req.get("baseline_preview",req["model_version"])
+    if item["latest"]!=baseline or any(v["version"]==version for v in item["versions"]):
         raise SystemExit("Portal version moved; do not overwrite or regress latest")
-    old=next(v for v in item["versions"] if v["version"]==req["model_version"])
-    if old.get("source_glb_sha256") != req["model_sha256"]:
+    old=next(v for v in item["versions"] if v["version"]==baseline)
+    if old.get("source_glb_sha256") != req.get("baseline_model_sha256",model_sha):
         raise SystemExit("Portal baseline model mismatch")
     parent=portal/"docs/previews/modeling"/project
     dest=parent/leaf
@@ -76,7 +86,8 @@ def main():
     for name in ("preview_receipt.json","request.json"):
         shutil.copy2(src/name,dest/name)
     wrapper.write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url='+leaf+'/index.html"><title>SERA Native Model Preview</title><p><a href="'+leaf+'/index.html">Godot 3Dプレビューを開く</a></p></html>\n',encoding="utf-8")
-    item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":"R04実GLBを変更せず正規Godot描画で出力。回転・ピンチ・視点・枠線／照明切替。R04の造形評価は修正待ち。","git_blob_sha":git_blob(wrapper),"source_glb_sha256":req["model_sha256"],"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
+    description="4節フレーム・背骨3組スライド機構。前後左右屈曲、個別関節、内部表示、重なり量表示。実描画・干渉・可動域は未確認。" if req.get("require_articulation") else "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。"
+    item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Imported {version} from {source_commit}; {len(files)} SHA256-checked export files. Browser parity not verified.")

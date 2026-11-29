@@ -1,10 +1,12 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r04-n1",
+  "source_branch": "native-preview-output/torso-r05-n1",
   "project": "torso",
-  "model_version": "R04",
-  "preview_version": "R04-N1",
-  "model_sha256": "3a683d2db80df4d48e32b1cdbba972a784c1ee1e209eed3f722db11270337895",
-  "artifact_id": 15317858378,
-  "source_run_id": 46281796498
+  "model_version": "R05",
+  "preview_version": "R05-N1",
+  "baseline_preview": "R04-N1",
+  "baseline_model_sha256": "3a683d2db80df4d48e32b1cdbba972a784c1ee1e209eed3f722db11270337895",
+  "source_commit": "d4b7facb985920be644254a278b2ef9539faa0cc",
+  "source_run_id": 46284288961,
+  "require_articulation": true
 }
