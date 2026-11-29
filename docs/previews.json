@@ -315,8 +315,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V36B",
+      "latest": "V37B",
       "versions": [
+        {
+          "version": "V37B",
+          "path": "previews/modeling/grave/v37b.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "V36A顎・顎下黒カバーを実GLB照合で完全移植。白バイザー先端を一体化、後方暗色維持。接合28/28、干渉候補103、顎と筐体交差51、暗色スパインと白頭頂交差40。採用保留。 Godot描画同等性・HTTPS未確認。",
+          "git_blob_sha": "c6f7e00dbdff71964dad2014b6ff6588ee69159e"
+        },
         {
           "version": "V36B",
           "path": "previews/modeling/grave/v36b.html",
