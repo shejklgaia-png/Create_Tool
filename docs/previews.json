@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R42",
+      "latest": "R43",
       "versions": [
+        {
+          "version": "R43",
+          "path": "previews/motion/birdleg/r43.html",
+          "status": "標準ビューワー共通仕様・座標／操作診断済み（実描画未確認）",
+          "description": "R42モーション維持。標準足V116/V107の共通実戦UI、敵5モード、即ワープ、レーダー、追従カメラ、フローティングスティック、視点・速度・検査切替を採用。共通standard-viewer.js。レンダラーは鳥足CPU近似を継承。",
+          "git_blob_sha": "5b47915db0cbe9ce966e86b116d9ed11ad1ca26f"
+        },
         {
           "version": "R42",
           "path": "previews/motion/birdleg/r42.html",
