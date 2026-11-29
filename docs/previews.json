@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-TEXSTA-R1.1",
+      "latest": "Q08-TEXSTA-R1.2",
       "versions": [
+        {
+          "version": "Q08-TEXSTA-R1.2",
+          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-2.html",
+          "status": "実テクスタ直接読込・ZIP不要",
+          "description": "全6種2048px実ベイク・UV原本をGitHub Pagesに格納し、直接取得。SHA-256照合、deflate互換処理、旧ZIP選択廃止。",
+          "git_blob_sha": "267a7b09baa8e25cf7aa1386314cb48b33d0135f"
+        },
         {
           "version": "Q08-TEXSTA-R1.1",
           "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-1.html",
