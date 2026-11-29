@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S10",
+      "latest": "S11",
       "versions": [
+        {
+          "version": "S11",
+          "path": "previews/motion/slideleg/s11.html",
+          "status": "足幅縮小・座標診断済み（実描画未確認）",
+          "description": "先行脚基本伸展20→15cm、最大42→30cm、高速足幅増加を抑制。基準速度で左右平均足幅87.7→74.0cm、最大108.1→82.9cm。S10直接ブレンド・停止判定・移動処理維持。6360姿勢/フレーム比較。",
+          "git_blob_sha": "a37a1076208956ecb67e08cadf21e0d08b217175"
+        },
         {
           "version": "S10",
           "path": "previews/motion/slideleg/s10.html",
