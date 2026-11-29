@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R30",
+      "latest": "R31",
       "versions": [
+        {
+          "version": "R31",
+          "path": "previews/motion/birdleg/r31.html",
+          "status": "承認前・操作プレビュー",
+          "description": "腿ねじれを全方向で再最適化。足首位置と足先姿勢を固定し、床貫通・膝変位を抑制する周期補正。高周波を減衰、R30/R29比較。",
+          "git_blob_sha": "96efa5f7a5151455c4c80fb19335de21c4223a41"
+        },
         {
           "version": "R30",
           "path": "previews/motion/birdleg/r30.html",
