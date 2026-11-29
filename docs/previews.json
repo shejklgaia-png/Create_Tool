@@ -10,9 +10,9 @@
         {
           "version": "S01",
           "path": "previews/motion/slideleg/s01.html",
-          "status": "初稿・承認前（実ブラウザ／描画未確認）",
+          "status": "初稿・生成JS構文確認済み（実描画未確認）",
           "description": "D実12メッシュ・標準A骨格、両足水平滑走、速度／加減速に応じた腰傾斜、足上げなしの方向転換と旋回、標準A・鳥脚C切替。基準速度3.45m/sは暫定。R46共通ビューワー継承。",
-          "git_blob_sha": "25246267182cd6fd2191a4b6f4a97b8b8f388e82"
+          "git_blob_sha": "a9b716aaf817e0a39e667a39a7d4bc8c4174818d"
         }
       ]
     },
