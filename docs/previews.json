@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S08",
+      "latest": "S09",
       "versions": [
+        {
+          "version": "S09",
+          "path": "previews/motion/slideleg/s09.html",
+          "status": "切り返し低姿勢保持・座標診断済み（実描画未確認）",
+          "description": "入力方向と荷重強度を分離し、中立通過時に腰を低く保つ両脚屈曲姿勢へ。0.14秒の荷重保持、固定脚長・足裏再接地。24方向×3中立通過時間×300フレームでS08比較。移動処理不変。",
+          "git_blob_sha": "4d6118928b197610e6c0151af5fb291498b5d68a"
+        },
         {
           "version": "S08",
           "path": "previews/motion/slideleg/s08.html",
