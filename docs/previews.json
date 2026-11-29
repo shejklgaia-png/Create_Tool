@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R51",
+      "latest": "R52",
       "versions": [
+        {
+          "version": "R52",
+          "path": "previews/motion/birdleg/r52.html",
+          "status": "屈伸増幅候補・実HTML組立／JS構文確認済（動作・目視未確認）",
+          "description": "標準A・鳥Cの荷重時骨盤下降（最大4.5/5.5cm）、遊脚回収高加算（最大7.5/10.5cm）、進行方向に沿う足首蹴り出し角加算（基礎係数0.19/0.26rad）、荷重時膝屈曲余裕最大12°追加。R51鳥脚横ホップ・横速度75%、既存関節制約と移動処理維持。数値は目標値であり最終姿勢の実測なし。B/D・ボス・本編未変更。",
+          "git_blob_sha": "ee6c7dcf5707a79c08abda1476b1f2059c8f6d7f"
+        },
         {
           "version": "R51",
           "path": "previews/motion/birdleg/r51.html",
