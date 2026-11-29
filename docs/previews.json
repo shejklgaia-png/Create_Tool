@@ -961,8 +961,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R15-N1",
+      "latest": "R16-N1",
       "versions": [
+        {
+          "version": "R16-N1",
+          "path": "previews/modeling/torso/r16-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "左右胸部内外装甲の差動肩追従（内35%・外70%）、重ね内装連動、固定胸骨。実機操作と可動干渉未承認。",
+          "git_blob_sha": "6efecbc8120a009307c71474f3de063da9a1ecfc",
+          "source_glb_sha256": "b7e7fffe8dd4eb5d0b358575c6332ac17cb13f3b89b80506f7094f2d7082a7d5",
+          "native_export_commit": "3e8b626a43e3117b9557ca8d1070b6e23330425a",
+          "native_receipt_sha256": "fd38d1ac6ec866677b564c069a6e7dce0232793091c3ab64e2b142d15501313b"
+        },
         {
           "version": "R15-N1",
           "path": "previews/modeling/torso/r15-n1.html",
