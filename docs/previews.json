@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q04",
+      "latest": "V64A-L3-Q05",
       "versions": [
+        {
+          "version": "V64A-L3-Q05",
+          "path": "previews/modeling/grave/v64a-l3-q05.html",
+          "status": "後ろ上がり下顎・黒装甲追従比較",
+          "description": "顎先固定、後端との高低差33mm、黒装甲接合縁0.75mm。描画2,990面維持。",
+          "git_blob_sha": "d5855b0795c5f0cd0e2c9ca34332c3756f602c7c"
+        },
         {
           "version": "V64A-L3-Q04",
           "path": "previews/modeling/grave/v64a-l3-q04.html",
