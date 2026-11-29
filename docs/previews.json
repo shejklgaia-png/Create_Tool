@@ -470,8 +470,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V47B",
+      "latest": "V48B",
       "versions": [
+        {
+          "version": "V48B",
+          "path": "previews/modeling/grave/v48b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "左右の隙間保護プレート追加、中央稜線・金属グレー、既存V47B形状固定。実GLB・取付・Godot・HTTPS未確認。",
+          "git_blob_sha": "cd09f71ce9a336f58a13c105c55803a6eb2bfa93"
+        },
         {
           "version": "V47B",
           "path": "previews/modeling/grave/v47b.html",
