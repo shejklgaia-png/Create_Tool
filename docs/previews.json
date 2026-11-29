@@ -790,6 +790,22 @@
           "git_blob_sha": "1de0e07a64dca5fefa85beb33952bcd1c621659f"
         }
       ]
+    },
+    {
+      "id": "crate",
+      "tool": "modeling",
+      "title": "CRATE クレート",
+      "latest": "V10-R08",
+      "versions": [
+        {
+          "version": "V10-R08",
+          "path": "previews/modeling/crate/v10-r08.html",
+          "status": "実Blenderモデルの既存プレビュー／Godot同等性・HTTPS未確認",
+          "description": "10回反復制作の最良数値候補08_finger_spacing。21636三角形。元の自己完結HTML・GLBを無改変で登録。ゲーム本編未変更。",
+          "git_blob_sha": "812e602cbb0b20590d242d235c6cbc2b7396af3a",
+          "source_glb_sha256": "429f3a9a5dc09eda2be3a32051a497b3a450837ac3af20b002d2b9da85e6940a"
+        }
+      ]
     }
   ]
 }
