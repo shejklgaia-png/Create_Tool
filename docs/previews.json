@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R23",
+      "latest": "R24",
       "versions": [
+        {
+          "version": "R24",
+          "path": "previews/motion/birdleg/r24.html",
+          "status": "承認前・操作プレビュー",
+          "description": "左右周回の周期0.31→0.583秒。横方向の移動速度を原本ストライドに合わせ調整。ゲーム設定値に基づく透視カメラ、R22上下動維持。",
+          "git_blob_sha": "7e902a3fbbe155ee96fb39e594b757234104d8cd"
+        },
         {
           "version": "R23",
           "path": "previews/motion/birdleg/r23.html",
