@@ -294,8 +294,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V35",
+      "latest": "V36A",
       "versions": [
+        {
+          "version": "V36A",
+          "path": "previews/modeling/grave/v36a.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "V36A改修案。鼻段差を斜面化しレンズ交差18→0、眼窩交差82→72、接合37/37。鼻の横長感は残存。新規V36Bと比較予定。採用保留。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "aa942533c89b0ae80e896dc519438e0d3db4e122"
+        },
         {
           "version": "V35",
           "path": "previews/modeling/grave/v35.html",
