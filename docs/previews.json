@@ -554,8 +554,29 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V57B",
+      "latest": "V58A",
       "versions": [
+        {
+          "version": "V58A",
+          "path": "previews/modeling/grave/v58a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "強化リブ型：左右の天面に幅の狭い長手方向の強化リブ。最大26mm隆起。 実モデル・干渉・目視未確認。",
+          "git_blob_sha": "74765a829bf041a5c2b28195d8f323f29e37d66b"
+        },
+        {
+          "version": "V58B",
+          "path": "previews/modeling/grave/v58b.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "分割装甲型：白装甲に片側3本の横方向の実形状溝。最大8mmの凹み。独立可動部品ではありません。 実モデル・干渉・目視未確認。",
+          "git_blob_sha": "f37ffe180b304d489bafe2567cbc9ccda330a234"
+        },
+        {
+          "version": "V58C",
+          "path": "previews/modeling/grave/v58c.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "冷却ダクト型：中央黒装甲の凹面を最大14mmとし、5本の横方向フィンを一体造形。貫通穴ではありません。 実モデル・干渉・目視未確認。",
+          "git_blob_sha": "08882984f00cbc374f2bab38218a31f81f70d28a"
+        },
         {
           "version": "V57B",
           "path": "previews/modeling/grave/v57b.html",
