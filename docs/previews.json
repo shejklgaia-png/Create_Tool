@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q03",
+      "latest": "V64A-L3-Q04",
       "versions": [
+        {
+          "version": "V64A-L3-Q04",
+          "path": "previews/modeling/grave/v64a-l3-q04.html",
+          "status": "顎本体の首側下端再構築・黒装甲追従",
+          "description": "二列の四角面で下縁再構築、首側最大12mm延長。黒装甲の接合縁0.75mmオフセット。描画2,990面。",
+          "git_blob_sha": "19d51402ee7e3b55ad20c227a771090d6260d296"
+        },
         {
           "version": "V64A-L3-Q03",
           "path": "previews/modeling/grave/v64a-l3-q03.html",
