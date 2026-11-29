@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R29",
+      "latest": "R30",
       "versions": [
+        {
+          "version": "R30",
+          "path": "previews/motion/birdleg/r30.html",
+          "status": "承認前・操作プレビュー",
+          "description": "腰に対する腿長軸ねじれを矯正。48方向の周期補正を事前ベイク。走行時の足首位置・足先姿勢と速度を維持。R29比較切替。",
+          "git_blob_sha": "befc3edbcf2897c5edece4e74777315664482f8c"
+        },
         {
           "version": "R29",
           "path": "previews/motion/birdleg/r29.html",
