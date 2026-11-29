@@ -860,8 +860,17 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-P01",
+      "latest": "R04c-M01",
       "versions": [
+        {
+          "version": "R04c-M01",
+          "path": "previews/modeling/figure/r04c-m01.html",
+          "status": "立ち姿・歩行120フレーム実データ／接地・足首数値確認済／実ブラウザ・外観未確認",
+          "description": "片脚荷重の立ち姿とランウェイ風歩行。32関節リグ維持、支持60%、1.30秒周期、ストライド0.80m設計、足首目標最大誤差0.35mm、支持足裏最大隙間0.24mm、最低点-0.23mm。事前IK・床高補正。再生・一時停止・コマ送り・速度・位相・既存ポーズ編集。インプレース。確認用スポーツウェア色。Godot・実機未確認。",
+          "git_blob_sha": "7f9a78ea261a9ae4c5c2040fa654a868c2beffce",
+          "motion_blob_sha": "e2c2adebf5d1136978731c9e82064e48d582bbe1",
+          "rig_blob_sha": "213b7501fe44137538be0724d0320d930ce7cf0d"
+        },
         {
           "version": "R04c-P01",
           "path": "previews/modeling/figure/r04c-p01.html",
