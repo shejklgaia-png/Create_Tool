@@ -1,0 +1,40 @@
+name: Modeling Studio - native portal import
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/native_preview_import/**'
+      - '.github/workflows/modeling_native_preview_import.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'native-preview-import/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Retrieve isolated native export without cross-repository secrets
+        run: |
+          set -euo pipefail
+          req=tools/native_preview_import/request.json
+          source=$(jq -er .source_repository "$req")
+          branch=$(jq -er .source_branch "$req")
+          [[ "$source" == 'https://github.com/shejklgaia-png/-.git' && "$branch" =~ ^native-preview-output/[a-z0-9-]+$ ]]
+          for attempt in $(seq 1 72); do
+            if git ls-remote --exit-code --heads "$source" "refs/heads/$branch" >/dev/null; then
+              git clone --depth 1 --no-tags --single-branch --branch "$branch" "$source" "$RUNNER_TEMP/native-export"
+              break
+            fi
+            sleep 5
+          done
+          test -d "$RUNNER_TEMP/native-export/.git"
+      - name: Import and commit the verified Web bundle to the preview PR
+        run: |
+          set -euo pipefail
+          python3 tools/native_preview_import/import.py --source "$RUNNER_TEMP/native-export" --portal "$GITHUB_WORKSPACE" --request tools/native_preview_import/request.json
+          git add docs/previews.json docs/previews/modeling/torso/r04-n1.html docs/previews/modeling/torso/r04-n1
+          git -c user.name='SERA native preview authoring' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import exact R04 native Godot Web export and portal entry'
+          git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"
