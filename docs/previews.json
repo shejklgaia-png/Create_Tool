@@ -709,8 +709,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R08-N1",
+      "latest": "R09-N1",
       "versions": [
+        {
+          "version": "R09-N1",
+          "path": "previews/modeling/torso/r09-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "左右肩帯の上下前後・胸装甲追従・肩自動動作、胴体屈曲と併用可能。実機操作・可動干渉未承認。",
+          "git_blob_sha": "ef61e96a9bdf82c440b5678f7aba01c779f98b9d",
+          "source_glb_sha256": "94a337745678c78b4fdb713e1b14ff82829d8b06c3ed42465fb39bcc7cdc832e",
+          "native_export_commit": "9dbd8aa6d20c6f7ecc1ff4166695399333e62ac9",
+          "native_receipt_sha256": "89a67a9e2b38d8198f54a1c05deb57cc29ef10c558910bacf618eb19a34f2a78"
+        },
         {
           "version": "R08-N1",
           "path": "previews/modeling/torso/r08-n1.html",
