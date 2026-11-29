@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-TEXSTA-R1",
+      "latest": "Q08-TEXSTA-R1.1",
       "versions": [
+        {
+          "version": "Q08-TEXSTA-R1.1",
+          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-1.html",
+          "status": "実テクスタ読込修正版",
+          "description": "キャッシュ待機を排除し両ZIP対応。失敗段階を上部に表示。実ベイクのデータ・形状・色変更維持。",
+          "git_blob_sha": "b28dcdd1c884a2d7adcf342166d9366c000bff8e"
+        },
         {
           "version": "Q08-TEXSTA-R1",
           "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1.html",
