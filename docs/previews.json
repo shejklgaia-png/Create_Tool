@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R40",
+      "latest": "R41",
       "versions": [
+        {
+          "version": "R41",
+          "path": "previews/motion/birdleg/r41.html",
+          "status": "承認前・全方向座標診断済み（実描画未確認）",
+          "description": "実骨格の膝屈曲面・腿横軸・ヒンジ軸の全方向補正。48方向×96位相の定常9216脚標本、24方向始停/急反転/旋回2830姿勢。45°超の屈曲面逸脱・90°超逆折れ0。定常足首・腰軌道維持、R40比較・矯正切替。",
+          "git_blob_sha": "3c6e8c50a789d049025ba88e877894acba5fe3a3"
+        },
         {
           "version": "R40",
           "path": "previews/motion/birdleg/r40.html",
