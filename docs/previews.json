@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R37",
+      "latest": "R38",
       "versions": [
+        {
+          "version": "R38",
+          "path": "previews/motion/birdleg/r38.html",
+          "status": "承認前・操作プレビュー（実描画未確認）",
+          "description": "R37原本を同一サイトから読み込み、始動0.32秒・制動0.38秒・急切り返し0.30秒のFK遷移、左右45/90/180°踏み替え旋回を追加。R37比較スイッチ。足滑り・干渉・実機未確認。",
+          "git_blob_sha": "262e21ffd3615f797f9a9a1e96482cb3229fe1ba"
+        },
         {
           "version": "R37",
           "path": "previews/motion/birdleg/r37.html",
