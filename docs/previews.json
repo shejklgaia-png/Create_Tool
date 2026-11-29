@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S11",
+      "latest": "S12",
       "versions": [
+        {
+          "version": "S12",
+          "path": "previews/motion/slideleg/s12.html",
+          "status": "脛スラスター暫定描画・方向診断済み（実描画未確認）",
+          "description": "左右脛外側に1基ずつ小型ノズル。世界座標で逆進行方向斜め下へ可動噴射、床面への着弾、速度連動出力・停止消火。S11移動・姿勢維持。4608基の座標診断。仮メッシュ、実描画・装甲干渉未確認。",
+          "git_blob_sha": "c26fc28ad7e2a9842161a05a0ff6f1b701bbb910"
+        },
         {
           "version": "S11",
           "path": "previews/motion/slideleg/s11.html",
