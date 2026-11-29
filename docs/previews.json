@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-TEXSTA-R1.2",
+      "latest": "Q08-TEXSTA-R1.3",
       "versions": [
+        {
+          "version": "Q08-TEXSTA-R1.3",
+          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-3.html",
+          "status": "形状先行・実テクスタ互換読込",
+          "description": "互換展開を遮断する条件を削除。形状先行、実ベイクUV・2048pxを後から取得。失敗時に形状保持しエラー表示。",
+          "git_blob_sha": "7f09555036bd3c960bde100c79f05b93c8ed99f1"
+        },
         {
           "version": "Q08-TEXSTA-R1.2",
           "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-2.html",
