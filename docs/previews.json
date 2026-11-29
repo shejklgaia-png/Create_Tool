@@ -1058,6 +1058,56 @@
           "native_receipt_sha256": "fbc1cae07150ddb381e4a2a26ddea92207b095ab32de7981e488c5e7d389fd2f"
         },
         {
+          "version": "R20-P1",
+          "path": "previews/modeling/torso/r20-p1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：16,784三角形、4.14%削減。静止時新規交差候補0件。全可動域・実機未確認。",
+          "git_blob_sha": "c21a8738761ff6966545609a0161e995c1a19756",
+          "source_glb_sha256": "554a2d269518557b3502e221f3a2d079985805c0bd8136f0007fd34e2575d6db",
+          "native_export_commit": "153ffe2a4e9649fe2b395b2ae06c5005834cad3e",
+          "native_receipt_sha256": "31787ab9ea7c7c08fd472618c99ef4417bad7d94ec0c9df7e349b5110f0bc32b"
+        },
+        {
+          "version": "R20-P2",
+          "path": "previews/modeling/torso/r20-p2.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：14,464三角形、17.39%削減。静止時新規交差候補0件。全可動域・実機未確認。",
+          "git_blob_sha": "fc7e0eb8c9ed17f2768fc8dde78e9d6bd01350c6",
+          "source_glb_sha256": "a67566ac8511d83c0493107b58d4f11adaffa183ff2816ba080699452b4f0520",
+          "native_export_commit": "626c359ad7d9049df8b8e0b6bcafecad50561f1f",
+          "native_receipt_sha256": "a31d3852fa035336a5dd287cee66613e10a2ea2a036b2f5c18310b6b6d9b2dac"
+        },
+        {
+          "version": "R20-P3",
+          "path": "previews/modeling/torso/r20-p3.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：10,952三角形、37.45%削減。静止時新規交差候補4件。全可動域・実機未確認。",
+          "git_blob_sha": "cbeca71b9bcef2ed05f0085a70c6ab1f475d2040",
+          "source_glb_sha256": "90c607cbab1c97ae3e0652a2bb7457de75fd8b130be25cbcbd142389778a5e3f",
+          "native_export_commit": "b5776083096374c0ee8a706b7668db4248b771e6",
+          "native_receipt_sha256": "e1d9e2cf69968941c36bcad58850bb56f86bd8dc8f85a1b49c3d4b4d39ede9e1"
+        },
+        {
+          "version": "R20-P4",
+          "path": "previews/modeling/torso/r20-p4.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：10,492三角形、40.07%削減。静止時新規交差候補4件。全可動域・実機未確認。",
+          "git_blob_sha": "1ec5b20ee2047814dc3a7935ff198b2f0df3d232",
+          "source_glb_sha256": "978d15086282b089bc387c2f788e1d9d03af06af82ca20dff57087259b70ea75",
+          "native_export_commit": "dc1d38c9fd41ee37090418384f299aef1539fb6b",
+          "native_receipt_sha256": "ccaf265e47bc53b51e57bab34f9c0f265c55816dc6d6025f720727e33c57f276"
+        },
+        {
+          "version": "R20-P5",
+          "path": "previews/modeling/torso/r20-p5.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：9,772三角形、44.19%削減。静止時新規交差候補4件。全可動域・実機未確認。",
+          "git_blob_sha": "567dd7dd0941f4421eb619b085fe695f188a8ee2",
+          "source_glb_sha256": "36834275d1a821205c65b85199362966d59e3af8edbcd4b8a3fe91919e9f3f50",
+          "native_export_commit": "b6f38a90ead2d6cc03e3c8854f63fc7654c947ad",
+          "native_receipt_sha256": "ca771e5f8a6b3ef1973109cc0224a9bc10d154c2350e16df674ef746a797b9eb"
+        },
+        {
           "version": "R19-N1",
           "path": "previews/modeling/torso/r19-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
