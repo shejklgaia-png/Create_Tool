@@ -540,8 +540,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V55B",
+      "latest": "V56B",
       "versions": [
+        {
+          "version": "V56B",
+          "path": "previews/modeling/grave/v56b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "段付き鏡筒・環状ライト・凸型レンズへ変更。V55B実8方向目視済み。V56B実GLB・目視・干渉・Godot未確認。",
+          "git_blob_sha": "1fbed24b802195ea4913cb71e6c179c68967f4d4"
+        },
         {
           "version": "V55B",
           "path": "previews/modeling/grave/v55b.html",
