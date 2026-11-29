@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-T02",
+      "latest": "V64A-LOD",
       "versions": [
+        {
+          "version": "V64A-LOD",
+          "path": "previews/modeling/grave/v64a-lod.html",
+          "status": "5段階形状比較／実GLB未確認",
+          "description": "4,308面から4,144 / 3,776 / 2,982 / 2,330 / 1,726面。59部品保持、稜線表示・色変更対応。",
+          "git_blob_sha": "a42c341120009d9d9bc5006eb1c39fad700ae46c"
+        },
         {
           "version": "V64A-T02",
           "path": "previews/modeling/grave/v64a-t02.html",
