@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R61",
+      "latest": "R62",
       "versions": [
+        {
+          "version": "R62",
+          "path": "previews/motion/birdleg/r62.html",
+          "status": "速度連動の遊脚跳ね上げ／数値比較済・目視未確認",
+          "description": "標準A後退の遊脚高さと足首前後角を実速度で滑らかに変化。真後退0.75/2/4.0625m/sで実足底最高3.99/10.17/18.09cm。移動速度、支持54%、周期距離、骨盤基本向き、足先外向き5°と足幅33cm目標を維持。R61/R62独立姿勢2160標本比較で膝横曲げ0、床貫通なし。高速時は拘束により腰高最大97.61cmへ上昇、165°の横逸脱最大14.86cm残存。連続描画・実機未確認。鳥C85%・本編変更なし。",
+          "git_blob_sha": "5407921801ba95b2ba5b1aacc15235c82d9e2443"
+        },
         {
           "version": "R61",
           "path": "previews/motion/birdleg/r61.html",
