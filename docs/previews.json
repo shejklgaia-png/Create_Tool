@@ -818,12 +818,20 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-H01",
+      "latest": "R04c-H02",
       "versions": [
+        {
+          "version": "R04c-H02",
+          "path": "previews/modeling/figure/r04c-h02.html",
+          "status": "既存CC0髪GLB・UV/透過原本保持／4方向輪郭確認済・実ブラウザ未確認",
+          "description": "MakeHuman Bob02（CharacterCreator再処理CC0）実GLBそのもの。1688頂点2248三角。頭部へY-45mm/Z-20mm静的平行移動。斜め前髪・側頭・背面輪郭をCPUで確認（透過なし）。H01不採用、他4型・リグ・Godot未実装。",
+          "git_blob_sha": "30bfc22783f629c5cfb413de3de9f3bd986201b6",
+          "hair_glb_blob_sha": "5ea4a7c8cf49670ff3ec9214b8240fdf72aa144a"
+        },
         {
           "version": "R04c-H01",
           "path": "previews/modeling/figure/r04c-h01.html",
-          "status": "髪5種実メッシュ・正面側面CPU描画済／Godot・HTTPS未確認",
+          "status": "外観不合格・不採用（比較用）",
           "description": "R04c人体変更なし。ボブ・ミディアム・ロング・ポニー・ウルフの交換式髪パーツ、4色、頭部拡大。各8320〜8980三角。肩干渉と毛束接続に改善余地。リグ未実装。",
           "git_blob_sha": "8355f92a462bf407bfebc4ff67f69ee7c2f03a99",
           "hair_blob_sha": "7e97734c65744f4c89f2a0e3bd9818e836347c83",
