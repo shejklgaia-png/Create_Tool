@@ -1059,8 +1059,68 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R20-N1",
+      "latest": "R20-N1-F",
       "versions": [
+        {
+          "version": "R20-N1-F",
+          "path": "previews/modeling/torso/r20-n1-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20原本の形状・可動機構を保持。 フラット面法線シェーダー版。",
+          "git_blob_sha": "5d00284f8a9a6c1bc2acf734cad3ec3656240d0f",
+          "source_glb_sha256": "7bdabe118a00ef56967cd0048b9fedebcee3a7210698c47fbd9f24210df3c525",
+          "native_export_commit": "9b819c52ea814df824f32c4fa2f552037282a589",
+          "native_receipt_sha256": "a762adc9b5328464b709f0f97808e0d7be6dbf7cd92388447e46dec0ffb233f8"
+        },
+        {
+          "version": "R20-P1-F",
+          "path": "previews/modeling/torso/r20-p1-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：16,784三角形、4.14%削減。静止時新規交差候補0件。全可動域・実機未確認。 フラット面法線シェーダー版。",
+          "git_blob_sha": "879b40077b5cfbfbb4438fe319c4588b5278a5db",
+          "source_glb_sha256": "554a2d269518557b3502e221f3a2d079985805c0bd8136f0007fd34e2575d6db",
+          "native_export_commit": "762736fdd370bf9bc5f533a4d30a4f4f189046f0",
+          "native_receipt_sha256": "048b71262de05a00e50f85c3ccc8ae24fc7aeb5b4784db73f28fb2ede97b53a4"
+        },
+        {
+          "version": "R20-P2-F",
+          "path": "previews/modeling/torso/r20-p2-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：14,464三角形、17.39%削減。静止時新規交差候補0件。全可動域・実機未確認。 フラット面法線シェーダー版。",
+          "git_blob_sha": "abf42e948d73f738c9dddde6cbdd0d352660ffb3",
+          "source_glb_sha256": "a67566ac8511d83c0493107b58d4f11adaffa183ff2816ba080699452b4f0520",
+          "native_export_commit": "8a7a329fcfe9eea0ecf2eebd921611482b5c74e0",
+          "native_receipt_sha256": "a2732651d8bbd80b1f7b1e6acee7b1553e8eed469c83665195c5b8c2dcc86428"
+        },
+        {
+          "version": "R20-P3-F",
+          "path": "previews/modeling/torso/r20-p3-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：10,952三角形、37.45%削減。静止時新規交差候補4件。全可動域・実機未確認。 フラット面法線シェーダー版。",
+          "git_blob_sha": "a45d058a34e1f9025ca94f58c75108aebcac1e46",
+          "source_glb_sha256": "90c607cbab1c97ae3e0652a2bb7457de75fd8b130be25cbcbd142389778a5e3f",
+          "native_export_commit": "1b9f4689806ba6728e37f1dc17f02e51c0ad36da",
+          "native_receipt_sha256": "ecfe3484c3c9e33289dcffbbb24a23ded438768e8d9baaadf3c8ab5e29ac5113"
+        },
+        {
+          "version": "R20-P4-F",
+          "path": "previews/modeling/torso/r20-p4-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：10,492三角形、40.07%削減。静止時新規交差候補4件。全可動域・実機未確認。 フラット面法線シェーダー版。",
+          "git_blob_sha": "2cc1ae81501d5f8f9935cddfe50bfc9377f1ce21",
+          "source_glb_sha256": "978d15086282b089bc387c2f788e1d9d03af06af82ca20dff57087259b70ea75",
+          "native_export_commit": "4187e65f58a3876757bc44023f24065a161c10f1",
+          "native_receipt_sha256": "2483ce58091bebdefeaa3896780d56c7a10fa98bb562953e9c99d8bc5f8dfedc"
+        },
+        {
+          "version": "R20-P5-F",
+          "path": "previews/modeling/torso/r20-p5-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R20比較候補：9,772三角形、44.19%削減。静止時新規交差候補4件。全可動域・実機未確認。 フラット面法線シェーダー版。",
+          "git_blob_sha": "bc6562cb7946de6eb2a34c9e19e51e81840ae19f",
+          "source_glb_sha256": "36834275d1a821205c65b85199362966d59e3af8edbcd4b8a3fe91919e9f3f50",
+          "native_export_commit": "1d779622f6b5e94a9c70894136d73d9525d09d24",
+          "native_receipt_sha256": "426cfa09cbe2a46494fa457d4d7f3b0c6c9f1f82c8a57827c7f293a16850c72d"
+        },
         {
           "version": "R20-N1",
           "path": "previews/modeling/torso/r20-n1.html",

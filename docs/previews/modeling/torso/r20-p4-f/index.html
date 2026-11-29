@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>SERA Native Model Preview</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":495100,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	<style>
+#sera-panel{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#19232eeb;color:#edf5fa;font:14px system-ui,"Noto Sans JP",sans-serif;box-sizing:border-box;padding:8px 10px calc(8px + env(safe-area-inset-bottom));touch-action:manipulation;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+#sera-panel *{box-sizing:border-box}#sera-panel button,#sera-panel select{font:inherit;color:inherit;background:#344b5c;border:1px solid #7191a5;border-radius:6px;min-height:40px;padding:6px 9px;touch-action:manipulation}#sera-panel button:disabled,#sera-panel input:disabled,#sera-panel select:disabled{opacity:.45}#sera-panel button:active{background:#577e94}#sera-panel .row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}#sera-panel .row button{flex:1 1 auto}#sera-panel .slider{display:grid;grid-template-columns:85px 1fr;align-items:center;gap:5px;margin:2px 0}#sera-panel input[type=range]{width:100%;height:36px;touch-action:pan-y;accent-color:#75cde9}#sera-panel label{min-height:36px;display:inline-flex;align-items:center;gap:5px}#sera-panel input[type=checkbox]{width:21px;height:21px;accent-color:#75cde9}#sera-status{font-size:12px;color:#afccd9;min-height:18px}#sera-state{font-size:12px}#sera-panel[hidden],#sera-body[hidden]{display:none}#sera-panel .head{display:flex;align-items:center;justify-content:space-between}#sera-panel .head button{min-height:30px} 
+</style>
+<section id="sera-panel" aria-label="胴体プレビュー操作">
+<div class="head"><strong>胴体 / 可動確認</strong><button id="sera-collapse" type="button">操作を閉じる</button></div>
+<div id="sera-status" role="status">Godot起動中…</div>
+<div id="sera-body">
+<details id="sera-shoulders" hidden open><summary>肩関節・胸部装甲の追従</summary>
+<div class="row"><select id="sera-shoulder-side" aria-label="操作する肩"><option value="-1">両肩</option><option value="0">右肩</option><option value="1">左肩</option></select><button id="sera-shoulder-demo">肩の自動動作</button></div>
+<div class="row"><button data-shoulder="10,0">上げる</button><button data-shoulder="-10,0">下げる</button><button data-shoulder="0,12">前へ</button><button data-shoulder="0,-12">後ろへ</button><button data-shoulder="0,0">中立</button></div>
+<div class="slider"><output id="sera-su-label">上下 0°</output><input id="sera-su" aria-label="肩の上下" type="range" min="-10" max="10" step="1" value="0"></div>
+<div class="slider"><output id="sera-sf-label">前後 0°</output><input id="sera-sf" aria-label="肩の前後" type="range" min="-12" max="12" step="1" value="0"></div>
+<div id="sera-shoulder-state" aria-live="off">右 0° / 0°　左 0° / 0°</div>
+</details>
+<details id="sera-bends"><summary>胴体の屈曲</summary><div class="row" id="sera-poses"><button data-pose="30,0">前屈</button><button data-pose="-24,0">後屈</button><button data-pose="0,-24">左屈</button><button data-pose="0,24">右屈</button><button data-pose="0,0">直立</button><button id="sera-demo">自動屈曲</button></div>
+<div class="slider"><output id="sera-p-label">前後 0°</output><input id="sera-p" aria-label="前後屈曲" type="range" min="-24" max="30" step="1" value="0"></div>
+<div class="slider"><output id="sera-r-label">左右 0°</output><input id="sera-r" aria-label="左右屈曲" type="range" min="-24" max="24" step="1" value="0"></div>
+<div class="row"><select id="sera-joint" aria-label="関節"><option value="-1">全関節</option><option value="0">腰−下腹</option><option value="1">下腹−上腹</option><option value="2">上腹−胸郭</option></select><label><input id="sera-interior" type="checkbox">内部のみ</label><label><input id="sera-cover" type="checkbox" checked>内装カバー</label></div>
+</details><div class="row"><button data-view="0,0">正面</button><button data-view="-90,0">右</button><button data-view="180,0">背面</button><button data-view="90,0">左</button><button data-view="0,90">上</button><button data-view="0,-90">下</button><button data-view="-35,18">斜め</button></div>
+<div class="row"><label><input id="sera-outline" type="checkbox" checked>枠線</label><label><input id="sera-shade" type="checkbox" checked>陰影</label><button id="sera-reset">リセット</button><span id="sera-state">重なり：--</span></div>
+</div></section>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),panel=$('sera-panel'),body=$('sera-body'),p=$('sera-p'),r=$('sera-r'),status=$('sera-status'),demo=$('sera-demo');
+ let ready=false,articulated=false,running=false,shoulderRunning=false,shoulderReady=false;
+ let shoulderValues=[[0,0],[0,0]];
+ const su=$('sera-su'),sf=$('sera-sf'),side=$('sera-shoulder-side'),sd=$('sera-shoulder-demo');
+ const call=(...a)=>{if(!ready||typeof window.seraNativeCommand!=='function'){status.textContent='Godot未接続';return;}try{window.seraNativeCommand(...a);}catch(e){status.textContent='操作エラー: '+String(e.message||e);}};
+ const stop=()=>{running=false;demo.textContent='自動屈曲';call('demo',false);};
+ const pose=(a,b)=>{stop();call('pose',Number(a),Number(b));};
+ for(const node of body.querySelectorAll('button,input,select'))node.disabled=true;
+ window.seraNativeReady=(ok)=>{ready=true;articulated=!!ok;for(const node of body.querySelectorAll('button,input,select'))node.disabled=false;if(!articulated){for(const node of [...$('sera-poses').querySelectorAll('button'),p,r,$('sera-joint'),$('sera-interior'),$('sera-cover')])node.disabled=true;}status.textContent=articulated?'接続済み：4節・3関節':'エラー：可動ノードを認識できません';};
+ window.seraShoulderReady=ok=>{shoulderReady=!!ok;$('sera-shoulders').hidden=!shoulderReady;if(!shoulderReady)$('sera-bends').open=true;};
+ const syncShoulders=()=>{const i=Number(side.value),v=i<0?[(shoulderValues[0][0]+shoulderValues[1][0])/2,(shoulderValues[0][1]+shoulderValues[1][1])/2]:shoulderValues[i];su.value=Math.round(v[0]);sf.value=Math.round(v[1]);$('sera-su-label').textContent='上下 '+Math.round(v[0])+'°';$('sera-sf-label').textContent='前後 '+Math.round(v[1])+'°';};
+ window.seraShoulderState=(a,b,c,d)=>{shoulderValues=[[a,b],[c,d]];syncShoulders();$('sera-shoulder-state').textContent='右 '+Math.round(a)+'° / '+Math.round(b)+'°　左 '+Math.round(c)+'° / '+Math.round(d)+'°';};
+ const shoulderStop=()=>{shoulderRunning=false;sd.textContent='肩の自動動作';if(shoulderReady)call('shoulder_demo',false);};
+ const shoulderPose=(a,b)=>{if(!shoulderReady)return;shoulderStop();call('shoulder',Number(side.value),Number(a),Number(b));};
+ side.onchange=syncShoulders;
+ su.oninput=sf.oninput=()=>shoulderPose(su.value,sf.value);
+ panel.querySelectorAll('[data-shoulder]').forEach(x=>x.onclick=()=>shoulderPose(...x.dataset.shoulder.split(',')));
+ sd.onclick=()=>{shoulderRunning=!shoulderRunning;sd.textContent=shoulderRunning?'肩の自動停止':'肩の自動動作';call('shoulder_demo',shoulderRunning);};
+ window.seraNativeState=(a,b,msg)=>{p.value=Math.round(a);r.value=Math.round(b);$('sera-p-label').textContent='前後 '+Math.round(a)+'°';$('sera-r-label').textContent='左右 '+Math.round(b)+'°';$('sera-state').textContent='重なり(mm)：'+msg;};
+ panel.querySelectorAll('[data-pose]').forEach(x=>x.onclick=()=>pose(...x.dataset.pose.split(',')));
+ panel.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>call('view',...x.dataset.view.split(',').map(Number)));
+ p.oninput=r.oninput=()=>pose(p.value,r.value);
+ $('sera-joint').onchange=e=>{stop();call('joint',Number(e.target.value));};
+ for(const [id,op] of [['sera-interior','interior'],['sera-cover','cover'],['sera-outline','outline'],['sera-shade','shade']])$(id).onchange=e=>call(op,e.target.checked);
+ demo.onclick=()=>{running=!running;demo.textContent=running?'自動停止':'自動屈曲';call('demo',running);};
+ $('sera-reset').onclick=()=>{stop();shoulderStop();call('reset');};
+ $('sera-collapse').onclick=()=>{body.hidden=!body.hidden;$('sera-collapse').textContent=body.hidden?'操作を開く':'操作を閉じる';};
+ for(const event of ['pointerdown','pointerup','pointermove','touchstart','touchend','touchmove','mousedown','mouseup','mousemove','wheel','keydown','keyup'])panel.addEventListener(event,e=>e.stopPropagation(),{passive:true});
+ setTimeout(()=>{if(!ready)status.textContent='Godot起動・接続未完了。再読み込みしてください。';},25000);
+})();
+</script>
+</body>
+</html>
+
