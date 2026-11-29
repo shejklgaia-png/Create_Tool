@@ -46,6 +46,10 @@ def main():
         needed={f"Core_Collar_{kind}_{i}" for kind in ("Outer","Inner") for i in range(3)}
         if not needed.issubset(set(origin.get("inner_closure_nodes",[]))):
             raise SystemExit("Missing inner closure meshes")
+    if req.get("require_floating_collars"):
+        needed={f"Collar_Float_{i}" for i in range(3)} | {f"Core_Collar_Middle_{i}" for i in range(3)}
+        if not needed.issubset(set(origin.get("floating_collar_nodes",[]))):
+            raise SystemExit("Missing floating collar nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -97,6 +101,8 @@ def main():
         description="内部支持板・可動節二重カバー追加。屈曲・内部表示・カバー表示切替。実描画・可動干渉未確認。"
     if req.get("require_web_controls"):
         description="R06実GLB維持。ブラウザ標準日本語UI、屈曲ボタン/スライダー、自動屈曲、接続・角度表示。実機操作未確認。"
+    if req.get("require_floating_collars"):
+        description="三層可動内装・中間半角追従・胸郭下裏当て。日本語UI・自動屈曲維持。実描画と可動干渉未確認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
