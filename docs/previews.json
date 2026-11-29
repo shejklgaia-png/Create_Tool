@@ -659,8 +659,15 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R02",
+      "latest": "R03",
       "versions": [
+        {
+          "version": "R03",
+          "path": "previews/modeling/figure/r03.html",
+          "status": "実GLB登録・外観修正待ち／ブラウザ起動未確認",
+          "description": "全身一体、21996三角形、非多様体0。生成ログSHA-256が検査済み実GLBと一致。ブラウザ読込時にもSHA-256と三角形数を検証。肩・胸郭・背面・手足修正待ち。簡易照明。",
+          "git_blob_sha": "dfad62954e2fb6ed5c9d5ead03056989c3b7f7ed"
+        },
         {
           "version": "R02",
           "path": "previews/modeling/figure/r02.html",
