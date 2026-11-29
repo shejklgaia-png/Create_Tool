@@ -259,8 +259,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V32",
+      "latest": "V33",
       "versions": [
+        {
+          "version": "V33",
+          "path": "previews/modeling/grave/v33.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "レンズ下フレームの被覆を改善、顎先維持。光学処理ブロック交差90→0、顎ゼロ面積2→0、接合37/37、干渉候補95。黒レール交差119は要修正。採用保留。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "5599f50d71d41a0a2344158e8004a47f3e852941"
+        },
         {
           "version": "V32",
           "path": "previews/modeling/grave/v32.html",
