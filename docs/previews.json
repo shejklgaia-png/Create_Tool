@@ -167,8 +167,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V24",
+      "latest": "V25",
       "versions": [
+        {
+          "version": "V25",
+          "path": "previews/modeling/grave/v25.html",
+          "status": "実GLB照合形状・暫定・ゲーム非同等",
+          "description": "頬三層構造、内部骨格/受け/外装。57部品3180三角面、直接交差解消、顎ゼロ面積1。Godotネイティブ版は未ビルド。",
+          "git_blob_sha": "ccf8eb227c826a6942fecb79da00afd421d6f45f"
+        },
         {
           "version": "V24",
           "path": "previews/modeling/grave/v24.html",
