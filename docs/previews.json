@@ -167,8 +167,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V25",
+      "latest": "V25-ID1",
       "versions": [
+        {
+          "version": "V25-ID1",
+          "path": "previews/modeling/grave/v25-id1.html",
+          "status": "共通枠線シェーダー・WebGL2暫定／実起動未確認",
+          "description": "V25形状維持。ゲーム共通RGB12可視IDシェーダー本体を変換、外4/内0/境界1px、旧稜線廃止。Godot実描画との同等性は未検証。",
+          "git_blob_sha": "543ca407d4c411dbb471e422893df73306b12f47"
+        },
         {
           "version": "V25",
           "path": "previews/modeling/grave/v25.html",

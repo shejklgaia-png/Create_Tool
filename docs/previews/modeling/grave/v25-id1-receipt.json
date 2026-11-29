@@ -1,0 +1,10 @@
+{
+  "gameCommit": "09b8f07d2d6a88afbe3c9f6b4edf9261e1280a86",
+  "coreBlob": "8eaafc326168c8d07a07b57cd82b9c656c7b32d1",
+  "standardBlob": "1b88410b13f9ec800b3247651b11fa996d1b4b13",
+  "role": 6,
+  "conversion": "strip Godot uniform hints/defaults; apply defaults in JS; use original function bodies",
+  "geometryBlob": "53530396c4afcca9c4f5075dfd2bd69074b570bd",
+  "verifiedBrowser": false,
+  "androidParity": false
+}
