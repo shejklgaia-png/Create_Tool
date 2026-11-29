@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R57",
+      "latest": "R58",
       "versions": [
+        {
+          "version": "R58",
+          "path": "previews/motion/birdleg/r58.html",
+          "status": "正中線平行・外股抑制候補／HTML組立・構文確認済（実描画未確認）",
+          "description": "標準A後方115〜155°で連続適用。骨盤基本姿勢を固定し、後退の原本参照方向を骨盤後方軸に一致させる。左右足首目標を骨盤正中線から各15cmの平行軌道に設定し、足先の外旋・横傾斜を解除、前後屈伸と足底高を維持。R56低重心・短歩幅、鳥C横85%、入力方向維持。到達・交差回避による最終足位置変化あり得る。実描画未確認。",
+          "git_blob_sha": "b61101946995c293d2a1ce5466f4c5e4aee4b5d3"
+        },
         {
           "version": "R57",
           "path": "previews/motion/birdleg/r57.html",
