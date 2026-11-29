@@ -322,8 +322,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V37B",
+      "latest": "V38B比較",
       "versions": [
+        {
+          "version": "V38B比較",
+          "path": "previews/modeling/grave/v38b-comparison.html",
+          "status": "設計比較／実モデル生成中",
+          "description": "原型＋25/50/75%緩和、同一視点切替、顎下シャープ化。実GLB未照合・採用保留。",
+          "git_blob_sha": "2bf1b7dd24433bc1e23616c9b8e892c9b3d24ced"
+        },
         {
           "version": "V37B",
           "path": "previews/modeling/grave/v37b.html",
