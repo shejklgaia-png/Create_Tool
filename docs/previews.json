@@ -1017,8 +1017,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R16-N1",
+      "latest": "R18-N1",
       "versions": [
+        {
+          "version": "R18-N1",
+          "path": "previews/modeling/torso/r18-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R16外形復元・内装28メッシュ修正、830離散姿勢検査済み。胸部差動35%/70%維持。主装甲/ラップ等の交差残存、連続可動・実機未承認。",
+          "git_blob_sha": "cbb7efa8c792043ba4c102f558b309911436248a",
+          "source_glb_sha256": "e71194eca727333168771034f11beb5d27847f6da4aa25346e97d5f76d3d8cc5",
+          "native_export_commit": "1361ba77bd435ea544fdaa4f65007271da8b5184",
+          "native_receipt_sha256": "b7342458c719d85f9183de53c5ee259898215b07e2ecf0fd67cfefab8530589c"
+        },
         {
           "version": "R16-N1",
           "path": "previews/modeling/torso/r16-n1.html",
