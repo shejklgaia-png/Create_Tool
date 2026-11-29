@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R27",
+      "latest": "R28",
       "versions": [
+        {
+          "version": "R28",
+          "path": "previews/motion/birdleg/r28.html",
+          "status": "承認前・操作プレビュー",
+          "description": "R27走行を維持し、ターゲット中心の移動半径8→24m。遠距離でカメラの引き過ぎを抑制、ターゲット距離表示。",
+          "git_blob_sha": "35e70bac2b10942a95f6e86f8ce42471684d28b8"
+        },
         {
           "version": "R27",
           "path": "previews/motion/birdleg/r27.html",
