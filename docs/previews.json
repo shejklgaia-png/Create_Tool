@@ -526,8 +526,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V53B",
+      "latest": "V54B",
       "versions": [
+        {
+          "version": "V54B",
+          "path": "previews/modeling/grave/v54b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "上端を幅18mmの平坦な縁へ変更し、頬装甲内側方向へ延長。下側と他部品固定。実GLB・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "174d8e0fdb5076a27a6c93aec5f37f43900fdc2c"
+        },
         {
           "version": "V53B",
           "path": "previews/modeling/grave/v53b.html",
