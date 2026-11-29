@@ -807,8 +807,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R11-N1",
+      "latest": "R12-N1",
       "versions": [
+        {
+          "version": "R12-N1",
+          "path": "previews/modeling/torso/r12-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "腹斜筋内側の重ね装甲6枚・後外側下の分割装甲8枚。R11外装と可動機構維持。実機操作・連続干渉未承認。",
+          "git_blob_sha": "235d42219c4500b3db602109521fa68ae2438408",
+          "source_glb_sha256": "30413d624fbab80f1f01e775a59dc90bfd6aaa8b0366d6662985670373f84642",
+          "native_export_commit": "09c6a47d73b4ce149463cae19fee40a7c57c0fbd",
+          "native_receipt_sha256": "c5d98572bf75393a0ee260df09314a17c4270636ebb5b632739e4d60494a48a4"
+        },
         {
           "version": "R11-N1",
           "path": "previews/modeling/torso/r11-n1.html",
