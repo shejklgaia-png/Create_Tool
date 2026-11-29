@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R35",
+      "latest": "R36",
       "versions": [
+        {
+          "version": "R36",
+          "path": "previews/motion/birdleg/r36.html",
+          "status": "承認前・操作プレビュー",
+          "description": "前進速度4.06→4.59m/s、周期0.824→0.729秒。斜め45°以遠の速度維持。R35姿勢同一。低FPS時の時間切り捨てを軽減。R35比較。",
+          "git_blob_sha": "200a408d353bd652e7744b6cbd8756876e2cb46c"
+        },
         {
           "version": "R35",
           "path": "previews/motion/birdleg/r35.html",
