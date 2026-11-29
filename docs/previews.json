@@ -877,8 +877,17 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-M01",
+      "latest": "R04c-M02",
       "versions": [
+        {
+          "version": "R04c-M02",
+          "path": "previews/modeling/figure/r04c-m02.html",
+          "status": "正面・側面各6姿勢の実メッシュ目視修正／数値再検査・実ブラウザ未確認",
+          "description": "M01比較から膝伸展、腕外開き、足首ロール、骨盤位相を修正。周期1.30秒維持、ストライド0.70m、120フレーム、支持60%。支持膝最小12.95→2.93°、立ち姿膝15.75/25.22→2.73/17.13°、足首目標誤差0.20mm、支持足裏隙間0.15mm。足首ロール目標-12〜24°。連続再生・足滑り・干渉未確認。",
+          "git_blob_sha": "f4ba0ad04742ade5b3b1d4e244962c3f2f1860eb",
+          "motion_blob_sha": "d65e7e53132a34f03e113c33c5e3bb38af9781d8",
+          "rig_blob_sha": "213b7501fe44137538be0724d0320d930ce7cf0d"
+        },
         {
           "version": "R04c-M01",
           "path": "previews/modeling/figure/r04c-m01.html",
