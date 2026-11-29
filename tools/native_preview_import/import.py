@@ -74,6 +74,9 @@ def main():
         needed={f"{prefix}_{side}" for prefix in ("Chest_Inner_Pivot","Chest_Outer_Slide","Chest_Main_Inner","Chest_Main_Outer","Core_Liner_Chest_Lap","Core_Liner_Chest_Inner","Core_Liner_Chest_Outer") for side in ("R","L")} | {"Sternum","Core_Liner_Sternum"}
         if not needed.issubset(set(origin.get("pectoral_split_nodes",[]))):
             raise SystemExit("Missing R15 split pectoral nodes")
+    if req.get("require_pectoral_differential"):
+        if not req.get("require_pectoral_split") or "Chest_Differential_Follow" not in origin.get("pectoral_differential_nodes",[]):
+            raise SystemExit("Missing differential chest marker")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -141,6 +144,8 @@ def main():
         description="最上段腹斜筋・脇の前中後三分割肩連動、内側ラップ、側腹と背面下の開口縮小。可動干渉未承認。"
     if req.get("require_pectoral_split"):
         description="左右胸部主装甲を内外に分割・肩連動伸縮・左右重ね内装。胸骨固定。実機操作と可動干渉未承認。"
+    if req.get("require_pectoral_differential") and version == "R18-N1":
+        description="R16外形復元・内装28メッシュ修正、830離散姿勢検査済み。胸部差動35%/70%維持。主装甲/ラップ等の交差残存、連続可動・実機未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
