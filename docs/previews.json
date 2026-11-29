@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R66",
+      "latest": "R67",
       "versions": [
+        {
+          "version": "R67",
+          "path": "previews/motion/birdleg/r67.html",
+          "status": "速度のみの自動補間／数値比較済・実描画未確認",
+          "description": "標準A後退の離地初期の高さ・足首角を実速度のみで補間。手動比較UI・倍率を撤去。真後退0.75/2/3/4.0625m/sで離地初期最高0.63/3.06/6.72/8.70cm（R64:2.04/5.12/7.76/8.70cm）。全遊脚最高高はほぼ維持。4.0625m/s以上はR64と全関節姿勢数値一致。3600独立姿勢比較、床貫通・膝横曲げなし。速度・水平軌道・骨盤維持。実描画・公開配信未確認。本編変更なし。",
+          "git_blob_sha": "a66717674e900ca61deeef8e798c3cb5a6867a27"
+        },
         {
           "version": "R66",
           "path": "previews/motion/birdleg/r66.html",
