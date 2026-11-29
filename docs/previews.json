@@ -181,8 +181,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V26",
+      "latest": "V27",
       "versions": [
+        {
+          "version": "V27",
+          "path": "previews/modeling/grave/v27.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "後部装甲6組の交差面ペア65→0、全干渉候補100→94、57部品3180三角、接合35/37。変更5部品実GLB照合。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "61d776918f5b308cd034908f2363395b70ac913d"
+        },
         {
           "version": "V26",
           "path": "previews/modeling/grave/v26.html",
