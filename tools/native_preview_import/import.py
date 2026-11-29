@@ -24,6 +24,9 @@ def main():
     ap.add_argument("--request", type=Path, required=True)
     args = ap.parse_args()
     req = json.loads(args.request.read_text())
+    if "flat_series" in req:
+        import_flat_series(args, req)
+        return
     if "polygon_series" in req:
         import_series(args, req)
         return
@@ -166,6 +169,10 @@ def main():
         description="背面中央の分節見切り板8枚・肩甲骨下装甲と背ラップの内縁調整。胸部差動と上部返し板削除を維持。連続干渉・実機未確認。"
     if req.get("polygon_level"):
         description=f'R20比較候補：{req["triangles"]:,}三角形、{req["reduction_percent"]:.2f}%削減。静止時新規交差候補{req["new_rest_candidates"]}件。全可動域・実機未確認。'
+    if req.get("flat_preview"):
+        if not req.get("polygon_level"):
+            description="R20原本の形状・可動機構を保持。"
+        description+=" フラット面法線シェーダー版。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     if not req.get("keep_latest"):
         item["latest"]=version
@@ -205,6 +212,43 @@ def import_series(args, req):
         original=next(v for v in item["versions"] if v["version"]=="R20-N1")
         item["versions"].remove(original)
         item["versions"].insert(0,original)
+        manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        paths=["docs/previews.json"]
+        for r in variants:
+            leaf=r["preview_version"].lower()
+            paths.extend([f"docs/previews/modeling/torso/{leaf}.html",f"docs/previews/modeling/torso/{leaf}"])
+        subprocess.run(["git","-C",str(args.portal),"add","--",*paths],check=True)
+
+def import_flat_series(args, req):
+    variants=req["flat_series"]
+    assert [r["preview_version"] for r in variants]==["R20-N1-F"]+[f"R20-P{i}-F" for i in range(1,6)]
+    assert all(r["source_repository"]=="https://github.com/shejklgaia-png/-.git" and r["source_branch"]=="native-preview-output/torso-"+r["preview_version"].lower() and r["keep_latest"] and r["flat_preview"] for r in variants)
+    with tempfile.TemporaryDirectory(prefix="flat-portal-") as tmp:
+        root=Path(tmp)
+        deadline=time.monotonic()+540
+        pending={r["source_branch"]:r for r in variants[1:]}
+        sources={variants[0]["source_branch"]:args.source}
+        while pending and time.monotonic()<deadline:
+            for branch,r in list(pending.items()):
+                if subprocess.run(["git","ls-remote","--exit-code","--heads",r["source_repository"],"refs/heads/"+branch],stdout=subprocess.DEVNULL).returncode==0:
+                    dest=root/r["preview_version"].lower()
+                    subprocess.run(["git","clone","--depth","1","--no-tags","--single-branch","--branch",branch,r["source_repository"],str(dest)],check=True)
+                    sources[branch]=dest
+                    del pending[branch]
+            if pending: time.sleep(5)
+        if pending:
+            raise SystemExit("Incomplete flat export series: "+str(list(pending)))
+        script_hashes={json.loads((p/"preview_receipt.json").read_text()).get("preview_script_sha256","") for p in sources.values()}
+        if len(script_hashes)!=1 or not re.fullmatch("[0-9a-f]{64}",next(iter(script_hashes))):
+            raise SystemExit("Inconsistent preview renderer")
+        for r in reversed(variants):
+            sub=root/(r["preview_version"].lower()+".json")
+            sub.write_text(json.dumps(r))
+            subprocess.run(["python3",__file__,"--source",str(sources[r["source_branch"]]),"--portal",str(args.portal),"--request",str(sub)],check=True)
+        manifest_path=args.portal/"docs/previews.json"
+        manifest=json.loads(manifest_path.read_text())
+        item=next(p for p in manifest["projects"] if p["id"]=="torso" and p["tool"]=="modeling")
+        item["latest"]="R20-N1-F"
         manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         paths=["docs/previews.json"]
         for r in variants:

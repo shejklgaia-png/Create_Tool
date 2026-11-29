@@ -13,7 +13,7 @@
 const groups={all:'すべて',motion:'モーラボ',modeling:'モデスタ',texture:'テクスタ',parts:'パーファク'};
 const $=id=>document.getElementById(id);
 let projects=[],filter='all';
-const manifestRevision='r20-polygon-comparison-20261130';
+const manifestRevision='r20-flat-only-20261130';
 const query=new URLSearchParams(location.search);
 function safePath(path){return typeof path==='string'&&/^previews\/[a-z0-9_-]+\/[a-z0-9_-]+\/[a-z0-9_.-]+\.html$/.test(path)&&!path.includes('..')}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
@@ -31,10 +31,10 @@ function render(){
    if(p.versions.length>1){let select=el('select');select.setAttribute('aria-label','過去版を選択');for(const v of p.versions){let option=el('option',v.version+' / '+v.status);option.value=v.path;select.append(option)}let old=link('選択版を開く',select.value,'action');select.onchange=()=>old.href=select.value;actions.append(select,old)}
    c.append(actions);
    if(p.tool==='modeling'&&p.id==='torso'){
-     const variants=p.versions.filter(v=>/^R20-P[1-5]$/.test(v.version)).sort((a,b)=>a.version.localeCompare(b.version));
+     const variants=[1,2,3,4,5].map(i=>p.versions.find(v=>v.version==="R20-P"+i+"-F")).filter(Boolean);
      if(variants.length){
        const section=el('section',undefined,'compare');
-       section.append(el('h4','R20 ポリゴン削減比較'),el('p','原本は最新版のまま保持。各削減版を直接開けます。','meta'));
+       section.append(el('h4','R20 ポリゴン削減比較'),el('p','フラットシェーダー版のみ表示。旧スムーズ版は過去版一覧に保存。','meta'));
        const row=el('div',undefined,'actions');
        for(const v of variants){
          const rate=(v.description||'').match(/([\d.]+)%削減/);
