@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SERA R38</title><body style="background:#101820;color:#e4edf4;font:16px system-ui;padding:20px"><p id="loading">R37原本を読み込み、R38の遷移を構成中…</p><script>
+function patchR38(s){
+  function once(a,b){if(s.split(a).length!==2)throw Error("R37 anchor mismatch: "+a.slice(0,80));s=s.replace(a,()=>b)}
+  once('<title>SERA / BirdLeg R37 EXTENDED RUN</title>','<title>SERA / BirdLeg R38 START BRAKE TURN</title>');
+  once("let camYaw=-Math.PI/15",`let state38='IDLE',time38=0,fromBlend38=0,prevInput38=false,lastReq38=0,face38=0,turn38=null,prevSpeed38=0;
+ const enable38=()=>$('transition38').checked&&$('arenaMotion').value==='stride37';
+ const duration38={START:.32,BRAKE:.38,REDIRECT:.30};
+ const ease38=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+ const bump38=t=>Math.sin(Math.PI*clamp(t,0,1))**2;
+ function begin38(state){state38=state;time38=0;fromBlend38=blend}
+ function requestTurn38(deg){if(!enable38()||len(vel)>.10||prevInput38||turn38){$('arenaHint').textContent='停止してから旋回してください。';return}
+  let start=face38,delta=deg*Math.PI/180,end=start+delta,d=len(sub(target,actor));target[0]=actor[0]+Math.sin(end)*d;target[2]=actor[2]-Math.cos(end)*d;
+  turn38={start,delta,t:0,duration:Math.abs(deg)===180?.92:Math.abs(deg)===90?.62:.40,steps:Math.abs(deg)===180?4:2};begin38('TURN');radial=tangent=0;}
+ function advance38(dt,m,requested,speed){
+  if(!enable38()){state38=speed>.07?'RUN':'IDLE';face38=bearing;turn38=null;prevInput38=m>0;prevSpeed38=speed;lastReq38=requested;return}
+  if(turn38&&m>0){turn38=null;begin38('START')}
+  if(turn38){turn38.t=Math.min(1,turn38.t+dt/turn38.duration);let step=turn38.t*turn38.steps,j=Math.floor(step),u=step-j;face38=turn38.start+turn38.delta*(j+ease38(u))/turn38.steps;if(turn38.t>=1){face38=bearing;turn38=null;state38='IDLE';time38=0}prevInput38=false;prevSpeed38=speed;return}
+  face38+=deltaAngle(face38,bearing)*(1-Math.exp(-dt*19));
+  if(m>0&&!prevInput38){if(prevSpeed38<.08)gait=Math.sin(requested)<0?.5:0;begin38('START')}
+  else if(m===0&&prevInput38)begin38('BRAKE');
+  else if(m>0&&prevInput38&&Math.abs(deltaAngle(lastReq38,requested))>Math.PI*.40&&speed>.35)begin38('REDIRECT');
+  if(m>0)lastReq38=requested;
+  time38+=dt;
+  if(duration38[state38]&&time38>=duration38[state38])state38=m>0||speed>.09?'RUN':'IDLE';
+  else if(!duration38[state38])state38=m>0||speed>.09?'RUN':'IDLE';
+  prevInput38=m>0;prevSpeed38=speed;
+ }
+ function shape38(M,P,t,a){
+  if(!enable38())return;
+  let f=[Math.sin(a*Math.PI/180),0,-Math.cos(a*Math.PI/180)],axis=unit(cross([0,1,0],f));
+  const tilt=(n,ax,r)=>{if(len(ax)>1e-6)M[n]=mm(axisRot09(ax,r),M[n])};
+  if(turn38){
+   let q=turn38.t*turn38.steps,j=Math.floor(q),u=q-j,w=bump38(u),sign=Math.sign(turn38.delta),side=(j+(sign<0?1:0))%2;
+   let [h,k,foot]=legs[side].names,[other]=legs[1-side].names;
+   let outward=[side===0?-1:1,0,0],liftAxis=unit(cross(mv(M[k],legs[side].v),[0,1,0]));
+   tilt(h,[0,1,0],sign*.25*w);tilt(h,[0,0,1],outward[0]*.10*w);tilt(k,liftAxis,.33*w);
+   tilt(foot,[0,1,0],sign*.20*w);tilt(other,[0,0,1],-outward[0]*.04*w);
+   tilt('Waist',[0,1,0],sign*.10*Math.sin(Math.PI*u));tilt('Torso',[0,1,0],sign*.05*w);
+   P[1]-=.025*w;P[0]-=outward[0]*.045*w;return;
+  }
+  if(!duration38[state38])return;
+  let u=clamp(time38/duration38[state38],0,1),w=bump38(u),r=state38==='START'? .16:state38==='BRAKE'?-.19:.12;
+  tilt('Waist',axis,r*w);tilt('Torso',axis,.45*r*w);tilt('Chest',axis,.20*r*w);
+  P[1]-=(state38==='BRAKE'?.065:.055)*w;
+  P[0]+=f[0]*(state38==='BRAKE'?-.055:.045)*w;P[2]+=f[2]*(state38==='BRAKE'?-.055:.045)*w;
+  if(state38==='BRAKE'||state38==='REDIRECT'){
+   let idx=mod(gait)<.5?0:1,[h,k,foot]=legs[idx].names;
+   tilt(h,axis,.16*w);tilt(k,axis,-.13*w);tilt(foot,axis,-.04*w);
+  }
+ }
+ let camYaw=-Math.PI/15`);
+  once("function reset(){camYaw=-Math.PI/15",`function reset(){target[0]=0;target[2]=-4;state38='IDLE';time38=0;fromBlend38=0;prevInput38=false;lastReq38=0;face38=0;turn38=null;prevSpeed38=0;camYaw=-Math.PI/15`);
+  once("updateCamera24(dt,requested,m);return speed}",`advance38(dt,m,requested,speed);updateCamera24(dt,requested,m);return speed}`);
+  once("t=smooth(blend),R=rot(0,-bearing*180/Math.PI,0);for(let n of names)M[n]=qm13(qmix13(quat(rest.M[n]),quat(o.M[n]),t));function visit(n)",`t=smooth(blend),R=rot(0,-(enable38()?face38:bearing)*180/Math.PI,0);if(enable38()){if(turn38)t=0;else if(state38==='START')t=Math.max(t,ease38(time38/.32)*Math.min(1,prevSpeed38/.85));else if(state38==='BRAKE')t=Math.min(t,smooth(fromBlend38)*(1-ease38(time38/.38)))}for(let n of names)M[n]=qm13(qmix13(quat(rest.M[n]),quat(o.M[n]),t));let root38=mix(rest.P.Waist,o.P.Waist,t);shape38(M,root38,t,a);function visit(n)`);
+  once("P[n]=mix(rest.P[n],o.P[n],t);return}visit(par);","P[n]=root38.slice();return}visit(par);");
+  once("const hud=document.createElement('div');hud.id='arenaHUD';",`const extra38=document.createElement('div');extra38.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';extra38.innerHTML='<label><input type="checkbox" id="transition38" checked>R38 遷移（OFF＝R37比較）</label><button data-turn38="-45">左45°</button><button data-turn38="45">右45°</button><button data-turn38="-90">左90°</button><button data-turn38="90">右90°</button><button data-turn38="-180">左180°</button><button data-turn38="180">右180°</button>';$('arenaSettings').append(extra38);extra38.querySelectorAll('[data-turn38]').forEach(b=>b.onclick=()=>requestTurn38(Number(b.dataset.turn38)));$('arenaHint').textContent='スティック：始動・制動・切り返し。停止して左右ボタンでその場旋回。R38をOFFでR37比較。';const hud=document.createElement('div');hud.id='arenaHUD';`);
+  once("+'\\n腰 Y '+(o.y*100).toFixed(1)+' cm';$('arenaInfo')",`+'\\n腰 Y '+(o.y*100).toFixed(1)+' cm'+(enable38()?'\\nR38 / '+state38+(turn38?' '+Math.round(turn38.t*100)+'%':''):'');$('arenaInfo')`);
+  once("const style=document.createElement('style');style.textContent=",`document.querySelector('header h1').textContent='360° LOCK ON / R38';document.querySelector('header small').textContent='MOTION LAB / BIRD LEG R38';document.querySelector('header small:last-child').textContent='始動・制動・切り返し・左右旋回 / R37維持';const style=document.createElement('style');style.textContent=`);
+  return s;
+}
+(async()=>{try{const r=await fetch("./r37.html");if(!r.ok)throw Error("R37 HTTP "+r.status);const html=patchR38(await r.text());document.open();document.write(html);document.close()}catch(e){document.getElementById("loading").textContent="R38を起動できません: "+e.message}})();
+</script></body></html>
