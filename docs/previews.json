@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R38",
+      "latest": "R39",
       "versions": [
+        {
+          "version": "R39",
+          "path": "previews/motion/birdleg/r39.html",
+          "status": "承認前・標準足仕様準拠（実描画未確認）",
+          "description": "標準A v550/V116の始動0.35秒、制動0.62秒、物理加減速0.30/0.19秒、55°/45ms自動旋回・75°上限・2段踏替・再計画・入力保留。独立ターゲット、R37走行維持。鳥脚専用近似実装、足滑り・実機未確認。",
+          "git_blob_sha": "4067846c4072551435a23dff3f7db7c9e2da034a"
+        },
         {
           "version": "R38",
           "path": "previews/motion/birdleg/r38.html",
