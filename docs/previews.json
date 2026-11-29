@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S16",
+      "latest": "S17",
       "versions": [
+        {
+          "version": "S17",
+          "path": "previews/motion/slideleg/s17.html",
+          "status": "関節制約維持・腰高と足軌道再設計・4方向実メッシュ静止画確認（実ブラウザ未確認）",
+          "description": "S16から腰を最大14cm補正。制限付き足先IK、両足の接地維持。24方向×25入力段階600姿勢と240動的フレーム確認。正本・本編未変更。",
+          "git_blob_sha": "79e740ec5521469dd729bc1c979e38a40a61811b"
+        },
         {
           "version": "S16",
           "path": "previews/motion/slideleg/s16.html",
@@ -125,8 +132,15 @@
       "id": "slideleg-b",
       "tool": "motion",
       "title": "スライド足 B 360°滑走",
-      "latest": "B03",
+      "latest": "B04",
       "versions": [
+        {
+          "version": "B04",
+          "path": "previews/motion/slideleg-b/b04.html",
+          "status": "関節制約維持・腰高と足軌道再設計・4方向実メッシュ静止画確認（実ブラウザ未確認）",
+          "description": "B03から腰を最大14cm補正。制限付き足先IK、両足の接地維持。24方向×25入力段階600姿勢と240動的フレーム確認。正本・本編未変更。",
+          "git_blob_sha": "1ad4f8a0566fcf4f94cd6052d712e7880eb9d8be"
+        },
         {
           "version": "B03",
           "path": "previews/motion/slideleg-b/b03.html",
@@ -154,8 +168,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R48",
+      "latest": "R49",
       "versions": [
+        {
+          "version": "R49",
+          "path": "previews/motion/birdleg/r49.html",
+          "status": "関節制約維持・腰高と足軌道再設計・4方向実メッシュ静止画確認（実ブラウザ未確認）",
+          "description": "R48からA/C専用関節基準で足軌道・腰高を再設計。各576姿勢、4方向描画、各240動的フレーム診断。A/Cの急な足先移動を抑制。旧版比較可。本編未変更。",
+          "git_blob_sha": "90ad1fdfdcba6eb1c55e5a6d9372fe161163cef7"
+        },
         {
           "version": "R48",
           "path": "previews/motion/birdleg/r48.html",

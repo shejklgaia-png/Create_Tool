@@ -60,5 +60,76 @@ function enforceLegs(o,legs,joints,math){
  }
  return o;
 }
-g.SeraMotionViewerStandard=Object.freeze({version:'1.1.0',enforceLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
+// Rigid-leg retargeting: solve ankle target in mechanical joint coordinates.
+function retargetLegs(o,legs,joints,math,options={}){
+ const {quat,qm13,mm,tr,mv,add,sub,unit}=math, dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), mul=(a,k)=>a.map(x=>x*k), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], length=a=>Math.hypot(...a), lim=(x,l,h)=>Math.max(l,Math.min(h,x)), rad=Math.PI/180;
+ const rx=t=>qm13([Math.sin(t/2),0,0,Math.cos(t/2)]), ry=t=>qm13([0,Math.sin(t/2),0,Math.cos(t/2)]), rz=t=>qm13([0,0,Math.sin(t/2),Math.cos(t/2)]), euler=(x,y,z)=>mm(rz(z*rad),mm(ry(y*rad),rx(x*rad)));
+ const I=rx(0), bird=legs[0].names[0].startsWith('Bird_'), baseW=bird?ry(-20*rad):I, slide=!!options.slide;
+ function fromTo(a,b){a=unit(a);b=unit(b);let c=cross(a,b),d=lim(dot(a,b),-1,1);if(d<-.999999)return [...unit(cross(a,Math.abs(a[0])<.8?[1,0,0]:[0,0,1])),0];return unit([...c,1+d]);}
+ function qmul(a,b){let c=add(add(mul(a.slice(0,3),b[3]),mul(b.slice(0,3),a[3])),cross(a,b));return [...c,a[3]*b[3]-dot(a.slice(0,3),b.slice(0,3))]}
+ function noTwistMap(r,d,axis){let q=fromTo(r,d),rn=unit(r),A=dot(q.slice(0,3),axis),B=dot(add(mul(rn,q[3]),cross(q.slice(0,3),rn)),axis),n=Math.hypot(A,B);if(n<1e-8)return qm13(q);return qm13(unit(qmul(q,[...mul(rn,-A/n),B/n])));}
+ const chains=legs.map((L,i)=>{
+  const [h,k,f]=L.names,par=joints[h][0],bu=sub(joints[k][1],joints[h][1]),bv=sub(joints[f][1],joints[k][1]);
+  let u=bu,v=bv,H0=I,K0=I;
+  if(bird){
+   u=[0,-length(bu),0];v=mul([0,-7,1],length(bv)/Math.sqrt(50));
+   const angles=i===0?[46.8194634,19.4724423,-16.1718652,-27.6566502,.1703077,.1884580]:[5.9248371,.0870578,29.5430077,-25.0917327,-1.1875506,-1.1158978];
+   H0=mm(baseW,euler(...angles.slice(0,3)));H0=mm(qm13(fromTo(mv(H0,u),bu)),H0);
+   K0=mm(H0,euler(...angles.slice(3)));K0=mm(qm13(fromTo(mv(K0,v),bv)),K0);
+  }
+  const W=mm(o.M[par],baseW), Fm=o.M[f],goal=o.P[f].slice(),sole=Math.min(...L.verts.map(p=>mv(Fm,p)[1]));
+  const ground=Math.max(0,goal[1]+sole);goal[1]=ground-sole;
+  const A=u[1]*v[1]+u[2]*v[2],B=u[2]*v[1]-u[1]*v[2],phi=Math.atan2(B,A),R=Math.hypot(A,B),C=dot(u,u)+dot(v,v)+2*u[0]*v[0];
+  const reach=t=>Math.sqrt(Math.max(0,C+2*R*Math.cos(t-phi)));
+  const maxReach=reach(Math.min(0,phi-10*rad)),minReach=reach(phi-(slide?108:120)*rad),comfort=reach(phi-(slide?58:bird?72:63)*rad);
+  return {L,h,k,f,W,H0,K0,u,v,Fm,goal,ground,original:o.P[f].slice(),phi,R,C,maxReach,minReach,comfort};
+ });
+ // Preserve the intended low-support and airborne phases; lift overly compressed pelvis
+ // only when the desired ankle positions still fit within the fixed link lengths.
+ // Keep an intentional flight phase, but remove the erroneous idle-derived
+ // floor offset that can leave both A feet more than 30 cm above the arena.
+ // Adjust the two targets together, not the upper body or relative swing height.
+ const flightCap=slide?0:bird?.095:.055;
+ const common=Math.max(0,Math.min(...chains.map(c=>c.ground))-flightCap);
+ for(const c of chains){c.goal[1]-=common;c.ground-=common;}
+ const right=unit(mv(mm(o.M.Waist,baseW),[1,0,0]));
+ const horizontal=unit([right[0],0,right[2]]),gap=dot(sub(chains[1].goal,chains[0].goal),horizontal),minGap=slide?.18:.10;
+ if(gap<minGap){let pad=(minGap-gap)/2;chains[0].goal=sub(chains[0].goal,mul(horizontal,pad));chains[1].goal=add(chains[1].goal,mul(horizontal,pad))}
+ // Only suppress pathological target jumps across adjacent rendered frames.
+ // The previous point is transformed into this frame's local space by the
+ // viewer. Normal swing motion is unchanged below the speed cap.
+ if(!slide&&options.previous&&options.dt>0){
+   const capStep=(bird?9:10)*Math.min(options.dt,.1);
+   for(let i=0;i<chains.length;i++){const c=chains[i],prev=options.previous[i];if(!prev||prev.some(x=>!Number.isFinite(x)))continue;
+     const delta=sub(c.goal,prev),d=length(delta);
+     if(d>capStep)c.goal=add(prev,mul(delta,capStep/d));
+     const sole=Math.min(...c.L.verts.map(p=>mv(c.Fm,p)[1]));
+     c.goal[1]=Math.max(c.goal[1],-sole);c.ground=c.goal[1]+sole;
+   }
+ }
+ let want=0,cap=slide?.14:bird?.12:.14;
+ for(const c of chains){let d=sub(c.goal,o.P[c.h]),xz=Math.hypot(d[0],d[2]),down=Math.max(0,-d[1]),support=lim(1-c.ground/.15,0,1);
+   want=Math.max(want,(Math.sqrt(Math.max(0,c.comfort*c.comfort-xz*xz))-down)*support);
+   cap=Math.min(cap,Math.sqrt(Math.max(0,c.maxReach*c.maxReach-xz*xz))-down);
+ }
+ let lift=lim(want,0,Math.max(0,cap));if(lift>0)for(const n of Object.keys(o.P))o.P[n]=add(o.P[n],[0,lift,0]);
+ let worst=0,twistError=0,kneeError=0,soleMin=Infinity,overBend=0;
+ for(const c of chains){
+  const H=o.P[c.h],d0=sub(c.goal,H),dy=d0[1],xz=Math.hypot(d0[0],d0[2]),maxXz=Math.sqrt(Math.max(0,c.maxReach*c.maxReach-dy*dy));
+  let d=d0.slice();if(xz>maxXz&&xz>1e-8){d[0]*=maxXz/xz;d[2]*=maxXz/xz;}
+  const n=length(d),dist=lim(n,c.minReach,c.maxReach);
+  if(n<1e-8)d=[0,-dist,0];else d=mul(d,dist/n);
+  const theta=Math.min(0,c.phi-Math.acos(lim((dist*dist-c.C)/(2*c.R),-1,1)));overBend=Math.max(overBend,Math.abs(theta)/rad);
+  const knee=rx(theta),r=add(c.u,mv(knee,c.v)),local=mv(tr(c.W),d),hip=noTwistMap(r,local,unit(c.u)),Hm=mm(c.W,hip),Km=mm(Hm,knee);
+  o.M[c.h]=mm(Hm,tr(c.H0));o.M[c.k]=mm(Km,tr(c.K0));o.M[c.f]=c.Fm;
+  o.P[c.k]=add(H,mv(Hm,c.u));o.P[c.f]=add(o.P[c.k],mv(Km,c.v));
+  worst=Math.max(worst,length(sub(o.P[c.f],c.goal)));twistError=Math.max(twistError,Math.abs(dot(quat(hip).slice(0,3),unit(c.u))));kneeError=Math.max(kneeError,Math.abs(quat(knee)[1]),Math.abs(quat(knee)[2]));soleMin=Math.min(soleMin,...c.L.verts.map(p=>add(o.P[c.f],mv(c.Fm,p))[1]));
+ }
+ // If an unreachable target still penetrates, raise the whole rig, never bend the knee sideways.
+ const floorFix=Math.max(0,-soleMin);
+ if(floorFix>1e-6)for(const n of Object.keys(o.P))o.P[n]=add(o.P[n],[0,floorFix,0]);
+ o.legReview={lift:lift+floorFix,ankleError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.goal)))),sourceError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.original)))),commonFlightCorrection:common,maxKneeFlex:overBend,twistError,kneeError,soleMin:soleMin+floorFix};
+ return o;
+}
+g.SeraMotionViewerStandard=Object.freeze({version:'1.2.0',enforceLegs,retargetLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
 })(globalThis);
