@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-TEXSTA-R1.3",
+      "latest": "Q08-TEXSTA-R1.4",
       "versions": [
+        {
+          "version": "Q08-TEXSTA-R1.4",
+          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-4.html",
+          "status": "CPU描画・GPU非依存",
+          "description": "実UVと実ベイク6種2048pxをCanvas2Dに描画。回転・色変更・部品表示。旧GPU版併設。",
+          "git_blob_sha": "61d455c52e4bc45bc1a706a1796cc18e59deda3a"
+        },
         {
           "version": "Q08-TEXSTA-R1.3",
           "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-3.html",
