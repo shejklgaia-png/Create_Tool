@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R31",
+      "latest": "R32",
       "versions": [
+        {
+          "version": "R32",
+          "path": "previews/motion/birdleg/r32.html",
+          "status": "承認前・操作プレビュー",
+          "description": "左右斜め後方45°を3.82→2.85m/s。前進時の足首前後振幅を約12～13%拡大、周期を13%延長し速度維持。R31比較、周期FK補正。",
+          "git_blob_sha": "755558c406a5287710684d43fc29369b32e58765"
+        },
         {
           "version": "R31",
           "path": "previews/motion/birdleg/r31.html",
