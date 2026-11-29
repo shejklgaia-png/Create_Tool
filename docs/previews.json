@@ -216,8 +216,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V28",
+      "latest": "V29",
       "versions": [
+        {
+          "version": "V29",
+          "path": "previews/modeling/grave/v29.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "黒装甲を白裏面へ取付、灰白交差52→0、新構造接合37/37。黒白88・黒灰190交差面ペア要精査。57部品3180三角。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "05c0ffbeeed48f2a81099a1ad2288450bd4b1c74"
+        },
         {
           "version": "V28",
           "path": "previews/modeling/grave/v28.html",
