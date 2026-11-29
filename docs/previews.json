@@ -561,8 +561,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V59A",
+      "latest": "V60A",
       "versions": [
+        {
+          "version": "V60A",
+          "path": "previews/modeling/grave/v60a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "強化リブの高さに中央黒装甲を一致。既存交差候補あり、実GLB・目視未確認。",
+          "git_blob_sha": "141ad66e9cdfd3a8c8418482518f5c5b542b9469"
+        },
         {
           "version": "V59A",
           "path": "previews/modeling/grave/v59a.html",
