@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R59",
+      "latest": "R60",
       "versions": [
+        {
+          "version": "R60",
+          "path": "previews/motion/birdleg/r60.html",
+          "status": "後退速度復元・移動軸専用軌道／数値確認で横ずれ残存",
+          "description": "標準A後退速度をR58以前の通常1倍4.0625m/sへ復元。骨盤基本向きは維持し、実移動方向の左右14.5cm軌道で重心付近を通って奥へ足を送る。支持54%、周期移動距離0.90〜1.65m、足先を移動軸に整列、上体警戒姿勢維持。独立姿勢726標本で足先角度誤差ほぼ0、膝横曲げ・床貫通なし。ただし交差回避により真後退最大7.97cm、165°最大16.20cmの軌道逸脱あり。連続描画・実機未確認。鳥C85%・本編未変更。",
+          "git_blob_sha": "df66bc8fdd8b8b9339acb3dffddb359f38938f91"
+        },
         {
           "version": "R59",
           "path": "previews/motion/birdleg/r59.html",
