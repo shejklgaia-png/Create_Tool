@@ -477,8 +477,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V48B",
+      "latest": "V49B",
       "versions": [
+        {
+          "version": "V49B",
+          "path": "previews/modeling/grave/v49b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "黒色の内向きマスク保護プレート。外側半幅121→106mm、既存外装固定。実GLB・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "32e2f5f2f0545e3474d386484f0b9f56d7c6f039"
+        },
         {
           "version": "V48B",
           "path": "previews/modeling/grave/v48b.html",
