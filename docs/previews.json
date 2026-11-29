@@ -428,8 +428,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V44B",
+      "latest": "V44B-R",
       "versions": [
+        {
+          "version": "V44B-R",
+          "path": "previews/modeling/grave/v44b-r.html",
+          "status": "実GLB局所形状照合／修正待ち",
+          "description": "52部品2732三角面の局所座標照合。黒三角露出・折れ残存、固定舌9.172mm。未採用。原本UV・法線・Godot描画・HTTPS未確認。",
+          "git_blob_sha": "a21b8e88ab8ca35d767900d5c81d087522bfe11d"
+        },
         {
           "version": "V44B",
           "path": "previews/modeling/grave/v44b.html",
