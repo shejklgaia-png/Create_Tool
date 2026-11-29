@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S12",
+      "latest": "S13",
       "versions": [
+        {
+          "version": "S13",
+          "path": "previews/motion/slideleg/s13.html",
+          "status": "左右各脛2基・短い拡散噴射（実描画未確認）",
+          "description": "両脛の内外側に計4基、ノズル径7.8→10cm、噴射軸方向長約7.5〜17.25cm上限、拡散・独立地面エフェクト。逆進行方向・速度出力・移動姿勢維持。9216基座標診断。仮メッシュ。",
+          "git_blob_sha": "eb2bf2cea5ce8988f9c6483db62baba2543f2b95"
+        },
         {
           "version": "S12",
           "path": "previews/motion/slideleg/s12.html",
