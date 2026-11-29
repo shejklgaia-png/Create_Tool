@@ -238,8 +238,22 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V30",
+      "latest": "V32",
       "versions": [
+        {
+          "version": "V32",
+          "path": "previews/modeling/grave/v32.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "顎先カメラ前面より3mm後方、くびれ30mm。接合37/37、干渉候補92。光学ブロック交差43→90、顎ゼロ面積2。採用保留。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "4ceba8b7d135afeb717265a05c5676749f848006"
+        },
+        {
+          "version": "V31",
+          "path": "previews/modeling/grave/v31.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "頬右上辺に沿う段付き装甲。軸受交差8→0、接合37/37、干渉候補92。顎ゼロ面積1。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "672865247aaf26db26699406c1d26eb612719647"
+        },
         {
           "version": "V30",
           "path": "previews/modeling/grave/v30.html",
