@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A",
+      "latest": "V64A-T01",
       "versions": [
+        {
+          "version": "V64A-T01",
+          "path": "previews/modeling/grave/v64a-t01.html",
+          "status": "第1塗装比較／UVベイク・実GLB未確認",
+          "description": "V64A形状固定。13材質、4種の64×64ラスタ仕上げマップ、テクスチャON/OFF。WebGL暫定。",
+          "git_blob_sha": "502ee1a4b447685ee951f27f1f226339c97b499a"
+        },
         {
           "version": "V64A",
           "path": "previews/modeling/grave/v64a.html",
