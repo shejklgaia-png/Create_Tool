@@ -1038,8 +1038,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R19-N1",
+      "latest": "R20-N1",
       "versions": [
+        {
+          "version": "R20-N1",
+          "path": "previews/modeling/torso/r20-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "背面中央の分節見切り板8枚・肩甲骨下装甲と背ラップの内縁調整。胸部差動と上部返し板削除を維持。連続干渉・実機未確認。",
+          "git_blob_sha": "32bc01bd1fd61b8eba65eca0e224957ccd9ffb4e",
+          "source_glb_sha256": "7bdabe118a00ef56967cd0048b9fedebcee3a7210698c47fbd9f24210df3c525",
+          "native_export_commit": "2da707f593d2025905d0dd51f252e0ba08c1ed50",
+          "native_receipt_sha256": "fbc1cae07150ddb381e4a2a26ddea92207b095ab32de7981e488c5e7d389fd2f"
+        },
         {
           "version": "R19-N1",
           "path": "previews/modeling/torso/r19-n1.html",
