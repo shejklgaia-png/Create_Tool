@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R53",
+      "latest": "R54",
       "versions": [
+        {
+          "version": "R54",
+          "path": "previews/motion/birdleg/r54.html",
+          "status": "低重心化候補・HTML組立／構文確認済（動作・目視未確認）",
+          "description": "標準Aの斜め・横・後方移動で既存IK補正後の腰高から最大8〜10cm下降を目標とし、固定脚長・最小到達距離・足先目標を維持する範囲に制限。前進±10°は変更なし、45°まで連続移行。始動・制動に追従。鳥C横速度85%とR53鳥脚姿勢、B/D、ボス、本編は変更なし。実際の下降量・描画未計測。",
+          "git_blob_sha": "2c3b3d89756b570eed0ae3c11e48058e8249454e"
+        },
         {
           "version": "R53",
           "path": "previews/motion/birdleg/r53.html",
