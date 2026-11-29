@@ -618,8 +618,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R06-N1",
+      "latest": "R06-N2",
       "versions": [
+        {
+          "version": "R06-N2",
+          "path": "previews/modeling/torso/r06-n2.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R06実GLB維持。ブラウザ標準日本語UI、屈曲ボタン/スライダー、自動屈曲、接続・角度表示。実機操作未確認。",
+          "git_blob_sha": "1b019ede9559c57d2201e08fae28efb649e93159",
+          "source_glb_sha256": "c5b8e38152d55d88062b71aa8587211845725838e75143a5f6d16db029c15163",
+          "native_export_commit": "beac9ae7d5b48bfd1014da0384d1b2d0e0629673",
+          "native_receipt_sha256": "35ae8cfdf54f6d9802af0375b3416dfb139a37039346e1119ffb2ee6a2859826"
+        },
         {
           "version": "R06-N1",
           "path": "previews/modeling/torso/r06-n1.html",
