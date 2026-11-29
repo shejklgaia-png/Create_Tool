@@ -562,8 +562,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R04-N1",
+      "latest": "R05-N1",
       "versions": [
+        {
+          "version": "R05-N1",
+          "path": "previews/modeling/torso/r05-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "4節フレーム・背骨3組スライド機構。前後左右屈曲、個別関節、内部表示、重なり量表示。実描画・干渉・可動域は未確認。",
+          "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
+          "source_glb_sha256": "6138f6076d1f9330f057cca1490ba3c50bc15f853358f73728c896e2fb275212",
+          "native_export_commit": "6b7db32101b18226cb725c66b35beb96d7491b44",
+          "native_receipt_sha256": "5ce477b170afe587655e6878fd4627015ffc9b75d4253a5ae2a93fb0bd38d337"
+        },
         {
           "version": "R04-N1",
           "path": "previews/modeling/torso/r04-n1.html",
