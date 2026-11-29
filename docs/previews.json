@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-T01",
+      "latest": "V64A-T02",
       "versions": [
+        {
+          "version": "V64A-T02",
+          "path": "previews/modeling/grave/v64a-t02.html",
+          "status": "カラーリング比較／ゲーム未接続",
+          "description": "13材質一括、59部品×材質の個別色、パレットJSON出力。形状とラスタ固定。",
+          "git_blob_sha": "8bc628256b9137a1714d0d1da1abfa6900c9e89f"
+        },
         {
           "version": "V64A-T01",
           "path": "previews/modeling/grave/v64a-t01.html",
