@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R21",
+      "latest": "R22",
       "versions": [
+        {
+          "version": "R22",
+          "path": "previews/motion/birdleg/r22.html",
+          "status": "承認前・比較候補",
+          "description": "全身Y軌道を先行設計。支持期圧縮・反発、滞空放物線、脚の事前FKベイク。その場表示を既定、水平移動は任意。",
+          "git_blob_sha": "a546b5a57879018e64e07682b72db88cf74ab78b"
+        },
         {
           "version": "R21",
           "path": "previews/motion/birdleg/r21.html",
