@@ -379,8 +379,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V41B比較",
+      "latest": "V42B",
       "versions": [
+        {
+          "version": "V42B",
+          "path": "previews/modeling/grave/v42b.html",
+          "status": "目視修正待ち／暫定形状",
+          "description": "頬顎接合0mm、52部品2732三角面。横折れ・台形感、固定舌隙間8.447mm。変更4部品実GLB三角面照合、全体座標指紋不一致。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "47d290ca38f4943de7161b07aefcb92eac74a5ca"
+        },
         {
           "version": "V41B比較",
           "path": "previews/modeling/grave/v41b-comparison.html",
