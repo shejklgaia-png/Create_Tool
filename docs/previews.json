@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q08",
+      "latest": "V64A-L3-Q08-TSET",
       "versions": [
+        {
+          "version": "V64A-L3-Q08-TSET",
+          "path": "previews/modeling/grave/v64a-l3-q08-finishes.html",
+          "status": "6種テクスチャ試作比較",
+          "description": "T1セラミック／T2チタン／T3軍用／T4複合／T5試作機／T6歴戦。Q08形状・ハード陰影・色変更維持。",
+          "git_blob_sha": "b484ddf43b22fc65c688c674d65eace89692c624"
+        },
         {
           "version": "V64A-L3-Q08",
           "path": "previews/modeling/grave/v64a-l3-q08.html",
