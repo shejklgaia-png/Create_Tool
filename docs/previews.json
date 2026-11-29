@@ -477,8 +477,16 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R01",
+      "latest": "R02",
       "versions": [
+        {
+          "version": "R02",
+          "path": "previews/modeling/torso/r02.html",
+          "status": "実モデル確認・暫定描画／修正待ち",
+          "description": "人体胸郭・腰部の断面再設計。40mesh/6438tri、非多様体0・ゼロ面積0、未分類干渉55。R01より胸郭の体積配分・腹部連続性改善。側腹・胸装甲の段差・接合再調整必要。CPU近似、ゲーム同等・実ブラウザ未確認。",
+          "git_blob_sha": "0f0d66fd9d050d172de2d3e49eee6f645efeb3fd",
+          "source_glb_sha256": "744699bd4510d560608c04ff3c5f6f77cda4a7599b0956ff35d60218498857b2"
+        },
         {
           "version": "R01",
           "path": "previews/modeling/torso/r01.html",
