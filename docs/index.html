@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101820"><title>SERA Preview</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101820;color:#e7edf1;font:15px system-ui,sans-serif;line-height:1.55}main{max-width:840px;margin:auto;padding:24px 18px 56px}header{border-bottom:1px solid #384b58;padding-bottom:22px}small,.muted{color:#a3b8c5}h1{font-size:30px;letter-spacing:.05em;margin:5px 0}h2{font-size:17px;margin:25px 0 12px}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}button,select,a.action{font:inherit;color:#e7edf1;background:#233744;border:1px solid #506a78;padding:10px 14px;min-height:44px;border-radius:8px;text-decoration:none}button[aria-pressed=true],a.primary{background:#42677b;border-color:#89a8b7}article{background:#182631;border:1px solid #354956;border-radius:12px;padding:18px;margin:12px 0}h3{font-size:19px;margin:0 0 6px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta{font-size:13px;color:#a3b8c5}a{color:#a6d4e9}footer{margin-top:30px;border-top:1px solid #384b58;padding-top:16px;font-size:13px}#status{min-height:1.5em}.empty{padding:20px;border:1px dashed #506a78;border-radius:10px;color:#a3b8c5}
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e7edf1;font:15px system-ui,sans-serif;line-height:1.55}main{max-width:840px;margin:auto;padding:24px 18px 56px}header{border-bottom:1px solid #384b58;padding-bottom:22px}small,.muted{color:#a3b8c5}h1{font-size:30px;letter-spacing:.05em;margin:5px 0}h2{font-size:17px;margin:25px 0 12px}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}button,select,a.action{font:inherit;color:#e7edf1;background:#233744;border:1px solid #506a78;padding:10px 14px;min-height:44px;border-radius:8px;text-decoration:none}button[aria-pressed=true],a.primary{background:#42677b;border-color:#89a8b7}article{background:#182631;border:1px solid #354956;border-radius:12px;padding:18px;margin:12px 0}h3{font-size:19px;margin:0 0 6px}.compare{margin-top:16px;padding-top:12px;border-top:1px solid #354956}.compare h4{margin:0 0 4px;font-size:15px}.compare .actions{margin-top:8px}.compare .action{white-space:nowrap}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta{font-size:13px;color:#a3b8c5}a{color:#a6d4e9}footer{margin-top:30px;border-top:1px solid #384b58;padding-top:16px;font-size:13px}#status{min-height:1.5em}.empty{padding:20px;border:1px dashed #506a78;border-radius:10px;color:#a3b8c5}
 </style></head><body><main>
 <header><small>CREATE TOOL / SERA</small><h1>PREVIEW PORTAL</h1><p>制作成果物をブラウザで直接確認。最新版と過去版を同じ入口から開けます。</p></header>
 <nav id="filters" aria-label="制作ツール"></nav>
@@ -13,6 +13,7 @@
 const groups={all:'すべて',motion:'モーラボ',modeling:'モデスタ',texture:'テクスタ',parts:'パーファク'};
 const $=id=>document.getElementById(id);
 let projects=[],filter='all';
+const manifestRevision='r20-polygon-comparison-20261130';
 const query=new URLSearchParams(location.search);
 function safePath(path){return typeof path==='string'&&/^previews\/[a-z0-9_-]+\/[a-z0-9_-]+\/[a-z0-9_.-]+\.html$/.test(path)&&!path.includes('..')}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
@@ -28,14 +29,30 @@ function render(){
    c.append(el('h3',p.title),el('p',groups[p.tool]+' / '+latest.version+' / '+latest.status,'meta'),el('p',latest.description||''));
    const actions=el('div',undefined,'actions');actions.append(link('最新版を開く',latest.path,'action primary'));
    if(p.versions.length>1){let select=el('select');select.setAttribute('aria-label','過去版を選択');for(const v of p.versions){let option=el('option',v.version+' / '+v.status);option.value=v.path;select.append(option)}let old=link('選択版を開く',select.value,'action');select.onchange=()=>old.href=select.value;actions.append(select,old)}
-   c.append(actions);$('cards').append(c);
+   c.append(actions);
+   if(p.tool==='modeling'&&p.id==='torso'){
+     const variants=p.versions.filter(v=>/^R20-P[1-5]$/.test(v.version)).sort((a,b)=>a.version.localeCompare(b.version));
+     if(variants.length){
+       const section=el('section',undefined,'compare');
+       section.append(el('h4','R20 ポリゴン削減比較'),el('p','原本は最新版のまま保持。各削減版を直接開けます。','meta'));
+       const row=el('div',undefined,'actions');
+       for(const v of variants){
+         const rate=(v.description||'').match(/([\d.]+)%削減/);
+         row.append(link(v.version+(rate?' / −'+rate[1]+'%':''),v.path,'action'));
+       }
+       section.append(row);
+       if(variants.some(v=>/新規交差候補4件/.test(v.description||'')))section.append(el('p','P3〜P5：静止時の新規交差候補4件。全可動域・実機未確認。','meta'));
+       c.append(section);
+     }
+   }
+   $('cards').append(c);
  }
 }
 for(const [key,name] of Object.entries(groups)){let b=el('button',name);b.dataset.group=key;b.onclick=()=>{filter=key;render()};$('filters').append(b)}
-fetch('previews.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+fetch('previews.json?v='+encodeURIComponent(manifestRevision),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
  if(data.schema!=='sera.preview.portal.v1'||!Array.isArray(data.projects))throw Error('manifest');
  projects=data.projects.filter(p=>typeof p.id==='string'&&Object.hasOwn(groups,p.tool)&&p.tool!=='all'&&Array.isArray(p.versions)&&p.versions.length&&p.versions.every(v=>safePath(v.path))&&p.versions.some(v=>v.version===p.latest));
- const open=query.get('open');if(open){let p=projects.find(p=>p.id===open);if(p){location.replace(p.versions.find(v=>v.version===p.latest).path);return}}
+ const open=query.get('open');if(open){let p=projects.find(p=>p.id===open);if(p){let v=p.versions.find(v=>v.version===query.get('version'))||p.versions.find(v=>v.version===p.latest);location.replace(v.path);return}}
  filter=Object.hasOwn(groups,query.get('tool'))?query.get('tool'):'all';$('status').textContent='公開登録済みのプレビュー。';render();
-}).catch(()=>{$('status').textContent='一覧の読み込みに失敗しました。下の登録済みR18リンクを使用できます。';$('filters').replaceChildren()});
+}).catch(()=>{$('status').textContent='一覧の読み込みに失敗しました。ページの再読み込みをお試しください。';$('filters').replaceChildren()});
 </script></body></html>
