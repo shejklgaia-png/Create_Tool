@@ -195,8 +195,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V27",
+      "latest": "V28",
       "versions": [
+        {
+          "version": "V28",
+          "path": "previews/modeling/grave/v28.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "顔幅小幅拡張、灰白隙間残存。接合35/37、光学離隔15.618mmに悪化。57部品3180三角。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "5b4815124be04a6ab3d3a729896d6087f2ef6f06"
+        },
         {
           "version": "V27",
           "path": "previews/modeling/grave/v27.html",
