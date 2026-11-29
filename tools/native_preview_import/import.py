@@ -50,6 +50,10 @@ def main():
         needed={f"Collar_Float_{i}" for i in range(3)} | {f"Core_Collar_Middle_{i}" for i in range(3)}
         if not needed.issubset(set(origin.get("floating_collar_nodes",[]))):
             raise SystemExit("Missing floating collar nodes")
+    if req.get("require_shoulders"):
+        needed={f"Shoulder_{kind}_{side}" for kind in ("Girdle","Chest") for side in ("R","L")}
+        if not needed.issubset(set(origin.get("shoulder_nodes",[]))):
+            raise SystemExit("Missing shoulder articulation nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -105,6 +109,8 @@ def main():
         description="三層可動内装・中間半角追従・胸郭下裏当て。日本語UI・自動屈曲維持。実描画と可動干渉未確認。"
     if version == "R08-N1":
         description="隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。"
+    if req.get("require_shoulders"):
+        description="左右肩帯の上下前後・胸装甲追従・肩自動動作、胴体屈曲と併用可能。実機操作・可動干渉未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
