@@ -108,6 +108,21 @@
       ]
     },
     {
+      "id": "slideleg-b",
+      "tool": "motion",
+      "title": "スライド足 B 360°滑走",
+      "latest": "B01",
+      "versions": [
+        {
+          "version": "B01",
+          "path": "previews/motion/slideleg-b/b01.html",
+          "status": "正本B脚形状・S14移植の暫定版（実描画未確認）",
+          "description": "Equipment.bbmodel Bセットの腰・脚8メッシュを標準リグに使用。S14の始停・切返し・4基拡散噴射・地面円環を移植。同一基準速度で比較、色は近似。ゲーム本編未変更。",
+          "git_blob_sha": "0cd1b9ea76c935a25e96f398b32e7e1d5d3dd3ae"
+        }
+      ]
+    },
+    {
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
