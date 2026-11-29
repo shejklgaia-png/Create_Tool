@@ -150,6 +150,8 @@ def main():
         description="左右胸部主装甲を内外に分割・肩連動伸縮・左右重ね内装。胸骨固定。実機操作と可動干渉未承認。"
     if req.get("require_rear_return_removed") and version == "R19-N1":
         description="胸部内部フレーム最小化、背面上部返し板削除・肩甲骨下装甲再設計。833離散姿勢検査済み。胸主装甲対内部フレーム交差0、背骨側4姿勢残存。連続可動・実機未承認。"
+    if version == "R20-N1":
+        description="背面中央の分節見切り板8枚・肩甲骨下装甲と背ラップの内縁調整。胸部差動と上部返し板削除を維持。連続干渉・実機未確認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
