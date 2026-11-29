@@ -22,6 +22,21 @@
           "git_blob_sha": "5014161e6593cddd3e258f6d9b7d3d399066c83e"
         }
       ]
+    },
+    {
+      "id": "grave",
+      "tool": "modeling",
+      "title": "GRAVE 頭部パーツ",
+      "latest": "V17",
+      "versions": [
+        {
+          "version": "V17",
+          "path": "previews/modeling/grave/v17.html",
+          "status": "承認前・比較候補",
+          "description": "V1〜V17（V6三案）比較、装甲着脱・分解・55部品単体表示・実GLB保存。ゲーム描画近似、実機未確認。",
+          "git_blob_sha": "4eea3811aac5be99e7760a061970e94bce3e3d7d"
+        }
+      ]
     }
   ]
 }
