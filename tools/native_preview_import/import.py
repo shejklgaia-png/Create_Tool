@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
+import time
 
 def sha256(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -22,6 +24,9 @@ def main():
     ap.add_argument("--request", type=Path, required=True)
     args = ap.parse_args()
     req = json.loads(args.request.read_text())
+    if "polygon_series" in req:
+        import_series(args, req)
+        return
     src = args.source
     receipt = json.loads((src/"preview_receipt.json").read_text())
     origin = json.loads((src/"request.json").read_text())
@@ -36,6 +41,13 @@ def main():
     for key in ("project","model_version","preview_version","artifact_id","source_run_id","source_commit"):
         if key in req and origin.get(key) != req[key]:
             raise SystemExit("Export request mismatch: "+key)
+    if req.get("polygon_level"):
+        for key in ("polygon_level","comparison_sha256","triangles"):
+            if origin.get(key) != req[key]:
+                raise SystemExit("Polygon variant mismatch: "+key)
+        shields={f"Back_Gap_Shield_{part}_{side}" for part in ("Thorax","Middle","Lower","Pelvis") for side in ("L","R")}
+        if set(origin.get("rear_gap_shield_nodes", [])) != shields:
+            raise SystemExit("Missing rear shields")
     if req.get("require_articulation"):
         needed={"Frame_Pelvis","Frame_Lower","Frame_Middle","Frame_Thorax"}
         for i in range(3):
@@ -152,10 +164,53 @@ def main():
         description="胸部内部フレーム最小化、背面上部返し板削除・肩甲骨下装甲再設計。833離散姿勢検査済み。胸主装甲対内部フレーム交差0、背骨側4姿勢残存。連続可動・実機未承認。"
     if version == "R20-N1":
         description="背面中央の分節見切り板8枚・肩甲骨下装甲と背ラップの内縁調整。胸部差動と上部返し板削除を維持。連続干渉・実機未確認。"
+    if req.get("polygon_level"):
+        description=f'R20比較候補：{req["triangles"]:,}三角形、{req["reduction_percent"]:.2f}%削減。静止時新規交差候補{req["new_rest_candidates"]}件。全可動域・実機未確認。'
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
-    item["latest"]=version
+    if not req.get("keep_latest"):
+        item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Imported {version} from {source_commit}; {len(files)} SHA256-checked export files. Browser parity not verified.")
+
+def import_series(args, req):
+    variants=req["polygon_series"]
+    assert len(variants)==5
+    assert [r["preview_version"] for r in variants]==[f"R20-P{i}" for i in range(1,6)]
+    assert all(r["source_repository"]=="https://github.com/shejklgaia-png/-.git"
+               and r["source_branch"]==f"native-preview-output/torso-r20-p{i}"
+               and r["keep_latest"] for i,r in enumerate(variants,1))
+    with tempfile.TemporaryDirectory(prefix="polygon-portal-") as tmp:
+        root=Path(tmp)
+        deadline=time.monotonic()+540
+        pending={r["source_branch"]:r for r in variants[1:]}
+        paths={variants[0]["source_branch"]:args.source}
+        while pending and time.monotonic()<deadline:
+            for branch,r in list(pending.items()):
+                if subprocess.run(["git","ls-remote","--exit-code","--heads",r["source_repository"],"refs/heads/"+branch],stdout=subprocess.DEVNULL).returncode==0:
+                    dest=root/r["polygon_level"]
+                    subprocess.run(["git","clone","--depth","1","--no-tags","--single-branch","--branch",branch,r["source_repository"],str(dest)],check=True)
+                    paths[branch]=dest
+                    del pending[branch]
+            if pending: time.sleep(5)
+        if pending:
+            raise SystemExit("Missing completed export branches: "+str(list(pending)))
+        for r in reversed(variants):
+            sub=root/(r["polygon_level"]+".json")
+            sub.write_text(json.dumps(r))
+            subprocess.run(["python3",__file__,"--source",str(paths[r["source_branch"]]),"--portal",str(args.portal),"--request",str(sub)],check=True)
+        # Keep the original as default and sort comparison variants directly after it.
+        manifest_path=args.portal/"docs/previews.json"
+        manifest=json.loads(manifest_path.read_text())
+        item=next(p for p in manifest["projects"] if p["id"]=="torso" and p["tool"]=="modeling")
+        original=next(v for v in item["versions"] if v["version"]=="R20-N1")
+        item["versions"].remove(original)
+        item["versions"].insert(0,original)
+        manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        paths=["docs/previews.json"]
+        for r in variants:
+            leaf=r["preview_version"].lower()
+            paths.extend([f"docs/previews/modeling/torso/{leaf}.html",f"docs/previews/modeling/torso/{leaf}"])
+        subprocess.run(["git","-C",str(args.portal),"add","--",*paths],check=True)
 
 if __name__=="__main__":
     main()
