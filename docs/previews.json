@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R25",
+      "latest": "R26",
       "versions": [
+        {
+          "version": "R26",
+          "path": "previews/motion/birdleg/r26.html",
+          "status": "承認前・操作プレビュー",
+          "description": "R25をベースに支持後半の足首回転を追加。ホップ・ロックオン操作維持。連続性・床干渉は未検証。",
+          "git_blob_sha": "f358cbd7dc750ef1aff4455dc651ed17aab7d206"
+        },
         {
           "version": "R25",
           "path": "previews/motion/birdleg/r25.html",
