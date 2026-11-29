@@ -1,13 +1,14 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r15-n1",
+  "source_branch": "native-preview-output/torso-r19-n1",
   "project": "torso",
-  "model_version": "R15",
-  "preview_version": "R15-N1",
-  "baseline_preview": "R14-N1",
-  "baseline_model_sha256": "d621d7f3b93617f0445ba2b3d9efc91b3f9062b2f8542e1440fbb433ede90b5b",
-  "source_commit": "3455d7936372905f3c33c8d77e5713590342196e",
-  "source_run_id": 46304468880,
+  "model_version": "R19",
+  "preview_version": "R19-N1",
+  "baseline_preview": "R18-N1",
+  "baseline_model_sha256": "e71194eca727333168771034f11beb5d27847f6da4aa25346e97d5f76d3d8cc5",
+  "artifact_id": 15330735019,
+  "source_commit": "9792612efe7b204b94a4d2dcf6fa1787a84a0c2c",
+  "source_run_id": 46311062447,
   "require_articulation": true,
   "require_inner_closure": true,
   "require_floating_collars": true,
@@ -16,5 +17,7 @@
   "require_oblique_armor": true,
   "require_underlap": true,
   "require_upper_split": true,
-  "require_pectoral_split": true
+  "require_pectoral_split": true,
+  "require_pectoral_differential": true,
+  "require_rear_return_removed": true
 }

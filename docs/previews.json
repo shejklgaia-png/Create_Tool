@@ -1031,8 +1031,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R18-N1",
+      "latest": "R19-N1",
       "versions": [
+        {
+          "version": "R19-N1",
+          "path": "previews/modeling/torso/r19-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "胸部内部フレーム最小化、背面上部返し板削除・肩甲骨下装甲再設計。833離散姿勢検査済み。胸主装甲対内部フレーム交差0、背骨側4姿勢残存。連続可動・実機未承認。",
+          "git_blob_sha": "c3da68aa194e1a76c888ad9e02d3cb53454ee2fc",
+          "source_glb_sha256": "583d828b667556f50e8d96a07a35244291de14bf5ea30f92cad1a372d7f570be",
+          "native_export_commit": "53411b3b3beaa02b6d1801ad0664c5034ea9544e",
+          "native_receipt_sha256": "68eaea04b775b1c9eae8d77c4c71389bafc0dc1a54904323dae8fe66f0b5e515"
+        },
         {
           "version": "R18-N1",
           "path": "previews/modeling/torso/r18-n1.html",

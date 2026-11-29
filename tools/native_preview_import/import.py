@@ -63,7 +63,7 @@ def main():
         if not needed.issubset(set(origin.get("oblique_armor_nodes",[]))):
             raise SystemExit("Missing oblique armor nodes")
     if req.get("require_underlap"):
-        needed={f"Core_Liner_Oblique_Underlap_{i}_{side}" for i in range(3) for side in ("R","L")} | {f"Rear_Lateral_Lap_{i}_{side}" for i in range(4) for side in ("R","L")}
+        needed={f"Core_Liner_Oblique_Underlap_{i}_{side}" for i in range(3) for side in ("R","L")} | {f"Rear_Lateral_Lap_{i}_{side}" for i in (range(1,4) if req.get("require_rear_return_removed") else range(4)) for side in ("R","L")}
         if not needed.issubset(set(origin.get("underlap_nodes",[]))):
             raise SystemExit("Missing underlap armor nodes")
     if req.get("require_upper_split"):
@@ -74,6 +74,13 @@ def main():
         needed={f"{prefix}_{side}" for prefix in ("Chest_Inner_Pivot","Chest_Outer_Slide","Chest_Main_Inner","Chest_Main_Outer","Core_Liner_Chest_Lap","Core_Liner_Chest_Inner","Core_Liner_Chest_Outer") for side in ("R","L")} | {"Sternum","Core_Liner_Sternum"}
         if not needed.issubset(set(origin.get("pectoral_split_nodes",[]))):
             raise SystemExit("Missing R15 split pectoral nodes")
+    if req.get("require_rear_return_removed"):
+        removed={f"Rear_Lateral_Lap_0_{side}" for side in ("R","L")}
+        if not req.get("require_underlap") or set(origin.get("removed_rear_return_nodes",[])) != removed or removed.intersection(origin.get("underlap_nodes",[])):
+            raise SystemExit("Rear return removal not confirmed")
+    if req.get("require_pectoral_differential"):
+        if not req.get("require_pectoral_split") or "Chest_Differential_Follow" not in origin.get("pectoral_differential_nodes",[]):
+            raise SystemExit("Missing differential chest marker")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -141,6 +148,8 @@ def main():
         description="最上段腹斜筋・脇の前中後三分割肩連動、内側ラップ、側腹と背面下の開口縮小。可動干渉未承認。"
     if req.get("require_pectoral_split"):
         description="左右胸部主装甲を内外に分割・肩連動伸縮・左右重ね内装。胸骨固定。実機操作と可動干渉未承認。"
+    if req.get("require_rear_return_removed") and version == "R19-N1":
+        description="胸部内部フレーム最小化、背面上部返し板削除・肩甲骨下装甲再設計。833離散姿勢検査済み。胸主装甲対内部フレーム交差0、背骨側4姿勢残存。連続可動・実機未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
