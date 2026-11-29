@@ -449,8 +449,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V46B",
+      "latest": "V47B",
       "versions": [
+        {
+          "version": "V47B",
+          "path": "previews/modeling/grave/v47b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V46Bマスク固定。内部5部品と黒顎下プレートを適合、前端14頂点一致、修正6部品の非共面交差候補0。実GLB・Godot・HTTPS未確認。",
+          "git_blob_sha": "4eed5c1c5c6d080b0069a176a42d4a7a2bfe4121"
+        },
         {
           "version": "V46B",
           "path": "previews/modeling/grave/v46b.html",
