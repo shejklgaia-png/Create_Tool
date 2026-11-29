@@ -839,8 +839,18 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-H02",
+      "latest": "R04c-P01",
       "versions": [
+        {
+          "version": "R04c-P01",
+          "path": "previews/modeling/figure/r04c-p01.html",
+          "status": "32関節FK・公式ウェイト集約／数値確認済・実ブラウザ・外観審査未確認",
+          "description": "R04c人体・H02 Bob02髪を保持。32関節、骨格タップ／選択、角度スライダー、関節・全身リセット、3ポーズ、左右反転、JSON入出力。公式ウェイト全13380頂点、フォールバック0、基本姿勢最大誤差1.19e-7m、複合姿勢で有限値。関節位置推定・指各1制御・IKなし・髪頭追従。",
+          "git_blob_sha": "37d13ec93eb2a1f126f6a0ac78abee5bb8ac391c",
+          "rig_blob_sha": "213b7501fe44137538be0724d0320d930ce7cf0d",
+          "source_mesh_blob_sha": "e4fc057d5d8bb112afc932c86203f8c777d18c9e",
+          "hair_glb_blob_sha": "5ea4a7c8cf49670ff3ec9214b8240fdf72aa144a"
+        },
         {
           "version": "R04c-H02",
           "path": "previews/modeling/figure/r04c-h02.html",
