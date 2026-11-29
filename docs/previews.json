@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q07",
+      "latest": "V64A-L3-Q08",
       "versions": [
+        {
+          "version": "V64A-L3-Q08",
+          "path": "previews/modeling/grave/v64a-l3-q08.html",
+          "status": "天面・側面実形状平面化",
+          "description": "側面6部品の主面と天面16面群を平面化。ハード陰影、2,990三角面維持。静止非共面交差候補数変化なし。",
+          "git_blob_sha": "40152db4085b5179b8eb27354fdbef8557f7aad4"
+        },
         {
           "version": "V64A-L3-Q07",
           "path": "previews/modeling/grave/v64a-l3-q07.html",
