@@ -730,8 +730,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R09-N1",
+      "latest": "R10-N1",
       "versions": [
+        {
+          "version": "R10-N1",
+          "path": "previews/modeling/torso/r10-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "球面内装を廃止、装甲連動の支持板・角形骨格・平板重ね構造へ。肩と胴体屈曲UI維持。実機操作・連続干渉未承認。",
+          "git_blob_sha": "956212d3746f9a22620d53c59703899c7f66b077",
+          "source_glb_sha256": "e089efd67094ff2106bf43288bbfcce5170c98ce460831bf159aef3d530d6631",
+          "native_export_commit": "1d3e3d92ea662098a3edc9d5e886a6ee04bdc669",
+          "native_receipt_sha256": "d4cf3dd6d2b07457adaa2a7b63595e2c7bf1c691b46f33be0083f1140b16dc03"
+        },
         {
           "version": "R09-N1",
           "path": "previews/modeling/torso/r09-n1.html",
