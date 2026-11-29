@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R34",
+      "latest": "R35",
       "versions": [
+        {
+          "version": "R35",
+          "path": "previews/motion/birdleg/r35.html",
+          "status": "承認前・操作プレビュー",
+          "description": "R34腰傾斜を維持し腿の軸ねじれを再矯正。平均8.32→3.46°、足首位置不変。R34比較、周期補正。",
+          "git_blob_sha": "e1bf8d0be387b68bc15b7125a4bd72754004e588"
+        },
         {
           "version": "R34",
           "path": "previews/motion/birdleg/r34.html",
