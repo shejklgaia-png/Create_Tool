@@ -322,8 +322,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V38B比較",
+      "latest": "V39B比較",
       "versions": [
+        {
+          "version": "V39B比較",
+          "path": "previews/modeling/grave/v39b-comparison.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V38B-2基準、くびれ位置8/16/24mm下げ、直線基準深さ14mm維持、鼻先・顎先・顎下固定。",
+          "git_blob_sha": "435bccdf829223826bb65289d151f67377a7ca12"
+        },
         {
           "version": "V38B比較",
           "path": "previews/modeling/grave/v38b-comparison.html",
