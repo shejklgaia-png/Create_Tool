@@ -301,8 +301,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V36A",
+      "latest": "V36B",
       "versions": [
+        {
+          "version": "V36B",
+          "path": "previews/modeling/grave/v36b.html",
+          "status": "新規初回実モデル・手動修正前／採用保留",
+          "description": "部品別設計図DF-001 Rev.Aから新規造形。52部品2408三角、接合24/26（2件は参照名誤り）、全52部品接続、干渉候補102。初回実モデル、手動修正前・採用保留。 Godot描画同等性・HTTPS未確認。",
+          "git_blob_sha": "93ad5dd14e58890364a0e2050a182e823ede9ee1"
+        },
         {
           "version": "V36A",
           "path": "previews/modeling/grave/v36a.html",
