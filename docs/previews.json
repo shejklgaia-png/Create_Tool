@@ -1171,8 +1171,18 @@
       "id": "crate",
       "tool": "modeling",
       "title": "CRATE クレート",
-      "latest": "V10-R08",
+      "latest": "V17-2-N1",
       "versions": [
+        {
+          "version": "V17-2-N1",
+          "path": "previews/modeling/crate/v17-2-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "84c28ea74260298461401fb7ef6638b9fbdcb22f",
+          "source_glb_sha256": "df464550fe81c96549f8fc4894208dda7e3a76a07d623be44267085a59b13310",
+          "native_export_commit": "0e3c4d34482c74f3d9117ee6c372968697b78447",
+          "native_receipt_sha256": "a9cc8a4d5530c08b070684c7771c9707808800ad560b67f84e4fecc3243992dc"
+        },
         {
           "version": "V10-R08",
           "path": "previews/modeling/crate/v10-r08.html",
