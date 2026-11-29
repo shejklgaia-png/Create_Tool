@@ -421,8 +421,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V43B",
+      "latest": "V44B",
       "versions": [
+        {
+          "version": "V44B",
+          "path": "previews/modeling/grave/v44b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V43B幅・高さ維持、顎側縁の前後傾斜直線化・前面凹凸補正・頬接合追従。斜め初期表示。実モデル・Godot・HTTPS未確認。",
+          "git_blob_sha": "4515bdd09b98b2254482715a5c0e910cd342f4b7"
+        },
         {
           "version": "V43B",
           "path": "previews/modeling/grave/v43b.html",
