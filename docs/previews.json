@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-LOD",
+      "latest": "V64A-L3",
       "versions": [
+        {
+          "version": "V64A-L3",
+          "path": "previews/modeling/grave/v64a-l3.html",
+          "status": "ユーザー採用形状／テクスチャ工程基準",
+          "description": "L3 2,982面・59部品。原本と5段階比較保持。UV/GLB未確認。",
+          "git_blob_sha": "6a4496b17bcb2dc68e49f2ae4ed474a6c042f346"
+        },
         {
           "version": "V64A-LOD",
           "path": "previews/modeling/grave/v64a-lod.html",
