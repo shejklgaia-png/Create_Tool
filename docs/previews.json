@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S01",
+      "latest": "S02",
       "versions": [
+        {
+          "version": "S02",
+          "path": "previews/motion/slideleg/s02.html",
+          "status": "原本4方向参照・生成JS構文確認済み（実描画未確認）",
+          "description": "現行sera_source.jsonのWait_motionとBoost_front/Boost_back/Boost_Left/Boost_right、各19関節の初期キーを使用。原本の四方向角度SLERP、待機との50%混合、腰ヨー補正、足裏水平・原本膝方向を保つ二骨補正。S01比較。",
+          "git_blob_sha": "ce3e55f551415e650c30336e12efd6436d0f9fda"
+        },
         {
           "version": "S01",
           "path": "previews/motion/slideleg/s01.html",
