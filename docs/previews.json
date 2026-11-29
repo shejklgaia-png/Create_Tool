@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R45",
+      "latest": "R46",
       "versions": [
+        {
+          "version": "R46",
+          "path": "previews/motion/birdleg/r46.html",
+          "status": "横移動75%・座標診断済み（実描画未確認）",
+          "description": "鳥足の真横基準速度2.155→1.616m/s、斜め連続補間、前後・標準足・旋回制御不変。固定m/s比較は指定速度を優先。",
+          "git_blob_sha": "c495be8d8440f7f4d03fb2dd2b3ce1d96e07aba9"
+        },
         {
           "version": "R45",
           "path": "previews/motion/birdleg/r45.html",
