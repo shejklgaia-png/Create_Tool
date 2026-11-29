@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R60",
+      "latest": "R61",
       "versions": [
+        {
+          "version": "R61",
+          "path": "previews/motion/birdleg/r61.html",
+          "status": "後退軽い外向き構え／数値比較確認済・目視未確認",
+          "description": "標準Aの後退で足先を各5°外向き、足首目標幅29→33cm。股関節スイングによる膝の開き、基本骨盤固定・低重心・移動軸・4.0625m/s速度維持。R60/R61独立姿勢1440標本比較で真後退高速の膝間隔平均17.37→18.81cm、横軌道逸脱最大7.97→6.21cm。膝横曲げ0、床貫通なし。165°で最大14.86cm逸脱残存。実描画・接地滑り未確認。鳥C85%・本編未変更。",
+          "git_blob_sha": "7550d48156e436b8e26a52a5057a17f6c3153793"
+        },
         {
           "version": "R60",
           "path": "previews/motion/birdleg/r60.html",
