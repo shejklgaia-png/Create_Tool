@@ -936,8 +936,18 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-M03",
+      "latest": "R04c-M04",
       "versions": [
+        {
+          "version": "R04c-M04",
+          "path": "previews/modeling/figure/r04c-m04.html",
+          "status": "実測CMU歩行リターゲット・12姿勢目視済／連続再生未確認",
+          "description": "CMU 137_38 Sexy Lady Walk、120Hz原本2020フレームの440–640区間を120フレームへリターゲット。周期1.667秒、方向・ヒンジ屈曲適合、7フレーム平滑化。隣接角最大14.49→5.99度、足裏最低点-0.0044mm。立ち姿はM03維持。首・腕・足滑り・実ブラウザ・Godot未確認。",
+          "git_blob_sha": "75ee8883a1be30dc142db5ebcee8c5b037c62738",
+          "motion_blob_sha": "cabccc646d8700bc2cd43aeb4b178ccd62c6e2eb",
+          "rig_blob_sha": "213b7501fe44137538be0724d0320d930ce7cf0d",
+          "source_bvh_blob_sha": "2e254c00e6617046c317bba1c21d695f1c72af6c"
+        },
         {
           "version": "R04c-M03",
           "path": "previews/modeling/figure/r04c-m03.html",
