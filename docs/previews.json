@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R19",
+      "latest": "R20",
       "versions": [
+        {
+          "version": "R20",
+          "path": "previews/motion/birdleg/r20.html",
+          "status": "承認前・比較候補",
+          "description": "前進設計接地率27→17%。脚の周期再配分、腰高の事前計算で滞空強調。FK維持、横・後退R19維持。",
+          "git_blob_sha": "9de81b238147a1c5be22b9b7fc479cc0715c509a"
+        },
         {
           "version": "R19",
           "path": "previews/motion/birdleg/r19.html",
