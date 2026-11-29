@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R55",
+      "latest": "R56",
       "versions": [
+        {
+          "version": "R56",
+          "path": "previews/motion/birdleg/r56.html",
+          "status": "後退狭足幅・低重心候補／HTML組立・構文確認済（動作目視未確認）",
+          "description": "標準A後方115〜160°で連続適用、足首間の横幅目標上限30cm（実足メッシュ投影幅＋1.5cmの安全余裕が必要なら拡張、膝交差回避優先）。真後退腰下降目標10→16cm、到達範囲制限維持。速度適応時歩幅係数0.9・周期補償で移動速度維持。前進・真横・鳥C85%・B/D・ボス・本編変更なし。最終足幅・腰高・描画未計測。",
+          "git_blob_sha": "e33969b5eb604e2dd66f78352c7dcc1999b96032"
+        },
         {
           "version": "R55",
           "path": "previews/motion/birdleg/r55.html",
