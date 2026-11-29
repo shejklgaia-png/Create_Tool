@@ -561,8 +561,29 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V58A",
+      "latest": "V59A",
       "versions": [
+        {
+          "version": "V59A",
+          "path": "previews/modeling/grave/v59a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "強化リブ型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
+          "git_blob_sha": "b0c74e5be46793875de5a33b363853d7faa2e55a"
+        },
+        {
+          "version": "V59B",
+          "path": "previews/modeling/grave/v59b.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "分割装甲型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
+          "git_blob_sha": "431535350da4a268653d48f66eb5cc51be3c9c1c"
+        },
+        {
+          "version": "V59C",
+          "path": "previews/modeling/grave/v59c.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "冷却ダクト型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
+          "git_blob_sha": "7c3c6ef5cf8be1d9aaa8dd0ca8be8a99accd3d26"
+        },
         {
           "version": "V58A",
           "path": "previews/modeling/grave/v58a.html",
