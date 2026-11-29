@@ -510,6 +510,21 @@
           "source_glb_sha256": "d6b48ee5cec0ab3ed9f7c8a836ce1642916203a941861bf939527c28fbfca5ab"
         }
       ]
+    },
+    {
+      "id": "figure",
+      "tool": "modeling",
+      "title": "人体素体（ミドルポリゴン）",
+      "latest": "R01",
+      "versions": [
+        {
+          "version": "R01",
+          "path": "previews/modeling/figure/r01.html",
+          "status": "実GLB頂点照合済み・暫定形状表示／修正待ち",
+          "description": "11メッシュ・19764三角形。8方向実レンダー目視済み、全頂点双方向照合誤差0.00006mm未満。胸部曲面、肩・骨盤接合、手足の改善が必要。原GLB法線・UV・Godot同等描画・HTTPS未確認。",
+          "git_blob_sha": "1de0e07a64dca5fefa85beb33952bcd1c621659f"
+        }
+      ]
     }
   ]
 }
