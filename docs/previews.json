@@ -322,8 +322,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V39B比較",
+      "latest": "V40B",
       "versions": [
+        {
+          "version": "V40B",
+          "path": "previews/modeling/grave/v40b.html",
+          "status": "実モデル確認／採用保留",
+          "description": "V39B-2基準、くびれ16mm下げ・鼻先顎先固定、前面なだらか化。52部品2676三角、接合27/28、中央固定座隙間9.397mm、干渉候補103。採用保留。 Godot描画・HTTPS未確認。",
+          "git_blob_sha": "9f9b3ef7086ca276fead306885fc7554e66d13a3"
+        },
         {
           "version": "V39B比較",
           "path": "previews/modeling/grave/v39b-comparison.html",
