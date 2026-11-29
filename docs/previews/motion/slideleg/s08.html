@@ -351,6 +351,8 @@ function reachSlide07(o,localVelocity,u){
 function slideState08(st,dir,mag,dt,velocity,turnError){
  const speed=len(velocity),q=st.slide08||(st.slide08={mag:0,dir:[0,0,-1],start:1,stop:1,cut:1,cutStrength:0,brakeDir:[0,0,-1],brakePower:0,pivot:0,fx:0,clock:0});
  dt=Math.max(0,dt);q.clock+=dt;
+ q.legInput=mix(q.legInput||[0,0,0],mul(dir,clamp(mag,0,1)),1-Math.exp(-dt/.17));
+ if(mag===0&&len(q.legInput)<.0001)q.legInput=[0,0,0];
  if(mag>.01&&q.mag<=.01){q.start=0;q.stop=1;}
  if(mag<=.01&&q.mag>.01){q.stop=0;q.start=1;q.cut=1;q.brakeDir=speed>.05?unit(velocity):q.dir.slice();q.brakePower=clamp(speed/3.453125,0,1.5);}
  if(mag>.01&&q.mag>.01){const d=dot(dir,q.dir);if(d<.72&&q.cut>.085){q.cut=0;q.cutStrength=clamp((1-d)/1.5,0,1);}}
@@ -413,7 +415,8 @@ function slidePolish08(base,ch,bearingDelta){
   for(let i=0;i<2;i++){
    const L=legs[i],f=L.names[2],H=o.P[L.names[0]],side=i===0?-1:1;
    const width=(.055*ratio-.025*(1-smooth(ratio)))*u,bracing=.105*brake*(i===0?1-lead:lead),pivotAngle=.15*pivot*scale,rel=sub(feet[i],base.P.Waist),turn=mv(yaw39(pivotAngle),rel),target=add(feet[i],mul(add(add([side*width,0,0],mul(brakeDir,bracing)),[turn[0]-rel[0],0,turn[2]-rel[2]]),scale));
-   target[1]=feet[i][1];const m=mm(yaw39(pivotAngle),base.M[f]);o.M[f]=m;
+   const original=base.M[f],flat=mm(fromTo40(mv(original,[0,1,0]),[0,1,0]),original),m=mm(yaw39(pivotAngle),qm13(slerp02(quat(original),quat(flat),smooth(Math.abs(pivot)*3)*scale)));o.M[f]=m;
+   target[1]=-Math.min(...L.verts.map(v=>mv(m,v)[1]));
    if(!slideSolve08(o,L,target,activity*scale)||slideFloor08(o,L)<-.001){ok=false;break}
   }
   if(ok){final=o;break}
@@ -424,8 +427,10 @@ function slidePolish08(base,ch,bearingDelta){
 function slidePose01(){
  const ch=slideChannels08(state39,vel),{a,u,start,brake,cut,pivot,speed}=ch;
  const lean=slideLean06(speed)*(1-.4*start)-19*brake+3*cut;
- let o=loadPose03(slideBase03(a,u),a,u,1,lean);
- o=reachSlide07(o,mv(tr(yaw39(state39.head)),vel),u*(1-.7*start));
+ const q=state39.slide08||{},lv=mv(tr(yaw39(state39.head)),q.legInput||[0,0,0]),m=clamp(len(lv),0,1),legU=smooth(m),legA=m>1e-7?Math.atan2(lv[0],-lv[2]):a;
+ const poseU=Math.max(legU,Math.abs(pivot)*.15);
+ let o=loadPose03(slideBase03(legA,poseU),a,u,1,lean);
+ o=reachSlide07(o,mv(tr(yaw39(state39.head)),vel),Math.max(legU,brake*.6)*(1-.7*start));
  return slidePolish08(o,ch,Math.atan2(Math.sin(bearing-state39.head),Math.cos(bearing-state39.head)));
 }
 // Bounded, depth-tested contact effects. No additional physics or actor displacement.
