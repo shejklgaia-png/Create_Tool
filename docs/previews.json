@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S13",
+      "latest": "S14",
       "versions": [
+        {
+          "version": "S14",
+          "path": "previews/motion/slideleg/s14.html",
+          "status": "中空円環状地面反射・座標/簡易描画診断済み（実ブラウザ未確認）",
+          "description": "4基の噴射着地点から青白い中空円環を発生。世界座標固定、0.10〜0.125秒間隔、0.36秒寿命、速度連動拡大・減光。深度遮蔽付き加算描画。短い拡散炎・姿勢・移動処理維持。S13比較。",
+          "git_blob_sha": "80273ad8bac000c75c9d692d8f5a0e87ab3a321b"
+        },
         {
           "version": "S13",
           "path": "previews/motion/slideleg/s13.html",
