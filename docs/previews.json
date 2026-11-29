@@ -153,8 +153,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V23",
+      "latest": "V24",
       "versions": [
+        {
+          "version": "V24",
+          "path": "previews/modeling/grave/v24.html",
+          "status": "実GLB照合形状・採用保留",
+          "description": "頬装甲と骨格の交差面ペア87→73、顎と黒フレーム169→213に悪化。実GLB 55部品・3124三角面、V23と有向面対応一致、変更頂点照合済み。再構成形状、原本UV・法線・バイト列は別。",
+          "git_blob_sha": "c186573f6c069c2ad000120cc6320cec240dd2cf"
+        },
         {
           "version": "V23",
           "path": "previews/modeling/grave/v23.html",
