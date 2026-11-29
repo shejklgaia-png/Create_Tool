@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q06",
+      "latest": "V64A-L3-Q07",
       "versions": [
+        {
+          "version": "V64A-L3-Q07",
+          "path": "previews/modeling/grave/v64a-l3-q07.html",
+          "status": "制作面単位ハードシェーディング",
+          "description": "ソフト廃止、四角面内部の法線統一、面境界ハード。Q05形状・2990面維持。",
+          "git_blob_sha": "df4366072f53e65d76526746760a8fe661bc57b8"
+        },
         {
           "version": "V64A-L3-Q06",
           "path": "previews/modeling/grave/v64a-l3-q06.html",
