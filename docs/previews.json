@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q05",
+      "latest": "V64A-L3-Q06",
       "versions": [
+        {
+          "version": "V64A-L3-Q06",
+          "path": "previews/modeling/grave/v64a-l3-q06.html",
+          "status": "全体の三角面陰影を平滑化",
+          "description": "全59部品・8,970角法線。四角面内部の対角線1,135本を平滑化、鋭い稜線保持。Q05形状同一、旧陰影切替。",
+          "git_blob_sha": "7bd997d17abcc938d0cf7280b51fd2287b73de6b"
+        },
         {
           "version": "V64A-L3-Q05",
           "path": "previews/modeling/grave/v64a-l3-q05.html",
