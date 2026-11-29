@@ -512,8 +512,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V51B",
+      "latest": "V52B",
       "versions": [
+        {
+          "version": "V52B",
+          "path": "previews/modeling/grave/v52b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "黒色プレート下側外縁最大26mm拡張、上端・下端先端固定、左右三角面鏡像一致。実GLB・視覚的被覆・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "8d9c53aa1be36f1cf63c703254d48f69b4f0dec5"
+        },
         {
           "version": "V51B",
           "path": "previews/modeling/grave/v51b.html",
