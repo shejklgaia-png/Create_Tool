@@ -54,6 +54,10 @@ def main():
         needed={f"Shoulder_{kind}_{side}" for kind in ("Girdle","Chest") for side in ("R","L")}
         if not needed.issubset(set(origin.get("shoulder_nodes",[]))):
             raise SystemExit("Missing shoulder articulation nodes")
+    if req.get("require_linked_core"):
+        needed={"Core_Pelvis","Core_Lower","Core_Middle","Core_Thorax"} | {f"Core_Shoulder_{kind}_{side}" for kind in ("Arm","Rib") for side in ("R","L")}
+        if not needed.issubset(set(origin.get("linked_core_nodes",[]))):
+            raise SystemExit("Missing linked core nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -111,6 +115,8 @@ def main():
         description="隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。"
     if req.get("require_shoulders"):
         description="左右肩帯の上下前後・胸装甲追従・肩自動動作、胴体屈曲と併用可能。実機操作・可動干渉未承認。"
+    if req.get("require_linked_core"):
+        description="球面内装を廃止、装甲連動の支持板・角形骨格・平板重ね構造へ。肩と胴体屈曲UI維持。実機操作・連続干渉未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

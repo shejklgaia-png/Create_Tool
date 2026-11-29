@@ -1,16 +1,17 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r09-n1",
+  "source_branch": "native-preview-output/torso-r10-n1",
   "project": "torso",
-  "model_version": "R09",
-  "preview_version": "R09-N1",
-  "baseline_preview": "R08-N1",
-  "baseline_model_sha256": "1bd80706c81b96ee0d3f3f153f616d2df4db97dc00511cfdd4ec0b6bf317da29",
-  "source_commit": "3111c98d22b6e4387e6b6e9230dac2d1247ff7fe",
-  "source_run_id": 46294276384,
+  "model_version": "R10",
+  "preview_version": "R10-N1",
+  "baseline_preview": "R09-N1",
+  "baseline_model_sha256": "94a337745678c78b4fdb713e1b14ff82829d8b06c3ed42465fb39bcc7cdc832e",
+  "source_commit": "4acd0f566c1ca8c0c148448dd6b6e1d08ce37abc",
+  "source_run_id": 46295797528,
   "require_articulation": true,
   "require_inner_closure": true,
   "require_floating_collars": true,
   "require_web_controls": true,
-  "require_shoulders": true
+  "require_shoulders": true,
+  "require_linked_core": true
 }
