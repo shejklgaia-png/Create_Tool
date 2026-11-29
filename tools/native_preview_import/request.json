@@ -1,18 +1,19 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r11-n1",
+  "source_branch": "native-preview-output/torso-r12-n1",
   "project": "torso",
-  "model_version": "R11",
-  "preview_version": "R11-N1",
-  "baseline_preview": "R10-N1",
-  "baseline_model_sha256": "e089efd67094ff2106bf43288bbfcce5170c98ce460831bf159aef3d530d6631",
-  "source_commit": "06ef8cb868b8f0d66625c6ad58d4c3778907053b",
-  "source_run_id": 46297187627,
+  "model_version": "R12",
+  "preview_version": "R12-N1",
+  "baseline_preview": "R11-N1",
+  "baseline_model_sha256": "b2d99107b857ea12dfd403bf75a6f33931e2d5e06eb20a4cd0ed6f718052c01b",
+  "source_commit": "7764b5a4ee0389ad8f0c2db04bed19ea30caa197",
+  "source_run_id": 46298279126,
   "require_articulation": true,
   "require_inner_closure": true,
   "require_floating_collars": true,
   "require_web_controls": true,
   "require_shoulders": true,
   "require_linked_core": true,
-  "require_oblique_armor": true
+  "require_oblique_armor": true,
+  "require_underlap": true
 }

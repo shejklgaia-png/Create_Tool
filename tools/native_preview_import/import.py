@@ -62,6 +62,10 @@ def main():
         needed={f"Oblique_{i}_{kind}_{side}" for i in range(3) for kind in ("Upper","Main","Lower") for side in ("R","L")} | {f"Abdominal_{i}_Keel" for i in range(3)} | {f"Abdominal_{i}_Side_{side}" for i in range(3) for side in ("R","L")}
         if not needed.issubset(set(origin.get("oblique_armor_nodes",[]))):
             raise SystemExit("Missing oblique armor nodes")
+    if req.get("require_underlap"):
+        needed={f"Core_Liner_Oblique_Underlap_{i}_{side}" for i in range(3) for side in ("R","L")} | {f"Rear_Lateral_Lap_{i}_{side}" for i in range(4) for side in ("R","L")}
+        if not needed.issubset(set(origin.get("underlap_nodes",[]))):
+            raise SystemExit("Missing underlap armor nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -123,6 +127,8 @@ def main():
         description="球面内装を廃止、装甲連動の支持板・角形骨格・平板重ね構造へ。肩と胴体屈曲UI維持。実機操作・連続干渉未承認。"
     if req.get("require_oblique_armor"):
         description="胸下・脇の共通境界、腹斜筋3段と上下の装甲、腹筋左右分割と中央連結板。R10可動内装維持。実機操作・連続干渉未承認。"
+    if req.get("require_underlap"):
+        description="腹斜筋内側の重ね装甲6枚・後外側下の分割装甲8枚。R11外装と可動機構維持。実機操作・連続干渉未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
