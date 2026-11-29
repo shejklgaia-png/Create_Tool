@@ -337,8 +337,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V40B",
+      "latest": "V41B比較",
       "versions": [
+        {
+          "version": "V41B比較",
+          "path": "previews/modeling/grave/v41b-comparison.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V40B基準、逆三角化弱・中・強、側面座標固定、顎下カバー追従。同一視点切替。",
+          "git_blob_sha": "5073eb56c70cb270f7e4582b1d0a8c7580ef2b44"
+        },
         {
           "version": "V40B",
           "path": "previews/modeling/grave/v40b.html",
