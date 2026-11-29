@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S17",
+      "latest": "S18",
       "versions": [
+        {
+          "version": "S18",
+          "path": "previews/motion/slideleg/s18.html",
+          "status": "交差・脚部床貫通の数値再検査済（実ブラウザ・連続動画未確認）",
+          "description": "S17の膝・腿制約維持。骨盤高さの到達範囲補正、A/Cの膝と足先の左右位置を再計算、全脚装甲頂点の床貫通検査。静的・動的診断で交差0。ゲーム本編未変更。",
+          "git_blob_sha": "8eff793be68078d8953d9ea594a3a1126502ad66"
+        },
         {
           "version": "S17",
           "path": "previews/motion/slideleg/s17.html",
@@ -132,8 +139,15 @@
       "id": "slideleg-b",
       "tool": "motion",
       "title": "スライド足 B 360°滑走",
-      "latest": "B04",
+      "latest": "B05",
       "versions": [
+        {
+          "version": "B05",
+          "path": "previews/motion/slideleg-b/b05.html",
+          "status": "交差・脚部床貫通の数値再検査済（実ブラウザ・連続動画未確認）",
+          "description": "B04の膝・腿制約維持。骨盤高さの到達範囲補正、A/Cの膝と足先の左右位置を再計算、全脚装甲頂点の床貫通検査。静的・動的診断で交差0。ゲーム本編未変更。",
+          "git_blob_sha": "38b1a0ff63af3b3f2ac7d127b3464171da7e020c"
+        },
         {
           "version": "B04",
           "path": "previews/motion/slideleg-b/b04.html",
@@ -168,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R49",
+      "latest": "R50",
       "versions": [
+        {
+          "version": "R50",
+          "path": "previews/motion/birdleg/r50.html",
+          "status": "交差・脚部床貫通の数値再検査済（実ブラウザ・連続動画未確認）",
+          "description": "R49の膝・腿制約維持。骨盤高さの到達範囲補正、A/Cの膝と足先の左右位置を再計算、全脚装甲頂点の床貫通検査。静的・動的診断で交差0。ゲーム本編未変更。",
+          "git_blob_sha": "891ae7edb9ac290cb7676f96c841f5f1d1a9dc1b"
+        },
         {
           "version": "R49",
           "path": "previews/motion/birdleg/r49.html",

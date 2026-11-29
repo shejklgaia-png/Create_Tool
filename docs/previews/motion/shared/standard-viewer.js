@@ -92,8 +92,8 @@ function retargetLegs(o,legs,joints,math,options={}){
  const flightCap=slide?0:bird?.095:.055;
  const common=Math.max(0,Math.min(...chains.map(c=>c.ground))-flightCap);
  for(const c of chains){c.goal[1]-=common;c.ground-=common;}
- const right=unit(mv(mm(o.M.Waist,baseW),[1,0,0]));
- const horizontal=unit([right[0],0,right[2]]),gap=dot(sub(chains[1].goal,chains[0].goal),horizontal),minGap=slide?.18:.10;
+ const right=unit(sub(o.P[chains[1].h],o.P[chains[0].h]));
+ const horizontal=unit([right[0],0,right[2]]),gap=dot(sub(chains[1].goal,chains[0].goal),horizontal),minGap=slide?.18:bird?.19:.16;
  if(gap<minGap){let pad=(minGap-gap)/2;chains[0].goal=sub(chains[0].goal,mul(horizontal,pad));chains[1].goal=add(chains[1].goal,mul(horizontal,pad))}
  // Only suppress pathological target jumps across adjacent rendered frames.
  // The previous point is transformed into this frame's local space by the
@@ -107,14 +107,18 @@ function retargetLegs(o,legs,joints,math,options={}){
      c.goal[1]=Math.max(c.goal[1],-sole);c.ground=c.goal[1]+sole;
    }
  }
- let want=0,cap=slide?.14:bird?.12:.14;
+ // Choose a common pelvis height using the two reachable vertical intervals.
+ // Excess flight correction also moves the pelvis, rather than stranding feet
+ // beyond their reach. Keep a low knee bend margin for the supporting leg.
+ let want=0,cap=slide?.14:bird?.12:.14,lower=slide?0:-.22;
  for(const c of chains){let d=sub(c.goal,o.P[c.h]),xz=Math.hypot(d[0],d[2]),down=Math.max(0,-d[1]),support=lim(1-c.ground/.15,0,1);
    want=Math.max(want,(Math.sqrt(Math.max(0,c.comfort*c.comfort-xz*xz))-down)*support);
    cap=Math.min(cap,Math.sqrt(Math.max(0,c.maxReach*c.maxReach-xz*xz))-down);
  }
- let lift=lim(want,0,Math.max(0,cap));if(lift>0)for(const n of Object.keys(o.P))o.P[n]=add(o.P[n],[0,lift,0]);
+ let lift=lim(want,lower,Math.max(lower,cap));
+ if(lift!==0)for(const n of Object.keys(o.P))o.P[n]=add(o.P[n],[0,lift,0]);
  let worst=0,twistError=0,kneeError=0,soleMin=Infinity,overBend=0;
- for(const c of chains){
+ function solve(c){
   const H=o.P[c.h],d0=sub(c.goal,H),dy=d0[1],xz=Math.hypot(d0[0],d0[2]),maxXz=Math.sqrt(Math.max(0,c.maxReach*c.maxReach-dy*dy));
   let d=d0.slice();if(xz>maxXz&&xz>1e-8){d[0]*=maxXz/xz;d[2]*=maxXz/xz;}
   const n=length(d),dist=lim(n,c.minReach,c.maxReach);
@@ -123,13 +127,34 @@ function retargetLegs(o,legs,joints,math,options={}){
   const knee=rx(theta),r=add(c.u,mv(knee,c.v)),local=mv(tr(c.W),d),hip=noTwistMap(r,local,unit(c.u)),Hm=mm(c.W,hip),Km=mm(Hm,knee);
   o.M[c.h]=mm(Hm,tr(c.H0));o.M[c.k]=mm(Km,tr(c.K0));o.M[c.f]=c.Fm;
   o.P[c.k]=add(H,mv(Hm,c.u));o.P[c.f]=add(o.P[c.k],mv(Km,c.v));
-  worst=Math.max(worst,length(sub(o.P[c.f],c.goal)));twistError=Math.max(twistError,Math.abs(dot(quat(hip).slice(0,3),unit(c.u))));kneeError=Math.max(kneeError,Math.abs(quat(knee)[1]),Math.abs(quat(knee)[2]));soleMin=Math.min(soleMin,...c.L.verts.map(p=>add(o.P[c.f],mv(c.Fm,p))[1]));
+  c.twist=Math.abs(dot(quat(hip).slice(0,3),unit(c.u)));c.kneeError=Math.max(Math.abs(quat(knee)[1]),Math.abs(quat(knee)[2]));
  }
+ for(const c of chains)solve(c);
+ // Re-evaluate the solved joints, not merely the requested feet. Increase
+ // lateral separation only if the knees/ankles actually cross. Refit both
+ // legs in the allowed joint subspace, never rotate the knee off-axis.
+ if(!slide){
+   const axes=[horizontal,unit([o.M.Waist[0][0],0,o.M.Waist[2][0]])];
+   for(let pass=0;pass<4;pass++){
+     let correction=[0,0,0],maxNeed=0;
+     for(const axis of axes){
+       const kneeGap=dot(sub(o.P[chains[1].k],o.P[chains[0].k]),axis),footGap=dot(sub(o.P[chains[1].f],o.P[chains[0].f]),axis);
+       const need=Math.max(0,.075-kneeGap,.12-footGap);
+       if(need>maxNeed){maxNeed=need;correction=mul(axis,Math.min(.12,need*.62))}
+     }
+     if(maxNeed<.002)break;
+     chains[0].goal=sub(chains[0].goal,correction);chains[1].goal=add(chains[1].goal,correction);
+     for(const c of chains)solve(c);
+   }
+ }
+ for(const c of chains){worst=Math.max(worst,length(sub(o.P[c.f],c.goal)));twistError=Math.max(twistError,c.twist);kneeError=Math.max(kneeError,c.kneeError);soleMin=Math.min(soleMin,...c.L.verts.map(p=>add(o.P[c.f],mv(c.Fm,p))[1]));}
  // If an unreachable target still penetrates, raise the whole rig, never bend the knee sideways.
- const floorFix=Math.max(0,-soleMin);
+ let armourMin=soleMin;
+ if(options.parts)for(const part of options.parts){if(!chains.some(c=>[c.h,c.k,c.f].includes(part.group)))continue;for(const p of part.v)armourMin=Math.min(armourMin,add(o.P[part.group],mv(o.M[part.group],sub(p,joints[part.group][1])))[1]);}
+ const floorFix=Math.max(0,-armourMin);
  if(floorFix>1e-6)for(const n of Object.keys(o.P))o.P[n]=add(o.P[n],[0,floorFix,0]);
  o.legReview={lift:lift+floorFix,ankleError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.goal)))),sourceError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.original)))),commonFlightCorrection:common,maxKneeFlex:overBend,twistError,kneeError,soleMin:soleMin+floorFix};
  return o;
 }
-g.SeraMotionViewerStandard=Object.freeze({version:'1.2.0',enforceLegs,retargetLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
+g.SeraMotionViewerStandard=Object.freeze({version:'1.3.0',enforceLegs,retargetLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
 })(globalThis);
