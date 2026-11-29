@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V63A",
+      "latest": "V64A",
       "versions": [
+        {
+          "version": "V64A",
+          "path": "previews/modeling/grave/v64a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "天面バイザーの下縁で左右グレー装甲上半分を覆う。10断面50%、59部品4308三角面。実GLB・目視・干渉未確認。",
+          "git_blob_sha": "14cdb55848650b90ace784782b373075e06f00e2"
+        },
         {
           "version": "V63A",
           "path": "previews/modeling/grave/v63a.html",
