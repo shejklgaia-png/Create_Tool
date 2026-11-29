@@ -749,8 +749,18 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R03",
+      "latest": "R04c",
       "versions": [
+        {
+          "version": "R04c",
+          "path": "previews/modeling/figure/r04c.html",
+          "status": "実頂点・面データ登録／4方向簡易CPU描画確認・Godot／HTTPS未確認",
+          "description": "MakeHuman CC0ベース、13,380頂点・26,756三角形。R04bから骨盤・腿1340頂点補正。実座標の4方向描画で手首の大きな突起は見られず。胸部下縁の曲面に改善余地。未承認。元データ・公開データのGit blob照合。",
+          "git_blob_sha": "bb2c4ae764a42e41e0721ce5a94537a8bfadb861",
+          "source_mesh_blob_sha": "2847c922e2f549054ade9c98382ae18c02be8214",
+          "mesh_data_blob_sha": "e4fc057d5d8bb112afc932c86203f8c777d18c9e",
+          "source_commit": "9baa7981b5a964df169cc288853997b201ee8365"
+        },
         {
           "version": "R03",
           "path": "previews/modeling/figure/r03.html",
