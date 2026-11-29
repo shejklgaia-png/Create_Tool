@@ -70,6 +70,10 @@ def main():
         needed={f"Oblique_Upper_{kind}_{side}" for kind in ("Front","Middle","Rear") for side in ("R","L")} | {f"{prefix}_{kind}_{side}" for prefix in ("Flank_Upper","Oblique_0_Upper","Core_Liner_Oblique_Underlap_0") for kind in ("Middle","Rear") for side in ("R","L")}
         if not needed.issubset(set(origin.get("upper_split_nodes",[]))):
             raise SystemExit("Missing upper split nodes")
+    if req.get("require_sternum_split"):
+        needed={f"{prefix}_{side}" for prefix in ("Sternum_Slide","Sternum","Core_Liner_Sternum") for side in ("R","L")} | {"Core_Liner_Sternum_Receiver"}
+        if not needed.issubset(set(origin.get("sternum_split_nodes",[]))):
+            raise SystemExit("Missing sternum split nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -135,6 +139,8 @@ def main():
         description="腹斜筋内側の重ね装甲6枚・後外側下の分割装甲8枚。R11外装と可動機構維持。実機操作・連続干渉未承認。"
     if req.get("require_upper_split"):
         description="最上段腹斜筋・脇の前中後三分割肩連動、内側ラップ、側腹と背面下の開口縮小。可動干渉未承認。"
+    if req.get("require_sternum_split"):
+        description="胸部中央縦分割・肩連動横スライド・左右裏板と中央受け装甲。可動干渉未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
