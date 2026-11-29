@@ -266,8 +266,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V33",
+      "latest": "V34",
       "versions": [
+        {
+          "version": "V34",
+          "path": "previews/modeling/grave/v34.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "V33不採用、V32から再構築。顎先維持、翼状張り出し解消、黒レール・光学ブロックとの交差0、顎ゼロ面積0、接合37/37、干渉候補91。眼窩ハウジング交差40、黒フレーム露出残存、外観採用保留。 Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "c87ba1446928bed75c0ecc4f3036fd9f33e7e5d1"
+        },
         {
           "version": "V33",
           "path": "previews/modeling/grave/v33.html",
