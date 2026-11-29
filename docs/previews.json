@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R62",
+      "latest": "R63",
       "versions": [
+        {
+          "version": "R63",
+          "path": "previews/motion/birdleg/r63.html",
+          "status": "跳ね上げ高さ・低重心改善／数値比較済・目視未確認",
+          "description": "標準A後退の遊脚高係数2〜13cmへ調整。足首角最大9.2°、低い骨盤で届く範囲に遊脚高を制限。真後退0.75/2/4.0625m/sで足底最高3.08/7.47/12.99cm。高速腰高最大97.29→85.60cm、165/180/195°比較でも最大85.60cm。速度・固定骨盤・外向き5°・足幅33cm目標・前後軌道は維持。2160独立姿勢の比較で膝横曲げ0、床貫通なし。横逸脱は残存、連続描画・実機未確認。鳥C85%・本編変更なし。",
+          "git_blob_sha": "2c0a9ac2beac7daf42f1202bf628c73d45a26d55"
+        },
         {
           "version": "R62",
           "path": "previews/motion/birdleg/r62.html",
