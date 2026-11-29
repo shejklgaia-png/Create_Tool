@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R54",
+      "latest": "R55",
       "versions": [
+        {
+          "version": "R55",
+          "path": "previews/motion/birdleg/r55.html",
+          "status": "後退姿勢修正候補・原本角度確認／HTML構文確認済（実描画未確認）",
+          "description": "標準Aの後方100〜155°で連続適用。原本V116真後退胸部前傾平均18.5°を確認し、胸部前傾4〜10°を目標に最大12°補正。腰低下・水平足軌道を保持し、遊脚高10cm超のみ最大2.5cm抑制。頭の姿勢を保護し、既存拘束IKを維持。前進・真横・鳥C85%・B/D・ボス・本編変更なし。最終角度と連続動作未計測。",
+          "git_blob_sha": "7cce2ac1ed84f7f30f71a724de2a0c5c968764d0"
+        },
         {
           "version": "R54",
           "path": "previews/motion/birdleg/r54.html",
