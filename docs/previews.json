@@ -435,8 +435,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V44B-R",
+      "latest": "V45B",
       "versions": [
+        {
+          "version": "V45B",
+          "path": "previews/modeling/grave/v45b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "マスク中間面を外側最大4mm、前方最大9mm膨らませる。頬接合・輪郭・鼻顎先保持。実モデル・Godot・HTTPS未確認。",
+          "git_blob_sha": "9f5eb55b8935d5baf874f683fae7a6138aaaeb53"
+        },
         {
           "version": "V44B-R",
           "path": "previews/modeling/grave/v44b-r.html",
