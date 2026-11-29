@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R52",
+      "latest": "R53",
       "versions": [
+        {
+          "version": "R53",
+          "path": "previews/motion/birdleg/r53.html",
+          "status": "方向別補正修正・HTML組立と構文確認済（動作・目視未確認）",
+          "description": "標準Aは前進±10°以内でR52追加屈伸を保持、10〜30°で連続減衰、30°以遠は追加補正を解除してR51方向別処理に復帰。鳥Cの横速度75→85%（固定m/s比較を除く）、横ホップと屈伸維持。膝ヒンジ・腿ツイスト禁止、B/D・ボス・本編未変更。",
+          "git_blob_sha": "500ca6591afdc16a6ac7358569097012468d6880"
+        },
         {
           "version": "R52",
           "path": "previews/motion/birdleg/r52.html",
