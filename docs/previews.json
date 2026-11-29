@@ -533,8 +533,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V54B",
+      "latest": "V55B",
       "versions": [
+        {
+          "version": "V55B",
+          "path": "previews/modeling/grave/v55b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V54B実レンダリング目視に基づく黒装甲の奥行き適合。平均前後距離24.06→10.49mm。V55B実GLB・目視・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "25bcce943f5c61507a9d2c16b49920f31ba7c520"
+        },
         {
           "version": "V54B",
           "path": "previews/modeling/grave/v54b.html",
