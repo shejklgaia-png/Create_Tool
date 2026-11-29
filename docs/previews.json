@@ -444,6 +444,22 @@
           "git_blob_sha": "4eea3811aac5be99e7760a061970e94bce3e3d7d"
         }
       ]
+    },
+    {
+      "id": "torso",
+      "tool": "modeling",
+      "title": "新規胴体パーツ",
+      "latest": "R01",
+      "versions": [
+        {
+          "version": "R01",
+          "path": "previews/modeling/torso/r01.html",
+          "status": "実モデル由来・CPU暫定形状確認／修正待ち",
+          "description": "モデスタ実GLB由来27mesh/5732tri。陰影・枠線切替、回転・拡縮、視点切替。ゼロ面積2、未分類干渉24。ゲーム同等描画・実ブラウザ未確認、採用保留。",
+          "git_blob_sha": "bacb84552ce554db264e8e240a002ac845dad6d7",
+          "source_glb_sha256": "d6b48ee5cec0ab3ed9f7c8a836ce1642916203a941861bf939527c28fbfca5ab"
+        }
+      ]
     }
   ]
 }
