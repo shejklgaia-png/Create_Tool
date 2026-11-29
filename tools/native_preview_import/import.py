@@ -58,6 +58,10 @@ def main():
         needed={"Core_Pelvis","Core_Lower","Core_Middle","Core_Thorax"} | {f"Core_Shoulder_{kind}_{side}" for kind in ("Arm","Rib") for side in ("R","L")}
         if not needed.issubset(set(origin.get("linked_core_nodes",[]))):
             raise SystemExit("Missing linked core nodes")
+    if req.get("require_oblique_armor"):
+        needed={f"Oblique_{i}_{kind}_{side}" for i in range(3) for kind in ("Upper","Main","Lower") for side in ("R","L")} | {f"Abdominal_{i}_Keel" for i in range(3)} | {f"Abdominal_{i}_Side_{side}" for i in range(3) for side in ("R","L")}
+        if not needed.issubset(set(origin.get("oblique_armor_nodes",[]))):
+            raise SystemExit("Missing oblique armor nodes")
     if origin.get("output_branch") != req["source_branch"]:
         raise SystemExit("Output branch mismatch")
     renderer = receipt.get("renderer_sources",{})
@@ -117,6 +121,8 @@ def main():
         description="左右肩帯の上下前後・胸装甲追従・肩自動動作、胴体屈曲と併用可能。実機操作・可動干渉未承認。"
     if req.get("require_linked_core"):
         description="球面内装を廃止、装甲連動の支持板・角形骨格・平板重ね構造へ。肩と胴体屈曲UI維持。実機操作・連続干渉未承認。"
+    if req.get("require_oblique_armor"):
+        description="胸下・脇の共通境界、腹斜筋3段と上下の装甲、腹筋左右分割と中央連結板。R10可動内装維持。実機操作・連続干渉未承認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
