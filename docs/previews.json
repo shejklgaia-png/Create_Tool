@@ -400,8 +400,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V42B",
+      "latest": "V43B",
       "versions": [
+        {
+          "version": "V43B",
+          "path": "previews/modeling/grave/v43b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "V42B基準、マスク上部+12mm、中段約+8mm、下部+4mm、最下部維持。頬接合座標維持。実モデル・Godot・HTTPS未確認。",
+          "git_blob_sha": "bc9c42a7bd0e4251520a40573625b9b1d607007a"
+        },
         {
           "version": "V42B",
           "path": "previews/modeling/grave/v42b.html",
