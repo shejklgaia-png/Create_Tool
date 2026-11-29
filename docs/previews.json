@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R64",
+      "latest": "R65",
       "versions": [
+        {
+          "version": "R65",
+          "path": "previews/motion/birdleg/r65.html",
+          "status": "蹴り出しA/B比較・高さ調整UI実装／構文確認済・実描画未確認",
+          "description": "標準A後退のR63補正なし／R64補正ありを同一ビューワー内で切替、蹴り出し補正0〜200%スライダー、実速度・補正係数・最終拘束後左右足底高さ・離地初期ピーク・適用率表示。速度と水平軌道、到達制限、跳ね上げ上限を維持。100%がR64相当、0%がR63相当。200%は比較用強調で可動域制限により実高さが頭打ちになる。実ブラウザ描画・公開配信未確認。本編変更なし。",
+          "git_blob_sha": "2814985b627f9b6cb9446fbad040d270c78ad876"
+        },
         {
           "version": "R64",
           "path": "previews/motion/birdleg/r64.html",
