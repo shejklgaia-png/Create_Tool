@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R24",
+      "latest": "R25",
       "versions": [
+        {
+          "version": "R25",
+          "path": "previews/motion/birdleg/r25.html",
+          "status": "承認前・操作プレビュー",
+          "description": "全24方向のホップ専用FKベイク。全身の圧縮・反発・滞空を強調、R24横移動速度・周期・ゲームカメラ維持。R24比較切替とJSON出力。",
+          "git_blob_sha": "8e2f288d83101f8ddeecaf26832322a72b953096"
+        },
         {
           "version": "R24",
           "path": "previews/motion/birdleg/r24.html",
