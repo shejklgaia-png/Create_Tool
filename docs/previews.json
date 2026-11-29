@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V61A",
+      "latest": "V62A",
       "versions": [
+        {
+          "version": "V62A",
+          "path": "previews/modeling/grave/v62a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "単眼を追加10mm後退、合計30mm。限定投影検査で可視性維持。実GLB・目視未確認。",
+          "git_blob_sha": "b7fd4e99c1e62acac1f2feeb4b33f0d17dee9fdc"
+        },
         {
           "version": "V61A",
           "path": "previews/modeling/grave/v61a.html",
