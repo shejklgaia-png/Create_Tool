@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3",
+      "latest": "V64A-L3-Q01",
       "versions": [
+        {
+          "version": "V64A-L3-Q01",
+          "path": "previews/modeling/grave/v64a-l3-q01.html",
+          "status": "四角面整理比較／制作原本",
+          "description": "四角面1,130・三角面722。描画2,982三角面と頂点はL3と同一。制作面／三角化稜線切替。",
+          "git_blob_sha": "047c37375436eab67b0443984691073f63c223a0"
+        },
         {
           "version": "V64A-L3",
           "path": "previews/modeling/grave/v64a-l3.html",
