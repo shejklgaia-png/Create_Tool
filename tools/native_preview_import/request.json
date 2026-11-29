@@ -1,0 +1,10 @@
+{
+  "source_repository": "https://github.com/shejklgaia-png/-.git",
+  "source_branch": "native-preview-output/torso-r04-n1",
+  "project": "torso",
+  "model_version": "R04",
+  "preview_version": "R04-N1",
+  "model_sha256": "3a683d2db80df4d48e32b1cdbba972a784c1ee1e209eed3f722db11270337895",
+  "artifact_id": 15317858378,
+  "source_run_id": 46281796498
+}

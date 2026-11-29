@@ -555,8 +555,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R04",
+      "latest": "R04-N1",
       "versions": [
+        {
+          "version": "R04-N1",
+          "path": "previews/modeling/torso/r04-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R04実GLBを変更せず正規Godot描画で出力。回転・ピンチ・視点・枠線／照明切替。R04の造形評価は修正待ち。",
+          "git_blob_sha": "24c5921cffd40df86d0acf079d8bb6453fa94010",
+          "source_glb_sha256": "3a683d2db80df4d48e32b1cdbba972a784c1ee1e209eed3f722db11270337895",
+          "native_export_commit": "961f937195d213b062e14f5b25122468d72d47d8",
+          "native_receipt_sha256": "d6c85124a792af1b7bb7703c4b64fa74a3315aecbf85b280197e47684d3f2626"
+        },
         {
           "version": "R04",
           "path": "previews/modeling/torso/r04.html",
