@@ -484,8 +484,15 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R02",
+      "latest": "R03",
       "versions": [
+        {
+          "version": "R03",
+          "path": "previews/modeling/torso/r03.html",
+          "status": "モデスタ入力原面・構造診断済み（Blender仕上げ・実ブラウザ未確認）",
+          "description": "採用設計図20系統、75明示メッシュ。内部骨格・完成・分解・系統切替。接続寸法仮定。面取り前WebGL。",
+          "git_blob_sha": "0e9c8164b70d708367cd4052bc17a757e2d1a59c"
+        },
         {
           "version": "R02",
           "path": "previews/modeling/torso/r02.html",
