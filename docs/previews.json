@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q01",
+      "latest": "V64A-L3-Q02",
       "versions": [
+        {
+          "version": "V64A-L3-Q02",
+          "path": "previews/modeling/grave/v64a-l3-q02.html",
+          "status": "顎下装甲修正比較",
+          "description": "後端幅204→140mm、後方張り出し12mm短縮、高さ6mm抑制。L3の面構成保持。",
+          "git_blob_sha": "5a4759f119d2f0413f424c7c0b1ab27c60c45eaf"
+        },
         {
           "version": "V64A-L3-Q01",
           "path": "previews/modeling/grave/v64a-l3-q01.html",
