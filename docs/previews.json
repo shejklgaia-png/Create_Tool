@@ -870,8 +870,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R12-N1",
+      "latest": "R13-N1",
       "versions": [
+        {
+          "version": "R13-N1",
+          "path": "previews/modeling/torso/r13-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "最上段腹斜筋・脇の前中後三分割肩連動、内側ラップ、側腹と背面下の開口縮小。可動干渉未承認。",
+          "git_blob_sha": "b1ad408f203848e5277d92f6c4d73af2a3be3e9d",
+          "source_glb_sha256": "c23dbf00fac07c788e274af775f02eaa4020211fffbc4f0495a95758694d02cb",
+          "native_export_commit": "a5f9fffddc880d53234990e9f9733f27213f4a92",
+          "native_receipt_sha256": "26da8aa1eceea5a2905a148a898cbe7e991ee092503849da0cb63a5407916f7a"
+        },
         {
           "version": "R12-N1",
           "path": "previews/modeling/torso/r12-n1.html",
