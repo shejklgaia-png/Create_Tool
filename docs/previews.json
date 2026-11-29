@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S04",
+      "latest": "S05",
       "versions": [
+        {
+          "version": "S05",
+          "path": "previews/motion/slideleg/s05.html",
+          "status": "操作入力方向荷重・移動処理不変・座標診断済み（実描画未確認）",
+          "description": "移動速度ではなく衝突補正前の操作方向・入力強度を原本姿勢と荷重に使用。55ms入力平滑化。12°傾斜・腰移動下降、移動速度/進行方向/加減速を維持。120方向×6入力強度、速度独立性を診断。S04比較。",
+          "git_blob_sha": "292c37314464c370ba8bc38594c7b4fc39357859"
+        },
         {
           "version": "S04",
           "path": "previews/motion/slideleg/s04.html",
