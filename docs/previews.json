@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R44",
+      "latest": "R45",
       "versions": [
+        {
+          "version": "R45",
+          "path": "previews/motion/birdleg/r45.html",
+          "status": "大角度踏み替え・座標診断済み（実描画未確認）",
+          "description": "開始閾値55→75°、1回の身体旋回75→110°、大角度時の角速度抑制。150/180°の目標変更4→2歩。標準/鳥足共通、速度設定維持、歩数HUD。残角は上体追従。",
+          "git_blob_sha": "d8be5a68ca1728b03b67ae0186d5874d15bd111b"
+        },
         {
           "version": "R44",
           "path": "previews/motion/birdleg/r44.html",
