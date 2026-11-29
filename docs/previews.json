@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R36",
+      "latest": "R37",
       "versions": [
+        {
+          "version": "R37",
+          "path": "previews/motion/birdleg/r37.html",
+          "status": "承認前・操作プレビュー",
+          "description": "前進速度4.59→4.84m/s、足首前後振幅約5～6%拡大。周期0.729秒維持。前進45°以内に限定、R36比較。",
+          "git_blob_sha": "05f3e7740ace779a6959f8fde300504b57052195"
+        },
         {
           "version": "R36",
           "path": "previews/motion/birdleg/r36.html",
