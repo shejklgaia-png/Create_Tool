@@ -905,8 +905,17 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c-M02",
+      "latest": "R04c-M03",
       "versions": [
+        {
+          "version": "R04c-M03",
+          "path": "previews/modeling/figure/r04c-m03.html",
+          "status": "ランウェイ実研究参照・姿勢2段階目視修正／実ブラウザ未確認",
+          "description": "頭・肩・骨盤の位置を調整、鎖骨後方、腕振り縮小、指屈曲。120歩/分（旧92.3）、周期1秒、0.70mストライド。足部頂点変化0、支持足裏最低点隙間0.152mm。静止画目視比較済。連続再生・干渉・Godot未確認。",
+          "git_blob_sha": "81b4870bc9b45769cec2d04900056a49dd5f2368",
+          "motion_blob_sha": "625e427abf69f4cb2afe65b5e5b827519de8c6aa",
+          "rig_blob_sha": "213b7501fe44137538be0724d0320d930ce7cf0d"
+        },
         {
           "version": "R04c-M02",
           "path": "previews/modeling/figure/r04c-m02.html",
