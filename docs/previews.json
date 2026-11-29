@@ -787,8 +787,17 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R04c",
+      "latest": "R04c-H01",
       "versions": [
+        {
+          "version": "R04c-H01",
+          "path": "previews/modeling/figure/r04c-h01.html",
+          "status": "髪5種実メッシュ・正面側面CPU描画済／Godot・HTTPS未確認",
+          "description": "R04c人体変更なし。ボブ・ミディアム・ロング・ポニー・ウルフの交換式髪パーツ、4色、頭部拡大。各8320〜8980三角。肩干渉と毛束接続に改善余地。リグ未実装。",
+          "git_blob_sha": "8355f92a462bf407bfebc4ff67f69ee7c2f03a99",
+          "hair_blob_sha": "7e97734c65744f4c89f2a0e3bd9818e836347c83",
+          "source_mesh_blob_sha": "e4fc057d5d8bb112afc932c86203f8c777d18c9e"
+        },
         {
           "version": "R04c",
           "path": "previews/modeling/figure/r04c.html",
