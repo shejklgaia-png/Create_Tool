@@ -547,8 +547,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V56B",
+      "latest": "V57B",
       "versions": [
+        {
+          "version": "V57B",
+          "path": "previews/modeling/grave/v57b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "白天面に最大17mmの隆起、黒スパインに最大9mmの凹面。外周と接続を維持。実GLB・目視・干渉・Godot未確認。",
+          "git_blob_sha": "1c75552e20238a5b97f4dbaf3aa57388079d4784"
+        },
         {
           "version": "V56B",
           "path": "previews/modeling/grave/v56b.html",
