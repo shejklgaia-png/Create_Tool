@@ -573,8 +573,15 @@
       "id": "figure",
       "tool": "modeling",
       "title": "人体素体（ミドルポリゴン）",
-      "latest": "R01",
+      "latest": "R02",
       "versions": [
+        {
+          "version": "R02",
+          "path": "previews/modeling/figure/r02.html",
+          "status": "実モデル目視済み・シルエット初稿／接合修正待ち",
+          "description": "17パーツ、20876三角形。部品別輪郭手動トレース、実GLB座標照合最大5.52e-8m、8方向実レンダー確認。交差候補14（宣言済み）。接続・曲面・手足細部未完成。実レンダーの部品別輪郭重ね合わせ未実施。Godot同等描画・HTTPS未確認。",
+          "git_blob_sha": "dc446dc944182b1e599446609083a987714149c5"
+        },
         {
           "version": "R01",
           "path": "previews/modeling/figure/r01.html",
