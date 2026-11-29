@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R39",
+      "latest": "R40",
       "versions": [
+        {
+          "version": "R40",
+          "path": "previews/motion/birdleg/r40.html",
+          "status": "承認前・座標診断済み（実描画未確認）",
+          "description": "標準足v557速度補正曲線を鳥足方向別基準に接続。始動・制動・旋回の足裏軌道、表示足位置捕捉、制動距離、固定長関節・膝曲げ面改善。1150姿勢で無効座標0、最大脚長誤差3.22e-15m。制動中の装甲床貫通最大6.69cm残存。R39比較と速度適応切替。",
+          "git_blob_sha": "6b8d4f9703d7a7bceeb13a01e36b40e2de83a91c"
+        },
         {
           "version": "R39",
           "path": "previews/motion/birdleg/r39.html",
