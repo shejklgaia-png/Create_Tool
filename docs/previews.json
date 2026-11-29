@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R56",
+      "latest": "R57",
       "versions": [
+        {
+          "version": "R57",
+          "path": "previews/motion/birdleg/r57.html",
+          "status": "骨盤固定・斜め後退候補／HTML組立・構文確認済（実描画未確認）",
+          "description": "標準A後方115〜155°で骨盤の全回転を待機姿勢へ連続固定。真後退入力付近の足運びは基本骨盤後方軸から約15°斜めの方向別モーションを参照し、移動入力・機体軌跡は変更しない。股関節位置再構成、足目標を保持し既存ヒンジ拘束IKで解く。R56低重心16cm・足幅30cm基準・短歩幅・鳥C85%維持。実動作・最終姿勢未計測。",
+          "git_blob_sha": "fd76ee1067294512ff09507410867c6659b095c3"
+        },
         {
           "version": "R56",
           "path": "previews/motion/birdleg/r56.html",
