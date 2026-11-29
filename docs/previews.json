@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R20",
+      "latest": "R21",
       "versions": [
+        {
+          "version": "R21",
+          "path": "previews/motion/birdleg/r21.html",
+          "status": "承認前・ワールド移動プレビュー",
+          "description": "R20全身31メッシュ・24関節をワールド移動。ゲーム基準4.0625m/s・固定床・追従/固定カメラ・全身座標JSON。ゲーム本編は未変更。",
+          "git_blob_sha": "39b68285dc14767fb90239a53f209bf0a9658737"
+        },
         {
           "version": "R20",
           "path": "previews/motion/birdleg/r20.html",
