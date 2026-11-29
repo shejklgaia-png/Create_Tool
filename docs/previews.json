@@ -146,8 +146,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V20",
+      "latest": "V23",
       "versions": [
+        {
+          "version": "V23",
+          "path": "previews/modeling/grave/v23.html",
+          "status": "実GLB照合形状・承認前",
+          "description": "V23: 黒い前面骨格と白い側面装甲を分離。実GLBの55部品・3124三角面と照合一致した再構成形状。陰影・稜線、分解、部品選択。原本GLBのバイト列・UV・法線は未転送、原本成果物リンクあり。顎干渉残存。",
+          "git_blob_sha": "825623291be13d11bc29815556825814b0d33ac0"
+        },
         {
           "version": "V20",
           "path": "previews/modeling/grave/v20.html",
