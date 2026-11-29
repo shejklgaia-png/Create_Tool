@@ -625,8 +625,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R06-N2",
+      "latest": "R07-N1",
       "versions": [
+        {
+          "version": "R07-N1",
+          "path": "previews/modeling/torso/r07-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "三層可動内装・中間半角追従・胸郭下裏当て。日本語UI・自動屈曲維持。実描画と可動干渉未確認。",
+          "git_blob_sha": "9d6e06424c1332e3ece1621e068edd0919100d5e",
+          "source_glb_sha256": "72f7b4e9ce070c49e5f08888f1a23b9f05fec58313e40e5ba75102be7010d87f",
+          "native_export_commit": "351b09c2065376ae4a4269ce9cf00766421df240",
+          "native_receipt_sha256": "36e6f748abaed9d2b9a77d31af94efca62005718fbbb0527658d8737dcfa95b7"
+        },
         {
           "version": "R06-N2",
           "path": "previews/modeling/torso/r06-n2.html",
