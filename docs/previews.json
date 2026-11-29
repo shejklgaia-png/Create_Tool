@@ -174,8 +174,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V25-ID1",
+      "latest": "V26",
       "versions": [
+        {
+          "version": "V26",
+          "path": "previews/modeling/grave/v26.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "後部フレームの突出解消、干渉候補108→100。57部品3180三角。顎ゼロ面積面1、後部骨格GLB縮退三角8残存。変更部品実GLB照合。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "d253ac1f7cadc651cdf954211e7dc680b5ae7de6"
+        },
         {
           "version": "V25-ID1",
           "path": "previews/modeling/grave/v25-id1.html",
