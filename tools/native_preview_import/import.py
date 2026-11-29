@@ -52,6 +52,8 @@ def main():
     for key in ("scripts/sera_view_edges.gd","scripts/sera_scene_id_outlines.gd","scripts/sera_icon_background.gd"):
         if not re.fullmatch("[0-9a-f]{64}",renderer.get(key,"")):
             raise SystemExit("Canonical renderer receipt missing: "+key)
+    if req.get("require_web_controls") and not re.fullmatch("[0-9a-f]{64}",receipt.get("web_controls_sha256","")):
+        raise SystemExit("Missing Web control receipt")
     files = receipt.get("web_files",{})
     for name in ("index.html","index.js","index.wasm","index.pck"):
         if name not in files:
@@ -93,6 +95,8 @@ def main():
     description="4節フレーム・背骨3組スライド機構。前後左右屈曲、個別関節、内部表示、重なり量表示。実描画・干渉・可動域は未確認。" if req.get("require_articulation") else "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。"
     if req.get("require_inner_closure"):
         description="内部支持板・可動節二重カバー追加。屈曲・内部表示・カバー表示切替。実描画・可動干渉未確認。"
+    if req.get("require_web_controls"):
+        description="R06実GLB維持。ブラウザ標準日本語UI、屈曲ボタン/スライダー、自動屈曲、接続・角度表示。実機操作未確認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     item["latest"]=version
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
