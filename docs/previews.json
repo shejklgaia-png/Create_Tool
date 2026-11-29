@@ -182,8 +182,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R50",
+      "latest": "R51",
       "versions": [
+        {
+          "version": "R51",
+          "path": "previews/motion/birdleg/r51.html",
+          "status": "横ホップ・踏切位相再設計／数値・8静止画確認済（連続動画・実ブラウザ未確認）",
+          "description": "鳥Cの横方向のみ着地・沈み込み・蹴り伸ばし・滞空・回収を再設計。横速度75%維持。左右90°の両足最低離地ピーク9.5→17.5cm、両足2.5cm超の割合48〜49→54%。足裏接地と関節制約を維持。A/B/D・本編未変更。",
+          "git_blob_sha": "664ddca02047a7a9cd7e63e9d301807e651326ab"
+        },
         {
           "version": "R50",
           "path": "previews/motion/birdleg/r50.html",

@@ -89,7 +89,7 @@ function retargetLegs(o,legs,joints,math,options={}){
  // Keep an intentional flight phase, but remove the erroneous idle-derived
  // floor offset that can leave both A feet more than 30 cm above the arena.
  // Adjust the two targets together, not the upper body or relative swing height.
- const flightCap=slide?0:bird?.095:.055;
+ const flightCap=slide?0:bird?(options.flightCap??.095):.055;
  const common=Math.max(0,Math.min(...chains.map(c=>c.ground))-flightCap);
  for(const c of chains){c.goal[1]-=common;c.ground-=common;}
  const right=unit(sub(o.P[chains[1].h],o.P[chains[0].h]));
@@ -156,5 +156,5 @@ function retargetLegs(o,legs,joints,math,options={}){
  o.legReview={lift:lift+floorFix,ankleError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.goal)))),sourceError:Math.max(...chains.map(c=>length(sub(o.P[c.f],c.original)))),commonFlightCorrection:common,maxKneeFlex:overBend,twistError,kneeError,soleMin:soleMin+floorFix};
  return o;
 }
-g.SeraMotionViewerStandard=Object.freeze({version:'1.3.0',enforceLegs,retargetLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
+g.SeraMotionViewerStandard=Object.freeze({version:'1.3.1',enforceLegs,retargetLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
 })(globalThis);
