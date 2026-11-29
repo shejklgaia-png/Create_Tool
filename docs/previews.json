@@ -477,8 +477,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V49B",
+      "latest": "V50B",
       "versions": [
+        {
+          "version": "V50B",
+          "path": "previews/modeling/grave/v50b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "黒色内向きガードの斜辺と平面を整理。既存外装固定、限定交差候補0。実GLB・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "8bf70ae1478508960d1f90548e6f1311a04acda6"
+        },
         {
           "version": "V49B",
           "path": "previews/modeling/grave/v49b.html",
