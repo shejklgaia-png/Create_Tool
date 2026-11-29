@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V60A",
+      "latest": "V61A",
       "versions": [
+        {
+          "version": "V61A",
+          "path": "previews/modeling/grave/v61a.html",
+          "status": "比較候補／実GLB未照合",
+          "description": "単眼ユニット20mm後退、内部接続面適合。既存内部交差候補あり、実GLB・目視未確認。",
+          "git_blob_sha": "1f418e623ca7abbac1fb5883963f5aa65b878251"
+        },
         {
           "version": "V60A",
           "path": "previews/modeling/grave/v60a.html",
