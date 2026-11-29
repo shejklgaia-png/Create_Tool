@@ -513,8 +513,16 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R03",
+      "latest": "R04",
       "versions": [
+        {
+          "version": "R04",
+          "path": "previews/modeling/torso/r04.html",
+          "status": "Blender実出力・8方向目視済み（静止画・修正待ち）",
+          "description": "31mesh/5004tri、非多様体0、ゼロ面積0、干渉候補58。8方向実レンダー縮小版。GLB回転・実ブラウザ未確認。",
+          "git_blob_sha": "40227356ffeb8f7538c0314ead86e251e1597d62",
+          "source_glb_sha256": "3a683d2db80df4d48e32b1cdbba972a784c1ee1e209eed3f722db11270337895"
+        },
         {
           "version": "R03",
           "path": "previews/modeling/torso/r03.html",
