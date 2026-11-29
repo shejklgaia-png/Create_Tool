@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q02",
+      "latest": "V64A-L3-Q03",
       "versions": [
+        {
+          "version": "V64A-L3-Q03",
+          "path": "previews/modeling/grave/v64a-l3-q03.html",
+          "status": "顎下装甲密着形状比較",
+          "description": "接合縁7頂点の対応オフセット0.75mm。非共面交差候補0、左右対称・2982描画三角面維持。",
+          "git_blob_sha": "02518be10dcc1297d24f5b8e093fe557dd53be82"
+        },
         {
           "version": "V64A-L3-Q02",
           "path": "previews/modeling/grave/v64a-l3-q02.html",
