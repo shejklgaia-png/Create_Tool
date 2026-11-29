@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V64A-L3-Q08-TSET",
+      "latest": "Q08-TEXSTA-R1",
       "versions": [
+        {
+          "version": "Q08-TEXSTA-R1",
+          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1.html",
+          "status": "実テクスタ6種・端末内ZIP読込",
+          "description": "実ベイク2048px・24マップ／再構築済み。配布ZIP選択、ハッシュ照合、端末キャッシュ。比較候補。",
+          "git_blob_sha": "932b6cbc5759a342fabfbca05590aaf9ef592363"
+        },
         {
           "version": "V64A-L3-Q08-TSET",
           "path": "previews/modeling/grave/v64a-l3-q08-finishes.html",
