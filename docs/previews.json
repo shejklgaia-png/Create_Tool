@@ -491,8 +491,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V50B",
+      "latest": "V51B",
       "versions": [
+        {
+          "version": "V51B",
+          "path": "previews/modeling/grave/v51b.html",
+          "status": "設計比較／実GLB未照合",
+          "description": "黒色プレート高さ141mm、上端はマスクより36mm高く、下端はマスク投影内に収束。既存外装固定。実GLB・固定・Godot・HTTPS未確認。",
+          "git_blob_sha": "b8e3ec8f5a7a9dc5ea926f177ab6699b8b14ffec"
+        },
         {
           "version": "V50B",
           "path": "previews/modeling/grave/v50b.html",
