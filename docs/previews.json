@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R32",
+      "latest": "R33",
       "versions": [
+        {
+          "version": "R33",
+          "path": "previews/motion/birdleg/r33.html",
+          "status": "承認前・操作プレビュー",
+          "description": "前進時の腿の横振れを最大17.9→5.3cmに抑制し、膝を前方へ誘導。足首軌道、R32速度・歩幅を維持。R32比較。",
+          "git_blob_sha": "6273521c23bd1d43d7ca4b3192824b41329c73c9"
+        },
         {
           "version": "R32",
           "path": "previews/motion/birdleg/r32.html",
