@@ -1,0 +1,48 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "torso",
+  "model_version": "R07",
+  "preview_version": "R07-N1",
+  "artifact_id": 15321979600,
+  "source_run_id": 46291913240,
+  "source_commit": "2bad799f6ec25954265d0937466d0447b83c9e59",
+  "source_model_sha256": "72f7b4e9ce070c49e5f08888f1a23b9f05fec58313e40e5ba75102be7010d87f",
+  "output_branch": "native-preview-output/torso-r07-n1",
+  "require_articulation": true,
+  "require_inner_closure": true,
+  "require_floating_collars": true,
+  "articulation_nodes": [
+    "Frame_Lower",
+    "Frame_Middle",
+    "Frame_Pelvis",
+    "Frame_Thorax",
+    "Spine_Anchor_Lower_0",
+    "Spine_Anchor_Lower_1",
+    "Spine_Anchor_Lower_2",
+    "Spine_Anchor_Upper_0",
+    "Spine_Anchor_Upper_1",
+    "Spine_Anchor_Upper_2",
+    "Spine_Guide_0",
+    "Spine_Guide_1",
+    "Spine_Guide_2",
+    "Spine_Slide_0",
+    "Spine_Slide_1",
+    "Spine_Slide_2"
+  ],
+  "inner_closure_nodes": [
+    "Core_Collar_Inner_0",
+    "Core_Collar_Inner_1",
+    "Core_Collar_Inner_2",
+    "Core_Collar_Outer_0",
+    "Core_Collar_Outer_1",
+    "Core_Collar_Outer_2"
+  ],
+  "floating_collar_nodes": [
+    "Collar_Float_0",
+    "Collar_Float_1",
+    "Collar_Float_2",
+    "Core_Collar_Middle_0",
+    "Core_Collar_Middle_1",
+    "Core_Collar_Middle_2"
+  ]
+}
