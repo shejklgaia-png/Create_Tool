@@ -90,8 +90,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V19",
+      "latest": "V20",
       "versions": [
+        {
+          "version": "V20",
+          "path": "previews/modeling/grave/v20.html",
+          "status": "実モデル・承認前",
+          "description": "バイザー下面の弓形・鏡像面構成修正。実GLB比較、55部品、2716三角形。GLB三角分割の左右差・既存干渉は残存。",
+          "git_blob_sha": "37a7bb345d113e082c77a5ae5306b87011a19259"
+        },
         {
           "version": "V19",
           "path": "previews/modeling/grave/v19.html",
