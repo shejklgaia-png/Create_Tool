@@ -233,7 +233,7 @@ once("let stdArena=SeraMotionViewerStandard.defaults(),follow43=",`const origina
 const slideIdle01=Object.fromEntries(Object.entries(originalSlide01.idle).map(([n,v])=>[n,/^(Thigh_|LowerLeg_|Foot_)/.test(n)?{...v,r:[0,0,0],p:[0,0,0]}:v]));
 function selectSlide01(kind){
  if((kind==='slide'&&slide44)||(kind==='standard'&&standard44&&!slide44)||(kind==='bird'&&!standard44))return;
- if(standard44)switch44(false);
+ if(standard44){slide44=false;switch44(false)}
  slide44=kind==='slide';
  standardPack44.parts=slide44?window.__slideParts01:originalSlide01.parts;
  standardPack44.idle=slide44?slideIdle01:originalSlide01.idle;
@@ -278,6 +278,8 @@ once("$('stdModel').onchange=()=>switch44($('stdModel').value==='standard');","$
 once("(standard44?'標準A':'鳥足')","(slide44?'スライドD':standard44?'標準A':'鳥足')");
 once("(standard44?'STANDARD A / V116'","(slide44?'SLIDE D / S01':standard44?'STANDARD A / V116'");
 once("playing=false;document.body.classList.add('arena-mode');reset();standardHUD43();","playing=false;document.body.classList.add('arena-mode');reset();selectSlide01('slide');standardHUD43();");
+once("if(!on&&standard44)switch44(false);","if(!on&&standard44)selectSlide01('bird');");
+once("+' | 歩幅 '+state39.stride.toFixed(2)+'× | 周期 '+(state39.phaseRate>0?(1/state39.phaseRate).toFixed(3)+' s':'--')","+(slide44?' | 両足水平・歩行周期なし':' | 歩幅 '+state39.stride.toFixed(2)+'× | 周期 '+(state39.phaseRate>0?(1/state39.phaseRate).toFixed(3)+' s':'--'))");
 once("R45速度比較</a>","R45速度比較</a> <a href=\"../birdleg/r46.html\">標準・鳥足原版 R46</a>");
 return s;
 }
