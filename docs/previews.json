@@ -5,8 +5,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R22",
+      "latest": "R23",
       "versions": [
+        {
+          "version": "R23",
+          "path": "previews/motion/birdleg/r23.html",
+          "status": "承認前・操作プレビュー",
+          "description": "R22全身上下動を保持。ロックオン対象、右下360°スティック、接近・周回・後退・停止、カメラ切替、旧版比較。",
+          "git_blob_sha": "072460c44e97a7960a24d77e01f510f763f6f001"
+        },
         {
           "version": "R22",
           "path": "previews/motion/birdleg/r22.html",
