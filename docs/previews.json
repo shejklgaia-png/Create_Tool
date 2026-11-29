@@ -231,8 +231,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "V29",
+      "latest": "V30",
       "versions": [
+        {
+          "version": "V30",
+          "path": "previews/modeling/grave/v30.html",
+          "status": "実モデル確認・共通ID枠線暫定／採用保留",
+          "description": "後部側面面合わせ、頬交差10→0、軸受交差8、接合36/37、57部品3180三角。Godot同等性・HTTPS未確認。",
+          "git_blob_sha": "54e2ea0806cc622dedefdd164f15c242cd1c81b8"
+        },
         {
           "version": "V29",
           "path": "previews/modeling/grave/v29.html",
