@@ -367,7 +367,7 @@ function slideChannels08(st,velocity){
  const input=slideControl05(st),q=st.slide08||{},speed=len(velocity);
  const start=pulse08(q.start??1,.32,.28),brake=pulse08(q.stop??1,.38,.30)*(q.brakePower||0),cut=pulse08(q.cut??1,.30,.22)*(q.cutStrength||0),pivot=q.pivot||0;
  const bd=mv(tr(yaw39(st.head)),q.brakeDir||[0,0,-1]),ba=Math.atan2(bd[0],-bd[2]),hold=clamp(brake*.78,0,.9);
- const a=input.u>hold?input.angle:ba,u=Math.max(input.u,hold);
+ const blendDir=add(mul([Math.sin(input.angle),0,-Math.cos(input.angle)],input.u),mul([Math.sin(ba),0,-Math.cos(ba)],hold*(1-input.u))),u=clamp(len(blendDir),0,1),a=u>1e-7?Math.atan2(blendDir[0],-blendDir[2]):ba;
  return {a,u,start,brake,cut,pivot,speed,brakeDir:bd,mode:brake>.08?'BRAKE':cut>.08?'CUT':start>.08?'START':Math.abs(pivot)>.08?'PIVOT':input.u>.01?'GLIDE':'IDLE'};
 }
 function slideFloor08(o,L){
