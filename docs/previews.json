@@ -660,8 +660,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R07-N1",
+      "latest": "R08-N1",
       "versions": [
+        {
+          "version": "R08-N1",
+          "path": "previews/modeling/torso/r08-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。",
+          "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
+          "source_glb_sha256": "1bd80706c81b96ee0d3f3f153f616d2df4db97dc00511cfdd4ec0b6bf317da29",
+          "native_export_commit": "a7b8d95facc98624d9d1d15e32cef87015551bff",
+          "native_receipt_sha256": "77f44790dbc004b40584c01e75d1f3d01ef7a74c54cd64143ca279cf99a3360c"
+        },
         {
           "version": "R07-N1",
           "path": "previews/modeling/torso/r07-n1.html",
