@@ -71,11 +71,15 @@ function axes41(o,i){let L=legs[i],[h,k,f]=L.names,H=o.P[h],K=o.P[k],F=o.P[f],a=
 function metrics41(o,i){let m=axes41(o,i),{h,u,pole,ref,fr,ha,L,H,K,F}=m,twist=deg(Math.acos(clamp(Math.abs(dot(proj41(mv(o.M[h],ha),u),proj41(fr,u))),0,1))),bend=deg(Math.acos(clamp(dot(pole,ref),-1,1))),normal=unit(cross(m.u,m.v)),bind=unit(cross(L.u,L.v)),hinge=deg(Math.acos(clamp(dot(normal,mv(o.M[h],bind)),-1,1)));return {bend,twist,hinge}}
 function legFloor41(o,i){let low=Infinity;for(let n of legs[i].names)for(let mesh of BASE.parts.filter(x=>x.group===n))for(let v of mesh.v)low=Math.min(low,add(o.P[n],mv(o.M[n],sub(v,bp(n))))[1]);return low}
 function correct41(o,i,w=.75,align=.8){let {L,h,k,f,H,K,F,a,u,v,pole,ref,fr,ha}=axes41(o,i);if(len(ref)<.5||len(pole)<.5)return o;let angle=signed41(pole,ref,a),old={K,Hm:o.M[h],Km:o.M[k]},lim=80*Math.PI/180;
-let correction=clamp(angle,-lim,lim)*w;
+let abs=Math.abs(angle),fade=1-smooth((abs-Math.PI/2)/(Math.PI/3)),correction=angle*(1-(1-w)*fade);align=align+(1-align)*(1-fade);
 function make(c){let R=axisRot09(a,c),Kn=add(H,mv(R,sub(K,H))),U=sub(Kn,H),V=sub(F,Kn),Hm=mm(R,old.Hm),Km=mm(R,old.Km),idealH=mm(basis(U,V),tr(basis(L.u,L.v))),idealK=mm(basis(V,U),tr(basis(L.v,L.u))),hn=unit(U),kn=unit(V);
 let n=unit(cross(L.u,L.v)),th=signed41(proj41(mv(Hm,n),hn),proj41(mv(idealH,n),hn),hn),tk=signed41(proj41(mv(Km,n),kn),proj41(mv(idealK,n),kn),kn);
 return {K:Kn,Hm:mm(axisRot09(hn,th*align),Hm),Km:mm(axisRot09(kn,tk*align),Km)}}
-let x=make(correction);o.P[k]=x.K;o.M[h]=x.Hm;o.M[k]=x.Km;return o}
+// Smooth alternate pole search: improve thigh alignment within a 30-degree anatomical cone.
+let choices=[],best=Infinity,total=0,sum=0,rad=Math.PI/180;
+for(let off of [-20,-10,0,10,20]){let candidate=angle+clamp(correction-angle+off*rad,-30*rad,30*rad),x=make(candidate);o.P[k]=x.K;o.M[h]=x.Hm;o.M[k]=x.Km;let m=metrics41(o,i),floor=legFloor41(o,i),cost=1.4*m.bend*m.bend+1.3*m.twist*m.twist+.22*off*off+3*Math.max(0,-floor*1000-15)**2;choices.push([candidate,cost]);best=Math.min(best,cost)}
+for(let [a,c] of choices){let w=Math.exp(-(c-best)/160);total+=w;sum+=a*w}
+let x=make(sum/Math.max(1e-9,total));o.P[k]=x.K;o.M[h]=x.Hm;o.M[k]=x.Km;return o}
 
 function pose(){if(!on39())return legacyPose39();let st=state39,a=mod(moveAngle/TAU)*360,o=blend?live40(gait,a):blended39(rest,rest,0),q=st.action;if(blend&&st.runMix<1&&!q)o=blended39(rest,o,st.runMix);
 if(q){let t=q.t,start=q.kind==='START',angle=localAngle39(q.dir),plan=start?sample39(q.match,angle):rest,join=start?s539((t-.253)/(.35-.253)):smooth((t-.52)/.10),live=o;
