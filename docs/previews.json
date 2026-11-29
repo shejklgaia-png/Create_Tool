@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S14",
+      "latest": "S15",
       "versions": [
+        {
+          "version": "S15",
+          "path": "previews/motion/slideleg/s15.html",
+          "status": "膝ヒンジ・腿ツイスト制約追加（実描画未確認）",
+          "description": "S14を保持し、Standard Viewer 1.1.0共通の局所軸制約を最終姿勢に適用。標準A/B/D・鳥C対応。旧版比較可。接地・装甲干渉・動作実測は未確認。",
+          "git_blob_sha": "85ccdbac2e37fd58dedc5094cc59e8d0096af6c6"
+        },
         {
           "version": "S14",
           "path": "previews/motion/slideleg/s14.html",
@@ -111,8 +118,15 @@
       "id": "slideleg-b",
       "tool": "motion",
       "title": "スライド足 B 360°滑走",
-      "latest": "B01",
+      "latest": "B02",
       "versions": [
+        {
+          "version": "B02",
+          "path": "previews/motion/slideleg-b/b02.html",
+          "status": "膝ヒンジ・腿ツイスト制約追加（実描画未確認）",
+          "description": "B01を保持し、Standard Viewer 1.1.0共通の局所軸制約を最終姿勢に適用。標準A/B/D・鳥C対応。旧版比較可。接地・装甲干渉・動作実測は未確認。",
+          "git_blob_sha": "9e8e3f6177d5ef077ca52e26028000bdaf36572e"
+        },
         {
           "version": "B01",
           "path": "previews/motion/slideleg-b/b01.html",
@@ -126,8 +140,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R46",
+      "latest": "R47",
       "versions": [
+        {
+          "version": "R47",
+          "path": "previews/motion/birdleg/r47.html",
+          "status": "膝ヒンジ・腿ツイスト制約追加（実描画未確認）",
+          "description": "R46を保持し、Standard Viewer 1.1.0共通の局所軸制約を最終姿勢に適用。標準A/B/D・鳥C対応。旧版比較可。接地・装甲干渉・動作実測は未確認。",
+          "git_blob_sha": "0008fd8386238bb1336c3559cd8de19faab2fd76"
+        },
         {
           "version": "R46",
           "path": "previews/motion/birdleg/r46.html",

@@ -36,5 +36,29 @@ body.standard-motion-viewer #arenaHint{font-size:12px;color:#aabfcb;line-height:
 body.standard-motion-viewer.arena-mode #stage.stdTall{height:auto;aspect-ratio:9/21;max-height:80vh;width:auto;margin:auto}
 @media(min-width:700px){body.standard-motion-viewer main{max-width:700px}}
 `;
-g.SeraMotionViewerStandard=Object.freeze({version:'1.0.0',defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
+
+// Shared mandatory rigid-leg constraint. Bind rotations of Standard and BirdLeg
+// are identity. Work in parent-local axes, never in camera/world axes.
+function enforceLegs(o,legs,joints,math){
+ const {quat,qm13,mm,tr,mv,add,sub,unit}=math;
+ function twist(q,axis){
+  const d=q[0]*axis[0]+q[1]*axis[1]+q[2]*axis[2],w=q[3],n=Math.hypot(d,w);
+  return n<1e-6?[0,0,0,1]:[axis[0]*d/n,axis[1]*d/n,axis[2]*d/n,w/n];
+ }
+ for(const L of legs){
+  const [h,k,f]=L.names,par=joints[h][0];
+  const u=sub(joints[k][1],joints[h][1]),v=sub(joints[f][1],joints[k][1]);
+  if(Math.hypot(...u)<1e-8||!o.M[par])continue;
+  const hipLocal=mm(tr(o.M[par]),o.M[h]),kneeLocal=mm(tr(o.M[h]),o.M[k]),footLocal=mm(tr(o.M[k]),o.M[f]);
+  const hipSwing=mm(hipLocal,tr(qm13(twist(quat(hipLocal),unit(u)))));
+  const kneeHinge=qm13(twist(quat(kneeLocal),[1,0,0]));
+  o.M[h]=mm(o.M[par],hipSwing);
+  o.M[k]=mm(o.M[h],kneeHinge);
+  o.M[f]=mm(o.M[k],footLocal);
+  o.P[k]=add(o.P[h],mv(o.M[h],u));
+  o.P[f]=add(o.P[k],mv(o.M[k],v));
+ }
+ return o;
+}
+g.SeraMotionViewerStandard=Object.freeze({version:'1.1.0',enforceLegs,defaults,advance,warp,camera,radar,css,route:route.map(x=>Object.freeze(x.slice()))});
 })(globalThis);
