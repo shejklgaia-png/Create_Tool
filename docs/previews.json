@@ -793,8 +793,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R10-N1",
+      "latest": "R11-N1",
       "versions": [
+        {
+          "version": "R11-N1",
+          "path": "previews/modeling/torso/r11-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "胸下・脇の共通境界、腹斜筋3段と上下の装甲、腹筋左右分割と中央連結板。R10可動内装維持。実機操作・連続干渉未承認。",
+          "git_blob_sha": "f63d41365e9f674a2e16f1d033ce63539600a6cb",
+          "source_glb_sha256": "b2d99107b857ea12dfd403bf75a6f33931e2d5e06eb20a4cd0ed6f718052c01b",
+          "native_export_commit": "3324851379b3405b5b18386c0b9146ffabe2e34b",
+          "native_receipt_sha256": "b0e31fecb257494e106a7d70de17571e2c483ea3d63575dfaea6179c6879d163"
+        },
         {
           "version": "R10-N1",
           "path": "previews/modeling/torso/r10-n1.html",
