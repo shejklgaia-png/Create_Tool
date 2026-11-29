@@ -5,8 +5,15 @@
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
-      "latest": "S15",
+      "latest": "S16",
       "versions": [
+        {
+          "version": "S16",
+          "path": "previews/motion/slideleg/s16.html",
+          "status": "初回描画の関数スコープ修復・生成JS構文確認済（実ブラウザ未確認）",
+          "description": "S15起動時の関数参照エラーを修復。関節制約を初回描画前の共通スコープへ配置し、専用行列→Quaternion変換を使用。膝ヒンジ・腿ねじれ禁止を維持。",
+          "git_blob_sha": "5af9109860175f331470c756b2f9e343c03a22c3"
+        },
         {
           "version": "S15",
           "path": "previews/motion/slideleg/s15.html",
@@ -118,8 +125,15 @@
       "id": "slideleg-b",
       "tool": "motion",
       "title": "スライド足 B 360°滑走",
-      "latest": "B02",
+      "latest": "B03",
       "versions": [
+        {
+          "version": "B03",
+          "path": "previews/motion/slideleg-b/b03.html",
+          "status": "初回描画の関数スコープ修復・生成JS構文確認済（実ブラウザ未確認）",
+          "description": "B02起動時の関数参照エラーを修復。関節制約を初回描画前の共通スコープへ配置し、専用行列→Quaternion変換を使用。膝ヒンジ・腿ねじれ禁止を維持。",
+          "git_blob_sha": "7958045cdb632edb86ca09fa9bf0eb9c4c51837a"
+        },
         {
           "version": "B02",
           "path": "previews/motion/slideleg-b/b02.html",
@@ -140,8 +154,15 @@
       "id": "birdleg",
       "tool": "motion",
       "title": "鳥脚 360°走行",
-      "latest": "R47",
+      "latest": "R48",
       "versions": [
+        {
+          "version": "R48",
+          "path": "previews/motion/birdleg/r48.html",
+          "status": "初回描画の関数スコープ修復・生成JS構文確認済（実ブラウザ未確認）",
+          "description": "R47起動時の関数参照エラーを修復。関節制約を初回描画前の共通スコープへ配置し、専用行列→Quaternion変換を使用。膝ヒンジ・腿ねじれ禁止を維持。",
+          "git_blob_sha": "360f7cdc70b319c0558b543ea653ab896a774954"
+        },
         {
           "version": "R47",
           "path": "previews/motion/birdleg/r47.html",
