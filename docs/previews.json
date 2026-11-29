@@ -926,8 +926,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R13-N1",
+      "latest": "R14-N1",
       "versions": [
+        {
+          "version": "R14-N1",
+          "path": "previews/modeling/torso/r14-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "胸部中央縦分割・肩連動横スライド・左右裏板と中央受け装甲。可動干渉未承認。",
+          "git_blob_sha": "2b0f5ae210a3252823c65c2d0a6e459b1090db9e",
+          "source_glb_sha256": "d621d7f3b93617f0445ba2b3d9efc91b3f9062b2f8542e1440fbb433ede90b5b",
+          "native_export_commit": "7473352addc120a99d53a08a57819a5fea083751",
+          "native_receipt_sha256": "61dc7e92fb9ebc05dff7a606e3e3440a828d6f1c230b4fd4ce06eda31ac2033e"
+        },
         {
           "version": "R13-N1",
           "path": "previews/modeling/torso/r13-n1.html",
