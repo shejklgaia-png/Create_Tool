@@ -13,7 +13,7 @@
 const groups={all:'すべて',motion:'モーラボ',modeling:'モデスタ',texture:'テクスタ',parts:'パーファク'};
 const $=id=>document.getElementById(id);
 let projects=[],filter='all';
-const manifestRevision='r24-p5-only-20261130';
+const manifestRevision='r24-motion-trial-20261130';
 const query=new URLSearchParams(location.search);
 function safePath(path){return typeof path==='string'&&/^previews\/[a-z0-9_-]+\/[a-z0-9_-]+\/[a-z0-9_.-]+\.html$/.test(path)&&!path.includes('..')}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
@@ -30,6 +30,7 @@ function render(){
    const actions=el('div',undefined,'actions');actions.append(link('最新版を開く',latest.path,'action primary'));
    const history=(p.tool==='modeling'&&p.id==='torso')?[latest]:p.versions;
    if(history.length>1){let select=el('select');select.setAttribute('aria-label','過去版を選択');for(const v of history){let option=el('option',v.version+' / '+v.status);option.value=v.path;select.append(option)}let old=link('選択版を開く',select.value,'action');select.onchange=()=>old.href=select.value;actions.append(select,old)}
+   if(p.tool==='modeling'&&p.id==='torso'){const trial=p.versions.find(v=>v.version==='R24-M1');if(trial)actions.append(link('全身モーション連動試作',trial.path,'action'));}
    c.append(actions);
    $('cards').append(c);
  }
