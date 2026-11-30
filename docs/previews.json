@@ -568,12 +568,19 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R6",
+      "latest": "Q08-T5-R7",
       "versions": [
+        {
+          "version": "Q08-T5-R7",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r7.html",
+          "status": "細線・直線化（暫定比較）",
+          "description": "512px二値マスク廃止、座標連続線幅2.5mm、天面横線1本、顎下暗灰。別途2048pxベイク。R2基礎6方向ローカル目視、公開R5合成未確認。",
+          "git_blob_sha": "8b4f606d1c3543da74e78bf05aa2d69862885c04"
+        },
         {
           "version": "Q08-T5-R6",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r6.html",
-          "status": "外周接続線・顎下全面ダークグレー（比較候補）",
+          "status": "不採用／実機で線の波打ち・ぼけ",
           "description": "Q08形状維持、23層の実テクスタ1024px再ベイクから512px二値比較マスク。R5基礎、旧線除去、摩耗・ハッチ保持方針。公開実機未確認。",
           "git_blob_sha": "fce853286f9910ba8864e5d5e8359e7c35f5127f"
         },
