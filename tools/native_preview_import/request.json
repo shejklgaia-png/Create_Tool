@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/type-s-r02-n1",
+  "source_branch": "native-preview-output/type-s-r03-n1",
   "project": "type-s",
-  "model_version": "R02",
-  "preview_version": "R02-N1",
-  "baseline_preview": "R01-N1",
-  "baseline_model_sha256": "5dd78e5f5247ffbd69007504fc0ab8292f4142d333273a4bcf5a80ffbfa8677f",
-  "artifact_id": 15373651750,
-  "source_commit": "e63957a89c7a0793ed30cf452a56b5ea57a52102",
-  "source_run_id": 46407903477,
-  "model_sha256": "5dee63fb87b959c4b57590a48a732babbdfeb6aa3a7a10e37ba8334201118285"
+  "model_version": "R03",
+  "preview_version": "R03-N1",
+  "baseline_preview": "R02-N1",
+  "baseline_model_sha256": "5dee63fb87b959c4b57590a48a732babbdfeb6aa3a7a10e37ba8334201118285",
+  "artifact_id": 15372069154,
+  "source_commit": "4b6b8c192ea498903df812f211025c6bd7510e72",
+  "source_run_id": 46409288909,
+  "model_sha256": "4c380c327f6f98d69a43480aea088930820cc35425bd63562533ad41e97891bd"
 }
