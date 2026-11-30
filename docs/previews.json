@@ -1094,8 +1094,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R23-F",
+      "latest": "R24-F",
       "versions": [
+        {
+          "version": "R24-F",
+          "path": "previews/modeling/torso/r24-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "P5基準・原本2786四角面のみ・首/腰/左右肩の接続リングすべて10角形・実8620三角形。839離散姿勢でR23比新規干渉候補0件。フラット版。連続干渉・実機未確認。",
+          "git_blob_sha": "0bb28c6b54a7dfd45d5c98414a359476f6407c15",
+          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
+          "native_export_commit": "7e569b26e3d5c6a2233656025742e0ba28c0111c",
+          "native_receipt_sha256": "fc5e1ced25c181bcbaf37e7bc6d6a7c0c8a8c8e3f54b0d0ba1d50723da14ffa8"
+        },
         {
           "version": "R23-F",
           "path": "previews/modeling/torso/r23-f.html",
