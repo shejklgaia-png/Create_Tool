@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R3",
+      "latest": "Q08-T5-R4",
       "versions": [
+        {
+          "version": "Q08-T5-R4",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r4.html",
+          "status": "パネルライン連続化・摩耗維持",
+          "description": "14本の主線再ベイク、顎線の接続、同一UV島内の微小隙間補完、R3ハッチ維持。1024比較候補。",
+          "git_blob_sha": "4a03b191f8dfcb785f74674e5ebeb580091ff490"
+        },
         {
           "version": "Q08-T5-R3",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r3.html",
