@@ -124,19 +124,29 @@ def main():
     portal=args.portal
     manifest_path=portal/"docs/previews.json"
     manifest=json.loads(manifest_path.read_text())
-    item=next(p for p in manifest["projects"] if p["id"]==project and p["tool"]=="modeling")
-    baseline=req.get("baseline_preview",req["model_version"])
-    if item["latest"]!=baseline or any(v["version"]==version for v in item["versions"]):
-        raise SystemExit("Portal version moved; do not overwrite or regress latest")
-    old=next(v for v in item["versions"] if v["version"]==baseline)
-    if old.get("source_glb_sha256") != req.get("baseline_model_sha256",model_sha):
-        raise SystemExit("Portal baseline model mismatch")
+    item=next((p for p in manifest["projects"] if p["id"]==project and p["tool"]=="modeling"),None)
+    if item is None:
+        if req.get("create_project") is not True or req.get("keep_latest"):
+            raise SystemExit("Missing project: explicit first native preview required")
+        if any(p["id"]==project for p in manifest["projects"]):
+            raise SystemExit("Project identifier already in use")
+        item={"id":project,"tool":"modeling","title":req["project_title"],"latest":None,"versions":[]}
+        manifest["projects"].append(item)
+    else:
+        if req.get("create_project"):
+            raise SystemExit("New-project request cannot replace existing project")
+        baseline=req.get("baseline_preview",req["model_version"])
+        if item["latest"]!=baseline or any(v["version"]==version for v in item["versions"]):
+            raise SystemExit("Portal version moved; do not overwrite or regress latest")
+        old=next(v for v in item["versions"] if v["version"]==baseline)
+        if old.get("source_glb_sha256") != req.get("baseline_model_sha256",model_sha):
+            raise SystemExit("Portal baseline model mismatch")
     parent=portal/"docs/previews/modeling"/project
     dest=parent/leaf
     wrapper=parent/(leaf+".html")
     if dest.exists() or wrapper.exists():
         raise SystemExit("Existing version assets must be retained")
-    dest.mkdir()
+    dest.mkdir(parents=True)
     for name in sorted(files):
         shutil.copy2(src/name,dest/name)
     for name in ("preview_receipt.json","request.json"):
@@ -181,6 +191,8 @@ def main():
         description="P5基準・原本2786四角面のみ・首/腰/左右肩の接続リングすべて10角形・実8620三角形。839離散姿勢でR23比新規干渉候補0件。フラット版。連続干渉・実機未確認。"
     if version == "R23-F":
         description="P5基準・原本2898四角面のみ・10角肩リング・実出力9228三角形。静止干渉候補192件、新規0件（R21-P5比）。フラット面法線版。連続干渉・実機未確認。"
+    if req.get("create_project") and project == "type-s":
+        description="R01実BLEND/GLB、61部品・3644三角形。8方向目視で腰・膝・バイザーの面品質に修正必要。初期比較用、採用前。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     if not req.get("keep_latest"):
         item["latest"]=version
