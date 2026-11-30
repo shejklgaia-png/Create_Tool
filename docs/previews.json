@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R5",
+      "latest": "Q08-T5-R6",
       "versions": [
+        {
+          "version": "Q08-T5-R6",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r6.html",
+          "status": "外周接続線・顎下全面ダークグレー（比較候補）",
+          "description": "Q08形状維持、23層の実テクスタ1024px再ベイクから512px二値比較マスク。R5基礎、旧線除去、摩耗・ハッチ保持方針。公開実機未確認。",
+          "git_blob_sha": "fce853286f9910ba8864e5d5e8359e7c35f5127f"
+        },
         {
           "version": "Q08-T5-R5",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r5.html",
