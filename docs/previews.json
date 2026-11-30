@@ -1653,8 +1653,18 @@
       "id": "type-s",
       "tool": "modeling",
       "title": "TYPE-S 全身シルエット造形",
-      "latest": "R02-N1",
+      "latest": "R03-N1",
       "versions": [
+        {
+          "version": "R03-N1",
+          "path": "previews/modeling/type-s/r03-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "331f97a860cb932ce58430dc33749977900d5369",
+          "source_glb_sha256": "4c380c327f6f98d69a43480aea088930820cc35425bd63562533ad41e97891bd",
+          "native_export_commit": "ecb34f016fc2b5750afcbbe56924e0fab01b1368",
+          "native_receipt_sha256": "92be2b2d7417dd99e94a033bb2b8b6fab6878ae8979b9d1925770d3561410653"
+        },
         {
           "version": "R02-N1",
           "path": "previews/modeling/type-s/r02-n1.html",
