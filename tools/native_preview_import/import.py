@@ -173,6 +173,8 @@ def main():
         if not req.get("polygon_level"):
             description="R20原本の形状・可動機構を保持。"
         description+=" フラット面法線シェーダー版。"
+    if version == "R24-M2":
+        description="R24-M1に胴体サイズ100〜200%（1%刻み）を追加。現行仮装着サイズ基準、腕と首の接続位置も追従。実描画・装着干渉未確認。"
     if version == "R24-M1":
         description="元Standardモーションの腹部・胸部・肩の相対角度をR24へ紐付けた全身試作。元モデル切替・13モーション・速度変更。軸ねじり・ゲーム内補間/照準/判定・連続干渉未確認。"
     if version == "R24-F":
