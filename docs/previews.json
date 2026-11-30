@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R4",
+      "latest": "Q08-T5-R5",
       "versions": [
+        {
+          "version": "Q08-T5-R5",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r5.html",
+          "status": "顎下端ダークグレー",
+          "description": "テクスタ独立縁マスク、下顎のみ色を抑え、線・摩耗・他部位はR4維持。1024比較用。",
+          "git_blob_sha": "a1be15b163b4be53efe6bc3721c958a8f10a2378"
+        },
         {
           "version": "Q08-T5-R4",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r4.html",
