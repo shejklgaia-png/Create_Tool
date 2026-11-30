@@ -1648,6 +1648,24 @@
           "source_glb_sha256": "429f3a9a5dc09eda2be3a32051a497b3a450837ac3af20b002d2b9da85e6940a"
         }
       ]
+    },
+    {
+      "id": "type-s",
+      "tool": "modeling",
+      "title": "TYPE-S 全身シルエット造形",
+      "latest": "R01-N1",
+      "versions": [
+        {
+          "version": "R01-N1",
+          "path": "previews/modeling/type-s/r01-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R01実BLEND/GLB、61部品・3644三角形。8方向目視で腰・膝・バイザーの面品質に修正必要。初期比較用、採用前。",
+          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
+          "source_glb_sha256": "5dd78e5f5247ffbd69007504fc0ab8292f4142d333273a4bcf5a80ffbfa8677f",
+          "native_export_commit": "cc43f4e9549dfc9e113d00ee5868e2acfb8cf34c",
+          "native_receipt_sha256": "ebf8f56378f103bb4def81c33f590620b1f0bd5cbe269f9c07e4e42c5c648c13"
+        }
+      ]
     }
   ]
 }
