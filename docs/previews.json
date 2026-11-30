@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-SKIN-COMPARE-01",
+      "latest": "Q08-T5-R11",
       "versions": [
+        {
+          "version": "Q08-T5-R11",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r11.html",
+          "status": "整備済み0・段差固定陰影／実描画未確認",
+          "description": "R10採用。段階0は段階1の薄い擦れから最大4局所のみ、1〜5維持。硬い凸縁・凹縁と既存パネル段差の固定アルベド陰影、個別切替。形状・ボルト・色維持。正式UVベイク・本編未反映。",
+          "git_blob_sha": "2cb9b6399db0ec7d3f4b5cffc0b6afb5a03b9bac"
+        },
         {
           "version": "Q08-SKIN-COMPARE-01",
           "path": "previews/modeling/grave/v64a-l3-q08-skin-compare.html",
