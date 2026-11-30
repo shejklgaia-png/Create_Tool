@@ -1080,8 +1080,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R20-N1-F",
+      "latest": "R23-F",
       "versions": [
+        {
+          "version": "R23-F",
+          "path": "previews/modeling/torso/r23-f.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "P5基準・原本2898四角面のみ・10角肩リング・実出力9228三角形。静止干渉候補192件、新規0件（R21-P5比）。フラット面法線版。連続干渉・実機未確認。",
+          "git_blob_sha": "e6f5dc047b37d528d75a7f47b98abf27d462de1d",
+          "source_glb_sha256": "aee9901d59efd0b6777fb203181eaa85062bbbaf5bed92c48b9a6e5586541538",
+          "native_export_commit": "2b7b08cf48491890cd5f26e8a10bef76efc439eb",
+          "native_receipt_sha256": "2558bd00f0dffa4df7ab190ca22e373a70281817ac6559fe178ab391238206bd"
+        },
         {
           "version": "R20-N1-F",
           "path": "previews/modeling/torso/r20-n1-f.html",
