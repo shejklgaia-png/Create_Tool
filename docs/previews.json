@@ -1163,7 +1163,7 @@
           "version": "R24-M2",
           "path": "previews/modeling/torso/r24-m2.html",
           "status": "首調整版・既存Godot Webランタイム再利用・実ブラウザ未確認",
-          "description": "胴体161%初期（100〜200%）、首の埋まり−100〜300%（標準100%）。既存Webパックの2スクリプトを更新。旧版への切替あり。実描画・装着干渉未確認。",
+          "description": "胴体143%初期（100〜200%）、首120%初期（−100〜300%、標準深さ100%）。ユーザー指定比率。旧版への切替あり。前版の実機表示確認、新設定の再起動・装着干渉未確認。",
           "git_blob_sha": "306562e4910405cdeab61b162cb45562ae00589d",
           "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
           "base_native_export_commit": "b2efdf4b38cdda39eaa5a816c4b3a7e30a721a1a",

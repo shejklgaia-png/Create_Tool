@@ -1,14 +1,14 @@
 {
   "format": "SERA_NATIVE_PREVIEW_PATCH_V1",
-  "source_commit": "577172f9e37136c54c90ae6828478c6f670529d5",
+  "source_commit": "2b2a4796c75ad13784801fe20035b5c1b921620d",
   "base_model_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
   "base_pck_sha256": "d85c7afa246c5d1c768539047f3e61479d3138b777714824cc2b7b24984453de",
   "base_wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
-  "patched_pck_sha256": "370091259779801de32de288115643f4db8b00e9469ef9b9cec063f8737d08d5",
-  "patched_html_sha256": "b34c2a8b003aa4b2a8e492f3c4c16db90b764407db931e2984a6a4f148a26a38",
+  "patched_pck_sha256": "8f4e882aec4f365cb7f12291641684dd61cef50e5000aa9bbf400730ce36a22b",
+  "patched_html_sha256": "d6da20a2a5e06c84f8bf2ceda5de70e46a9419080dc89ed2eb0b4f6119230687",
   "preview_source_sha256": "d137a3b16d8879989d9b141a223adc1eea2d10258660c4cc2468a2c8f23d3547",
-  "retarget_source_sha256": "bc35fb448ff9a8819b866c901f067c93c6a9d6f22b5b235d9ce925f803b37a59",
-  "controls_sha256": "8e15290e50cb44a35e5748aa1fb803b5812fa08a9cbeb8369cc6c2e3ff36b68c",
+  "retarget_source_sha256": "65b7b77046068a91c4d402983c9992a6f226a7d63ab12f5e5cb6631e40c1a49c",
+  "controls_sha256": "70887023bb5f88e642bf01c499d363e97fffce963de8fdc36911ed0b7c3b90f7",
   "unchanged_resource_entries": 47,
   "source_script_entries": [
     "preview.gd",
@@ -17,6 +17,10 @@
   "pack_format": 4,
   "pack_entries": 49,
   "normal_godot_export": false,
-  "verified": "Original and rebuilt entry MD5, exact unchanged resources, source script bytes, old PCK/HTML SHA256, loader binding; browser execution unverified.",
-  "fallback": "index.html"
+  "verified": "Prior preview runtime confirmed by user screenshot; new patch exact source bytes and all original entry MD5 verified, new runtime unverified.",
+  "fallback": "index.html",
+  "defaults": {
+    "torso_percent": 143,
+    "neck_depth_percent": 120
+  }
 }
