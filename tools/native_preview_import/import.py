@@ -173,6 +173,8 @@ def main():
         if not req.get("polygon_level"):
             description="R20原本の形状・可動機構を保持。"
         description+=" フラット面法線シェーダー版。"
+    if version == "R24-M1":
+        description="元Standardモーションの腹部・胸部・肩の相対角度をR24へ紐付けた全身試作。元モデル切替・13モーション・速度変更。軸ねじり・ゲーム内補間/照準/判定・連続干渉未確認。"
     if version == "R24-F":
         description="P5基準・原本2786四角面のみ・首/腰/左右肩の接続リングすべて10角形・実8620三角形。839離散姿勢でR23比新規干渉候補0件。フラット版。連続干渉・実機未確認。"
     if version == "R23-F":
