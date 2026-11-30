@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R2",
+      "latest": "Q08-T5-R3",
       "versions": [
+        {
+          "version": "Q08-T5-R3",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r3.html",
+          "status": "非対称ハッチ・摩耗対応",
+          "description": "R3実テクスタ差分をXOR復元し、摩耗マスクを独立反映。縦レバー・片側ヒンジ、摩耗0〜100%。1024量子化比較用。",
+          "git_blob_sha": "2dbc3a7b45045d9166f68c586152beae0120d9a7"
+        },
         {
           "version": "Q08-T5-R2",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r2.html",
