@@ -568,12 +568,19 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R9",
+      "latest": "Q08-T5-R10",
       "versions": [
+        {
+          "version": "Q08-T5-R10",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r10.html",
+          "status": "ボルト識別性強化・独立表示（比較候補）",
+          "description": "32か所の径11.3〜14.0mm、銀色面取り・暗色六角穴、摩耗合成最大20%、独立表示。実Q08形状と公開用描画コードで新品/最大摩耗のR9比較を目視（中性テクスチャ入力、正式UV合成未確認）。",
+          "git_blob_sha": "4c05d58b5f041c8e0aabffe299d22e4f93b06b70"
+        },
         {
           "version": "Q08-T5-R9",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r9.html",
-          "status": "皿ボルト32か所・5段階摩耗（比較候補）",
+          "status": "旧比較／摩耗とボルトの識別性不足",
           "description": "Q08実形状の外側面へ法線沿いの締結座・六角穴を32か所配置。直径8.4〜10.4mm。R8摩耗・R7線維持。R2基礎ローカル比較描画済み、公開R8合成・正式UVベイク未確認。",
           "git_blob_sha": "37dd093ee4fe2e0ec4c763a045567020853094c5"
         },
