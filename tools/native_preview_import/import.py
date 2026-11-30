@@ -173,6 +173,8 @@ def main():
         if not req.get("polygon_level"):
             description="R20原本の形状・可動機構を保持。"
         description+=" フラット面法線シェーダー版。"
+    if version == "R23-F":
+        description="P5基準・原本2898四角面のみ・10角肩リング・実出力9228三角形。静止干渉候補192件、新規0件（R21-P5比）。フラット面法線版。連続干渉・実機未確認。"
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     if not req.get("keep_latest"):
         item["latest"]=version
