@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/type-s-r01-n1",
+  "source_branch": "native-preview-output/type-s-r02-n1",
   "project": "type-s",
-  "project_title": "TYPE-S 全身シルエット造形",
-  "create_project": true,
-  "model_version": "R01",
-  "preview_version": "R01-N1",
-  "artifact_id": 15371451958,
-  "source_commit": "dace1b5ac88b5d07d2da95d4f3a15e3d4c7133e5",
-  "source_run_id": 46403254688,
-  "model_sha256": "5dd78e5f5247ffbd69007504fc0ab8292f4142d333273a4bcf5a80ffbfa8677f"
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "baseline_preview": "R01-N1",
+  "baseline_model_sha256": "5dd78e5f5247ffbd69007504fc0ab8292f4142d333273a4bcf5a80ffbfa8677f",
+  "artifact_id": 15373651750,
+  "source_commit": "e63957a89c7a0793ed30cf452a56b5ea57a52102",
+  "source_run_id": 46407903477,
+  "model_sha256": "5dee63fb87b959c4b57590a48a732babbdfeb6aa3a7a10e37ba8334201118285"
 }
