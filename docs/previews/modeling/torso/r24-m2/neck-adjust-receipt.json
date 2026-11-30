@@ -1,0 +1,22 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_PATCH_V1",
+  "source_commit": "577172f9e37136c54c90ae6828478c6f670529d5",
+  "base_model_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
+  "base_pck_sha256": "d85c7afa246c5d1c768539047f3e61479d3138b777714824cc2b7b24984453de",
+  "base_wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+  "patched_pck_sha256": "370091259779801de32de288115643f4db8b00e9469ef9b9cec063f8737d08d5",
+  "patched_html_sha256": "b34c2a8b003aa4b2a8e492f3c4c16db90b764407db931e2984a6a4f148a26a38",
+  "preview_source_sha256": "d137a3b16d8879989d9b141a223adc1eea2d10258660c4cc2468a2c8f23d3547",
+  "retarget_source_sha256": "bc35fb448ff9a8819b866c901f067c93c6a9d6f22b5b235d9ce925f803b37a59",
+  "controls_sha256": "8e15290e50cb44a35e5748aa1fb803b5812fa08a9cbeb8369cc6c2e3ff36b68c",
+  "unchanged_resource_entries": 47,
+  "source_script_entries": [
+    "preview.gd",
+    "tools/modeling_studio/native_preview/retarget_trial.gd"
+  ],
+  "pack_format": 4,
+  "pack_entries": 49,
+  "normal_godot_export": false,
+  "verified": "Original and rebuilt entry MD5, exact unchanged resources, source script bytes, old PCK/HTML SHA256, loader binding; browser execution unverified.",
+  "fallback": "index.html"
+}
