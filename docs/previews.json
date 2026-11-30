@@ -571,6 +571,13 @@
       "latest": "Q08-T5-R13",
       "versions": [
         {
+          "version": "Q08-R13-ICON",
+          "path": "previews/modeling/grave/grave-h05-icon-studio-r13.html",
+          "status": "撮影構図比較・原本同梱／Godot正式アイコン未生成",
+          "description": "H05グレイブR13の承認済み比較形状・UV・表面計算を同梱。透明512px CPU比較出力。正式アイコンは実Godot撮影。",
+          "git_blob_sha": "df93c99bc45c0dd4ee38d2ff46c5b6bad95acf72"
+        },
+        {
           "version": "Q08-T5-R13",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r13.html",
           "status": "ユーザー承認・デザイン暫定完成（正式UVベイク・本編未反映）",
