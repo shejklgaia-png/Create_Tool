@@ -1118,6 +1118,16 @@
       "latest": "R24-F",
       "versions": [
         {
+          "version": "R24-M2",
+          "path": "previews/modeling/torso/r24-m2.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "R24-M1に胴体サイズ100〜200%（1%刻み）を追加。現行仮装着サイズ基準、腕と首の接続位置も追従。実描画・装着干渉未確認。",
+          "git_blob_sha": "2f25a35d9ec10cfbf8b929a29a4d6fbcbade6647",
+          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
+          "native_export_commit": "b2efdf4b38cdda39eaa5a816c4b3a7e30a721a1a",
+          "native_receipt_sha256": "aa1ee03d4e44000edd3b051853f2fdf02fc62a98fa197508701495607220173a"
+        },
+        {
           "version": "R24-M1",
           "path": "previews/modeling/torso/r24-m1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",

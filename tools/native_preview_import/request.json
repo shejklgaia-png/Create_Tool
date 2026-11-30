@@ -1,9 +1,9 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r24-m1",
+  "source_branch": "native-preview-output/torso-r24-m2",
   "project": "torso",
   "model_version": "R24",
-  "preview_version": "R24-M1",
+  "preview_version": "R24-M2",
   "baseline_preview": "R24-F",
   "baseline_model_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
   "artifact_id": 15345770503,
