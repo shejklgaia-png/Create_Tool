@@ -568,8 +568,15 @@
       "id": "grave",
       "tool": "modeling",
       "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R7",
+      "latest": "Q08-T5-R8",
       "versions": [
+        {
+          "version": "Q08-T5-R8",
+          "path": "previews/modeling/grave/v64a-l3-q08-t5-r8.html",
+          "status": "5段階のピクセル摩耗／顎色調整（比較候補）",
+          "description": "Q08実形状・R7線維持。2.2mm座標固定マップ、擦れ・欠け・サビ・垂れ・孔食・疑似深穴、素材粗さ/金属度変化、顎下相対57%。実形状5段階ローカル比較済み、正式UVベイク/公開合成/実機未確認。",
+          "git_blob_sha": "97984ed848f8fdb3022f8af50956af02d56a2c40"
+        },
         {
           "version": "Q08-T5-R7",
           "path": "previews/modeling/grave/v64a-l3-q08-t5-r7.html",
