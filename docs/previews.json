@@ -1104,6 +1104,16 @@
       "latest": "R24-F",
       "versions": [
         {
+          "version": "R24-M1",
+          "path": "previews/modeling/torso/r24-m1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "元Standardモーションの腹部・胸部・肩の相対角度をR24へ紐付けた全身試作。元モデル切替・13モーション・速度変更。軸ねじり・ゲーム内補間/照準/判定・連続干渉未確認。",
+          "git_blob_sha": "0227d061caf2b7336a5d83e40933fa1aae3953c5",
+          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
+          "native_export_commit": "94ba76becf16c98fcd7f513fe69cb41e04968912",
+          "native_receipt_sha256": "818aed80694e290778ff852055095c75d93cb11cf1e05933ee45f5056abf37b7"
+        },
+        {
           "version": "R24-F",
           "path": "previews/modeling/torso/r24-f.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
