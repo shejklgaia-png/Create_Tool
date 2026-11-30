@@ -1,11 +1,11 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/torso-r24-f",
+  "source_branch": "native-preview-output/torso-r24-m1",
   "project": "torso",
   "model_version": "R24",
-  "preview_version": "R24-F",
-  "baseline_preview": "R23-F",
-  "baseline_model_sha256": "aee9901d59efd0b6777fb203181eaa85062bbbaf5bed92c48b9a6e5586541538",
+  "preview_version": "R24-M1",
+  "baseline_preview": "R24-F",
+  "baseline_model_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
   "artifact_id": 15345770503,
   "source_commit": "cc8f235fe284ae3395a62dde7938ad35d5d2c978",
   "source_run_id": 46347898236,
@@ -21,6 +21,7 @@
   "require_pectoral_differential": true,
   "require_rear_return_removed": true,
   "model_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
-  "keep_latest": false,
-  "flat_preview": true
+  "keep_latest": true,
+  "flat_preview": true,
+  "require_web_controls": true
 }
