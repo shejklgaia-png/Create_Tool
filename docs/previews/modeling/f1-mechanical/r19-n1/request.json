@@ -1,0 +1,14 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "f1-mechanical",
+  "model_version": "R19",
+  "preview_version": "R19-N1",
+  "artifact_id": 15547632228,
+  "source_run_id": 46760597406,
+  "source_commit": "af5e2ed6bab3de038f7edf776998f58189cd918e",
+  "output_branch": "native-preview-output/f1-mechanical-r19-n1",
+  "source_model_sha256": "103452b972c357373d6eab77f527a008fd294aee9f981677b3368f7f8907e414",
+  "source_member": "grip_animated.glb",
+  "source_zip_sha256": "37f23108baa9c6cb3d9f5e325c88f6f00617d95b7137e4bec60c56b39ba09bbc",
+  "review_status": "\u6bd4\u8f03\u78ba\u8a8d\u7528\uff1a\u65b0\u898f\u5e72\u6e09\u5019\u88dc13\u7d44\u3001\u7d42\u7aef6\u7d44\u3001\u6b63\u5f0f\u63a1\u7528\u672a\u627f\u8a8d"
+}
