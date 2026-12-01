@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R20-N1",
+      "latest": "R21-N1",
       "versions": [
+        {
+          "version": "R21-N1",
+          "path": "previews/modeling/f1-mechanical/r21-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "52a33bd47764ee08a9b4ac2030bce653bce38d89",
+          "source_glb_sha256": "7c8708cbc85b12e9aede93d426fa3d6936fb6d6f4173db5f25f0262373f00074",
+          "native_export_commit": "6ed013102f0805861b9368430a28cd415c1f80c5",
+          "native_receipt_sha256": "014a8b85284f4dcda9517b9f7b4bdbed35f3b990ea7f360e0ee5afafbb2fc684"
+        },
         {
           "version": "R20-N1",
           "path": "previews/modeling/f1-mechanical/r20-n1.html",
@@ -2068,8 +2078,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-01T23:03:34Z",
-      "updated_for": "R20-N1:18"
+      "updated_at": "2026-12-01T23:21:43Z",
+      "updated_for": "R21-N1:19"
     },
     {
       "id": "type-s-forearm",
