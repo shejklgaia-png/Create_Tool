@@ -1661,8 +1661,18 @@
       "id": "type-s",
       "tool": "modeling",
       "title": "TYPE-S 全身シルエット造形",
-      "latest": "R07-N1",
+      "latest": "R08-N1",
       "versions": [
+        {
+          "version": "R08-N1",
+          "path": "previews/modeling/type-s/r08-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。",
+          "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
+          "source_glb_sha256": "831827baef30e5b94fae0d20beeed5322cd4e383046dabaef852e73cd8207307",
+          "native_export_commit": "55bad605a5b2d0b93224db376b217272c876ffcf",
+          "native_receipt_sha256": "51bc6167520edae05345fb3399ccba0122e4758800c8cbaede40587060bfbe8f"
+        },
         {
           "version": "R07-N1",
           "path": "previews/modeling/type-s/r07-n1.html",
