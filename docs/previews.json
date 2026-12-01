@@ -2001,8 +2001,18 @@
       "id": "s-l02",
       "tool": "modeling",
       "title": "S-L02 スタンダード下半身",
-      "latest": "R04-N1",
+      "latest": "R05-N1",
       "versions": [
+        {
+          "version": "R05-N1",
+          "path": "previews/modeling/s-l02/r05-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
+          "source_glb_sha256": "b57c9d28797382b40284ae67136e672a6e8a18f4ed98b4e61b772b6743364525",
+          "native_export_commit": "bff482c72717bba8e44d59b50372112e8273cd4c",
+          "native_receipt_sha256": "c8934db91b10b7340239865a3e17935bf2266f33d091bdd699219dea7fe1ae5b"
+        },
         {
           "version": "R04-N1",
           "path": "previews/modeling/s-l02/r04-n1.html",
