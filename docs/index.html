@@ -48,14 +48,31 @@ footer{margin-top:16px;padding-top:8px;font-size:12px}
 const groups={all:'すべて',motion:'モーラボ',modeling:'モデスタ',texture:'テクスタ',parts:'パーファク'};
 const $=id=>document.getElementById(id);
 let projects=[],filter='all';
-const manifestRevision='r24-motion-scale-20261130';
+const manifestRevision='updated-order-20261202';
+const updateTimes=new Map();
+const updateKey=p=>p.latest+':'+p.versions.length;
+function dateValue(value){const t=Date.parse(value);return Number.isFinite(t)?t:-Infinity}
+function projectTime(p){return updateTimes.get(p.id)??(p.updated_for===updateKey(p)?dateValue(p.updated_at):-Infinity)}
+function newestFirst(a,b){const at=projectTime(a),bt=projectTime(b);return at===bt?a.id.localeCompare(b.id):at>bt?-1:1}
+async function resolveMissingDates(){
+ const missing=projects.filter(p=>!Number.isFinite(projectTime(p)));
+ if(!missing.length)return;
+ for(let i=0;i<missing.length;i+=4){
+  await Promise.all(missing.slice(i,i+4).map(async p=>{
+   if(!/^[a-z0-9_-]+$/.test(p.id))return;
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500);
+   try{const path='docs/previews/'+p.tool+'/'+p.id+'/';const url='https://api.github.com/repos/shejklgaia-png/Create_Tool/commits?sha=main&per_page=1&path='+encodeURIComponent(path);const r=await fetch(url,{signal:controller.signal});if(!r.ok)return;const data=await r.json();const t=dateValue(data[0]?.commit?.committer?.date);if(Number.isFinite(t))updateTimes.set(p.id,t)}catch{}finally{clearTimeout(timer)}
+  }));
+ }
+ $('status').textContent=projects.some(p=>!Number.isFinite(projectTime(p)))?'更新順（日時不明は末尾）':'更新順（新しい順）';render();
+}
 const query=new URLSearchParams(location.search);
 function safePath(path){return typeof path==='string'&&/^previews\/[a-z0-9_-]+\/[a-z0-9_-]+\/[a-z0-9_.-]+\.html$/.test(path)&&!path.includes('..')}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function link(text,path,cls){let a=el('a',text,cls);a.href=path;return a}
 function render(){
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.group===filter));
- const selected=projects.filter(p=>filter==='all'||p.tool===filter);
+ const selected=projects.filter(p=>filter==='all'||p.tool===filter).sort(newestFirst);
  $('cards').replaceChildren();
  $('sectionTitle').textContent=groups[filter]+' / '+selected.length+'件';
  if(!selected.length)$('cards').append(el('p','まだ登録されたプレビューはありません。','empty'));
@@ -83,6 +100,6 @@ fetch('previews.json?v='+encodeURIComponent(manifestRevision),{cache:'no-store'}
  if(data.schema!=='sera.preview.portal.v1'||!Array.isArray(data.projects))throw Error('manifest');
  projects=data.projects.filter(p=>typeof p.id==='string'&&Object.hasOwn(groups,p.tool)&&p.tool!=='all'&&Array.isArray(p.versions)&&p.versions.length&&p.versions.every(v=>safePath(v.path))&&p.versions.some(v=>v.version===p.latest));
  const open=query.get('open');if(open){let p=projects.find(p=>p.id===open);if(p){let v=p.versions.find(v=>v.version===query.get('version'))||p.versions.find(v=>v.version===p.latest);location.replace(v.path);return}}
- filter=Object.hasOwn(groups,query.get('tool'))?query.get('tool'):'all';$('status').textContent='公開登録済みのプレビュー。';render();
+ filter=Object.hasOwn(groups,query.get('tool'))?query.get('tool'):'all';$('status').textContent=projects.some(p=>!Number.isFinite(projectTime(p)))?'更新順（日時確認中）':'更新順（新しい順）';render();resolveMissingDates();
 }).catch(()=>{$('status').textContent='一覧の読み込みに失敗しました。ページの再読み込みをお試しください。';$('filters').replaceChildren()});
 </script></body></html>

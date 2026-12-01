@@ -133,7 +133,9 @@
           "description": "D実12メッシュ・標準A骨格、両足水平滑走、速度／加減速に応じた腰傾斜、足上げなしの方向転換と旋回、標準A・鳥脚C切替。基準速度3.45m/sは暫定。R46共通ビューワー継承。",
           "git_blob_sha": "a9b716aaf817e0a39e667a39a7d4bc8c4174818d"
         }
-      ]
+      ],
+      "updated_at": "2026-11-29T17:43:34Z",
+      "updated_for": "S18:18"
     },
     {
       "id": "slideleg-b",
@@ -176,7 +178,9 @@
           "description": "Equipment.bbmodel Bセットの腰・脚8メッシュを標準リグに使用。S14の始停・切返し・4基拡散噴射・地面円環を移植。同一基準速度で比較、色は近似。ゲーム本編未変更。",
           "git_blob_sha": "0cd1b9ea76c935a25e96f398b32e7e1d5d3dd3ae"
         }
-      ]
+      ],
+      "updated_at": "2026-11-29T17:43:34Z",
+      "updated_for": "B05:5"
     },
     {
       "id": "birdleg",
@@ -562,7 +566,9 @@
           "description": "短接地・滞空延長。R07〜R17とR06待機の比較機能を内蔵。ゲーム本編には未反映。",
           "git_blob_sha": "5014161e6593cddd3e258f6d9b7d3d399066c83e"
         }
-      ]
+      ],
+      "updated_at": "2026-11-29T19:37:28Z",
+      "updated_for": "R71:54"
     },
     {
       "id": "grave",
@@ -1158,7 +1164,9 @@
           "description": "V1〜V17（V6三案）比較、装甲着脱・分解・55部品単体表示・実GLB保存。ゲーム描画近似、実機未確認。",
           "git_blob_sha": "4eea3811aac5be99e7760a061970e94bce3e3d7d"
         }
-      ]
+      ],
+      "updated_at": "2026-11-30T10:57:42Z",
+      "updated_for": "Q08-T5-R13:84"
     },
     {
       "id": "torso",
@@ -1526,7 +1534,9 @@
           "git_blob_sha": "bacb84552ce554db264e8e240a002ac845dad6d7",
           "source_glb_sha256": "d6b48ee5cec0ab3ed9f7c8a836ce1642916203a941861bf939527c28fbfca5ab"
         }
-      ]
+      ],
+      "updated_at": "2026-11-30T23:19:35Z",
+      "updated_for": "R24-F:37"
     },
     {
       "id": "figure",
@@ -1629,7 +1639,9 @@
           "description": "11メッシュ・19764三角形。8方向実レンダー目視済み、全頂点双方向照合誤差0.00006mm未満。胸部曲面、肩・骨盤接合、手足の改善が必要。原GLB法線・UV・Godot同等描画・HTTPS未確認。",
           "git_blob_sha": "1de0e07a64dca5fefa85beb33952bcd1c621659f"
         }
-      ]
+      ],
+      "updated_at": "2026-11-29T18:59:38Z",
+      "updated_for": "R04c-M04:11"
     },
     {
       "id": "crate",
@@ -1655,7 +1667,9 @@
           "git_blob_sha": "812e602cbb0b20590d242d235c6cbc2b7396af3a",
           "source_glb_sha256": "429f3a9a5dc09eda2be3a32051a497b3a450837ac3af20b002d2b9da85e6940a"
         }
-      ]
+      ],
+      "updated_at": "2026-11-29T19:47:15Z",
+      "updated_for": "V17-2-N1:2"
     },
     {
       "id": "type-s",
@@ -1803,7 +1817,9 @@
           "native_export_commit": "cc43f4e9549dfc9e113d00ee5868e2acfb8cf34c",
           "native_receipt_sha256": "ebf8f56378f103bb4def81c33f590620b1f0bd5cbe269f9c07e4e42c5c648c13"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T14:37:48Z",
+      "updated_for": "R14-N1:14"
     },
     {
       "id": "lower-original",
@@ -1831,7 +1847,9 @@
           "native_export_commit": "e550578c3be36a3114e21a692133b69be1861e7a",
           "native_receipt_sha256": "b9058159557e0cce42f49a6591584ea178d9188c8ff8973562b61527e69eece3"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T12:04:26Z",
+      "updated_for": "R02-N1:2"
     },
     {
       "id": "bst-s01",
@@ -1859,7 +1877,9 @@
           "native_export_commit": "23711b6886be00903312536cf0f4e291c077746f",
           "native_receipt_sha256": "139c26dea6ae155b69d1160e0fa1b9105b4110f3b2e60591b08b9d5b4acb099f"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T14:00:46Z",
+      "updated_for": "R03-N1:2"
     },
     {
       "id": "f1-mechanical",
@@ -1977,7 +1997,9 @@
           "native_export_commit": "02ad66384f7b713651aeadf43202af7e168b1453",
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T15:12:33Z",
+      "updated_for": "R11-N1:11"
     },
     {
       "id": "type-s-forearm",
@@ -1995,7 +2017,9 @@
           "native_export_commit": "867f71cf1708a7eae4000e7ee4f6d8a1f336c7e2",
           "native_receipt_sha256": "d50a65e4dbb4b139affab13805d1dc8908c4f1d7d1b49b8856defd5e33b6686a"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T14:23:40Z",
+      "updated_for": "R15-N1:1"
     },
     {
       "id": "s-l02",
@@ -2023,7 +2047,9 @@
           "native_export_commit": "c5ff171924c0131b8e2852e0dfc81e9e93d24581",
           "native_receipt_sha256": "2f9b53fec98bf16f8ecaf6c7853a4380dbed2c8ded510cbfa3f02f1842598309"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T14:50:07Z",
+      "updated_for": "R04-N1:2"
     },
     {
       "id": "modesta-quad-l1",
@@ -2038,7 +2064,9 @@
           "description": "実GLB SHA256照合。32頂点30quad、flat、非多様体0。面取りブロック状のため装甲造形は未合格。ゲーム同等描画・HTTPS実機未確認。",
           "git_blob_sha": "f8e799fd5c97ac285a49a2091105cf447ec30d75"
         }
-      ]
+      ],
+      "updated_at": "2026-12-01T14:49:31Z",
+      "updated_for": "R01:1"
     }
   ]
 }

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from datetime import datetime, timezone
 
 def sha256(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -196,6 +197,8 @@ def main():
     item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     if not req.get("keep_latest"):
         item["latest"]=version
+    item["updated_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    item["updated_for"]=f'{item["latest"]}:{len(item["versions"])}'
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Imported {version} from {source_commit}; {len(files)} SHA256-checked export files. Browser parity not verified.")
 
@@ -269,6 +272,7 @@ def import_flat_series(args, req):
         manifest=json.loads(manifest_path.read_text())
         item=next(p for p in manifest["projects"] if p["id"]=="torso" and p["tool"]=="modeling")
         item["latest"]="R20-N1-F"
+        item["updated_for"]=f'{item["latest"]}:{len(item["versions"])}'
         manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         paths=["docs/previews.json"]
         for r in variants:
