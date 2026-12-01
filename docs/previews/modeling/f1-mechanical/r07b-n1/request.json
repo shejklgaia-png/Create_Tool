@@ -1,0 +1,11 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "f1-mechanical",
+  "model_version": "R07B",
+  "preview_version": "R07B-N1",
+  "artifact_id": 15500320933,
+  "source_run_id": 46668781315,
+  "source_commit": "4aa8eb40e9d2110ef31cdc2ea20fcd61201cf98b",
+  "output_branch": "native-preview-output/f1-mechanical-r07b-n1",
+  "source_model_sha256": "56c7dafc1755d14bbca4dabb5c97f9cd8c31cc184ab050f7a99721ac4cb6d491"
+}
