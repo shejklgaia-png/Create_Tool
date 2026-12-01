@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R19-N1",
+      "latest": "R20-N1",
       "versions": [
+        {
+          "version": "R20-N1",
+          "path": "previews/modeling/f1-mechanical/r20-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "背面中央の分節見切り板8枚・肩甲骨下装甲と背ラップの内縁調整。胸部差動と上部返し板削除を維持。連続干渉・実機未確認。",
+          "git_blob_sha": "32bc01bd1fd61b8eba65eca0e224957ccd9ffb4e",
+          "source_glb_sha256": "dda7fa16f5b20aa44f775a5aaec68d3284e7d052934516a6d8d01232a75e8a82",
+          "native_export_commit": "d8d2896835eeb6c07364e5caa8f5385df4c55ad0",
+          "native_receipt_sha256": "e6affc1f99cadb3ef6e8882593b9586e990f6638e5fa369534cb673a1e09d452"
+        },
         {
           "version": "R19-N1",
           "path": "previews/modeling/f1-mechanical/r19-n1.html",
@@ -2058,8 +2068,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-01T22:38:50Z",
-      "updated_for": "R19-N1:17"
+      "updated_at": "2026-12-01T23:03:34Z",
+      "updated_for": "R20-N1:18"
     },
     {
       "id": "type-s-forearm",
