@@ -2082,8 +2082,15 @@
       "id": "modesta-id-edit",
       "tool": "modeling",
       "title": "モデスタ V2/V3 識別番号編集",
-      "latest": "E01",
+      "latest": "E02",
       "versions": [
+        {
+          "version": "E02",
+          "path": "previews/modeling/modesta-id-edit/e02.html",
+          "status": "実Blender再開・ID維持成功 / 平面性悪化・造形不合格",
+          "description": "28操作、40頂点76辺38quad維持、184→97.5mm、48証拠SHA一致。最大平面残差0.731→1.736mm。E01/E02切替、暫定CPU表示・実ブラウザ未確認。",
+          "git_blob_sha": "9eaf1b8625849d27e7de2c66d37efc3ae0beb417"
+        },
         {
           "version": "E01",
           "path": "previews/modeling/modesta-id-edit/e01.html",
