@@ -1,0 +1,11 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "s-l02",
+  "model_version": "R05",
+  "preview_version": "R05-N1",
+  "artifact_id": 15501893882,
+  "source_run_id": 46675598416,
+  "source_commit": "ee7bff9f4ff49c20a16c941b925eaa9bc7410ddf",
+  "source_model_sha256": "b57c9d28797382b40284ae67136e672a6e8a18f4ed98b4e61b772b6743364525",
+  "output_branch": "native-preview-output/s-l02-r05-n1"
+}
