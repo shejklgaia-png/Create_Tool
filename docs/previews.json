@@ -1817,8 +1817,18 @@
       "id": "bst-s01",
       "tool": "modeling",
       "title": "Type-S 小型背面ブースター BST-S01",
-      "latest": "R02-N1",
+      "latest": "R03-N1",
       "versions": [
+        {
+          "version": "R03-N1",
+          "path": "previews/modeling/bst-s01/r03-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "331f97a860cb932ce58430dc33749977900d5369",
+          "source_glb_sha256": "e5ea1615354d78192d9ab4f60ddd8d9b6d63ed0c567e1998cff7ffdee60ee955",
+          "native_export_commit": "d64d9434773a23dfde92f7d5746462d0f88daab5",
+          "native_receipt_sha256": "5a32942fc8f07eb1b27d06db0dfdf38a0cba0003c7b3425ef138fbd1c4c6c7da"
+        },
         {
           "version": "R02-N1",
           "path": "previews/modeling/bst-s01/r02-n1.html",
