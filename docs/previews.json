@@ -1891,7 +1891,7 @@
           "version": "R21-N1",
           "path": "previews/modeling/f1-mechanical/r21-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "小指側の掌外周を手首関節に合わせて修正。平手・握りの比較用。親指対向未完成、手首屈曲時交差候補1組。",
           "git_blob_sha": "52a33bd47764ee08a9b4ac2030bce653bce38d89",
           "source_glb_sha256": "7c8708cbc85b12e9aede93d426fa3d6936fb6d6f4173db5f25f0262373f00074",
           "native_export_commit": "6ed013102f0805861b9368430a28cd415c1f80c5",
