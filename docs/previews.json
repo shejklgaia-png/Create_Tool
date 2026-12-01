@@ -1667,7 +1667,7 @@
           "version": "R10-N1",
           "path": "previews/modeling/type-s/r10-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "Type-S R10：外装ゼロの内部フレーム第一段階。50支持フレーム、15独立関節、全3570四角面。前後厚と旋回時干渉は要改善。静止構造確認用。",
           "git_blob_sha": "956212d3746f9a22620d53c59703899c7f66b077",
           "source_glb_sha256": "8c8c2abbfee505f38ecdadcf798228a464bd0f5220b0f26421b95c5b8ca8974a",
           "native_export_commit": "d30b51089c9c64efd0faa87cc9ccfcb303bc1c2d",
