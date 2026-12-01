@@ -1667,7 +1667,7 @@
           "version": "R12-N1",
           "path": "previews/modeling/type-s/r12-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "Type-S R12：セラ正本モデルの比率を参照した内部フレーム。股・膝・足首の垂直軸、足部外向き8°、外装ゼロ、全3618四角面。脛下部の空洞感と動作時干渉は要改善。静止比較用。",
           "git_blob_sha": "235d42219c4500b3db602109521fa68ae2438408",
           "source_glb_sha256": "53fffd26bd13779c92f838b1c79da740de6aa7e3c504be6eb5d9789a22182e06",
           "native_export_commit": "b4e06fc1561645d656319954b32eedb729ff2408",
