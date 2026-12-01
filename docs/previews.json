@@ -2039,6 +2039,21 @@
           "git_blob_sha": "f8e799fd5c97ac285a49a2091105cf447ec30d75"
         }
       ]
+    },
+    {
+      "id": "modesta-id-edit",
+      "tool": "modeling",
+      "title": "モデスタ V2/V3 識別番号編集",
+      "latest": "E01",
+      "versions": [
+        {
+          "version": "E01",
+          "path": "previews/modeling/modesta-id-edit/e01.html",
+          "status": "実Blender ID照合・幾何合格 / 造形未合格・暫定CPU表示",
+          "description": "40頂点、76辺、38quad。F27のインセット・4mm突出、48証拠ファイルSHA一致。個別ID表示でラベル重複回避。原本照合座標の近似描画、実ブラウザ未確認。",
+          "git_blob_sha": "3ec7a1bc72b0f24db7f051a9ecc66ff65104779c"
+        }
+      ]
     }
   ]
 }
