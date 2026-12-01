@@ -1667,7 +1667,7 @@
           "version": "R13-N1",
           "path": "previews/modeling/type-s/r13-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "Type-S R13：垂直脚軸と足部外向き8°を維持した全身新規中空外装40部品。全5586四角面。腹部の隙間、装甲形状の単調さ、動作干渉は改善余地あり。静止比較用。",
           "git_blob_sha": "b1ad408f203848e5277d92f6c4d73af2a3be3e9d",
           "source_glb_sha256": "78157eed794373ff27d6533b6c59b1269052658c9a11efe9f474c149889a2ab1",
           "native_export_commit": "5ebd1a8c99eeb06d113f93c5dfa3c583afa4e4ad",
