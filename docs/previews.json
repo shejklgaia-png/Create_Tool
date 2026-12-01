@@ -2055,8 +2055,18 @@
       "id": "s-l02",
       "tool": "modeling",
       "title": "S-L02 スタンダード下半身",
-      "latest": "R07-N1",
+      "latest": "R07-N2",
       "versions": [
+        {
+          "version": "R07-N2",
+          "path": "previews/modeling/s-l02/r07-n2.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "a20238b73633e2e63c0e994b29b0d799ced612e0",
+          "source_glb_sha256": "a1a6e759e7fce5563b27a11205a6d5d5562b43cc7aa40b49da0b1ac6719d0b9f",
+          "native_export_commit": "ba9b3a90f63029c97b15ecc737370e7669ddbfbf",
+          "native_receipt_sha256": "833c57f2dadfb09f64b40ab63f2caa6eb67f03776b8823cac1ce98b2c8f9ca39"
+        },
         {
           "version": "R07-N1",
           "path": "previews/modeling/s-l02/r07-n1.html",
@@ -2098,8 +2108,8 @@
           "native_receipt_sha256": "2f9b53fec98bf16f8ecaf6c7853a4380dbed2c8ded510cbfa3f02f1842598309"
         }
       ],
-      "updated_at": "2026-12-01T17:28:35Z",
-      "updated_for": "R07-N1:4"
+      "updated_at": "2026-12-01T20:08:49Z",
+      "updated_for": "R07-N2:5"
     },
     {
       "id": "modesta-quad-l1",
