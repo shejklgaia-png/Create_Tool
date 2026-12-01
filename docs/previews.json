@@ -1865,8 +1865,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R07B-N1",
+      "latest": "R08-N1",
       "versions": [
+        {
+          "version": "R08-N1",
+          "path": "previews/modeling/f1-mechanical/r08-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。",
+          "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
+          "source_glb_sha256": "dcd12e6d614d41b41fe5e3fa8c7c1a7b36573d6b8f2ce4f67b4bd3b17e4220c8",
+          "native_export_commit": "6ee2700659c726aba741d781b1ef838bdf3a3195",
+          "native_receipt_sha256": "131748c085a82f8f243453b280739956d559f04ad77df315c3f16f0a820c0cee"
+        },
         {
           "version": "R07B-N1",
           "path": "previews/modeling/f1-mechanical/r07b-n1.html",
