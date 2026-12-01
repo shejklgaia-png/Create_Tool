@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/type-s-forearm-r15-n1",
-  "project": "type-s-forearm",
-  "project_title": "Type-S 前腕（輪郭拘束試作・採用前）",
-  "model_version": "R15",
-  "preview_version": "R15-N1",
-  "create_project": true,
-  "source_commit": "1d089a32862ec6726502087029efc40c5bdd91d9",
-  "source_run_id": 46666195194,
-  "artifact_id": 15496384902,
-  "model_sha256": "74cc8726df1de2c0daa7cdff3707f05f484fe6a798090e122b8f191a0d371826"
+  "source_branch": "native-preview-output/f1-mechanical-r06-n1",
+  "project": "f1-mechanical",
+  "model_version": "R06",
+  "preview_version": "R06-N1",
+  "baseline_preview": "R05-N1",
+  "baseline_model_sha256": "bf470414361c011109dceca8a2a80a2890212039fafdb4b457ac82bb042fab3f",
+  "source_commit": "97b9027b6123d5243772c1421eefd98f31182516",
+  "source_run_id": 46666438969,
+  "artifact_id": 15498035558,
+  "model_sha256": "acbea53c84a07680aa808b1b3b66cc662723402afeee7e213bd721d7381dad52"
 }
