@@ -1835,8 +1835,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R02-N1",
+      "latest": "R03-N1",
       "versions": [
+        {
+          "version": "R03-N1",
+          "path": "previews/modeling/f1-mechanical/r03-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "331f97a860cb932ce58430dc33749977900d5369",
+          "source_glb_sha256": "40dbf540c67b4bf613777bf435094b6c6a4e549e8c0292f1a0b16aac5c86d087",
+          "native_export_commit": "aa1976375cb430899e751f736f26be459ae50629",
+          "native_receipt_sha256": "2677edda4f3462bc35433454350ed109373cba61490ee39ed80f18e3db60802f"
+        },
         {
           "version": "R02-N1",
           "path": "previews/modeling/f1-mechanical/r02-n1.html",
