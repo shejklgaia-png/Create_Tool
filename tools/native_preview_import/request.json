@@ -1,13 +1,11 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/f1-mechanical-r01-n1",
+  "source_branch": "native-preview-output/f1-mechanical-r02-n1",
   "project": "f1-mechanical",
-  "project_title": "F1 MECHANICAL 腕部試作",
-  "create_project": true,
-  "model_version": "R01",
-  "preview_version": "R01-N1",
-  "artifact_id": 15485073109,
-  "source_commit": "9f15eda77792d054e55efe684b3d9fc82ef10714",
-  "source_run_id": 46641626542,
-  "model_sha256": "7637f1585cc7af644eb4e2fb7ef0d044484217c07284c25c604de2a344ad4e2e"
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "baseline_preview": "R01-N1",
+  "baseline_model_sha256": "7637f1585cc7af644eb4e2fb7ef0d044484217c07284c25c604de2a344ad4e2e",
+  "source_commit": "3073390fd6bb5b3483e6d186f3e09830d1d5b5f3",
+  "source_run_id": 46651374666
 }
