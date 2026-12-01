@@ -1,13 +1,15 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/f1-mechanical-r20-n1",
-  "project": "f1-mechanical",
-  "model_version": "R20",
-  "preview_version": "R20-N1",
-  "baseline_preview": "R19-N1",
-  "baseline_model_sha256": "103452b972c357373d6eab77f527a008fd294aee9f981677b3368f7f8907e414",
-  "source_commit": "e8ede4213d77d0b999e8f7bd2e94958c63848fe0",
-  "source_run_id": 46764353266,
-  "artifact_id": 15550100355,
-  "model_sha256": "dda7fa16f5b20aa44f775a5aaec68d3284e7d052934516a6d8d01232a75e8a82"
+  "source_branch": "native-preview-output/gf01-r04-n1",
+  "project": "gf01",
+  "project_title": "SERA-GF-01",
+  "create_project": true,
+  "model_version": "R04",
+  "preview_version": "R04-N1",
+  "source_commit": "b8d3ba558aa6f693dbedc1ab60b5c5cf666cfd74",
+  "source_run_id": 46769014165,
+  "artifact_id": 15552305158,
+  "model_sha256": "45ce196ba9017e9b553ab82919f0998673c3c5a66abedc6cf23150e981ee55c3",
+  "require_web_controls": true,
+  "description": "胸郭へつながる胸部の丸み、腰から腿につながる臀部の張り出しを調整。Godot Webの実GLBプレビュー。"
 }
