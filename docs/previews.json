@@ -1764,6 +1764,24 @@
           "native_receipt_sha256": "ebf8f56378f103bb4def81c33f590620b1f0bd5cbe269f9c07e4e42c5c648c13"
         }
       ]
+    },
+    {
+      "id": "lower-original",
+      "tool": "modeling",
+      "title": "新規下半身 LOWER",
+      "latest": "R01-N1",
+      "versions": [
+        {
+          "version": "R01-N1",
+          "path": "previews/modeling/lower-original/r01-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
+          "source_glb_sha256": "fd227bc28c75d92e798bc4286910e0f9ec25b0469c576991181f1bb1c688abc8",
+          "native_export_commit": "e550578c3be36a3114e21a692133b69be1861e7a",
+          "native_receipt_sha256": "b9058159557e0cce42f49a6591584ea178d9188c8ff8973562b61527e69eece3"
+        }
+      ]
     }
   ]
 }
