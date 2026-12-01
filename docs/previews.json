@@ -1782,6 +1782,24 @@
           "native_receipt_sha256": "b9058159557e0cce42f49a6591584ea178d9188c8ff8973562b61527e69eece3"
         }
       ]
+    },
+    {
+      "id": "bst-s01",
+      "tool": "modeling",
+      "title": "Type-S 小型背面ブースター BST-S01",
+      "latest": "R02-N1",
+      "versions": [
+        {
+          "version": "R02-N1",
+          "path": "previews/modeling/bst-s01/r02-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "b0b7661a573c6c2fc9f19e820e933166a8efa7e6",
+          "source_glb_sha256": "d3e13b0bcf02c0972771315d89edcef0619c8359cfefc942d6a56b5c3ed6f622",
+          "native_export_commit": "23711b6886be00903312536cf0f4e291c077746f",
+          "native_receipt_sha256": "139c26dea6ae155b69d1160e0fa1b9105b4110f3b2e60591b08b9d5b4acb099f"
+        }
+      ]
     }
   ]
 }
