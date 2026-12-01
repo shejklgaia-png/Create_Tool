@@ -11,5 +11,5 @@
   "artifact_id": 15552305158,
   "model_sha256": "45ce196ba9017e9b553ab82919f0998673c3c5a66abedc6cf23150e981ee55c3",
   "require_web_controls": true,
-  "description": "胸郭へつながる胸部の丸み、腰から腿につながる臀部の張り出しを調整。Godot Webの実GLBプレビュー。"
+  "description": "GF-01 R04の胸・臀部を自然な丸みに再造形した実GLB。Godot Webで前・横・背面から回転確認できます。"
 }
