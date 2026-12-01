@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/lower-original-r01-n1",
-  "project": "lower-original",
-  "project_title": "新規下半身 LOWER",
-  "model_version": "R01",
-  "preview_version": "R01-N1",
+  "source_branch": "native-preview-output/bst-s01-r02-n1",
+  "project": "bst-s01",
+  "project_title": "Type-S 小型背面ブースター BST-S01",
+  "model_version": "R02",
+  "preview_version": "R02-N1",
   "create_project": true,
-  "artifact_id": 15470890459,
-  "source_commit": "ac9f161dc5e5238ff4a260b2f253da7e29381fca",
-  "source_run_id": 46615341863,
-  "model_sha256": "fd227bc28c75d92e798bc4286910e0f9ec25b0469c576991181f1bb1c688abc8"
+  "artifact_id": 15479438578,
+  "source_commit": "c87c25a10570992eb662ac9ba92ecccdd04ad63f",
+  "source_run_id": 46630942269,
+  "model_sha256": "d3e13b0bcf02c0972771315d89edcef0619c8359cfefc942d6a56b5c3ed6f622"
 }
