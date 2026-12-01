@@ -1908,6 +1908,24 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ]
+    },
+    {
+      "id": "type-s-forearm",
+      "tool": "modeling",
+      "title": "Type-S 前腕（輪郭拘束試作・採用前）",
+      "latest": "R15-N1",
+      "versions": [
+        {
+          "version": "R15-N1",
+          "path": "previews/modeling/type-s-forearm/r15-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "ef0d06920e395f13b4ca16747e8e4be08b4bc045",
+          "source_glb_sha256": "74cc8726df1de2c0daa7cdff3707f05f484fe6a798090e122b8f191a0d371826",
+          "native_export_commit": "867f71cf1708a7eae4000e7ee4f6d8a1f336c7e2",
+          "native_receipt_sha256": "d50a65e4dbb4b139affab13805d1dc8908c4f1d7d1b49b8856defd5e33b6686a"
+        }
+      ]
     }
   ]
 }
