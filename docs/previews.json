@@ -2217,7 +2217,7 @@
           "version": "R04-N1",
           "path": "previews/modeling/gf01/r04-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "R06実GLB維持。ブラウザ標準日本語UI、屈曲ボタン/スライダー、自動屈曲、接続・角度表示。実機操作未確認。",
+          "description": "GF-01 R04実GLB。人間の体つきに寄せた胸部と臀部の曲面を、回転・拡大・照明／輪郭線切替で確認できます。",
           "git_blob_sha": "24c5921cffd40df86d0acf079d8bb6453fa94010",
           "source_glb_sha256": "45ce196ba9017e9b553ab82919f0998673c3c5a66abedc6cf23150e981ee55c3",
           "native_export_commit": "602dd0c8dec3419aa2f80b53f16c69e83e6341c7",
