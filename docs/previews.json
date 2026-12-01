@@ -1667,7 +1667,7 @@
           "version": "R09-N1",
           "path": "previews/modeling/type-s/r09-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "Type-S R09：全外装・主要フレームの新規造形、脛の小型化と独立関節を維持した軽装型。バイザー・胸部装甲の埋まりと関節露出に改善余地あり。静止比較用、可動未確認。",
           "git_blob_sha": "ef61e96a9bdf82c440b5678f7aba01c779f98b9d",
           "source_glb_sha256": "5462d773f9f05aba73166256e0a7b38d7390a0daec13f19df88529b22a266d4e",
           "native_export_commit": "9ef86a207e865df133bac0e3962a3023ee80ddfe",
