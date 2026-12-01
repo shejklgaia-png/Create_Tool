@@ -1,0 +1,11 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "bst-s01",
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "artifact_id": 15479438578,
+  "source_run_id": 46630942269,
+  "source_commit": "c87c25a10570992eb662ac9ba92ecccdd04ad63f",
+  "source_model_sha256": "d3e13b0bcf02c0972771315d89edcef0619c8359cfefc942d6a56b5c3ed6f622",
+  "output_branch": "native-preview-output/bst-s01-r02-n1"
+}
