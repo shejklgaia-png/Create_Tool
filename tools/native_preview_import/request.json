@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/type-s-r10-n1",
-  "project": "type-s",
-  "model_version": "R10",
-  "preview_version": "R10-N1",
-  "baseline_preview": "R09-N1",
-  "baseline_model_sha256": "5462d773f9f05aba73166256e0a7b38d7390a0daec13f19df88529b22a266d4e",
-  "artifact_id": 15470616806,
-  "source_commit": "ec72133f918a1e8fbbcc6bc1e3110eb6be4b20a2",
-  "source_run_id": 46616075859,
-  "model_sha256": "8c8c2abbfee505f38ecdadcf798228a464bd0f5220b0f26421b95c5b8ca8974a"
+  "source_branch": "native-preview-output/lower-original-r01-n1",
+  "project": "lower-original",
+  "project_title": "新規下半身 LOWER",
+  "model_version": "R01",
+  "preview_version": "R01-N1",
+  "create_project": true,
+  "artifact_id": 15470890459,
+  "source_commit": "ac9f161dc5e5238ff4a260b2f253da7e29381fca",
+  "source_run_id": 46615341863,
+  "model_sha256": "fd227bc28c75d92e798bc4286910e0f9ec25b0469c576991181f1bb1c688abc8"
 }
