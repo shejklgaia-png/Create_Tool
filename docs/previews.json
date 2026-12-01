@@ -1984,6 +1984,21 @@
           "native_receipt_sha256": "2f9b53fec98bf16f8ecaf6c7853a4380dbed2c8ded510cbfa3f02f1842598309"
         }
       ]
+    },
+    {
+      "id": "modesta-quad-l1",
+      "tool": "modeling",
+      "title": "モデスタ Lv.1 単体装甲",
+      "latest": "R01",
+      "versions": [
+        {
+          "version": "R01",
+          "path": "previews/modeling/modesta-quad-l1/r01.html",
+          "status": "実BLEND幾何検査合格・目視造形不合格・暫定形状ビュー",
+          "description": "実GLB SHA256照合。32頂点30quad、flat、非多様体0。面取りブロック状のため装甲造形は未合格。ゲーム同等描画・HTTPS実機未確認。",
+          "git_blob_sha": "f8e799fd5c97ac285a49a2091105cf447ec30d75"
+        }
+      ]
     }
   ]
 }
