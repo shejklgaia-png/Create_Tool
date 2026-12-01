@@ -2226,6 +2226,23 @@
       ],
       "updated_at": "2026-12-01T23:26:24Z",
       "updated_for": "R04-N1:1"
+    },
+    {
+      "id": "modesta-v42-forearm",
+      "tool": "modeling",
+      "title": "モデスタ V4.2 前腕立体装甲",
+      "latest": "R3",
+      "versions": [
+        {
+          "version": "R3",
+          "path": "previews/modeling/modesta-v42-forearm/r3.html",
+          "status": "実Blender制作・全Quad幾何検査合格 / 暫定WebGL形状確認・美観未承認",
+          "description": "V4.2独立内外断面、前後装甲、上部装甲、代理フレーム、支持4部品。8部品168原本Quad、実GLB全336三角形のFloat32座標と頂点順を保った表示データをSHA256照合。個別表示・回転・拡大。ゲーム同等描画・HTTPS実起動・実腕適合未確認。",
+          "git_blob_sha": "a26eb56fd56d1d50ab6181d79ed838e3a5f0dfc6",
+          "source_glb_sha256": "6c4345709c7dd2ad6477aea3fcc0da16dbc1994a5f473321c6031464541d5dc8",
+          "viewer_payload_sha256": "fb990fd73b5283fd116a7625a3dbbcf3a05cbb825bb243b4c2955a37d12c57de"
+        }
+      ]
     }
   ]
 }
