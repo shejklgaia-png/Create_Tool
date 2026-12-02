@@ -1189,8 +1189,18 @@
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
-      "latest": "R24-F",
+      "latest": "R25-C-N1",
       "versions": [
+        {
+          "version": "R25-C-N1",
+          "path": "previews/modeling/torso/r25-c-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "左右胸部主装甲を内外に分割・肩連動伸縮・左右重ね内装。胸骨固定。実機操作と可動干渉未承認。",
+          "git_blob_sha": "0c12af76e61103eb2908f7bf9b8e11414cd03773",
+          "source_glb_sha256": "d5ee78cb23668dd64054eb357d33afa0ff81b86f746b4d99b9fad12b6fa5215f",
+          "native_export_commit": "482296b8d11db50c25d4fe801d3ba091a0520098",
+          "native_receipt_sha256": "ae79b9828662ab395665eb94f754ac4575320894eac184ea5c42d67e4d3487cf"
+        },
         {
           "version": "R24-INTAKE",
           "path": "previews/modeling/torso/r24-intake.html",
@@ -1552,8 +1562,8 @@
           "source_glb_sha256": "d6b48ee5cec0ab3ed9f7c8a836ce1642916203a941861bf939527c28fbfca5ab"
         }
       ],
-      "updated_at": "2026-11-30T23:19:35Z",
-      "updated_for": "R24-F:37"
+      "updated_at": "2026-12-02T15:12:47Z",
+      "updated_for": "R25-C-N1:38"
     },
     {
       "id": "figure",
