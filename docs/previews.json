@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R22-N1",
+      "latest": "R23-N1",
       "versions": [
+        {
+          "version": "R23-N1",
+          "path": "previews/modeling/f1-mechanical/r23-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "手首以降を四角・台形主体に再構成。コブを掌外周へ沿わせ、示指基部との投影余白9.12mm。握り新規干渉候補11組／終端4組。",
+          "git_blob_sha": "a32ccbfbf59eedd207147a1bf2ce5faae0bfcfd0",
+          "source_glb_sha256": "c9f37efe6ef98332b6eca8c54a416c831668edacc286d95eef6cfeae498f19aa",
+          "native_export_commit": "ac9082354a51677edc2cde21f833cd2d98fdd5d4",
+          "native_receipt_sha256": "70cb8cd2bd9a189d40ad7f758c78f3fb08962a2a4f91adbbeec7f83ce705a818"
+        },
         {
           "version": "R22-N1",
           "path": "previews/modeling/f1-mechanical/r22-n1.html",
