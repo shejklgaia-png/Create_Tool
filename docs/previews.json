@@ -2474,8 +2474,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.J",
+      "latest": "Rev.K",
       "versions": [
+        {
+          "version": "Rev.K",
+          "path": "previews/modeling/sl02-v5-concept/revk-native/index.html",
+          "status": "実Blender・Godot原本モーション転用 / 未承認試作",
+          "description": "117部品2226Quad・8関節。貼付け装甲16枚除去・主面直接編集。V116全方向と本編17クリップの下半身転用、速度・位相操作。静止干渉候補197、独立膝スイープ193〜277候補。接地IK・可動適合・実端末未確認。",
+          "git_blob_sha": "cee3147a60ade8bcf016618a2b7774f0a48d1a4e",
+          "source_glb_sha256": "c7a900939bc97514a140452ab945dd9bcf0d114b99903fa081d6e40f2006f7bc"
+        },
         {
           "version": "Rev.J",
           "path": "previews/modeling/sl02-v5-concept/revj-native/index.html",
