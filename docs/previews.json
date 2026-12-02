@@ -2398,6 +2398,23 @@
           "reference_payload_sha256": "716db4ce7795badd0809d320ea257e04c0f4ecce2a433dba505f12910a9251e8"
         }
       ]
+    },
+    {
+      "id": "sl02-v5-concept",
+      "tool": "modeling",
+      "title": "S-L02 モデスタV5 設定画復元試作",
+      "latest": "S01",
+      "versions": [
+        {
+          "version": "S01",
+          "path": "previews/modeling/sl02-v5-concept/s01.html",
+          "status": "実Blender制作・1242Quad / 輪郭初稿・美観不合格 / 暫定表示",
+          "description": "添付設定画の手動トレース比較 正面86.92%、側面90.83%、背面86.11%。35部品・干渉候補58。実GLBの非圧縮データを機械搬送し公開HTMLを再照合。ゲーム同等描画、HTTPS、実機未確認。既存S-L02とは別試作。",
+          "git_blob_sha": "333792a4fc036c4fc38d508f499ce47d9ae2bb0b",
+          "source_glb_sha256": "9d74e9b45f9a249c2c57555a4c803993454f443e488b54ae98eb80634fa9297a",
+          "viewer_payload_sha256": "ba10bd065c79b3dfe6ef88411e774d1ba1e278f13407987125e34c86cbaa2c5d"
+        }
+      ]
     }
   ]
 }
