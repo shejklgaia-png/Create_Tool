@@ -1,0 +1,590 @@
+{
+  "limits": "Discrete native pose geometry audit; not mesh collision or actual game contact IK / browser visual approval.",
+  "max_floor_error_m": 0.000000141561031341553,
+  "max_goal_error_m": 0.000000312924385070801,
+  "max_knee_deg": 77.5516209957429,
+  "max_link_length_error_m": 0.0,
+  "max_thigh_twist_deg": 0.0395646820588927,
+  "min_ankle_separation_m": 0.205952012911439,
+  "min_knee_deg": 28.4169915070267,
+  "passed": true,
+  "samples": 768,
+  "samples_excerpt": [
+    {
+      "direction_deg": 0.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.000000107453800524127,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 0.0,
+      "ground_error_m": 0.0000000372529029846191,
+      "ik_error_m": 0.0,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 0.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000107453800524127,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 0.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000843759764279639,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 15.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.0000000745988799621955,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 15.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000134110450744629,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 15.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000942432194506182,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 15.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.000000166600045758969,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 30.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000894845442189762,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 30.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.000000107453800524127,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 30.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000066640019724673,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 30.0,
+      "ground_error_m": 0.0000000372529029846191,
+      "ik_error_m": 0.0000000596046447753906,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 45.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000136571401299079,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 45.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000600685012841495,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 45.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000111510082945188,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 45.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.000000190827975643515,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 60.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000843399874383977,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 60.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000162039427209493,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 60.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000802452078119131,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 60.0,
+      "ground_error_m": 0.0000000521540641784668,
+      "ik_error_m": 0.000000161180707891617,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 75.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000901027519262243,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 75.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000795504320194595,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 75.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000300342506420748,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 75.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.0000000636577865975596,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 90.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000674678801715345,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 90.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000730004856563937,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 90.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000268634501310316,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 90.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000149011611938477,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 105.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000372529029846191,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 105.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000777863462531059,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 105.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000991235253877676,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 105.0,
+      "ground_error_m": 0.0000000372529029846191,
+      "ik_error_m": 0.0000000954139878217575,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 120.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000685455958659986,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 120.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000822310894932343,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 120.0,
+      "ground_error_m": 0.0000000521540641784668,
+      "ik_error_m": 0.0000000868879510562692,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 120.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000223517417907715,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 135.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.000000066802513742914,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 135.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000913456048579064,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 135.0,
+      "ground_error_m": 0.0000000521540641784668,
+      "ik_error_m": 0.0000000682857006495396,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 135.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000471216097253091,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 150.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.000000104573878445535,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 150.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000975001768210859,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 150.0,
+      "ground_error_m": 0.0000000372529029846191,
+      "ik_error_m": 0.0000000379906559544452,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 150.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.000000066640019724673,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 165.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000066640019724673,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 165.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000499800130171479,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 165.0,
+      "ground_error_m": 0.000000119209289550781,
+      "ik_error_m": 0.0000000636577865975596,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 165.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000596046447753906,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 180.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000667440644974704,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 180.0,
+      "ground_error_m": 0.000000119209289550781,
+      "ik_error_m": 0.0000000600685012841495,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 180.0,
+      "ground_error_m": 0.000000104308128356934,
+      "ik_error_m": 0.0000000846223286998793,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 180.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.0000000618891675685518,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 195.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.0000000906402277678353,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 195.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000508403168453242,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 195.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000954139878217575,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 195.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.0000000372529029846191,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 210.0,
+      "ground_error_m": 0.0000000745058059692383,
+      "ik_error_m": 0.0000000618891675685518,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 210.0,
+      "ground_error_m": 0.000000119209289550781,
+      "ik_error_m": 0.0000000526835606251552,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 210.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.000000149754811218372,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 210.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000875245049769546,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 225.0,
+      "ground_error_m": 0.000000119209289550781,
+      "ik_error_m": 0.0000000730004856563937,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 225.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000606433303573795,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 225.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000921585936453084,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 225.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.0000000563738709047357,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 240.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000682857006495396,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 240.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.00000005963374150042,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 240.0,
+      "ground_error_m": 0.0000000894069671630859,
+      "ik_error_m": 0.000000100306507988535,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 240.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000945372704563852,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 255.0,
+      "ground_error_m": 0.0000000521540641784668,
+      "ik_error_m": 0.0000000759813119088903,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 255.0,
+      "ground_error_m": 0.0000000968575477600098,
+      "ik_error_m": 0.0000000636577865975596,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 255.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000833000228794845,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 255.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000166600049311683,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 270.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000070387287109952,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 270.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000333200098623365,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 270.0,
+      "ground_error_m": 0.0000000819563865661621,
+      "ik_error_m": 0.0000000235608048626545,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 270.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.000000106676083078128,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 285.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.0000000333200098623365,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 285.0,
+      "ground_error_m": 0.00000000745058059692383,
+      "ik_error_m": 0.0000000471216097253091,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 285.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000999600260342959,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 285.0,
+      "ground_error_m": 0.0000000372529029846191,
+      "ik_error_m": 0.0000000942432194506182,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 300.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.00000011926748300084,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 300.0,
+      "ground_error_m": 0.0000000223517417907715,
+      "ik_error_m": 0.000000133488128994941,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 300.0,
+      "ground_error_m": 0.000000044703483581543,
+      "ik_error_m": 0.0000000730004856563937,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 300.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.000000135141291934815,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 315.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.0000000333200098623365,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 315.0,
+      "ground_error_m": 0.0000000521540641784668,
+      "ik_error_m": 0.0000000894069671630859,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 315.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000133916287836655,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 315.0,
+      "ground_error_m": 0.0000000596046447753906,
+      "ik_error_m": 0.000000120137002568299,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 330.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.000000120367815270583,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 330.0,
+      "ground_error_m": 0.0000000298023223876953,
+      "ik_error_m": 0.000000119209289550781,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 330.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000748774056091861,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 330.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.00000012287812012346,
+      "phase": 0.75
+    },
+    {
+      "direction_deg": 345.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000153416849002497,
+      "phase": 0.0
+    },
+    {
+      "direction_deg": 345.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.000000119209289550781,
+      "phase": 0.25
+    },
+    {
+      "direction_deg": 345.0,
+      "ground_error_m": 0.0000000149011611938477,
+      "ik_error_m": 0.000000127315573195119,
+      "phase": 0.5
+    },
+    {
+      "direction_deg": 345.0,
+      "ground_error_m": 0.0,
+      "ik_error_m": 0.0000000614390600617298,
+      "phase": 0.75
+    }
+  ]
+}

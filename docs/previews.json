@@ -2484,8 +2484,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.K",
+      "latest": "Rev.K-M1",
       "versions": [
+        {
+          "version": "Rev.K-M1",
+          "path": "previews/modeling/sl02-v5-concept/revk-m1-native/index.html",
+          "status": "Godot768姿勢関節検査合格 / 可動干渉・美観未承認",
+          "description": "Rev.Kモデル保持。V116足首軌道の体型補正、膝28.42〜77.55度、腿ねじり最大0.04度、リンク長誤差0、接地誤差0.001mm未満。Android・ブラウザ再生・装甲干渉未確認。",
+          "git_blob_sha": "2ab81e36b6e74b9df690e46f3eff626f701217ec",
+          "source_glb_sha256": "c7a900939bc97514a140452ab945dd9bcf0d114b99903fa081d6e40f2006f7bc"
+        },
         {
           "version": "Rev.K",
           "path": "previews/modeling/sl02-v5-concept/revk-native/index.html",
