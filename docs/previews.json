@@ -2474,8 +2474,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.F",
+      "latest": "Rev.H",
       "versions": [
+        {
+          "version": "Rev.H",
+          "path": "previews/modeling/sl02-v5-concept/revh.html",
+          "status": "実Blender造形・1454Quad / 未承認試作",
+          "description": "73部品・8関節。背面黒色機構露出・ローポリ再設計。静止干渉候補97件、可動・美観未承認。実GLB SHA-256照合。Android・Godot同等性未確認。",
+          "git_blob_sha": "e56b8751250a663855330c95efb87b7fcabff641",
+          "source_glb_sha256": "01d83146898f44c925a5c44b70bacc4c74be0f0bbbc718df0b7167a83f531261"
+        },
         {
           "version": "Rev.F",
           "path": "previews/modeling/sl02-v5-concept/revf.html",
