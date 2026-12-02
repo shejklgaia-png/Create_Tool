@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/common-connector-native-shoulder-r01-n1",
-  "project": "common-connector-native-shoulder",
-  "project_title": "T03・A03 共通肩関節接続",
-  "create_project": true,
-  "model_version": "R01",
-  "preview_version": "R01-N1",
-  "source_commit": "3e13530083eee40caf26cf9b1a38930aa4037ff6",
-  "source_run_id": 46904531460,
-  "artifact_id": 15616834233,
-  "model_sha256": "2ad106bbeda7e588f3e99afc9e414357dffa63c856b077250da53a324892a436"
+  "source_branch": "native-preview-output/torso-r25-c-n1",
+  "project": "torso",
+  "project_title": "新規胴体パーツ",
+  "create_project": false,
+  "model_version": "R25-C",
+  "preview_version": "R25-C-N1",
+  "source_commit": "9d7989e0ff291832faf90887c840ee1cda0c78f1",
+  "source_run_id": 46910031828,
+  "artifact_id": 15620541069,
+  "model_sha256": "d5ee78cb23668dd64054eb357d33afa0ff81b86f746b4d99b9fad12b6fa5215f"
 }
