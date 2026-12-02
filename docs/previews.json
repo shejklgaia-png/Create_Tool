@@ -2711,6 +2711,23 @@
       ],
       "updated_at": "2026-12-02T14:51:14Z",
       "updated_for": "R01-N1:1"
+    },
+    {
+      "id": "female-android-texsta",
+      "tool": "texture",
+      "title": "Female Android / TEXSTA V3",
+      "latest": "V3-LOCAL",
+      "updated_at": "2026-12-02T18:56:00Z",
+      "updated_for": "V3-LOCAL:1",
+      "versions": [
+        {
+          "version": "V3-LOCAL",
+          "path": "previews/texture/female-android/v3-local.html",
+          "status": "暫定・端末GLB選択式・HTTPS描画未確認",
+          "description": "塗装済みV3と原本のSHA-256照合、回転、拡大、4方向、原本比較。モデル本体は公開せず端末内読込。ゲーム同等性未確認。",
+          "git_blob_sha": "3aa4cac1e09e4f22106a701f2034028a4d4054ba"
+        }
+      ]
     }
   ]
 }
