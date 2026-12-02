@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/f1-mechanical-r21-n1",
-  "project": "f1-mechanical",
-  "model_version": "R21",
-  "preview_version": "R21-N1",
-  "baseline_preview": "R20-N1",
-  "baseline_model_sha256": "dda7fa16f5b20aa44f775a5aaec68d3284e7d052934516a6d8d01232a75e8a82",
-  "source_commit": "3375974d4f01671298e3f3a8366612d80903b903",
-  "source_run_id": 46767708729,
-  "artifact_id": 15551755104,
-  "model_sha256": "7c8708cbc85b12e9aede93d426fa3d6936fb6d6f4173db5f25f0262373f00074"
+  "source_branch": "native-preview-output/gf01-r05-n1-final",
+  "project": "gf01",
+  "model_version": "R05",
+  "preview_version": "R05-N1",
+  "baseline_preview": "R04-N1",
+  "baseline_model_sha256": "45ce196ba9017e9b553ab82919f0998673c3c5a66abedc6cf23150e981ee55c3",
+  "source_commit": "71ef656c14f4e7ac3ea5cc9c9bfab2758c21661b",
+  "source_run_id": 46774787249,
+  "artifact_id": 15553906427,
+  "model_sha256": "2b9662d83f588531e0dfe7692e9162d7fbb16d3e19344af50e3aa040dfd90f75"
 }
