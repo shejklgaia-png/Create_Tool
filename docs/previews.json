@@ -2312,8 +2312,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "A10-N1",
+      "latest": "A14-N1",
       "versions": [
+        {
+          "version": "A14-N1",
+          "path": "previews/modeling/gf01/a14-n1.html",
+          "status": "未承認・Godot外観確認用／HTTPS・Android未確認",
+          "description": "GF-01 A14：口のないマスク・頬から顎と側頭部への連続面、眼取付面の改善。髪3パーツ・身体維持。未承認の外観確認用実GLB。正規造形・可動・実機審査未完了。",
+          "git_blob_sha": "90cb964d9a3afac775613248f19516d187b6725f",
+          "source_glb_sha256": "3cd614d98fb7f9a4282944d1a2b609c01f008014ce8b87b6d5a80fcb5da00243",
+          "native_export_commit": "9350b1fbfdd45551e5fbb2e6ee0cf12398cd9b1a",
+          "native_receipt_sha256": "960a1324ee19f921dc2c2d7efd96da54b18df1180caabe0989eceb2ff5bea648"
+        },
         {
           "version": "A10-N1",
           "path": "previews/modeling/gf01/a10-n1.html",
@@ -2405,8 +2415,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-02T12:50:03Z",
-      "updated_for": "A10-N1:9"
+      "updated_at": "2026-12-02T15:10:13Z",
+      "updated_for": "A14-N1:10"
     },
     {
       "id": "modesta-v42-forearm",
