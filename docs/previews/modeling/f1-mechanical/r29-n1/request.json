@@ -1,0 +1,14 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "f1-mechanical",
+  "model_version": "R29",
+  "preview_version": "R29-N1",
+  "artifact_id": 15577781854,
+  "source_run_id": 46824869416,
+  "source_commit": "20485ad1afede93852e284024fb19fe460c5bc10",
+  "output_branch": "native-preview-output/f1-mechanical-r29-n1",
+  "source_model_sha256": "d71633a6de573ffed104111b3de2b6b1b4bd1435f4e3c85c02781c73b437a3d7",
+  "source_member": "grip_animated.glb",
+  "source_zip_sha256": "1784e61efab8772ab2f76e93720ecbd2b380e2d02453908ff6b6651e388cf939",
+  "review_status": "\u6bd4\u8f03\u78ba\u8a8d\u7528\uff1a\u8098\u88c5\u753250%\u8ffd\u5f93\u300156\u59ff\u52e2\u89d2\u5ea6\u8aa4\u5dee0\u3001\u610f\u56f36\u63a5\u7d9a\u5168\u6210\u7acb\u3001\u56fa\u5b9a\u8ef8\u53d7\u5468\u8fba\u4ea4\u5dee\u5019\u88dc4\u7d44\u3001\u5168\u53ef\u52d5\u56fa\u5b9a\u65b0\u898f8\u7d44\u3002\u6b63\u5f0f\u63a1\u7528\u672a\u627f\u8a8d"
+}
