@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R24-N1",
+      "latest": "R25-N1",
       "versions": [
+        {
+          "version": "R25-N1",
+          "path": "previews/modeling/f1-mechanical/r25-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "五指の厚み18%増、横幅6〜14%増（母指10%増）。掌との幅比100.37%、示指基部との投影余白9.12mm。握り新規干渉候補12組／終端外装新規5組。母指対向・中指薬指交差候補は要改善。",
+          "git_blob_sha": "e76aa37a35cd7dfa54f87b5fc0382e5151d659d4",
+          "source_glb_sha256": "aaf1c63ad914b3c9654005bca372d03aba0381086bdfb9a3efc584e98540d20f",
+          "native_export_commit": "0961a486f28f4bd597aaa7821f189c6c423af01a",
+          "native_receipt_sha256": "7714a731fe14f3ff07c9709226be904a99ec32d901df76115658590552c4d8da"
+        },
         {
           "version": "R24-N1",
           "path": "previews/modeling/f1-mechanical/r24-n1.html",

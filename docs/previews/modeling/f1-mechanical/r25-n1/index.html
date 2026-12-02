@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>SERA Native Model Preview</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+#sera-panel{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#19232ef5;color:#edf5fa;font:14px system-ui,sans-serif;padding:9px 10px calc(9px + env(safe-area-inset-bottom));max-height:42dvh;overflow:auto;box-sizing:border-box;touch-action:manipulation}#sera-panel button,#sera-panel select{font:inherit;background:#344b5c;border:1px solid #7191a5;color:inherit;border-radius:6px;min-height:42px;padding:7px;touch-action:manipulation}#sera-panel .row{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0;align-items:center}#sera-panel .row button{flex:1}#sera-panel small{color:#afccd9}#sera-state{font-size:12px;color:#afccd9}#sera-clip{flex:1}#sera-size,#sera-neck-depth{flex:1;min-width:120px;accent-color:#75cde9;height:38px;touch-action:pan-y}#sera-size-label,#sera-neck-depth-label{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section id="sera-panel"><strong id="sera-title">SERA 3Dモデルプレビュー</strong><div id="sera-status">Godot起動中…</div><div id="sera-boot-error" hidden role="alert"></div><button id="sera-boot-retry" hidden type="button">再読み込み</button><div id="sera-body">
+<div id="sera-grip-only" hidden><div class="row"><button id="grip-open">平手</button><button id="grip-close">拳</button><button id="grip-loop">連続再生</button><button id="grip-focus">手の拡大</button></div><div class="row"><label for="grip-range">握り</label><input id="grip-range" style="flex:1;min-width:110px" type="range" min="0" max="100" value="0"><output id="grip-value">0%</output></div><small>R25 暫定確認用：五指厚み18%増・横幅6〜14%増・余白9.12mm。握り新規12組／終端外装新規5組。親指対向・中指薬指交差候補は要改善。正式装備未採用。</small></div><div id="sera-torso-only" hidden>
+<div class="row"><select id="sera-clip" aria-label="元モーション"><option value="Wait_motion">待機</option><option value="run_front_original">前進</option><option value="run_back">後退</option><option value="run_right">右移動</option><option value="run_Left">左移動</option><option value="melee1">斬撃1</option><option value="Melee2">斬撃2</option><option value="Melee3">斬撃3</option><option value="Guard">ガード</option><option value="Bash">バッシュ</option><option value="Boost_front">前ブースト</option><option value="Kick_r">右蹴り</option><option value="Kick_l">左蹴り</option></select><button id="sera-play">停止</button></div>
+<div class="row"><label><input id="sera-linked" type="checkbox" checked>R25連動（OFFで元モデル）</label><select id="sera-speed" aria-label="再生速度"><option value="0.25">0.25倍</option><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="2">2倍</option></select></div>
+<div class="row"><label for="sera-size">胴体サイズ</label><input id="sera-size" type="range" min="100" max="200" step="1" value="143" aria-label="胴体サイズ（パーセント）"><output id="sera-size-label">143%</output></div>
+<div class="row"><label for="sera-neck-depth">首の埋まり</label><input id="sera-neck-depth" type="range" min="-100" max="300" step="5" value="120" aria-label="首の埋まり深さ（標準100%）"><output id="sera-neck-depth-label">120%</output></div>
+<div class="row"><small>首：100% 標準・0% リング上端・負値は上方向</small></div>
+</div>
+<div class="row"><button data-view="0,0" data-static-view="0,0" data-trial-view="180,0">正面</button><button data-view="-90,0">右</button><button data-view="180,0" data-static-view="180,0" data-trial-view="0,0">背面</button><button data-view="90,0">左</button><button data-view="25,-12" data-static-view="25,-12" data-trial-view="145,18">斜め</button><button id="sera-reset">リセット</button></div>
+<div class="row"><label><input id="sera-outline" type="checkbox" checked>枠線</label><label><input id="sera-shade" type="checkbox" checked>陰影</label></div><div id="sera-trial-details" hidden><div id="sera-state">相対角度：--</div><small>標準原本FKの直接再生。ゲーム内補間・照準・当たり判定は未接続。腹部の軸ねじりは未対応。</small></div></div></section>
+<script>(()=>{const $=id=>document.getElementById(id),panel=$('sera-panel');let ready=false,playing=true;const call=(...a)=>{if(ready&&typeof window.seraNativeCommand==='function')window.seraNativeCommand(...a)};for(const n of panel.querySelectorAll('button,input,select'))if(n.id!=='sera-boot-retry')n.disabled=true;const torso=$('sera-torso-only'),details=$('sera-trial-details');let hasTorso=false;window.seraNativeReady=ok=>{hasTorso=!!ok;ready=true;window.seraBoot?.ready();$('sera-status').textContent='モデル表示・回転／拡大';for(const n of panel.querySelectorAll('button,input,select'))if(!torso.contains(n))n.disabled=false};window.seraShoulderReady=()=>{};window.seraNativeState=()=>{};window.seraShoulderState=()=>{};window.seraTrialReady=ok=>{const trial=!!ok;torso.hidden=!trial;details.hidden=!trial;$('sera-title').textContent=trial?'R25 / 元モーション連動試作 M2':'SERA 3Dモデルプレビュー';$('sera-status').textContent=trial?'元キーフレーム連動':hasTorso?'静止表示（胴体モーション未接続）':'モデル表示・回転／拡大';for(const n of torso.querySelectorAll('button,input,select'))n.disabled=!trial;for(const b of panel.querySelectorAll('[data-static-view]'))b.dataset.view=trial?b.dataset.trialView:b.dataset.staticView;};window.seraTrialState=msg=>$('sera-state').textContent=String(msg);$('sera-clip').onchange=e=>call('clip',e.target.value);$('sera-play').onclick=()=>{playing=!playing;$('sera-play').textContent=playing?'停止':'再生';call('play',playing)};$('sera-linked').onchange=e=>call('linked',e.target.checked);$('sera-speed').onchange=e=>call('speed',Number(e.target.value));$('sera-size').oninput=e=>{$('sera-size-label').textContent=e.target.value+'%';call('size',Number(e.target.value));};$('sera-neck-depth').oninput=e=>{$('sera-neck-depth-label').textContent=e.target.value+'%';call('neck_depth',Number(e.target.value));};$('sera-reset').onclick=()=>{$('sera-neck-depth').value=120;$('sera-neck-depth-label').textContent='120%';$('sera-size').value=143;$('sera-size-label').textContent='143%';call('reset');};for(const b of panel.querySelectorAll('[data-view]'))b.onclick=()=>call('view',...b.dataset.view.split(',').map(Number));for(const op of ['outline','shade'])$('sera-'+op).onchange=e=>call(op,e.target.checked);for(const event of ['pointerdown','pointerup','pointermove','touchstart','touchend','touchmove','mousedown','mouseup','mousemove','wheel','keydown','keyup'])panel.addEventListener(event,e=>e.stopPropagation(),{passive:true});})();</script>
+<script>(()=>{const status=document.getElementById('sera-status'),error=document.getElementById('sera-boot-error'),retry=document.getElementById('sera-boot-retry');let done=false,failed=false,last=Date.now(),phase='エンジンの読込',received=0,total=0,timer;function fail(reason){if(done||failed)return;failed=true;clearInterval(timer);status.textContent='プレビューの起動を確認できません';error.hidden=false;error.textContent=phase+'：'+String(reason).slice(0,400);retry.hidden=false;retry.disabled=false;}retry.onclick=()=>location.reload();window.seraBoot={progress:(n,t)=>{if(done||failed)return;phase='エンジン／モデルの読込';if(n>received){last=Date.now();received=n;}total=t||total;if(total>0)status.textContent='読込 '+(received/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MiB';else status.textContent='読込中…';},started:()=>{if(done||failed)return;last=Date.now();phase='Godotのモデル初期化';status.textContent='モデル初期化中…';},ready:()=>{done=true;failed=false;clearInterval(timer);error.hidden=true;retry.hidden=true;},fail};window.addEventListener('error',e=>{if(!done&&e.target instanceof HTMLScriptElement)fail('起動スクリプトを取得できません: '+e.target.src.split('/').pop());else if(!done&&e.message)fail(e.message);},true);window.addEventListener('unhandledrejection',e=>{if(!done)fail(e.reason?.message||String(e.reason));});timer=setInterval(()=>{if(!done&&!failed&&Date.now()-last>(phase==='Godotのモデル初期化'?30000:90000))fail('進捗が停止しました。通信状態またはブラウザのWebGL対応を確認してください。');},1000);})();</script>
+<script>(()=>{const $=id=>document.getElementById(id);let loop=false,focus=false;const call=(...args)=>window.seraNativeCommand?.(...args);window.seraGripReady=ok=>{$('sera-grip-only').hidden=!ok;if(ok){$('sera-title').textContent='F1 MECHANICAL R25';$('sera-status').textContent='平手から拳への可動確認';for(const n of $('sera-grip-only').querySelectorAll('button,input'))n.disabled=false;}else{$('sera-status').textContent='握りアニメーション未取得（静止表示）';}};window.seraGripState=v=>{$('grip-range').value=Math.round(v*100);$('grip-value').textContent=Math.round(v*100)+'%';};const set=v=>{loop=false;$('grip-loop').textContent='連続再生';call('grip',v);};$('grip-open').onclick=()=>set(0);$('grip-close').onclick=()=>set(1);$('grip-range').oninput=e=>set(Number(e.target.value)/100);$('grip-loop').onclick=()=>{loop=!loop;$('grip-loop').textContent=loop?'停止':'連続再生';call('grip_loop',loop);};$('grip-focus').onclick=()=>{focus=!focus;$('grip-focus').textContent=focus?'全腕表示':'手の拡大';call('grip_focus',focus);};$('sera-reset').addEventListener('click',()=>{loop=false;focus=false;$('grip-loop').textContent='連続再生';$('grip-focus').textContent='手の拡大';});})();</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":818392,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+        window.seraBoot.fail(err instanceof Error ? err.message : String(err));
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+                window.seraBoot.progress(current, total);
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			window.seraBoot.started();
+            setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
