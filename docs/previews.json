@@ -2474,8 +2474,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S05",
+      "latest": "S06",
       "versions": [
+        {
+          "version": "S06",
+          "path": "previews/modeling/sl02-v5-concept/s06.html",
+          "status": "実Blender制作・3664Quad / 新分解三面図から再構築 / 美観・可動未承認",
+          "description": "109部品7328表示三角形。6ユニット個別拡大。新参考図の輪郭IoU正面85.15%、側面77.46%、背面84.12%。干渉候補154組未分類。実GLB照合済み、実HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "0c83e252e44ffd10ad9ed204743651b2c78010f3",
+          "source_glb_sha256": "a40e7d203f24caea997685ebfc05c1590d3f5e20ff435ee84b5d8e6353451390",
+          "viewer_payload_sha256": "616f5002479a571f9da17eb010a83222b5415e528ef0f4158efb3011d8d44d37"
+        },
         {
           "version": "S05",
           "path": "previews/modeling/sl02-v5-concept/s05.html",
