@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R23-N1",
+      "latest": "R24-N1",
       "versions": [
+        {
+          "version": "R24-N1",
+          "path": "previews/modeling/f1-mechanical/r24-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "手首側台形・指側矩形の掌。コブ投影面積85.1%増、主平面1047.37mm²、示指基部との投影余白9.12mm。握り新規干渉候補14組／終端5組。",
+          "git_blob_sha": "076b03c0c30f38c6700b6d8b374396577b65d475",
+          "source_glb_sha256": "1891e404303a5afc499cf0ba68cadfb101787a383570fe375c96d5d157a411b5",
+          "native_export_commit": "a4c5052312eea850be930b176b9929a60334d61e",
+          "native_receipt_sha256": "dbecfe6a9c35e681bb3e04ed088750b91df281bd1a6b8064864d1739a388fcb8"
+        },
         {
           "version": "R23-N1",
           "path": "previews/modeling/f1-mechanical/r23-n1.html",
