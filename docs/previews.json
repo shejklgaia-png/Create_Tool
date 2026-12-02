@@ -2474,8 +2474,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S08",
+      "latest": "Rev.F",
       "versions": [
+        {
+          "version": "Rev.F",
+          "path": "previews/modeling/sl02-v5-concept/revf.html",
+          "status": "実Blender造形・38768Quad / 未承認試作",
+          "description": "113部品・8関節ピボット。設計座標と実関節階層照合合格。静止干渉候補288件、可動・美観未承認。実GLBの分割搬送を全照合。WebGL暫定形状確認。Android・Godot同等性未確認。",
+          "git_blob_sha": "8c7f8ba358e93df7bc61145a10c63c2d878da3a9",
+          "source_glb_sha256": "bcaa3d49a148472cbd8b2fbac9f0cbe98a9b34bd66865146c5f60eaf6973e477"
+        },
         {
           "version": "S08",
           "path": "previews/modeling/sl02-v5-concept/s08.html",
