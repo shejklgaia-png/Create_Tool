@@ -2227,7 +2227,7 @@
           "version": "R06-N1",
           "path": "previews/modeling/gf01/r06-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R06実GLB。胸部の前方下側を丸く膨らませ、前方上側に控えめな頂点を配置。回転・視点切替対応。",
           "git_blob_sha": "967fdebb23cd5f2258cd9862aa545ba789b161eb",
           "source_glb_sha256": "be8011144b774ba852128e68828c6328172cecf2732441ca749a87e2df78f738",
           "native_export_commit": "8a318e47154f1bd9467e24c8dc942746d63674c9",
