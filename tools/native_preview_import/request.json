@@ -1,13 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/f1-mechanical-r29-n1",
-  "project": "f1-mechanical",
-  "model_version": "R29",
-  "preview_version": "R29-N1",
-  "baseline_preview": "R28-N1",
-  "baseline_model_sha256": "d095cc2739ffa50a91c5a14639abd32b5e65344271a2d4eb8498933068ee5398",
-  "source_commit": "20485ad1afede93852e284024fb19fe460c5bc10",
-  "source_run_id": 46824869416,
-  "artifact_id": 15577781854,
-  "model_sha256": "d71633a6de573ffed104111b3de2b6b1b4bd1435f4e3c85c02781c73b437a3d7"
+  "source_branch": "native-preview-output/common-connector-r02-n1",
+  "project": "common-connector",
+  "project_title": "共通関節・接続機構",
+  "create_project": true,
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "source_commit": "44df374771e00ccc2caf4a886de8642ba197db87",
+  "source_run_id": 46877948509,
+  "artifact_id": 15601307306,
+  "model_sha256": "556478ef8f1cc49add6cae91265fb1419189be6347fad0a661937fffa281cbe4"
 }
