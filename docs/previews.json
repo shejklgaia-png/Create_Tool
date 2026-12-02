@@ -2221,8 +2221,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "R07-N1",
+      "latest": "R08-N1",
       "versions": [
+        {
+          "version": "R08-N1",
+          "path": "previews/modeling/gf01/r08-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "GF-01 R08実GLB。太ももを一回り細くし、臀部下端から腿裏へ続くラインを調整。",
+          "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
+          "source_glb_sha256": "416f68f3f87ef127a9f350e63d4f3cdccb43382bd4a679079ea929942d5d67e3",
+          "native_export_commit": "81c2292e5ef863a84b0b70acecb1074826aa5b4a",
+          "native_receipt_sha256": "260885dd061d372119c9e0c2e6b8188d440d736a56c79382b9d17ef2ff7ab9d7"
+        },
         {
           "version": "R07-N1",
           "path": "previews/modeling/gf01/r07-n1.html",
@@ -2264,8 +2274,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-02T01:08:27Z",
-      "updated_for": "R07-N1:4"
+      "updated_at": "2026-12-02T01:24:59Z",
+      "updated_for": "R08-N1:5"
     },
     {
       "id": "modesta-v42-forearm",
