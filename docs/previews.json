@@ -2474,8 +2474,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S04",
+      "latest": "S05",
       "versions": [
+        {
+          "version": "S05",
+          "path": "previews/modeling/sl02-v5-concept/s05.html",
+          "status": "実Blender制作・4180Quad / 人体型外装・内蔵関節 / 美観・可動未承認",
+          "description": "68部品8360表示三角形。旧足部8部品保持。外装と内蔵関節の個別表示、部位拡大、7視点。干渉候補166組未分類。公開形状照合済み、実HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "91c574fdd85b980811535af52beb0a077c625c14",
+          "source_glb_sha256": "e254f62f11d19191286b2c7243f75a38ab84c9c958f90fa653a2dec3e332d581",
+          "viewer_payload_sha256": "83a344c1c29fb9772fcb899b66874ca6915b40f5bf362bf51f16ec274ee9ffda"
+        },
         {
           "version": "S04",
           "path": "previews/modeling/sl02-v5-concept/s04.html",
