@@ -2221,8 +2221,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "R08-N1",
+      "latest": "R09-N1",
       "versions": [
+        {
+          "version": "R09-N1",
+          "path": "previews/modeling/gf01/r09-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "ef61e96a9bdf82c440b5678f7aba01c779f98b9d",
+          "source_glb_sha256": "354c0c41b0aabee658778cf4c3b965ef668ab3afb8fe535ce47168617fd321b3",
+          "native_export_commit": "2544aebdd30b0546488d8f200ceafeaafda20614",
+          "native_receipt_sha256": "79f9d14288f7f63a048d5ca7754c639ad32b49da1dd6eb23069fa682c655df52"
+        },
         {
           "version": "R08-N1",
           "path": "previews/modeling/gf01/r08-n1.html",
@@ -2274,8 +2284,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-02T01:24:59Z",
-      "updated_for": "R08-N1:5"
+      "updated_at": "2026-12-02T01:58:41Z",
+      "updated_for": "R09-N1:6"
     },
     {
       "id": "modesta-v42-forearm",
