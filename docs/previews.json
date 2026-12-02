@@ -2474,8 +2474,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S06",
+      "latest": "S08",
       "versions": [
+        {
+          "version": "S08",
+          "path": "previews/modeling/sl02-v5-concept/s08.html",
+          "status": "実Blender制作・3792Quad / 側面一体化 / 美観・可動未承認",
+          "description": "117部品7584表示三角形。S07比側面投影内空隙1116→22画素、側面IoU62.75→75.55%。165組干渉候補未分類。実GLB形状照合済み。WebGL暫定形状確認、HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "9d679f9c8c4bc8b15af70c43dc19475aca5ee7da",
+          "source_glb_sha256": "b9eedc1497e43c3478ed0392985523d2ffbdd0b185e77af357f52580173ee346",
+          "viewer_payload_sha256": "edc7f62ee0afa82808ebb2b1878762ae7e3fcfcf97d36abe88b3fa04a6acefa0"
+        },
         {
           "version": "S06",
           "path": "previews/modeling/sl02-v5-concept/s06.html",
