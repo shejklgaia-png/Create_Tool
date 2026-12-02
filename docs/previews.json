@@ -2589,6 +2589,26 @@
           "viewer_payload_sha256": "0e982025bcadb14166d7ba622358cbf196672104c92a84982604f42d2b027a9b"
         }
       ]
+    },
+    {
+      "id": "common-connector",
+      "tool": "modeling",
+      "title": "共通関節・接続機構",
+      "latest": "R02-N1",
+      "versions": [
+        {
+          "version": "R02-N1",
+          "path": "previews/modeling/common-connector/r02-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "b0b7661a573c6c2fc9f19e820e933166a8efa7e6",
+          "source_glb_sha256": "556478ef8f1cc49add6cae91265fb1419189be6347fad0a661937fffa281cbe4",
+          "native_export_commit": "05c4993e3b4491e0fbccc558d4f29c7bc4ecd0d0",
+          "native_receipt_sha256": "5c84aa7d21c08937475163758c9ac2dbda3b00886b43ab926949d3446696865d"
+        }
+      ],
+      "updated_at": "2026-12-02T12:17:18Z",
+      "updated_for": "R02-N1:1"
     }
   ]
 }

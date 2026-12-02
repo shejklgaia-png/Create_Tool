@@ -1,0 +1,12 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "common-connector",
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "artifact_id": 15601307306,
+  "source_run_id": 46877948509,
+  "source_commit": "44df374771e00ccc2caf4a886de8642ba197db87",
+  "source_model_sha256": "556478ef8f1cc49add6cae91265fb1419189be6347fad0a661937fffa281cbe4",
+  "output_branch": "native-preview-output/common-connector-r02-n1",
+  "require_articulation": false
+}
