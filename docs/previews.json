@@ -2484,8 +2484,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.K-M1",
+      "latest": "Rev.L",
       "versions": [
+        {
+          "version": "Rev.L",
+          "path": "previews/modeling/sl02-v5-concept/revl-native/index.html",
+          "status": "実Blender・Godot768姿勢関節検査合格 / 美観・可動干渉未承認",
+          "description": "117部品2314Quad・8関節。腿・脛の外側稜線に段差と水色発光線、Rev.K-M1移動補正保持。静止干渉候補207、独立膝スイープ204〜210候補。原本GLB・配布データ照合済み、ブラウザ再生・Android実描画未確認。",
+          "git_blob_sha": "91203820ca35f6a507bf7975d554ecae53eb459c",
+          "source_glb_sha256": "3f2149a8805c139ade94c469f4d9d5adfaa99bb6bbe202409bf8e9600daedf64"
+        },
         {
           "version": "Rev.K-M1",
           "path": "previews/modeling/sl02-v5-concept/revk-m1-native/index.html",
