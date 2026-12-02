@@ -2,6 +2,23 @@
   "schema": "sera.preview.portal.v1",
   "projects": [
     {
+      "id": "f1-a03-intake",
+      "tool": "parts",
+      "title": "A03 F1 MECHANICAL 両腕・装備設定",
+      "latest": "R31-PAIR",
+      "updated_at": "2026-12-02T07:50:04Z",
+      "updated_for": "R31-PAIR:1",
+      "versions": [
+        {
+          "version": "R31-PAIR",
+          "path": "previews/modeling/f1-mechanical/a03-intake.html",
+          "status": "新規登録候補・WebGL専用受付",
+          "description": "左右対称の両腕一式、二重関節144°、左右肩接続点・サイズ・性能・素材・EXPORT。正式ゲーム登録前。",
+          "git_blob_sha": "6f19a1725deb04b8f42a1a4d812ee174dc9b916c"
+        }
+      ]
+    },
+    {
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
@@ -1885,8 +1902,22 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R29-N1",
+      "latest": "R31",
       "versions": [
+        {
+          "version": "R31",
+          "path": "previews/modeling/f1-mechanical/r31.html",
+          "status": "WebGL比較用・実機未確認",
+          "description": "二重肘関節の最大屈曲144°（80°+64°）。連動145姿勢で直立交差候補を除いた新規交差なし。",
+          "git_blob_sha": "4dba475a3476deee633ae4ebd2871d96be905910"
+        },
+        {
+          "version": "R30",
+          "path": "previews/modeling/f1-mechanical/r30.html",
+          "status": "WebGL比較用・実機未確認",
+          "description": "中央リンク固定の肘装甲、二重関節110°、左右の軸を個別調整。",
+          "git_blob_sha": "bda354e4d88e7fab53ede285269ad9c8ec2ba0a0"
+        },
         {
           "version": "R29-N1",
           "path": "previews/modeling/f1-mechanical/r29-n1.html",
@@ -2148,8 +2179,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-01T23:21:43Z",
-      "updated_for": "R21-N1:19"
+      "updated_at": "2026-12-02T07:13:57Z",
+      "updated_for": "R31:28"
     },
     {
       "id": "type-s-forearm",
