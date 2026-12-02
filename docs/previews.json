@@ -2237,7 +2237,7 @@
           "version": "R11-N1",
           "path": "previews/modeling/gf01/r11-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R11。左右の臀部装甲の後端を上下に丸め、尖って見える箇所を修正。",
           "git_blob_sha": "f63d41365e9f674a2e16f1d033ce63539600a6cb",
           "source_glb_sha256": "1353b21fa4306292dd5a0bcb235fe170bcdcf72f69126d1a7eb508751bdd0aca",
           "native_export_commit": "ddc7ca10c8b617dad560e856d0855607afb21198",
@@ -2320,9 +2320,27 @@
     {
       "id": "modesta-v42-forearm",
       "tool": "modeling",
-      "title": "モデスタ V4.2–V4.3 前腕立体装甲",
-      "latest": "R4-P2",
+      "title": "モデスタ V4.2–V4.5 前腕立体装甲",
+      "latest": "R6",
       "versions": [
+        {
+          "version": "R6",
+          "path": "previews/modeling/modesta-v42-forearm/r6.html",
+          "status": "実Blender制作・原本270Quad / 貫通孔・凹部試作 / 暫定描画・美観未承認",
+          "description": "R5から対向面貫通孔と盲凹部。8部品540三角形、機械抽出した非圧縮GLB形状データを公開HTML再取得・FNV照合。実ブラウザ・Android・ゲーム同等性未確認。",
+          "git_blob_sha": "8890f956ef9588d588977f02c547b89f1aacef97",
+          "source_glb_sha256": "3bb39b8d55977594ed627d26b51ef75685ddf692adfb8160dc4acd8c58ebf859",
+          "viewer_payload_sha256": "8a356828d9c222a1bc88574ac1094536fa28747ae01df1e4c36926bc5a2bb08c"
+        },
+        {
+          "version": "R5",
+          "path": "previews/modeling/modesta-v42-forearm/r5.html",
+          "status": "実Blender制作・原本252Quad / 連続補強帯試作 / 暫定描画・美観未承認",
+          "description": "8部品504三角形。実GLB抽出・非圧縮公開データ再照合。実ブラウザ・Android・ゲーム同等性未確認。",
+          "git_blob_sha": "bca32df2a9ce71cb3725604a3a7e0db0be8a9c00",
+          "source_glb_sha256": "6953959d4e9c8542fc4b3e9b6a7cba64137b62d343e8ef762be555468f8e206b",
+          "viewer_payload_sha256": "48a4d1721cff466bc6d88a120b1b084ecfffc4a4bf17fb0ba1d30ef616a9cfed"
+        },
         {
           "version": "R4-P2",
           "path": "previews/modeling/modesta-v42-forearm/r4-p2.html",
