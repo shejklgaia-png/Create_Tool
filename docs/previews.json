@@ -2474,8 +2474,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.I",
+      "latest": "Rev.J",
       "versions": [
+        {
+          "version": "Rev.J",
+          "path": "previews/modeling/sl02-v5-concept/revj-native/index.html",
+          "status": "実Blender・Godotネイティブ / 未承認試作",
+          "description": "133部品・2386Quad・8関節。膝裏支持・関節軸受け・外装詳細化。本編共有可視RGB12-IDと装備照明を直接使用。静止干渉候補213件、可動・美観・Android同等性未確認。",
+          "git_blob_sha": "ad5c7586b30087dc3dba5b3b2658aedce12bb344",
+          "source_glb_sha256": "29728a5dc7ceb12ab815b29a4d2cc70f5d9a0c1d1b89f69ccfd7a2772c989368"
+        },
         {
           "version": "Rev.I",
           "path": "previews/modeling/sl02-v5-concept/revi.html",
