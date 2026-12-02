@@ -1891,7 +1891,7 @@
           "version": "R29-N1",
           "path": "previews/modeling/f1-mechanical/r29-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "肘装甲が屈曲角の50%で同軸追従。56姿勢の半角誤差0°、6接続全成立。回転装甲の意図外交差0、固定軸受周辺交差候補4組。肘・装甲角の表示、握り・連続再生・拡大対応。",
           "git_blob_sha": "3003c3321ce1bb9ffc243435a2bbc3037985bd88",
           "source_glb_sha256": "d71633a6de573ffed104111b3de2b6b1b4bd1435f4e3c85c02781c73b437a3d7",
           "native_export_commit": "773a25bf8b6853dec3f4749e3d9a136a98a12c6c",
@@ -2148,8 +2148,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-02T06:37:17Z",
-      "updated_for": "R29-N1:26"
+      "updated_at": "2026-12-01T23:21:43Z",
+      "updated_for": "R21-N1:19"
     },
     {
       "id": "type-s-forearm",
@@ -2443,8 +2443,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S02",
+      "latest": "S03",
       "versions": [
+        {
+          "version": "S03",
+          "path": "previews/modeling/sl02-v5-concept/s03.html",
+          "status": "実Blender制作・3028Quad / 足部改善試作 / 美観・可動未承認・暫定表示",
+          "description": "74部品6056表示三角形。非対象62部品原本一致。足部局所IoU 正面81.40%、側面78.14%、背面83.17%。接地Z=0、足部干渉候補16組。実GLB由来データ機械搬送・公開HTML再取得照合。HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "f72dc42ea4e3ea57ca2bdbd469cf688477c338cf",
+          "source_glb_sha256": "a2a10e1e6a070101ae4df7535237db9c4e1092a1f43aa659cbd6f448101f720d",
+          "viewer_payload_sha256": "7e147eb9adaa76eb8e8de8bbfd5a4b930225ef184ba754eade9533e193fa1b9e"
+        },
         {
           "version": "S02",
           "path": "previews/modeling/sl02-v5-concept/s02.html",
