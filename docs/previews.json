@@ -2237,7 +2237,7 @@
           "version": "R10-N1",
           "path": "previews/modeling/gf01/r10-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R10。臀部の下縁と腿裏上部を調整し、側面の輪郭をなだらかに。",
           "git_blob_sha": "956212d3746f9a22620d53c59703899c7f66b077",
           "source_glb_sha256": "a177cc43d8ad859f874c65028437207255c20f4871f4430f32dcf08851574e31",
           "native_export_commit": "c42a8c1bd96a9105e35155c91b79b610c0876241",
