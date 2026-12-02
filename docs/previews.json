@@ -2211,8 +2211,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "R04-N1",
+      "latest": "R05-N1",
       "versions": [
+        {
+          "version": "R05-N1",
+          "path": "previews/modeling/gf01/r05-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "GF-01 R05実GLB。胸の下側、腹・腰、臀部から腿裏にかけて丸みと厚みを調整。回転・ピンチ拡大・照明／輪郭線切替に対応。",
+          "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
+          "source_glb_sha256": "2b9662d83f588531e0dfe7692e9162d7fbb16d3e19344af50e3aa040dfd90f75",
+          "native_export_commit": "0f895a636dd396b49caa82b0a264862260547261",
+          "native_receipt_sha256": "2ff8cbfe5795a959b919c62eed3ed264138e4eee4a2a77ab64a14bd649159086"
+        },
         {
           "version": "R04-N1",
           "path": "previews/modeling/gf01/r04-n1.html",
@@ -2224,8 +2234,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-01T23:26:24Z",
-      "updated_for": "R04-N1:1"
+      "updated_at": "2026-12-02T00:01:34Z",
+      "updated_for": "R05-N1:2"
     },
     {
       "id": "modesta-v42-forearm",
