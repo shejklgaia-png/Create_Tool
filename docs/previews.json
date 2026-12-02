@@ -2227,7 +2227,7 @@
           "version": "R07-N1",
           "path": "previews/modeling/gf01/r07-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R07実GLB。臀部の後方への突出を抑え、腰と腿裏へ続く上下の輪郭を調整。",
           "git_blob_sha": "9d6e06424c1332e3ece1621e068edd0919100d5e",
           "source_glb_sha256": "c9be4d2308401d264bd2e1c157e3da15d8b86e8886b2c8d7ccd195d4b8bec5e3",
           "native_export_commit": "731ce1e1a787a25924d4601065b87da059dfab4f",
