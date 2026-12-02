@@ -2655,6 +2655,26 @@
       ],
       "updated_at": "2026-12-02T14:31:33Z",
       "updated_for": "R02-N1:1"
+    },
+    {
+      "id": "common-connector-native-shoulder",
+      "tool": "modeling",
+      "title": "T03・A03 共通肩関節接続",
+      "latest": "R01-N1",
+      "versions": [
+        {
+          "version": "R01-N1",
+          "path": "previews/modeling/common-connector-native-shoulder/r01-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
+          "source_glb_sha256": "2ad106bbeda7e588f3e99afc9e414357dffa63c856b077250da53a324892a436",
+          "native_export_commit": "3a8852bf62f19f43d2b5914519d8698939907d57",
+          "native_receipt_sha256": "0c599b33bc1a187a56a442e9692aedb00ab6476765b71ef61db8c9c7c08d4e2e"
+        }
+      ],
+      "updated_at": "2026-12-02T14:51:14Z",
+      "updated_for": "R01-N1:1"
     }
   ]
 }
