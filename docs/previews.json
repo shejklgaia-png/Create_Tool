@@ -2474,8 +2474,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.H",
+      "latest": "Rev.I",
       "versions": [
+        {
+          "version": "Rev.I",
+          "path": "previews/modeling/sl02-v5-concept/revi.html",
+          "status": "実Blender造形・1978Quad / 未承認試作",
+          "description": "107部品・8関節。背面ピストン支持、軸受け、踵補強。静止干渉候補163件、可動・美観未承認。実GLB SHA-256照合。Android・Godot同等性未確認。",
+          "git_blob_sha": "b4a51497136713968f5cec95de651f53278ef953",
+          "source_glb_sha256": "918a58913dd49c632630ba89c2d6e364a45222de40616fe7f9e9427fa6b21dd5"
+        },
         {
           "version": "Rev.H",
           "path": "previews/modeling/sl02-v5-concept/revh.html",
