@@ -2379,6 +2379,25 @@
           "viewer_payload_sha256": "fb990fd73b5283fd116a7625a3dbbcf3a05cbb825bb243b4c2955a37d12c57de"
         }
       ]
+    },
+    {
+      "id": "modesta-v5-orthographic",
+      "tool": "modeling",
+      "title": "モデスタ V5 三面図復元比較",
+      "latest": "V5-R7",
+      "versions": [
+        {
+          "version": "V5-R7",
+          "path": "previews/modeling/modesta-v5-orthographic/compare.html",
+          "status": "実Blender復元・制御ベンチマーク合格 / 暫定比較ビュー・美観未承認",
+          "description": "R7原本とV5復元を同一視点で切替。各6部品132Quad、264表示三角形。原本・封印・公開形状データSHA256照合済。正面/右/上IoU100%、未入力背面斜め99.997%。既知対応・トポロジーの制御実験。実ブラウザ・HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "7675982651cb329d2b25d2ca0c6d31101fa59c94",
+          "source_glb_sha256": "7953568d09e702f76acc3a95f3c8bb80e26331f8c812e2c36cb0f7e7e59f622a",
+          "viewer_payload_sha256": "31fe621923bd98721d1db3bffd3f7ea0912d2463b1523317d4dc83f02a5b52a0",
+          "reference_glb_sha256": "53e300874df37f41e8b179c92b02931b221afabc43e2c8f10a0b794a6a696b42",
+          "reference_payload_sha256": "716db4ce7795badd0809d320ea257e04c0f4ecce2a433dba505f12910a9251e8"
+        }
+      ]
     }
   ]
 }
