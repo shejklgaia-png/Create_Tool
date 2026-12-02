@@ -1,11 +1,13 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/gf01-a10-n1",
-  "project": "gf01",
-  "model_version": "A10",
-  "preview_version": "A10-N1",
-  "model_sha256": "c500b78d13551ca46be026a9c08448667fd0c81dd1ef910f36cc1d8263f5ebe6",
-  "baseline_preview": "R11-N1",
-  "baseline_model_sha256": "1353b21fa4306292dd5a0bcb235fe170bcdcf72f69126d1a7eb508751bdd0aca",
-  "candidate_review_only": true
+  "source_branch": "native-preview-output/common-connector-existing-r02-n1",
+  "project": "common-connector-existing",
+  "project_title": "既存装備・共通関節装着比較",
+  "create_project": true,
+  "model_version": "R02",
+  "preview_version": "R02-N1",
+  "source_commit": "32ceaca0b41f0ae46244a3a7da34d9210fc01771",
+  "source_run_id": 46885621277,
+  "artifact_id": 15606311461,
+  "model_sha256": "f30448dbe484ae034bae0c64e729e0c6b0d0025f8c16623929f92e70bd53d895"
 }
