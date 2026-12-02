@@ -2423,8 +2423,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S01",
+      "latest": "S02",
       "versions": [
+        {
+          "version": "S02",
+          "path": "previews/modeling/sl02-v5-concept/s02.html",
+          "status": "実Blender制作・2888Quad / 複合構造試作 / 美観・可動未承認・暫定表示",
+          "description": "68部品5776表示三角形。部位別拡大・装甲/機構/発光・個別表示。原本84封印、公開データSHA256照合。正面86.01%、側面83.11%、背面85.84%、干渉候補75。実HTTPS・Android・Godot同等性未確認。既存S-L02正本は別。",
+          "git_blob_sha": "ff4baaeedc60e5954e715157b8707ff23203377f",
+          "source_glb_sha256": "6bf4eb6dba3b9e1ccd4d88cc156ed34beec6abf985efd61566d60b8d691d7c27",
+          "viewer_payload_sha256": "9189e21bd357bce5763c48de1ad53a000d030990f611c67f08d508200f11f84d"
+        },
         {
           "version": "S01",
           "path": "previews/modeling/sl02-v5-concept/s01.html",
