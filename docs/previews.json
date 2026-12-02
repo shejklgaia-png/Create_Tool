@@ -2443,8 +2443,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S03",
+      "latest": "S04",
       "versions": [
+        {
+          "version": "S04",
+          "path": "previews/modeling/sl02-v5-concept/s04.html",
+          "status": "実Blender制作・3846Quad / 背面装甲改善 / 美観・可動未承認",
+          "description": "93部品7692表示三角形。69部品の原本指紋維持。背面可視対象装甲3322→22723px²。輪郭IoU正面87.36%、側面83.42%、背面87.69%。干渉候補96組未分類。公開形状照合済み、実HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "9de301ff7439326455175f4981f41ec930e644a6",
+          "source_glb_sha256": "190c56f0817d0ebfa60b2803dd26dc26593f2d7f464ef6ea24be45dd49e852d5",
+          "viewer_payload_sha256": "a47a593b36a7c085663e6f0998d249f057216fd6cbe99be590ddc54d3a3fdc34"
+        },
         {
           "version": "S03",
           "path": "previews/modeling/sl02-v5-concept/s03.html",
