@@ -2716,10 +2716,17 @@
       "id": "female-android-texsta",
       "tool": "texture",
       "title": "Female Android / TEXSTA V3",
-      "latest": "V3-LOCAL",
-      "updated_at": "2026-12-02T18:56:00Z",
-      "updated_for": "V3-LOCAL:1",
+      "latest": "V3-AUTO",
+      "updated_at": "2026-12-02T19:10:00Z",
+      "updated_for": "V3-AUTO:2",
       "versions": [
+        {
+          "version": "V3-AUTO",
+          "path": "previews/texture/female-android/v3-auto.html",
+          "status": "実GLB自動読込・互換描画確認済・HTTPS未確認",
+          "description": "実GLB分割24個のGit blob照合、SHA-256付き自動結合。V3/原本比較・回転・ズーム・方向・陰影。CPU互換描画のローカル確認済、WebGL/Godot同等性・公開HTTPS未確認。",
+          "git_blob_sha": "1ab1463d0c8677501332fa604d2b133e205c91c2"
+        },
         {
           "version": "V3-LOCAL",
           "path": "previews/texture/female-android/v3-local.html",
