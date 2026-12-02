@@ -2217,7 +2217,7 @@
           "version": "R05-N1",
           "path": "previews/modeling/gf01/r05-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R05実GLB。胸の下側、腹・腰、臀部から腿裏にかけて丸みと厚みを調整。回転・ピンチ拡大・照明／輪郭線切替に対応。",
           "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
           "source_glb_sha256": "2b9662d83f588531e0dfe7692e9162d7fbb16d3e19344af50e3aa040dfd90f75",
           "native_export_commit": "0f895a636dd396b49caa82b0a264862260547261",
