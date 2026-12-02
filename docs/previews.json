@@ -2415,6 +2415,23 @@
           "viewer_payload_sha256": "ba10bd065c79b3dfe6ef88411e774d1ba1e278f13407987125e34c86cbaa2c5d"
         }
       ]
+    },
+    {
+      "id": "modesta-v53-router",
+      "tool": "modeling",
+      "title": "モデスタ V5.3 造形手法検証",
+      "latest": "V5.3",
+      "versions": [
+        {
+          "version": "V5.3",
+          "path": "previews/modeling/modesta-v53-router/study.html",
+          "status": "実Blender制作・42Quad / 3手法の技術検証合格 / 暫定描画・美観未承認",
+          "description": "膝22Quad、大腿主面10Quad、足底10Quad。部品別自動拡大、実GLB由来の非圧縮形状843B/84三角形を機械搬送、公開HTML再取得・FNV照合。実HTTPS・Android・ゲーム同等性未確認。",
+          "git_blob_sha": "fd5c9422cbc6a3bcb3c7f479f602fee9904b4c4c",
+          "source_glb_sha256": "35657297c8a9249f7e254f9c20af5203704c2d4662c67a1e234ce24d8201367f",
+          "viewer_payload_sha256": "0e982025bcadb14166d7ba622358cbf196672104c92a84982604f42d2b027a9b"
+        }
+      ]
     }
   ]
 }
