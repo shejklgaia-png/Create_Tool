@@ -2433,8 +2433,17 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "S02",
+      "latest": "S03",
       "versions": [
+        {
+          "version": "S03",
+          "path": "previews/modeling/sl02-v5-concept/s03.html",
+          "status": "実Blender制作・3028Quad / 足部改善試作 / 美観・可動未承認・暫定表示",
+          "description": "74部品6056表示三角形。非対象62部品原本一致。足部局所IoU 正面81.40%、側面78.14%、背面83.17%。接地Z=0、足部干渉候補16組。実GLB由来データ機械搬送・公開HTML再取得照合。HTTPS・Android・Godot同等性未確認。",
+          "git_blob_sha": "f72dc42ea4e3ea57ca2bdbd469cf688477c338cf",
+          "source_glb_sha256": "a2a10e1e6a070101ae4df7535237db9c4e1092a1f43aa659cbd6f448101f720d",
+          "viewer_payload_sha256": "7e147eb9adaa76eb8e8de8bbfd5a4b930225ef184ba754eade9533e193fa1b9e"
+        },
         {
           "version": "S02",
           "path": "previews/modeling/sl02-v5-concept/s02.html",
