@@ -1,0 +1,11 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "gf01",
+  "model_version": "R05",
+  "preview_version": "R05-N1",
+  "artifact_id": 15553906427,
+  "source_run_id": 46774787249,
+  "source_commit": "71ef656c14f4e7ac3ea5cc9c9bfab2758c21661b",
+  "output_branch": "native-preview-output/gf01-r05-n1-final",
+  "source_model_sha256": "2b9662d83f588531e0dfe7692e9162d7fbb16d3e19344af50e3aa040dfd90f75"
+}
