@@ -2504,8 +2504,16 @@
       "id": "sl02-v5-concept",
       "tool": "modeling",
       "title": "S-L02 モデスタV5 設定画復元試作",
-      "latest": "Rev.L",
+      "latest": "Rev.M",
       "versions": [
+        {
+          "version": "Rev.M",
+          "path": "previews/modeling/sl02-v5-concept/revm-native/index.html",
+          "status": "実Blender・Godot768姿勢関節検査合格 / 美観・可動干渉未承認",
+          "description": "117部品2746Quad・8関節。股・膝・足首の軸受け、実穴リング、中心軸の明確化。Rev.L段差発光・M1移動補正保持。静止干渉候補197、膝単独スイープ195〜202候補。原本GLB・配布データ照合済み、ブラウザ再生・Android実描画未確認。",
+          "git_blob_sha": "8f7437a68646329d992d1ae7b32505ee4844dfa0",
+          "source_glb_sha256": "18cfe00483e15c249f97cce31e83c4fe674936d72625d2572f4066a6d995c2f7"
+        },
         {
           "version": "Rev.L",
           "path": "previews/modeling/sl02-v5-concept/revl-native/index.html",
