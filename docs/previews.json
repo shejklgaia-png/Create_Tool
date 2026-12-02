@@ -2703,6 +2703,26 @@
       ],
       "updated_at": "2026-12-02T14:51:14Z",
       "updated_for": "R01-N1:1"
+    },
+    {
+      "id": "common-connector-all",
+      "tool": "modeling",
+      "title": "全既存装備・共通関節置換比較",
+      "latest": "R01-N1",
+      "versions": [
+        {
+          "version": "R01-N1",
+          "path": "previews/modeling/common-connector-all/r01-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
+          "source_glb_sha256": "0ab53e8fa95797691e3a2ab135077999331ff7a39bde48fc23b00d516f868c42",
+          "native_export_commit": "1b7cf4a581d74dab90234c3c83f28f2e34396a81",
+          "native_receipt_sha256": "c85e6ad3e24244e88006c47c019b491d27c9dfe665bcbf1c3aebdf5fd4821437"
+        }
+      ],
+      "updated_at": "2026-12-02T16:00:06Z",
+      "updated_for": "R01-N1:1"
     }
   ]
 }
