@@ -2735,6 +2735,23 @@
           "git_blob_sha": "3aa4cac1e09e4f22106a701f2034028a4d4054ba"
         }
       ]
+    },
+    {
+      "id": "sera-v13-local",
+      "tool": "motion",
+      "title": "SERA V13 テクスチャ可動レビュー（端末読込）",
+      "latest": "R1",
+      "updated_at": "2026-12-02T21:57:03.083Z",
+      "updated_for": "R1:1",
+      "versions": [
+        {
+          "version": "R1",
+          "path": "previews/motion/sera-v13-local/r1.html",
+          "status": "端末JSON選択・互換CPU描画・HTTPS実機未確認",
+          "description": "非公開の実V13モデルを端末内JSONから読み込む操作ビュー。モーション7種、再生/シーク/コマ送り、回転/ズーム/ボタン操作、フラット段階陰影と可視ID枠線の個別切替。Godotネイティブと同一ではない。モデル本体を公開しない。",
+          "git_blob_sha": "21182a91cf5bebc73c11e41504ef5fb585cb1823"
+        }
+      ]
     }
   ]
 }
