@@ -2227,7 +2227,7 @@
           "version": "R08-N1",
           "path": "previews/modeling/gf01/r08-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。",
+          "description": "GF-01 R08実GLB。太ももを一回り細くし、臀部下端から腿裏へ続くラインを調整。",
           "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
           "source_glb_sha256": "416f68f3f87ef127a9f350e63d4f3cdccb43382bd4a679079ea929942d5d67e3",
           "native_export_commit": "81c2292e5ef863a84b0b70acecb1074826aa5b4a",
