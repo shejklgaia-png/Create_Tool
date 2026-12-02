@@ -1,13 +1,11 @@
 {
   "source_repository": "https://github.com/shejklgaia-png/-.git",
-  "source_branch": "native-preview-output/common-connector-r02-n1",
-  "project": "common-connector",
-  "project_title": "共通関節・接続機構",
-  "create_project": true,
-  "model_version": "R02",
-  "preview_version": "R02-N1",
-  "source_commit": "44df374771e00ccc2caf4a886de8642ba197db87",
-  "source_run_id": 46877948509,
-  "artifact_id": 15601307306,
-  "model_sha256": "556478ef8f1cc49add6cae91265fb1419189be6347fad0a661937fffa281cbe4"
+  "source_branch": "native-preview-output/gf01-a10-n1",
+  "project": "gf01",
+  "model_version": "A10",
+  "preview_version": "A10-N1",
+  "model_sha256": "c500b78d13551ca46be026a9c08448667fd0c81dd1ef910f36cc1d8263f5ebe6",
+  "baseline_preview": "R11-N1",
+  "baseline_model_sha256": "1353b21fa4306292dd5a0bcb235fe170bcdcf72f69126d1a7eb508751bdd0aca",
+  "candidate_review_only": true
 }

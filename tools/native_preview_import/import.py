@@ -37,6 +37,9 @@ def main():
     source_commit = subprocess.check_output(["git","-C",str(src),"rev-parse","HEAD"],text=True).strip()
     if receipt.get("format") != "SERA_NATIVE_PREVIEW_V2" or receipt.get("exported") is not True:
         raise SystemExit("Not a completed native export")
+    if req.get("candidate_review_only") is True:
+        if origin.get("source_kind") != "local_candidate_glb" or origin.get("approval_state") != "pending" or origin.get("candidate_status") != "UNAPPROVED-REVIEW-ONLY":
+            raise SystemExit("Candidate provenance mismatch")
     model_sha=receipt.get("model_sha256","")
     if not re.fullmatch("[0-9a-f]{64}",model_sha) or origin.get("source_model_sha256") != model_sha:
         raise SystemExit("Original model identity mismatch")
@@ -194,7 +197,9 @@ def main():
         description="P5基準・原本2898四角面のみ・10角肩リング・実出力9228三角形。静止干渉候補192件、新規0件（R21-P5比）。フラット面法線版。連続干渉・実機未確認。"
     if req.get("create_project") and project == "type-s":
         description="R01実BLEND/GLB、61部品・3644三角形。8方向目視で腰・膝・バイザーの面品質に修正必要。初期比較用、採用前。"
-    item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":"GodotネイティブWeb出力・HTTPS／Android比較未確認","description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
+    if req.get("candidate_review_only") is True:
+        description="GF-01 A10：3パーツショートヘア・顔面再設計。未承認の外観確認用実GLB。正規造形・可動・実機審査未完了。"
+    item["versions"].insert(0,{"version":version,"path":f"previews/modeling/{project}/{leaf}.html","status":("未承認・Godot外観確認用／HTTPS・Android未確認" if req.get("candidate_review_only") is True else "GodotネイティブWeb出力・HTTPS／Android比較未確認"),"description":description,"git_blob_sha":git_blob(wrapper),"source_glb_sha256":model_sha,"native_export_commit":source_commit,"native_receipt_sha256":sha256(dest/"preview_receipt.json")})
     if not req.get("keep_latest"):
         item["latest"]=version
     item["updated_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
