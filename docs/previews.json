@@ -1891,7 +1891,7 @@
           "version": "R22-N1",
           "path": "previews/modeling/f1-mechanical/r22-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "親指基部をコブに接続。掌と四指の幅比99.04%、示指基部との投影余白8.12mm。親指回旋量と終端干渉候補4組は要改善。",
           "git_blob_sha": "5039a6cdf3d93ed9a9f74c13a52e8af04b08f907",
           "source_glb_sha256": "068be35210514f78f7e6f5d283281c0f18e2e1d9e4f5b378330d6180b9f044e6",
           "native_export_commit": "192d15269811ce9873dc8493fd5cdcf7df9bf7a9",
@@ -2088,8 +2088,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-02T00:00:40Z",
-      "updated_for": "R22-N1:20"
+      "updated_at": "2026-12-01T23:21:43Z",
+      "updated_for": "R21-N1:19"
     },
     {
       "id": "type-s-forearm",
@@ -2221,8 +2221,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "R04-N1",
+      "latest": "R05-N1",
       "versions": [
+        {
+          "version": "R05-N1",
+          "path": "previews/modeling/gf01/r05-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "GF-01 R05実GLB。胸の下側、腹・腰、臀部から腿裏にかけて丸みと厚みを調整。回転・ピンチ拡大・照明／輪郭線切替に対応。",
+          "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
+          "source_glb_sha256": "2b9662d83f588531e0dfe7692e9162d7fbb16d3e19344af50e3aa040dfd90f75",
+          "native_export_commit": "0f895a636dd396b49caa82b0a264862260547261",
+          "native_receipt_sha256": "2ff8cbfe5795a959b919c62eed3ed264138e4eee4a2a77ab64a14bd649159086"
+        },
         {
           "version": "R04-N1",
           "path": "previews/modeling/gf01/r04-n1.html",
@@ -2234,8 +2244,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-01T23:26:24Z",
-      "updated_for": "R04-N1:1"
+      "updated_at": "2026-12-02T00:01:34Z",
+      "updated_for": "R05-N1:2"
     },
     {
       "id": "modesta-v42-forearm",
