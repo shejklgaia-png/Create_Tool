@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R28-N1",
+      "latest": "R29-N1",
       "versions": [
+        {
+          "version": "R29-N1",
+          "path": "previews/modeling/f1-mechanical/r29-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "肘装甲が屈曲角の50%で同軸追従。56姿勢の半角誤差0°、6接続全成立。回転装甲の意図外交差0、固定軸受周辺交差候補4組。肘・装甲角の表示、握り・連続再生・拡大対応。",
+          "git_blob_sha": "3003c3321ce1bb9ffc243435a2bbc3037985bd88",
+          "source_glb_sha256": "d71633a6de573ffed104111b3de2b6b1b4bd1435f4e3c85c02781c73b437a3d7",
+          "native_export_commit": "773a25bf8b6853dec3f4749e3d9a136a98a12c6c",
+          "native_receipt_sha256": "9cd0f1b3a1dcf73aa72cae17a7d4c104a3c45dea5218b84b9b5687c1f055404d"
+        },
         {
           "version": "R28-N1",
           "path": "previews/modeling/f1-mechanical/r28-n1.html",
