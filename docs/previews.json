@@ -2250,9 +2250,18 @@
     {
       "id": "modesta-v42-forearm",
       "tool": "modeling",
-      "title": "モデスタ V4.2 前腕立体装甲",
-      "latest": "R3",
+      "title": "モデスタ V4.2–V4.3 前腕立体装甲",
+      "latest": "R4",
       "versions": [
+        {
+          "version": "R4",
+          "path": "previews/modeling/modesta-v42-forearm/r4.html",
+          "status": "実Blender・全Quad・編集ID照合済 / 暫定WebGL形状ビュー・美観未承認",
+          "description": "R3実原本の9面を局所編集し上部装甲・支持を5mm連動。8部品220原本Quad、440表示三角形。制作後JSON階層参照エラーは成果物直接照合で切り分け済。旧R3保持。Godot同等描画・Android実起動未確認。",
+          "git_blob_sha": "bb2a210e2fa9f9ad6b762ef057086f815f740bb4",
+          "source_glb_sha256": "e1207cac074af51b95a885b895fde6360f2431e7f6e82404b8dd72642ce442ce",
+          "viewer_payload_sha256": "423de90762bfa7e5f53ce956cfa85e4b19e392eabbe074e2d3eabdb696743617"
+        },
         {
           "version": "R3",
           "path": "previews/modeling/modesta-v42-forearm/r3.html",
