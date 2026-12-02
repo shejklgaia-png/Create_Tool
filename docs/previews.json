@@ -1885,8 +1885,18 @@
       "id": "f1-mechanical",
       "tool": "modeling",
       "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R27-N1",
+      "latest": "R28-N1",
       "versions": [
+        {
+          "version": "R28-N1",
+          "path": "previews/modeling/f1-mechanical/r28-n1.html",
+          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
+          "description": "屈曲方向を反転。コンパクト立体肘装甲、幅182mm・背面116mm・側面104mm。固定金具と回転軸の交差候補2組、全可動固定側の新規8組。",
+          "git_blob_sha": "124b350ed095602b3d0b70d5d737f22383a047c4",
+          "source_glb_sha256": "d095cc2739ffa50a91c5a14639abd32b5e65344271a2d4eb8498933068ee5398",
+          "native_export_commit": "450e47f944f8f904968826c97b09703b5092b6d1",
+          "native_receipt_sha256": "1dde6cb4124d3fd66b4238f8f4eb11b110fcd9d72df277ef693cd2acee8e98a4"
+        },
         {
           "version": "R27-N1",
           "path": "previews/modeling/f1-mechanical/r27-n1.html",
