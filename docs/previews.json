@@ -1891,7 +1891,7 @@
           "version": "R27-N1",
           "path": "previews/modeling/f1-mechanical/r27-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "肘装甲の幅182mm・背面高さ180mm・側面高さ150mm。固定6接続成立、0〜110°の56姿勢で新規交差0、最小頂点距離4mm。握り操作と肘角度・連続再生・拡大に対応。指の既存課題は残る。",
           "git_blob_sha": "54d343f3014b71b0abf111722fb5913260637ea5",
           "source_glb_sha256": "4fd902a6db5f04fdbd252466bbb6a63b223d5ffee74a8756820517d7d0e99806",
           "native_export_commit": "ea1d452d583267b4762bbb69e59390ec221da73b",
@@ -2128,8 +2128,8 @@
           "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
         }
       ],
-      "updated_at": "2026-12-02T05:58:47Z",
-      "updated_for": "R27-N1:24"
+      "updated_at": "2026-12-01T23:21:43Z",
+      "updated_for": "R21-N1:19"
     },
     {
       "id": "type-s-forearm",
