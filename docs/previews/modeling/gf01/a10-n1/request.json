@@ -1,0 +1,28 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "gf01",
+  "model_version": "A10",
+  "preview_version": "A10-N1",
+  "source_kind": "local_candidate_glb",
+  "approval_state": "pending",
+  "source_file": "tools/modeling_studio/native_preview/intake/GF01_BP01_A10.glb",
+  "source_model_sha256": "c500b78d13551ca46be026a9c08448667fd0c81dd1ef910f36cc1d8263f5ebe6",
+  "output_branch": "native-preview-output/gf01-a10-n1",
+  "transfer_method": "verified-gzip-base64-12-chunks",
+  "transfer_blob_sha1": [
+    "37033b6d0d8c9c08810e56c064795686950dbe1a",
+    "fec340e5471df0c30ad8ac52cca7d7d56d1fde41",
+    "d662fea99756e3705376b2bbc4aa0e3cc6a99f97",
+    "aa8cb1c8417092b9d86e69e7eb306568e156599f",
+    "1b17deb029558b03e3ab4da4b1d9e440bbdbb3ea",
+    "7615d69d9adb4678157eafe9cdfa8641250b8deb",
+    "a3fc930fb05ce8ca6c5849681ac577cf2ae8bec5",
+    "a5562b9f67a8456af2e810dce46ad70ee53b2409",
+    "b740d098761497d6cd8a90a46ddee3dbb44d64d0",
+    "79691e48b5a74471d652466191728594d0b90df4",
+    "75298ee029740037c07fddc02117c1dc04f71abd",
+    "997ef61bc09282479a1b9659e6002823c5be43dd"
+  ],
+  "source_commit": "25585422bb5967acde227b7bfb020a936fb30e57",
+  "candidate_status": "UNAPPROVED-REVIEW-ONLY"
+}

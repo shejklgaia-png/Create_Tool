@@ -2312,8 +2312,18 @@
       "id": "gf01",
       "tool": "modeling",
       "title": "SERA-GF-01",
-      "latest": "R11-N1",
+      "latest": "A10-N1",
       "versions": [
+        {
+          "version": "A10-N1",
+          "path": "previews/modeling/gf01/a10-n1.html",
+          "status": "未承認・Godot外観確認用／HTTPS・Android未確認",
+          "description": "GF-01 A10：3パーツショートヘア・顔面再設計。未承認の外観確認用実GLB。正規造形・可動・実機審査未完了。",
+          "git_blob_sha": "d146a19bb28f86b51f602939328260c616dbc17d",
+          "source_glb_sha256": "c500b78d13551ca46be026a9c08448667fd0c81dd1ef910f36cc1d8263f5ebe6",
+          "native_export_commit": "6334eacf1c33fc620c7230d05b923ea7953bef8d",
+          "native_receipt_sha256": "fc52d6dca345c2063a8c3d583da80f7825698bde6fc1ce32ea9a81aed62a16e7"
+        },
         {
           "version": "R11-N1",
           "path": "previews/modeling/gf01/r11-n1.html",
@@ -2395,8 +2405,8 @@
           "native_receipt_sha256": "caabf6d3e6f56f3570661f6101d52231054e1a2a490f0cc4ed5296d7b9423ebe"
         }
       ],
-      "updated_at": "2026-12-02T03:09:02Z",
-      "updated_for": "R11-N1:8"
+      "updated_at": "2026-12-02T12:50:03Z",
+      "updated_for": "A10-N1:9"
     },
     {
       "id": "modesta-v42-forearm",
