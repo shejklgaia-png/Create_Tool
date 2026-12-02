@@ -2227,7 +2227,7 @@
           "version": "R09-N1",
           "path": "previews/modeling/gf01/r09-n1.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
+          "description": "GF-01 R09。臀部から腿裏への起伏を緩め、太ももの装甲を丸く調整。",
           "git_blob_sha": "ef61e96a9bdf82c440b5678f7aba01c779f98b9d",
           "source_glb_sha256": "354c0c41b0aabee658778cf4c3b965ef668ab3afb8fe535ce47168617fd321b3",
           "native_export_commit": "2544aebdd30b0546488d8f200ceafeaafda20614",
