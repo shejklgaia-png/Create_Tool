@@ -1,0 +1,155 @@
+{
+  "schema": "SERA_EQUIPMENT_EXTERNAL_CATALOG_V1",
+  "revision": "a03-r31-v1",
+  "entries": [
+    {
+      "blueprint_id": "A03",
+      "name": "F1 MECHANICAL R31",
+      "slot": "arms",
+      "rig_set": "C",
+      "path": "tools/modeling_studio/f1_mechanical_r31_bilateral.json",
+      "sha256": "312830c8ab7c49bc60aa11dccf7317b7996e087d172d57dbac486643fc069309",
+      "commit": "83eb1ea8dfb22045f260a85d2617f29329f23a61",
+      "model_name": "F1 MECHANICAL R31 PAIR — A03 candidate",
+      "element_count": 263,
+      "candidate": true,
+      "preview_kind": "external_native_v1",
+      "asset": "models/312830c8ab7c49bc60aa11dccf7317b7996e087d172d57dbac486643fc069309.json",
+      "schema": "SERA_MESH_CANDIDATE_V1",
+      "profile": {
+        "weight_pct": 100,
+        "hp": 40,
+        "defense": 0.16,
+        "attack_mult": 1,
+        "guard_defense_mult": 1,
+        "guard_reaction": "medium",
+        "guard_speed_mult": 1
+      },
+      "fit": {
+        "uniform_scale": true,
+        "default_scale": 1,
+        "ignore_nodes": [
+          "F1_Pair_Root"
+        ],
+        "roots": [
+          {
+            "node": "R__F1_Root",
+            "bone": "UpperArm_R",
+            "attachment_key": "arms_r",
+            "basis": [
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                -1,
+                0,
+                0
+              ]
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "node": "L__F1_Root",
+            "bone": "UpperArm_L",
+            "attachment_key": "arms_l",
+            "basis": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "hinges": [
+          {
+            "root": "R__F1_Root",
+            "driver_bone": "Forearm_R",
+            "driver_vector": [
+              1,
+              0,
+              0
+            ],
+            "max_deg": 144,
+            "chain": [
+              {
+                "node": "R__Elbow_central_link_R",
+                "axis": [
+                  -1,
+                  0,
+                  0
+                ],
+                "ratio": 0.5555555555555556
+              },
+              {
+                "node": "R__Forearm_R",
+                "axis": [
+                  -1,
+                  0,
+                  0
+                ],
+                "ratio": 0.4444444444444444
+              }
+            ]
+          },
+          {
+            "root": "L__F1_Root",
+            "driver_bone": "Forearm_L",
+            "driver_vector": [
+              -1,
+              0,
+              0
+            ],
+            "max_deg": 144,
+            "chain": [
+              {
+                "node": "L__Elbow_central_link_R",
+                "axis": [
+                  -1,
+                  0,
+                  0
+                ],
+                "ratio": 0.5555555555555556
+              },
+              {
+                "node": "L__Forearm_R",
+                "axis": [
+                  -1,
+                  0,
+                  0
+                ],
+                "ratio": 0.4444444444444444
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
