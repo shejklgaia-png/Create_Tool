@@ -1,0 +1,13 @@
+{
+  "format": "SERA_NATIVE_PREVIEW_REQUEST_V1",
+  "project": "tripo-sera",
+  "model_version": "V6-1",
+  "preview_version": "V6-1-N1",
+  "source_kind": "local_candidate_glb",
+  "approval_state": "pending",
+  "candidate_status": "UNAPPROVED-REVIEW-ONLY",
+  "publication_authorized": true,
+  "source_model_sha256": "5c3d3ee1a5b131b46e0e209dcb9df781dd6a864ad8288709aa7928eb04d73f40",
+  "source_compressed_sha256": "cf1c693563604408e8619e3bd7f4953dbe8132ad5bb1293e13a8023d7ecf08c2",
+  "output_branch": "native-preview-output/tripo-v61-n1"
+}

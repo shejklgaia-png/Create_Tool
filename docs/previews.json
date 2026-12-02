@@ -2711,6 +2711,26 @@
       ],
       "updated_at": "2026-12-02T14:51:14Z",
       "updated_for": "R01-N1:1"
+    },
+    {
+      "id": "tripo-sera",
+      "tool": "modeling",
+      "title": "Tripo セラ — R02嵌合診断",
+      "latest": "V6-1-N1",
+      "versions": [
+        {
+          "version": "V6-1-N1",
+          "path": "previews/modeling/tripo-sera/v6-1-n1.html",
+          "status": "未承認・Godot外観確認用／HTTPS・Android未確認",
+          "description": "V6.1実GLB、旧関節保持・R02首/両肩/腰の静止嵌合診断候補。フラット陰影・枠線・回転・拡縮。干渉、全Quad、可動、正式採用未承認。",
+          "git_blob_sha": "02de2a3158f9a82c7ec9d1bb30e5c5d0328898e5",
+          "source_glb_sha256": "5c3d3ee1a5b131b46e0e209dcb9df781dd6a864ad8288709aa7928eb04d73f40",
+          "native_export_commit": "8488f4f690331b231782021f2e9e5783ea69b694",
+          "native_receipt_sha256": "a4db4833ca97e70fd94fe8ba3799b0a2de4108ec36306c728e975210eb83a68a"
+        }
+      ],
+      "updated_at": "2026-12-02T18:31:22Z",
+      "updated_for": "V6-1-N1:1"
     }
   ]
 }
