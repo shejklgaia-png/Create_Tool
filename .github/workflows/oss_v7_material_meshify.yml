@@ -59,15 +59,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - name: Acquire and verify official 1.8 release
+      - name: Acquire and verify official 1.6 release
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p output "$RUNNER_TEMP/mm"
-          curl --fail --location --retry 2 --max-time 120 https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_linux.tar.gz -o "$RUNNER_TEMP/mm.tar.gz"
-          echo "8e8eb7050e75086cfafeb4ddc0b09c4fe117f529693e611d6fccca1651e913b3  $RUNNER_TEMP/mm.tar.gz" | sha256sum -c -
+          curl --fail --location --retry 2 --max-time 120 https://github.com/RodZill4/material-maker/releases/download/1.6/material_maker_1_6_linux.tar.gz -o "$RUNNER_TEMP/mm.tar.gz"
+          echo "c4673a964ef39b4a705bcafb55b5214ac2f966c995aef3efe5636a4036883c1e  $RUNNER_TEMP/mm.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/mm.tar.gz" -C "$RUNNER_TEMP/mm"
-          curl --fail --location --max-time 30 https://raw.githubusercontent.com/RodZill4/material-maker/1.8/material_maker/examples/metal_pattern_2.ptex -o "$RUNNER_TEMP/metal_pattern.ptex"
+          curl --fail --location --max-time 30 https://raw.githubusercontent.com/RodZill4/material-maker/1.6/material_maker/examples/metal_pattern_2.ptex -o "$RUNNER_TEMP/metal_pattern.ptex"
       - name: Prepare Mesa software Vulkan display
         shell: bash
         run: |
@@ -93,6 +93,8 @@ jobs:
           mkdir -p output/maps
           export LIBGL_ALWAYS_SOFTWARE=1
           export LP_NUM_THREADS=4
+          export XDG_DATA_HOME="$RUNNER_TEMP/mm-data"
+          mkdir -p "$XDG_DATA_HOME/material_maker/export_targets" "$XDG_DATA_HOME/material_maker_2/export_targets"
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/mm-runtime"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
