@@ -47,15 +47,45 @@ jobs:
                   names=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
                   if len(names)!=1:
                       raise ValueError(p.name)
-                  m=email.message_from_bytes(z.read(names[0]))
+                  m=email.message_from_bytes(z.read(names[0]),policy=__import__('email.policy',fromlist=['default']).default)
                   rows.append(dict(file=p.name,name=m['Name'],version=m['Version'],
-                                   license=m.get('License'),license_expression=m.get('License-Expression'),
-                                   classifiers=[x for x in m.get_all('Classifier',[]) if x.startswith('License')],
+                                   license=str(m.get('License','')),license_expression=str(m.get('License-Expression','')),
+                                   classifiers=[str(x) for x in m.get_all('Classifier',[]) if str(x).startswith('License')],
                                    sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()))
           out=pathlib.Path('output')
           (out/'wheel_manifest.json').write_text(json.dumps(dict(python=sys.version,platform=platform.platform(),wheels=rows,license_review='pending',quality_approved=False),indent=2))
           (out/'candidate-requirements.lock').write_text(''.join(f"{r['name']}=={r['version']} --hash=sha256:{r['sha256']}\n" for r in rows))
           print(json.dumps([{'name':r['name'],'version':r['version']} for r in rows],indent=2))
+          PY
+      - name: Install core in disposable production environment and exercise APIs
+        if: matrix.profile == 'core'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/sera-oss"
+          P="$RUNNER_TEMP/sera-oss/bin/python"
+          "$P" -m pip --isolated install --no-index --find-links output/wheels --only-binary=:all: --require-hashes -r output/candidate-requirements.lock
+          "$P" -m pip check
+          "$P" - <<'PY'
+          import numpy as np, xatlas, igl, ikpy, json
+          from ikpy.chain import Chain
+          from ikpy.link import OriginLink, URDFLink
+          from pathlib import Path
+          from importlib.metadata import version
+          result={}
+          v=np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0]],dtype=np.float64)
+          f=np.array([[0,1,2],[0,2,3]],dtype=np.int64)
+          mapping,idx,uv=xatlas.parametrize(v.astype(np.float32),f.astype(np.uint32))
+          result['xatlas']={'version':version('xatlas'),'vertices':len(mapping),'triangles':len(idx),'finite':bool(np.isfinite(uv).all())}
+          normals=igl.per_face_normals(v,f,np.array([0.,0.,0.]))
+          result['libigl']={'version':version('libigl'),'normals':normals.tolist()}
+          links=[OriginLink(),URDFLink(name='hinge',origin_translation=[0,0,0],origin_orientation=[0,0,0],rotation=[0,0,1]),URDFLink(name='tip',origin_translation=[1,0,0],origin_orientation=[0,0,0],rotation=None,joint_type='fixed')]
+          chain=Chain(links=links,active_links_mask=[False,True,False])
+          angles=chain.inverse_kinematics(target_position=[0,1,0])
+          result['ikpy']={'version':version('ikpy'),'target_error':float(np.linalg.norm(chain.forward_kinematics(angles)[:3,3]-[0,1,0]))}
+          result['scope']='synthetic production operations, not game approval'
+          Path('output/runtime_evidence.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
           PY
       - name: Save production wheelhouse
         if: always()
