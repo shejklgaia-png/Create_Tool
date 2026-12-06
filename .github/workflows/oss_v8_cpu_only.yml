@@ -63,6 +63,8 @@ jobs:
           echo '429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee  '"$W/model.ckpt" | sha256sum -c -
           curl --fail --location --retry 1 --max-time 60 "$base/config.yaml" -o "$W/config.yaml"
           curl --fail --location --retry 1 --max-time 60 https://huggingface.co/facebook/dino-vitb16/resolve/f567a076ac86157a72e04dba41b4d70a82c24d00/config.json -o "$W/dino.json"
+          echo '74ca708ce086bf68e97709ea6b3d91f14717921c04691e84043f0eb8fcc68e62  '"$W/config.yaml" | sha256sum -c -
+          echo 'b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c  '"$W/dino.json" | sha256sum -c -
           sha256sum "$W/"* > output/model-files.sha256
           "$CPU_PYTHON" - <<'PY'
           from PIL import Image
