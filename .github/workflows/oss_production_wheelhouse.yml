@@ -1,0 +1,67 @@
+name: OSS production wheelhouse
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_production_wheelhouse.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-wheelhouse-20261206')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [core, pose]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire production wheels (no package execution)
+        env:
+          PROFILE: ${{ matrix.profile }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/wheels
+          if [ "$PROFILE" = core ]; then
+            python -m pip --isolated download --only-binary=:all: --index-url https://pypi.org/simple --dest output/wheels \
+              xatlas==0.0.11 libigl==2.6.3 ikpy==3.4.2 numpy==1.26.4 scipy==1.15.3 Pillow==11.3.0 opencv-python-headless==4.11.0.86 trimesh==4.7.4 shapely==2.1.1
+          else
+            python -m pip --isolated download --only-binary=:all: --index-url https://pypi.org/simple --dest output/wheels \
+              mediapipe==0.10.21 numpy==1.26.4 opencv-contrib-python==4.11.0.86
+          fi
+      - name: Record exact wheel hashes and license metadata
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p output/wheels
+          python - <<'PY'
+          import hashlib, json, pathlib, zipfile, email, sys, platform
+          rows=[]
+          for p in sorted(pathlib.Path('output/wheels').glob('*.whl')):
+              with zipfile.ZipFile(p) as z:
+                  names=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
+                  if len(names)!=1:
+                      raise ValueError(p.name)
+                  m=email.message_from_bytes(z.read(names[0]))
+                  rows.append(dict(file=p.name,name=m['Name'],version=m['Version'],
+                                   license=m.get('License'),license_expression=m.get('License-Expression'),
+                                   classifiers=[x for x in m.get_all('Classifier',[]) if x.startswith('License')],
+                                   sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()))
+          out=pathlib.Path('output')
+          (out/'wheel_manifest.json').write_text(json.dumps(dict(python=sys.version,platform=platform.platform(),wheels=rows,license_review='pending',quality_approved=False),indent=2))
+          (out/'candidate-requirements.lock').write_text(''.join(f"{r['name']}=={r['version']} --hash=sha256:{r['sha256']}\n" for r in rows))
+          print(json.dumps([{'name':r['name'],'version':r['version']} for r in rows],indent=2))
+          PY
+      - name: Save production wheelhouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-wheelhouse-${{ matrix.profile }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
