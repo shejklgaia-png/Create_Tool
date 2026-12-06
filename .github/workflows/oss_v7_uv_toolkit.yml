@@ -9,14 +9,14 @@ permissions:
   contents: read
 jobs:
   comparison:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-uv-toolkit-20261207')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-uv-toolkit-fix')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           repository: shejklgaia-png/-
-          ref: 6129ddde27c085dd2966f1a8acfc4422a93b9c49
+          ref: 6261da941dcfb023d2b267c57050d2716bdf8875
           persist-credentials: false
           sparse-checkout: tools
           path: sera
