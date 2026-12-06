@@ -8,6 +8,11 @@
 #include <iomanip>
 #include <stdexcept>
 #include <vector>
+#include "common.h"
+#include "vec.h"
+#include "quat.h"
+#include "array.h"
+#include "character.h"
 #include "database.h"
 #include "spring.h"
 int main(){
