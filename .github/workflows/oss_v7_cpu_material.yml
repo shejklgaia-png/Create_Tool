@@ -1,0 +1,66 @@
+name: Texsta CPU material map production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_cpu_material.yml'
+permissions:
+  contents: read
+jobs:
+  material:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 224f931115faea94acff6b2021eb44a582317fde
+          sparse-checkout: tools/texture_studio
+          path: sera
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Produce 1024px maps on explicitly authored diagnostic inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/maps"
+          P="$RUNNER_TEMP/maps/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 Pillow==11.3.0
+          mkdir -p output/input
+          "$P" - <<'PY'
+          from PIL import Image
+          import numpy as np,json
+          from pathlib import Path
+          p=Path('output/input')
+          a=np.full((1024,1024,3),[192,194,196],dtype=np.uint8)
+          a[:,:512]=[64,66,70]
+          Image.fromarray(a).save(p/'albedo.png')
+          m=np.zeros((1024,1024),dtype=np.uint8);m[:,:512]=255
+          Image.fromarray(m).save(p/'metal.png')
+          (p/'plan.json').write_text(json.dumps({'format':'SERA_TEXSTA_MATERIAL_MAPS_V1','default':{'occlusion':1,'roughness':0.75,'metallic':0},'regions':[{'name':'metal','mask':'metal.png','occlusion':1,'roughness':0.4,'metallic':0.9}]}))
+          PY
+          "$P" sera/tools/texture_studio/material_maps.py output/input/plan.json output/input/albedo.png output/maps
+          "$P" - <<'PY'
+          from PIL import Image
+          import numpy as np,json
+          from pathlib import Path
+          a=np.asarray(Image.open('output/input/albedo.png'))
+          b=np.asarray(Image.open('output/maps/albedo.png'))
+          orm=np.asarray(Image.open('output/maps/orm.png'))
+          assert np.array_equal(a,b) and orm.shape==(1024,1024,3)
+          assert np.all(orm[:,:512]==[255,102,230]) and np.all(orm[:,512:]==[255,191,0])
+          d={'pixels_unchanged':True,'orm_metal':orm[0,0].tolist(),'orm_default':orm[0,-1].tolist(),'size':[1024,1024],'scope':'synthetic authored masks; no artistic approval'}
+          Path('output/verification.json').write_text(json.dumps(d,indent=2))
+          print(json.dumps(d))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: texsta-cpu-material-maps
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
