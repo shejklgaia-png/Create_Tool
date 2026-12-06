@@ -9,14 +9,14 @@ permissions:
   contents: read
 jobs:
   comparison:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-quality-v6-20261206')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-quality-v6-api-fix')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           repository: shejklgaia-png/-
-          ref: 6fe9814112ff00e41ee74cd62ae0be399b90d077
+          ref: a26b9f34652fb9e6a48c515dd417d827fe6084c5
           persist-credentials: false
           sparse-checkout: tools
           path: sera
