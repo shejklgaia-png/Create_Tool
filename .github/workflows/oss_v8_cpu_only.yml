@@ -1,0 +1,198 @@
+name: OSS V8 CPU only recovery
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v8_cpu_only.yml'
+      - 'tools/oss_v8/triposr_cpu.py'
+      - 'tools/oss_v7/material_painter_local.py'
+permissions:
+  contents: read
+jobs:
+  triposr:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v8-cpu-only-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: VAST-AI-Research/TripoSR
+          ref: 107cefdc244c39106fa830359024f6a2f1c78871
+          sparse-checkout: |
+            tsr
+            examples
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU only runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/cpu"
+          P="$RUNNER_TEMP/cpu/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$P" -m pip --isolated install --only-binary=:all: setuptools==75.8.0 wheel==0.45.1
+          printf '%s\n' 'antlr4-python3-runtime==4.9.3 --hash=sha256:f224469b4168294902bb1efa80a8bf7855f24c99aef99cbefc1bcd3cce77881b' > "$RUNNER_TEMP/antlr.lock"
+          "$P" -m pip --isolated install --no-deps --no-build-isolation --no-binary=antlr4-python3-runtime --require-hashes -r "$RUNNER_TEMP/antlr.lock"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 scikit-image==0.25.2 Pillow==11.3.0 transformers==4.35.2 huggingface-hub==0.26.5 omegaconf==2.3.0 einops==0.7.0 trimesh==4.7.4 imageio==2.37.0
+          "$P" -m pip check
+          "$P" -m pip freeze > output/python-versions.txt
+          "$P" -c 'import torch; assert torch.version.cuda is None and not torch.cuda.is_available(); print(torch.__version__)'
+          echo "CPU_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Retrieve fixed official MIT checkpoint and configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/weights"
+          mkdir -p "$W"
+          base=https://huggingface.co/stabilityai/TripoSR/resolve/c1cf7716aed5aa6c1c5e174657791ef0e1327bde
+          curl --fail --location --retry 1 --max-time 300 "$base/model.ckpt" -o "$W/model.ckpt"
+          echo '429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee  '"$W/model.ckpt" | sha256sum -c -
+          curl --fail --location --retry 1 --max-time 60 "$base/config.yaml" -o "$W/config.yaml"
+          curl --fail --location --retry 1 --max-time 60 https://huggingface.co/facebook/dino-vitb16/resolve/f567a076ac86157a72e04dba41b4d70a82c24d00/config.json -o "$W/dino.json"
+          echo '74ca708ce086bf68e97709ea6b3d91f14717921c04691e84043f0eb8fcc68e62  '"$W/config.yaml" | sha256sum -c -
+          echo 'b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c  '"$W/dino.json" | sha256sum -c -
+          sha256sum "$W/"* > output/model-files.sha256
+          "$CPU_PYTHON" - <<'PY'
+          from PIL import Image
+          im=Image.open("upstream/examples/robot.png").convert("RGBA")
+          bg=Image.new("RGBA",im.size,(128,128,128,255));bg.alpha_composite(im)
+          bg.convert("RGB").save("output/input.png")
+          PY
+      - name: Execute actual CPU model inference on upstream example
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/weights"
+          C=$(sha256sum "$W/config.yaml"|cut -d' ' -f1)
+          D=$(sha256sum "$W/dino.json"|cut -d' ' -f1)
+          timeout --kill-after=10s 600s "$CPU_PYTHON" tools/oss_v8/triposr_cpu.py upstream "$W" "$W/dino.json" output/input.png output/reference --config-sha256 "$C" --dino-sha256 "$D" --resolution 64 --threads 4 2>&1 | tee output/inference.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v8-triposr-cpu
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  material-painter:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v8-cpu-only-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare isolated software Vulkan and application
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/painter"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1 vulkan-tools xvfb xauth libxkbcommon-x11-0 libxkbcommon0 libxcb-cursor0 libwayland-client0 libgl1 libudev1
+          cd "$RUNNER_TEMP/painter"
+          curl --fail --location --retry 1 --max-time 120 https://github.com/alla2001/material-painter/releases/download/v0.1.8/MaterialPainter-0.1.8-linux-x64.tar.gz -o app.tar.gz
+          echo '544c94427991bd0cd0b23943d528c5f493689e3362792c717f2fb87e38d2196c  app.tar.gz' | sha256sum -c -
+          tar -xzf app.tar.gz
+          find . -type f -executable -print
+          EXE=$(find . -type f -executable -iname '*material*painter*' | head -n1)
+          test -n "$EXE"
+          echo "PAINTER_EXE=$(realpath "$EXE")" >> "$GITHUB_ENV"
+          ICD=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' | head -n1)
+          test -n "$ICD"
+          echo "VK_DRIVER_FILES=$ICD" >> "$GITHUB_ENV"
+          echo "VK_ICD_FILENAMES=$ICD" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute local export in disposable empty project using software Vulkan
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/painter-config" XDG_DATA_HOME="$RUNNER_TEMP/painter-data" XDG_CACHE_HOME="$RUNNER_TEMP/painter-cache" XDG_RUNTIME_DIR="$RUNNER_TEMP/painter-runtime"
+          export WGPU_BACKEND=vulkan LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4
+          mkdir -p "$XDG_CONFIG_HOME/MaterialPainter" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          unset APPDATA
+          printf '%s' '{"mcp_on_start":true,"mcp_port":39831,"default_resolution":1024,"show_welcome":false,"check_updates":false,"autosave":false,"bake_on_load":false,"spacemouse":false,"export_open_folder":false}' > "$XDG_CONFIG_HOME/MaterialPainter/preferences.json"
+          python -m venv "$RUNNER_TEMP/painter-python"
+          P="$RUNNER_TEMP/painter-python/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: Pillow==11.3.0
+          xvfb-run -a vulkaninfo --summary > output/vulkan.txt
+          grep -i llvmpipe output/vulkan.txt
+          export P
+          export OUT="$GITHUB_WORKSPACE/output"
+          export BRIDGE="$GITHUB_WORKSPACE/tools/oss_v7/material_painter_local.py"
+          xvfb-run -a -s '-screen 0 1600x960x24' bash -c '
+            set -euo pipefail
+            cd "$(dirname "$PAINTER_EXE")"
+            "$PAINTER_EXE" > "$OUT/app.log" 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            for i in $(seq 1 40); do
+              if ! kill -0 "$pid" 2>/dev/null; then cat "$OUT/app.log"; exit 1; fi
+              if "$P" -c "import socket;s=socket.create_connection((\"127.0.0.1\",39831),timeout=1);s.close()" 2>/dev/null; then break; fi
+              sleep 2
+            done
+            "$P" "$BRIDGE" > "$OUT/probe.json"
+            H=$("$P" -c "import json;print(json.load(open(\"$OUT/probe.json\"))[\"state_sha256\"])")
+            "$P" "$BRIDGE" --export --expected-state-sha256 "$H" --output "$OUT/maps" > "$OUT/export.json"
+            cat "$OUT/export.json"
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v8-material-painter-cpu
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  cpu-pbr:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v8-cpu-only-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: ad28b7f3c8317646291e778637b00bf708daeeb6
+          sparse-checkout: tools/texture_studio
+          path: sera
+          persist-credentials: false
+      - name: Acquire official Blender 4.5.3 and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          file=blender-4.5.3-linux-x64.tar.xz
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "$base/blender-4.5.3.sha256" -o official.sha256 && curl --fail --location --connect-timeout 15 --max-time 240 "$base/$file" -o "$file"; then break; fi
+          done
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+      - name: Bake real occlusion and authored UV material maps on CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python sera/tools/texture_studio/cpu_pbr_bake.py -- --synthetic --output output/maps --size 1024
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v8-cpu-pbr
+          path: output/
+          retention-days: 7
+          if-no-files-found: error

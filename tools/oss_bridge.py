@@ -46,6 +46,21 @@ CATALOG = {
 }
 BUILTIN = {"xatlas-python", "libigl", "pillow", "opencv", "scipy", "ikpy"}
 
+# Current SERA policy: no GPU environment is available. These are deliberately
+# not generic external launch targets. Use dedicated, reviewed CPU adapters.
+CPU_BLOCKED_GENERIC = {
+    "triposr": "Use tools/oss_v8/triposr_cpu.py in the reviewed CPU environment",
+    "mdm": "CPU model and dependency licensing review not complete; use Motion Studio",
+    "trellis2": "GPU-dependent; use Modesta CPU reference production",
+    "hunyuan3d": "GPU and license constraints; use Modesta and Texsta",
+    "hy-motion": "GPU and license constraints; use Motion Studio",
+    "partuv": "CUDA/PartField constraints; use authored-part xatlas and UV Toolkit",
+    "material-maker": "CPU Vulkan export unresolved; use Cycles CPU and Texsta",
+    "material-painter": "Use tools/oss_v7/material_painter_local.py with reviewed software Vulkan",
+    "blender-mcp": "Use tools/oss_v7/blender_mcp_inspect.py without an MCP server",
+}
+
+
 def digest(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as f:
@@ -70,7 +85,9 @@ def catalog():
         yield dict(id=key, upstream=url, area=area, route=route,
                    discoverable=available, builtin_adapter=key in BUILTIN,
                    license_review="required before installation/distribution",
-                   validated=False)
+                   validated=False, cpu_only_policy=True,
+                   generic_external_allowed=key not in CPU_BLOCKED_GENERIC,
+                   cpu_route_note=CPU_BLOCKED_GENERIC.get(key, "Review CPU execution and actual adapter evidence"))
 
 def uv(source, out, resolution, padding):
     import numpy as np
@@ -162,8 +179,12 @@ def ik(source, out, target):
                    "warning": "Review URDF axes, active links, joint limits and SERA constraints"}, f)
 
 def external(engine, config, source, out, timeout):
+    if engine in CPU_BLOCKED_GENERIC:
+        raise ValueError(CPU_BLOCKED_GENERIC[engine])
     # Config is a locally trusted, operator-reviewed launcher; never downloaded or inferred.
     spec = json.loads(Path(config).read_text(encoding="utf-8"))[engine]
+    if spec.get("device") != "cpu":
+        raise ValueError("Explicit reviewed CPU-only launcher required")
     for field in ("revision", "license_review", "argv"):
         if not spec.get(field):
             raise ValueError("Missing reviewed launcher field: " + field)
@@ -177,7 +198,12 @@ def external(engine, config, source, out, timeout):
     # No shell, no automatic installation, no remote execution. Local executable still
     # has operator privileges; run untrusted dependencies in an isolated environment.
     argv = [x.replace("{input}", str(Path(source).resolve())).replace("{output}", str(out)) for x in argv]
-    subprocess.run(argv, check=True, timeout=timeout)
+    env = os.environ.copy()
+    env["CUDA_VISIBLE_DEVICES"] = ""
+    env["HIP_VISIBLE_DEVICES"] = ""
+    env["ROCR_VISIBLE_DEVICES"] = ""
+    # Device visibility is advisory, not an isolation/security boundary.
+    subprocess.run(argv, check=True, timeout=timeout, env=env)
     if not out.is_file():
         raise ValueError("Launcher produced no declared output file")
 
