@@ -1,0 +1,111 @@
+name: OSS V7 production adapters
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_production.yml'
+      - 'tools/oss_v7/**'
+permissions:
+  contents: read
+jobs:
+  lod:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: a26b9f34652fb9e6a48c515dd417d827fe6084c5
+          sparse-checkout: |
+            tools/equipment_intake
+            assets/crate
+          path: sera
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated fixed direct versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/oss-node"
+          cd "$RUNNER_TEMP/oss-node"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @gltf-transform/core@4.2.1 @gltf-transform/extensions@4.2.1 @gltf-transform/functions@4.2.1 meshoptimizer@0.25.0 gltf-validator@2.0.0-dev.3.10
+          cp package-lock.json "$GITHUB_WORKSPACE/output/npm-lock.json"
+          cp "$GITHUB_WORKSPACE/tools/oss_v7/lod_candidate.mjs" .
+      - name: Produce separate equipment LOD candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$RUNNER_TEMP/oss-node/lod_candidate.mjs" sera/tools/equipment_intake/bst_s01_r03.glb output/bst_75 0.75
+          node "$RUNNER_TEMP/oss-node/lod_candidate.mjs" sera/tools/equipment_intake/bst_s01_r03.glb output/bst_50 0.5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-lod-candidates
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  pose:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare separate CPU pose environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/pose"
+          P="$RUNNER_TEMP/pose/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple mediapipe==0.10.21 numpy==1.26.4 opencv-contrib-python==4.11.0.86 jax==0.4.35 jaxlib==0.4.35 scipy==1.15.3
+          "$P" -m pip check
+          "$P" -m pip freeze > output/pose-versions.txt
+          echo "POSE_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Run pose pipeline on a non-person synthetic blank frame
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$POSE_PYTHON" - <<'PY'
+          import json, numpy as np, mediapipe as mp
+          from pathlib import Path
+          # The package's bundled default model is used. No user image or video.
+          with mp.solutions.pose.Pose(static_image_mode=True,model_complexity=1) as pose:
+              result=pose.process(np.zeros((256,256,3),dtype=np.uint8))
+          data={'mediapipe':mp.__version__,'pose_pipeline_invoked':True,'blank_frame_landmarks_detected':result.pose_landmarks is not None,'scope':'blank-frame CPU inference; real motion tracking and retargeting unverified','quality_approved':False}
+          Path('output/pose-evidence.json').write_text(json.dumps(data,indent=2))
+          print(json.dumps(data))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-pose-evidence
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  gpu-readiness:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect available hardware (no weights or inference)
+        run: |
+          mkdir -p output
+          python tools/oss_v7/gpu_readiness.py | tee output/gpu-readiness.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oss-v7-gpu-readiness
+          path: output/
+          retention-days: 7
