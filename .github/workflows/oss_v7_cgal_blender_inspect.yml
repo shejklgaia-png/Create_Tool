@@ -86,7 +86,7 @@ jobs:
           path: output/
           retention-days: 7
   inspection:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-cgal-blender-inspect-20261207')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-blender-inspect-mirror')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -109,7 +109,7 @@ jobs:
           set -euo pipefail
           mkdir -p output "$RUNNER_TEMP/blender"
           cd "$RUNNER_TEMP/blender"
-          base=https://download.blender.org/release/Blender4.5
+          base=https://mirror.blender.org/release/Blender4.5
           file=blender-4.5.3-linux-x64.tar.xz
           curl --fail --location --retry 2 --max-time 120 "$base/blender-4.5.3.sha256" -o official.sha256
           curl --fail --location --retry 2 --max-time 240 "$base/$file" -o "$file"
