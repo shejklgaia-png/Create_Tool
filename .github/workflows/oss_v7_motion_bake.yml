@@ -28,6 +28,7 @@ jobs:
             /vec.h
             /quat.h
             /array.h
+            /character.h
             /database.h
             /spring.h
             /LICENSE
