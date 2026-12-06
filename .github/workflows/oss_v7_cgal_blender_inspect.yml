@@ -1,0 +1,128 @@
+name: OSS V7 CGAL reference and Blender inspection
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_cgal_blender_inspect.yml'
+      - 'tools/oss_v7/cgal_reference.py'
+      - 'tools/oss_v7/blender_mcp_inspect.py'
+permissions:
+  contents: read
+jobs:
+  cgal:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-cgal-blender-inspect-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: 3DOM-FBK/mesh-optimizer
+          ref: a1e76f43b9257be5288ad18c52b640c6a3f4829a
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /c++/cgal/remesh.cpp
+            /LICENSE
+          path: upstream
+          persist-credentials: false
+      - name: Build pinned CGAL adaptive remeshing stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/cgal-build-src"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libboost-dev libboost-thread-dev libboost-system-dev libeigen3-dev libgmp-dev libmpfr-dev
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 120 https://github.com/CGAL/cgal/releases/download/v6.1/CGAL-6.1.tar.xz -o CGAL-6.1.tar.xz
+          echo '618da8a8b3f5be46b4f0a47a1efb3c9e6c03d6aab0f5531d56d355d32701d79f  CGAL-6.1.tar.xz' | sha256sum -c -
+          tar -xJf CGAL-6.1.tar.xz
+          cp "$GITHUB_WORKSPACE/upstream/c++/cgal/remesh.cpp" cgal-build-src/
+          cd cgal-build-src
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.16)
+          project(ReferenceRemesh LANGUAGES CXX)
+          set(CMAKE_CXX_STANDARD 17)
+          set(CMAKE_CXX_STANDARD_REQUIRED ON)
+          find_package(CGAL 6.1 REQUIRED COMPONENTS Core)
+          find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+          add_executable(remesh remesh.cpp)
+          target_link_libraries(remesh PRIVATE CGAL::CGAL CGAL::CGAL_Core Eigen3::Eigen)
+          target_compile_definitions(remesh PRIVATE CGAL_EIGEN3_ENABLED)
+          target_compile_options(remesh PRIVATE -O1 -g0)
+          EOF
+          cmake -S . -B "$RUNNER_TEMP/cgal-build" -DCGAL_DIR="$RUNNER_TEMP/CGAL-6.1" -DCMAKE_CXX_COMPILER=clang++ 2>&1 | tee "$GITHUB_WORKSPACE/output/configure.log"
+          cmake --build "$RUNNER_TEMP/cgal-build" --parallel 1 2>&1 | tee "$GITHUB_WORKSPACE/output/build.log"
+          sha256sum "$RUNNER_TEMP/cgal-build/remesh" > "$GITHUB_WORKSPACE/output/executable.sha256"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate triangle references and compare shape
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/geometry"
+          P="$RUNNER_TEMP/geometry/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 trimesh==4.7.4 rtree==1.4.0
+          "$P" -m pip check
+          "$P" -m pip freeze > output/python-versions.txt
+          "$P" - <<'PY'
+          import trimesh
+          from pathlib import Path
+          for name,m in [('sphere',trimesh.creation.icosphere(subdivisions=2)),('cube',trimesh.creation.box())]:
+              assert m.is_winding_consistent
+              Path('output/'+name+'.obj').write_text(''.join('v %.17g %.17g %.17g\n'%tuple(v) for v in m.vertices)+''.join('f '+' '.join(str(int(i)+1) for i in f)+'\n' for f in m.faces))
+          PY
+          hash=$(cut -d' ' -f1 output/executable.sha256)
+          for model in sphere cube; do
+            "$P" tools/oss_v7/cgal_reference.py "$RUNNER_TEMP/cgal-build/remesh" "output/$model.obj" "output/$model-reference" --exe-sha256 "$hash" --edge-min .05 --edge-max .2 --iterations 2
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-cgal-reference
+          path: output/
+          retention-days: 7
+  inspection:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-cgal-blender-inspect-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ahujasid/mcp-for-blender
+          ref: 69efd711b98d028424098e6deeb77f0327e2dcd6
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /addon.py
+            /LICENSE
+          path: upstream
+          persist-credentials: false
+      - name: Acquire official Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 --max-time 120 "$base/blender-4.5.3.sha256" -o official.sha256
+          curl --fail --location --retry 2 --max-time 240 "$base/$file" -o "$file"
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+      - name: Execute only reviewed upstream scene inspection methods
+        run: |
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/oss_v7/blender_mcp_inspect.py -- --addon upstream/addon.py --output output/inspection.json --synthetic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-blender-inspection
+          path: output/
+          retention-days: 7
