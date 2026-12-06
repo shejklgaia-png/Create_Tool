@@ -1,0 +1,115 @@
+name: OSS V7 mocap reference and offline Godot MM search
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_mocap_kd.yml'
+      - 'tools/oss_v7/freemocap_reference.py'
+      - 'tools/oss_v7/godot_mm_query.cpp'
+      - 'tools/oss_v7/mm_offline_shim/**'
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-mocap-kd-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: freemocap/freemocap
+          ref: 18901a2f4a1007aee25184de8ba37e7c535356b3
+          sparse-checkout: freemocap/core/tasks/mocap/realtime_filtering
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Produce filtered motion reference and observation flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/input
+          python -m venv "$RUNNER_TEMP/ref"
+          P="$RUNNER_TEMP/ref/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4
+          "$P" -m pip check
+          "$P" - <<'PY'
+          import numpy as np,json
+          from pathlib import Path
+          p=Path('output/input')
+          t=np.arange(120)/60
+          a=np.zeros((120,2,3))
+          a[:,0,0]=100*t+2*(-1.)**np.arange(120)
+          a[:,1,0]=150+100*t
+          a[:,1,2]=200
+          a[40,0,0]+=2000
+          np.save(p/'reference.npy',a,allow_pickle=False)
+          (p/'manifest.json').write_text(json.dumps({'format':'SERA_MOCAP_REFERENCE_V1','unit':'mm','coordinate_system':'synthetic XYZ','fps':60,'landmark_names':['reference_a','reference_b'],'max_velocity_mm_s':10000,'min_cutoff_hz':1,'beta_per_mm':.01,'max_rejected_streak':5}))
+          PY
+          "$P" tools/oss_v7/freemocap_reference.py upstream output/input/reference.npy output/input/manifest.json output/filtered
+          "$P" - <<'PY'
+          import numpy as np,json
+          from pathlib import Path
+          p=Path('output/filtered')
+          a=np.load('output/input/reference.npy',allow_pickle=False)
+          b=np.load(p/'filtered.npy',allow_pickle=False)
+          held=np.load(p/'held.npy',allow_pickle=False)
+          assert held.sum()==1 and held[40,0] and b.shape==a.shape
+          assert np.isfinite(b).all() and abs(b[40,0,0]-b[39,0,0])<10
+          print(json.dumps({'held_spike':True,'frames':len(b),'shape':list(b.shape),'filtered_spike_step_mm':float(abs(b[40,0,0]-b[39,0,0]))}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-freemocap-reference
+          path: output/
+          retention-days: 7
+  kd:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-mocap-kd-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GuilhermeGSousa/godot-motion-matching
+          ref: 96805e30d89df4e4556fc296508b93d486b43671
+          sparse-checkout: src/algo
+          path: upstream
+          persist-credentials: false
+      - name: Compile upstream KDTree and run weighted offline queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          g++ -O2 -std=c++17 -I tools/oss_v7/mm_offline_shim -I upstream/src/algo tools/oss_v7/godot_mm_query.cpp upstream/src/algo/kd_tree.cpp -o "$RUNNER_TEMP/mm_query"
+          python - <<'PY'
+          from pathlib import Path
+          import random
+          r=random.Random(734)
+          rows=[[r.uniform(-2,2) for j in range(6)] for i in range(360)]
+          qs=[rows[13],rows[179],rows[359]]+[[r.uniform(-2,2) for j in range(6)] for i in range(17)]
+          Path('output/query.txt').write_text('360 6 20\n1 2 .5 4 0 1\n'+'\n'.join(' '.join(map(str,row)) for row in rows+qs))
+          PY
+          "$RUNNER_TEMP/mm_query" < output/query.txt | tee output/result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('output/result.json').read_text())
+          assert len(d['queries'])==20 and d['max_cost_delta']==0
+          assert [x['frame'] for x in d['queries'][:3]]==[13,179,359]
+          PY
+          sha256sum upstream/src/algo/kd_tree.* tools/oss_v7/godot_mm_query.cpp > output/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-godot-mm-offline
+          path: output/
+          retention-days: 7
