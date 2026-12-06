@@ -1,0 +1,48 @@
+name: OSS V7 CurioMesh hard-surface production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_curiomesh.yml'
+      - 'tools/oss_v7/curiomesh_candidate.py'
+permissions:
+  contents: read
+jobs:
+  curiomesh:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-curiomesh-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yukyan1229/curiomesh
+          ref: f4fc10dcbb56ff5852d448bcfcdb9006f62bd977
+          path: upstream
+          persist-credentials: false
+      - name: Acquire official Blender and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 --max-time 120 "$base/blender-4.5.3.sha256" -o official.sha256
+          curl --fail --location --retry 2 --max-time 240 "$base/$file" -o "$file"
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+      - name: Execute CurioMesh on a triangulated synthetic hard-surface source
+        run: |
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/oss_v7/curiomesh_candidate.py -- --addon-dir upstream --output output/candidate --synthetic --target-faces 24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-curiomesh
+          path: output/
+          retention-days: 7
