@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/oss_v8_cpu_only.yml'
       - 'tools/oss_v8/triposr_cpu.py'
+      - 'tools/oss_v7/material_painter_local.py'
 permissions:
   contents: read
 jobs:
@@ -43,6 +44,9 @@ jobs:
           python -m venv "$RUNNER_TEMP/cpu"
           P="$RUNNER_TEMP/cpu/bin/python"
           "$P" -m pip --isolated install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$P" -m pip --isolated install --only-binary=:all: setuptools==75.8.0 wheel==0.45.1
+          printf '%s\n' 'antlr4-python3-runtime==4.9.3 --hash=sha256:f224469b4168294902bb1efa80a8bf7855f24c99aef99cbefc1bcd3cce77881b' > "$RUNNER_TEMP/antlr.lock"
+          "$P" -m pip --isolated install --no-deps --no-build-isolation --no-binary=antlr4-python3-runtime --require-hashes -r "$RUNNER_TEMP/antlr.lock"
           "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 scikit-image==0.25.2 Pillow==11.3.0 transformers==4.35.2 huggingface-hub==0.26.5 omegaconf==2.3.0 einops==0.7.0 trimesh==4.7.4 imageio==2.37.0
           "$P" -m pip check
           "$P" -m pip freeze > output/python-versions.txt
@@ -149,6 +153,44 @@ jobs:
         if: always()
         with:
           name: oss-v8-material-painter-cpu
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  cpu-pbr:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v8-cpu-only-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: ad28b7f3c8317646291e778637b00bf708daeeb6
+          sparse-checkout: tools/texture_studio
+          path: sera
+          persist-credentials: false
+      - name: Acquire official Blender 4.5.3 and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          file=blender-4.5.3-linux-x64.tar.xz
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "$base/blender-4.5.3.sha256" -o official.sha256 && curl --fail --location --connect-timeout 15 --max-time 240 "$base/$file" -o "$file"; then break; fi
+          done
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+      - name: Bake real occlusion and authored UV material maps on CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python sera/tools/texture_studio/cpu_pbr_bake.py -- --synthetic --output output/maps --size 1024
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v8-cpu-pbr
           path: output/
           retention-days: 7
           if-no-files-found: error
