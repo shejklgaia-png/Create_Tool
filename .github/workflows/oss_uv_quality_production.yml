@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: shejklgaia-png/-
-          ref: 252e2472c6cd02f9e926f842e394ebafbd7fbbb4
+          ref: 6fe9814112ff00e41ee74cd62ae0be399b90d077
           persist-credentials: false
           sparse-checkout: tools
           path: sera
