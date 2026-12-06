@@ -1,5 +1,6 @@
 // Offline production query adapter for the pinned upstream MIT search code.
 // No downloaded animation dataset, no game runtime integration.
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <cfloat>
