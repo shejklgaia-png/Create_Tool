@@ -1,0 +1,91 @@
+name: OSS V7 Instant Meshes production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_instant_meshes.yml'
+      - 'tools/oss_v7/instant_meshes_candidate.py'
+permissions:
+  contents: read
+jobs:
+  retopology:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-instant-meshes-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: wjakob/instant-meshes
+          ref: 7b3160864a2e1025af498c84cfed91cbfb613698
+          submodules: recursive
+          path: upstream
+          persist-credentials: false
+      - name: Build pinned Instant Meshes source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          git -C upstream rev-parse HEAD > output/upstream-revision.txt
+          git -C upstream submodule status --recursive > output/submodules.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++-12 libglu1-mesa-dev libxxf86vm-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+          cmake --version
+          CXXFLAGS="-mno-rtm" cmake -S upstream -B "$RUNNER_TEMP/im-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-12 -DNANOGUI_USE_GLAD=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 2>&1 | tee output/configure.log
+          cmake --build "$RUNNER_TEMP/im-build" --parallel 2 2>&1 | tee output/build.log
+          exe="$RUNNER_TEMP/im-build/Instant Meshes"
+          test -x "$exe"
+          sha256sum "$exe" > output/executable.sha256
+          cp upstream/LICENSE.txt output/upstream-license.txt
+          echo "IM_EXE=$exe" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare independent geometry comparison runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/geometry"
+          P="$RUNNER_TEMP/geometry/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple numpy==1.26.4 scipy==1.15.3 trimesh==4.7.4 rtree==1.4.0
+          "$P" -m pip check
+          "$P" -m pip freeze > output/python-versions.txt
+          echo "GEOMETRY_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Produce and compare quad candidates on fixed synthetic cube
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GEOMETRY_PYTHON" - <<'PY'
+          from pathlib import Path
+          import numpy as np
+          v=[];f=[];ids={}
+          def index(p):
+              p=tuple(p)
+              if p not in ids:ids[p]=len(v);v.append(p)
+              return ids[p]+1
+          for axis in range(3):
+              uv=[j for j in range(3) if j!=axis]
+              for sign in (-1,1):
+                  for i in range(4):
+                      for j in range(4):
+                          q=[]
+                          for x,y in ((i,j),(i+1,j),(i+1,j+1),(i,j+1)):
+                              p=[0,0,0];p[axis]=sign*2;p[uv[0]]=x-2;p[uv[1]]=y-2;q.append(p)
+                          if np.cross(np.subtract(q[1],q[0]),np.subtract(q[2],q[0]))[axis]*sign<0:q.reverse()
+                          a,b,c,d=map(index,q);f.extend([(a,b,c),(a,c,d)])
+          assert len(f)==192 and len(v)==98
+          Path('output/source.obj').write_text(''.join('v %s %s %s\n'%p for p in v)+''.join('f %s %s %s\n'%t for t in f))
+          PY
+          hash=$(cut -d' ' -f1 output/executable.sha256)
+          "$GEOMETRY_PYTHON" tools/oss_v7/instant_meshes_candidate.py run "$IM_EXE" output/source.obj output/target24 --target 24 --exe-sha256 "$hash"
+          "$GEOMETRY_PYTHON" tools/oss_v7/instant_meshes_candidate.py run "$IM_EXE" output/source.obj output/target96 --target 96 --exe-sha256 "$hash"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-instant-meshes
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
