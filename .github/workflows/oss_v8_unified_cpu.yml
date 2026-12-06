@@ -1,0 +1,163 @@
+name: OSS V8 unified CPU production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v8_unified_cpu.yml'
+permissions:
+  contents: read
+jobs:
+  unified:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v8-unified-cpu-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HIP_VISIBLE_DEVICES: ''
+      ROCR_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+      SERA_OSS_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 2cbf45759e4c4c1baafc2eed942e38159ed20eb7
+          sparse-checkout: tools
+          path: sera
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pedcorr/uv-toolkit
+          ref: 3eba2c837f1c0e318b6ff1c311d0164d51fb595a
+          sparse-checkout: uv_toolkit/core
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare reviewed independent CPU runtimes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/input "$RUNNER_TEMP/node"
+          python -m venv "$RUNNER_TEMP/cpu"
+          P="$RUNNER_TEMP/cpu/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 Pillow==11.3.0 opencv-python-headless==4.11.0.86 libigl==2.6.3 xatlas==0.0.11 shapely==2.1.1 trimesh==4.7.4 rtree==1.4.0
+          "$P" -m pip check
+          "$P" -m pip freeze > output/python-versions.txt
+          echo "SERA_OSS_PYTHON=$P" >> "$GITHUB_ENV"
+          cd "$RUNNER_TEMP/node"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @gltf-transform/core@4.2.1 @gltf-transform/extensions@4.2.1 @gltf-transform/functions@4.2.1 meshoptimizer@0.25.0 gltf-validator@2.0.0-dev.3.10
+          cp package-lock.json "$GITHUB_WORKSPACE/output/npm-lock.json"
+          cp "$GITHUB_WORKSPACE/tools/oss_v7/lod_candidate.mjs" .
+      - name: Extract existing equipment handoff using verified Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/sera/tools/equipment_intake/bst_s01_r03.glb"
+          sha256sum "$SRC" > output/source.sha256
+          mkdir -p "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          file=blender-4.5.3-linux-x64.tar.xz
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "$base/blender-4.5.3.sha256" -o official.sha256 && curl --fail --location --connect-timeout 15 --max-time 240 "$base/$file" -o "$file"; then break; fi
+          done
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+          B="$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender"
+          "$B" --background --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=r'$SRC'); bpy.ops.wm.save_as_mainfile(filepath=r'$RUNNER_TEMP/diagnostic.blend')"
+          "$B" --background --disable-autoexec "$RUNNER_TEMP/diagnostic.blend" --python-exit-code 1 --python "$GITHUB_WORKSPACE/sera/tools/parts_factory/blender_texture.py" -- extract "$RUNNER_TEMP/handoff"
+      - name: Prepare explicit CPU configuration and synthetic diagnostic inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$SERA_OSS_PYTHON" - <<'PY'
+          import hashlib,json,os,struct
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image
+          from scipy.spatial.transform import Rotation
+          p=Path('output/input').resolve();rt=Path(os.environ['RUNNER_TEMP'])
+          sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          h=rt/'handoff';g=json.loads((h/'face_geometry.json').read_text())
+          (h/'handoff.json').write_text(json.dumps({'format':'SERA_PF_TEXTURE_HANDOFF_V4','face_geometry_sha256':sha(h/'face_geometry.json'),'geometry_sha256':g['geometry_sha256'],'scope':'imported public GLB diagnostic; not approved quad source'}))
+          print('Imported faces:',len(g['faces']))
+          a=np.full((1024,1024,3),[64,128,192],np.uint8);mask=np.zeros((1024,1024),np.uint8);mask[:,:512]=255
+          Image.fromarray(a).save(p/'albedo.png');Image.fromarray(mask).save(p/'mask.png')
+          plan={'format':'SERA_TEXSTA_MATERIAL_MAPS_V1','default':{'occlusion':1,'roughness':.8,'metallic':0},'regions':[{'name':'panel','mask':'mask.png','occlusion':.75,'roughness':.4,'metallic':.6}]}
+          (p/'material-plan.json').write_text(json.dumps(plan))
+          cfg={'format':'SERA_OSS_CPU_CONFIG_V8','device':'cpu','uv_packer':str(Path('upstream/uv_toolkit/core/packer.py').resolve()),'lod_script':str(rt/'node/lod_candidate.mjs'),'material_plans':{sha(p/'albedo.png'):str(p/'material-plan.json')}}
+          (p/'cpu-config.json').write_text(json.dumps(cfg))
+          # Real GLB format, diagnostic rotation only. 60Hz misses a key at 1/120 sec;
+          # 120Hz aligns with it. Not a SERA motion or rig.
+          t=np.array([0,1/120,1],dtype='<f4')
+          q=Rotation.from_euler('z',[0,30,0],degrees=True).as_quat().astype('<f4')
+          binary=t.tobytes()+q.tobytes()
+          doc={'asset':{'version':'2.0'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'name':'DiagnosticHinge'}],
+               'buffers':[{'byteLength':len(binary)}],'bufferViews':[{'buffer':0,'byteOffset':0,'byteLength':t.nbytes},{'buffer':0,'byteOffset':t.nbytes,'byteLength':q.nbytes}],
+               'accessors':[{'bufferView':0,'componentType':5126,'count':len(t),'type':'SCALAR','min':[0],'max':[1]},{'bufferView':1,'componentType':5126,'count':len(t),'type':'VEC4'}],
+               'animations':[{'samplers':[{'input':0,'output':1,'interpolation':'LINEAR'}],'channels':[{'sampler':0,'target':{'node':0,'path':'rotation'}}]}]}
+          js=json.dumps(doc,separators=(',',':')).encode();js+=b' '*((-len(js))%4)
+          binary+=b'\0'*((-len(binary))%4)
+          chunks=struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binary),b'BIN\0')+binary
+          (p/'motion.glb').write_bytes(struct.pack('<4sII',b'glTF',2,12+len(chunks))+chunks)
+          PY
+          echo "SERA_OSS_CPU_CONFIG=$GITHUB_WORKSPACE/output/input/cpu-config.json" >> "$GITHUB_ENV"
+      - name: Run integrated production candidate routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$SERA_OSS_PYTHON"
+          "$P" sera/tools/oss_production.py run model sera/tools/equipment_intake/bst_s01_r03.glb output/model
+          "$P" sera/tools/oss_production.py run motion output/input/motion.glb output/motion
+          "$P" sera/tools/oss_production.py run texture output/input/albedo.png output/texture
+          "$P" sera/tools/oss_production.py run uv "$RUNNER_TEMP/handoff" output/uv
+          sha256sum -c output/source.sha256
+      - name: Record actual selected candidates and independent checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$SERA_OSS_PYTHON" - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image
+          root=Path('output')
+          all_reports={}
+          for kind in ('model','motion','texture','uv'):
+              p=root/kind
+              receipt=json.loads((p/'receipt.json').read_text())
+              r=json.loads((p/'cpu_pipeline.json').read_text())
+              assert receipt['cpu_pipeline_sha256']==hashlib.sha256((p/'cpu_pipeline.json').read_bytes()).hexdigest()
+              assert r['quality_approved'] is False and r['automatic_source_edit'] is False
+              if r.get('selected_artifact'):assert hashlib.sha256((p/r['selected_artifact']).read_bytes()).hexdigest()==r['selected_sha256']
+              all_reports[kind]=r
+              print(json.dumps(r,ensure_ascii=False))
+          m=all_reports['model'];assert m['status']=='retained_original' and len(m['attempts'])==2
+          assert all(x['status']=='rejected_numeric' for x in m['attempts'])
+          r=all_reports['motion'];assert r['selected_artifact']=='rotation_120fps.json'
+          assert r['attempts'][0]['status']=='rejected_numeric' and r['attempts'][1]['max_sampled_error_deg']<=.25
+          t=all_reports['texture'];assert t['status']=='candidate_pending_visual'
+          a=np.array(Image.open(root/'input/albedo.png'));b=np.array(Image.open(root/'texture/material_maps/albedo.png'));o=np.array(Image.open(root/'texture/material_maps/orm.png'))
+          assert np.array_equal(a,b) and np.all(o[:,:512]==[191,102,153]) and np.all(o[:,512:]==[255,204,0])
+          u=all_reports['uv'];assert len(u['attempts'])==2 and u['attempts'][1]['status']=='retained_baseline' and u['selected_engine']=='xatlas'
+          (root/'integration-summary.json').write_text(json.dumps({'scope':'actual equipment model/UV; synthetic authored texture and rotation','quality_approved':False,'reports':all_reports},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v8-unified-cpu-production
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
