@@ -1,0 +1,90 @@
+name: OSS UV Toolkit production comparison
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_uv_toolkit.yml'
+permissions:
+  contents: read
+jobs:
+  comparison:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-uv-toolkit-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 6129ddde27c085dd2966f1a8acfc4422a93b9c49
+          persist-credentials: false
+          sparse-checkout: tools
+          path: sera
+      - uses: actions/checkout@v4
+        with:
+          repository: pedcorr/uv-toolkit
+          ref: 3eba2c837f1c0e318b6ff1c311d0164d51fb595a
+          sparse-checkout: uv_toolkit/core
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare independent UV runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/oss"
+          P="$RUNNER_TEMP/oss/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple xatlas==0.0.11 numpy==1.26.4 shapely==2.1.1
+          "$P" -m pip check
+          "$P" -m pip freeze > output/runtime-versions.txt
+          echo "SERA_OSS_PYTHON=$P" >> "$GITHUB_ENV"
+          echo "SERA_OSS_REQUIRED=1" >> "$GITHUB_ENV"
+      - name: Extract existing equipment GLB with official Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/sera/tools/equipment_intake/bst_s01_r03.glb"
+          sha256sum "$SRC" > output/source.sha256
+          mkdir -p "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 --max-time 300 "$base/blender-4.5.3.sha256" -o official.sha256
+          curl --fail --location --retry 2 --max-time 600 "$base/$file" -o "$file"
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          tar -xJf "$file"
+          B="$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender"
+          "$B" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=r'$SRC'); bpy.ops.wm.save_as_mainfile(filepath=r'$RUNNER_TEMP/diagnostic.blend')"
+          "$B" --background "$RUNNER_TEMP/diagnostic.blend" --python-exit-code 1 --python "$GITHUB_WORKSPACE/sera/tools/parts_factory/blender_texture.py" -- extract "$RUNNER_TEMP/handoff"
+      - name: Generate and compare UV candidates on imported geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$SERA_OSS_PYTHON" - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          h=Path(os.environ['RUNNER_TEMP'])/'handoff'
+          g=json.loads((h/'face_geometry.json').read_text())
+          (h/'handoff.json').write_text(json.dumps({'format':'SERA_PF_TEXTURE_HANDOFF_V4','face_geometry_sha256':hashlib.sha256((h/'face_geometry.json').read_bytes()).hexdigest(),'geometry_sha256':g['geometry_sha256'],'scope':'imported public GLB diagnostic, not approved quad source'}))
+          print('Imported faces:',len(g['faces']))
+          PY
+          "$SERA_OSS_PYTHON" sera/tools/oss_production.py run uv "$RUNNER_TEMP/handoff" output/uv
+          "$SERA_OSS_PYTHON" sera/tools/texture_studio/uv_toolkit_proposal.py "$RUNNER_TEMP/handoff" output/uv/uv_proposal.json upstream/uv_toolkit/core/packer.py output/repack
+          sha256sum -c output/source.sha256
+      - name: Record candidate comparison
+        if: always()
+        shell: bash
+        run: |
+          if [ -f output/uv/uv_comparison.json ]; then cat output/uv/uv_comparison.json; fi
+          if [ -f output/repack/comparison.json ]; then cat output/repack/comparison.json; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-uv-toolkit
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
