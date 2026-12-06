@@ -1,0 +1,77 @@
+name: OSS integrated asset production diagnostics
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_integrated_production.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-integration-v5-20261206')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: d4b73be37350ced037d78263b2e5b079905fc461
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            assets/crate
+          path: sera
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated production runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/sera-oss"
+          P="$RUNNER_TEMP/sera-oss/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple xatlas==0.0.11 libigl==2.6.3 ikpy==3.4.2 numpy==1.26.4 scipy==1.15.3 Pillow==11.3.0 opencv-python-headless==4.11.0.86
+          "$P" -m pip check
+          echo "SERA_OSS_PYTHON=$P" >> "$GITHUB_ENV"
+          echo "SERA_OSS_REQUIRED=1" >> "$GITHUB_ENV"
+      - name: Diagnose existing CRATE asset without modification
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          "$SERA_OSS_PYTHON" -m pip freeze > output/runtime-versions.txt
+          "$SERA_OSS_PYTHON" sera/tools/oss_production.py run model sera/assets/crate/crate_v17_2.glb output/model
+          "$SERA_OSS_PYTHON" - <<'PY'
+          import sys,io,json
+          from pathlib import Path
+          from PIL import Image
+          sys.path.insert(0,'sera/tools')
+          import oss_production as oss
+          source=Path('sera/assets/crate/crate_v17_2.glb')
+          d,b=oss.glb(source)
+          out=Path('output')
+          # Only existing public embedded images, not generated textures.
+          images=d.get('images',[])
+          i=next((i for i,x in enumerate(images) if 'bufferView' in x and x.get('mimeType') in ('image/png','image/jpeg')),None)
+          if i is not None:
+              v=d['bufferViews'][images[i]['bufferView']]
+              o=v.get('byteOffset',0)
+              image=out/'source-texture.png'
+              with Image.open(io.BytesIO(b[o:o+v['byteLength']])) as im: im.save(image)
+              oss.run('texture',image,out/'texture')
+          else:
+              oss.write(out/'texture-unavailable.json',{'status':'unavailable','reason':'No supported embedded image'})
+          if d.get('animations'):
+              oss.run('motion',source,out/'motion')
+          else:
+              oss.write(out/'motion-unavailable.json',{'status':'unavailable','reason':'No animations in asset'})
+          PY
+      - name: Save diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-integrated-crate-diagnostics
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
