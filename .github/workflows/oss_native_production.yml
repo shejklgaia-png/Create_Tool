@@ -1,0 +1,64 @@
+name: OSS native production environment
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_native_production.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-native-20261206')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Acquire and start official Blender 4.5.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 --max-time 300 "$base/blender-4.5.3.sha256" -o official.sha256
+          curl --fail --location --retry 2 --max-time 600 "$base/$file" -o "$file"
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --version | tee "$GITHUB_WORKSPACE/output/blender-version.txt"
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.mesh.primitive_cube_add(); bpy.ops.export_scene.gltf(filepath=r'$GITHUB_WORKSPACE/output/native-cube.glb',export_format='GLB')"
+      - name: Acquire pinned meshoptimizer and glTF validator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/sera-node"
+          cd "$RUNNER_TEMP/sera-node"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact meshoptimizer@0.25.0 gltf-validator@2.0.0-dev.3.10
+          cp package-lock.json "$GITHUB_WORKSPACE/output/npm-lock.json"
+          cat > exercise.mjs <<'JS'
+          import {MeshoptSimplifier} from 'meshoptimizer';
+          import validator from 'gltf-validator';
+          import fs from 'node:fs';
+          await MeshoptSimplifier.ready;
+          const v=new Float32Array([0,0,0,1,0,0,1,1,0,0,1,0]);
+          const i=new Uint32Array([0,1,2,0,2,3]);
+          const [indices,error]=MeshoptSimplifier.simplify(i,v,3,3,0.1);
+          const data=fs.readFileSync(process.env.GITHUB_WORKSPACE+'/output/native-cube.glb');
+          const report=await validator.validateBytes(new Uint8Array(data),{uri:'native-cube.glb'});
+          const result={meshoptimizer:{supported:MeshoptSimplifier.supported,originalIndices:i.length,resultIndices:indices.length,error},gltfValidator:{errors:report.issues.numErrors,warnings:report.issues.numWarnings},scope:'synthetic production artifact, not approved game model'};
+          fs.writeFileSync(process.env.GITHUB_WORKSPACE+'/output/native-evidence.json',JSON.stringify(result,null,2));
+          console.log(JSON.stringify(result));
+          if(report.issues.numErrors) process.exitCode=1;
+          JS
+          node exercise.mjs
+      - name: Save native production evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-native-evidence
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
