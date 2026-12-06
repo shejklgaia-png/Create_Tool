@@ -1,0 +1,102 @@
+name: OSS V7 motion search and Blender material production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_motion_bake.yml'
+      - 'tools/oss_v7/motion_query.cpp'
+      - 'tools/oss_v7/mat_baker_planar.py'
+permissions:
+  contents: read
+jobs:
+  motion:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-motion-bake-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: orangeduck/Motion-Matching
+          ref: 57b7250e0d34a4e456a34d47e24c2f05fdcc711e
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /common.h
+            /vec.h
+            /quat.h
+            /array.h
+            /database.h
+            /spring.h
+            /LICENSE
+          path: upstream
+          persist-credentials: false
+      - name: Compile and execute offline feature selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          g++ -O2 -std=c++17 -I upstream tools/oss_v7/motion_query.cpp -o "$RUNNER_TEMP/motion_query"
+          python - <<'PY'
+          from pathlib import Path
+          rows=[f'{i/100} {((i%13)-6)/10}' for i in range(130)]
+          Path('output/query.txt').write_text('130 2 2 -1 0 2 0\n0 65\n65 130\n'+'\n'.join(rows)+'\n0.9 0.6\n')
+          PY
+          "$RUNNER_TEMP/motion_query" < output/query.txt | tee output/result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('output/result.json').read_text())
+          assert d['selected_frame']==d['exhaustive_frame']==90
+          assert abs(d['weighted_cost'])<1e-6
+          assert 0.99<d['spring_after_60_frames']<=1
+          PY
+          sha256sum output/query.txt tools/oss_v7/motion_query.cpp upstream/*.h > output/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-motion-query
+          path: output/
+          retention-days: 7
+  material:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-motion-bake-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SANJAYA3D/Mat-Baker
+          ref: 879d9d28ca8112b9455e1bb4ca313d9ac6655f03
+          sparse-checkout: mat_baker
+          path: upstream
+          persist-credentials: false
+      - name: Acquire official Blender and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          base=https://download.blender.org/release/Blender4.5
+          file=blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 --max-time 120 "$base/blender-4.5.3.sha256" -o official.sha256
+          curl --fail --location --retry 2 --max-time 240 "$base/$file" -o "$file"
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          cp selected.sha256 "$GITHUB_WORKSPACE/output/blender.sha256"
+          tar -xJf "$file"
+      - name: Bake procedural checker and metallic value with Mat-Baker
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/oss_v7/mat_baker_planar.py -- --addon upstream/mat_baker/__init__.py --output output/maps --synthetic --size 1024
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-mat-baker
+          path: output/
+          retention-days: 7
