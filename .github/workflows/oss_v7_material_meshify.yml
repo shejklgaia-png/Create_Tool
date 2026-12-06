@@ -1,0 +1,101 @@
+name: OSS V7 Material Maker and Meshify production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_material_meshify.yml'
+permissions:
+  contents: read
+jobs:
+  meshify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: naltinbas/Meshify
+          ref: a2a1488c18695136fd14b99d5575b245e0dba59a
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run pinned remesher on its own synthetic torus
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/meshify"
+          P="$RUNNER_TEMP/meshify/bin/python"
+          "$P" -m pip install --isolated --only-binary=:all: numpy==1.26.4 setuptools==75.8.0 wheel==0.45.1
+          "$P" -m pip install --no-deps --no-build-isolation ./upstream
+          "$P" -m pip check
+          "$RUNNER_TEMP/meshify/bin/meshify" --demo torus --faces 400 -o output/torus.obj
+          "$P" - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('output/torus.obj')
+          counts={}
+          for l in p.read_text().splitlines():
+              if l.startswith('f '):
+                  n=len(l.split())-1
+                  counts[str(n)]=counts.get(str(n),0)+1
+          assert counts and counts.get('4',0)>0
+          d={'face_arity_counts':counts,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'scope':'synthetic upstream torus; no SERA asset replacement or approval','quality_approved':False}
+          Path('output/evidence.json').write_text(json.dumps(d,indent=2))
+          print(json.dumps(d))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-meshify-evidence
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
+  material-maker:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'production/oss-v7-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Acquire and verify official 1.8 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output "$RUNNER_TEMP/mm"
+          curl --fail --location --retry 2 --max-time 120 https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_linux.tar.gz -o "$RUNNER_TEMP/mm.tar.gz"
+          echo "8e8eb7050e75086cfafeb4ddc0b09c4fe117f529693e611d6fccca1651e913b3  $RUNNER_TEMP/mm.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/mm.tar.gz" -C "$RUNNER_TEMP/mm"
+          curl --fail --location --max-time 30 https://raw.githubusercontent.com/RodZill4/material-maker/1.8/material_maker/examples/metal_pattern.ptex -o "$RUNNER_TEMP/metal_pattern.ptex"
+      - name: Run official material export CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=""
+          while IFS= read -r -d '' f; do
+            if file "$f" | grep -q 'ELF.*executable'; then exe="$f"; break; fi
+          done < <(find "$RUNNER_TEMP/mm" -type f -name 'material_maker*' -print0)
+          test -n "$exe"
+          chmod +x "$exe"
+          mkdir -p output/maps
+          export LIBGL_ALWAYS_SOFTWARE=1
+          cd "$(dirname "$exe")"
+          timeout 100s xvfb-run -a "$exe" --export-material --target Godot -o "$GITHUB_WORKSPACE/output/maps" "$RUNNER_TEMP/metal_pattern.ptex" 2>&1 | tee "$GITHUB_WORKSPACE/output/export.log"
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          files=[{'path':str(p),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in Path('output/maps').rglob('*') if p.is_file()]
+          assert files, 'Material Maker generated no files'
+          d={'files':files,'scope':'upstream example material; not approved SERA texture','quality_approved':False}
+          Path('output/evidence.json').write_text(json.dumps(d,indent=2))
+          print(json.dumps(d))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-material-maker-evidence
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
