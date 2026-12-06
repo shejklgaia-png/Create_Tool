@@ -1,0 +1,97 @@
+name: OSS production wheelhouse
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_production_wheelhouse.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-wheelhouse-20261206')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [core, pose]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire production wheels (no package execution)
+        env:
+          PROFILE: ${{ matrix.profile }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/wheels
+          if [ "$PROFILE" = core ]; then
+            python -m pip --isolated download --only-binary=:all: --index-url https://pypi.org/simple --dest output/wheels \
+              xatlas==0.0.11 libigl==2.6.3 ikpy==3.4.2 numpy==1.26.4 scipy==1.15.3 Pillow==11.3.0 opencv-python-headless==4.11.0.86 trimesh==4.7.4 shapely==2.1.1
+          else
+            python -m pip --isolated download --only-binary=:all: --index-url https://pypi.org/simple --dest output/wheels \
+              mediapipe==0.10.21 numpy==1.26.4 opencv-contrib-python==4.11.0.86
+          fi
+      - name: Record exact wheel hashes and license metadata
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p output/wheels
+          python - <<'PY'
+          import hashlib, json, pathlib, zipfile, email, sys, platform
+          rows=[]
+          for p in sorted(pathlib.Path('output/wheels').glob('*.whl')):
+              with zipfile.ZipFile(p) as z:
+                  names=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
+                  if len(names)!=1:
+                      raise ValueError(p.name)
+                  m=email.message_from_bytes(z.read(names[0]),policy=__import__('email.policy',fromlist=['default']).default)
+                  rows.append(dict(file=p.name,name=m['Name'],version=m['Version'],
+                                   license=str(m.get('License','')),license_expression=str(m.get('License-Expression','')),
+                                   classifiers=[str(x) for x in m.get_all('Classifier',[]) if str(x).startswith('License')],
+                                   sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()))
+          out=pathlib.Path('output')
+          (out/'wheel_manifest.json').write_text(json.dumps(dict(python=sys.version,platform=platform.platform(),wheels=rows,license_review='pending',quality_approved=False),indent=2))
+          (out/'candidate-requirements.lock').write_text(''.join(f"{r['name']}=={r['version']} --hash=sha256:{r['sha256']}\n" for r in rows))
+          print(json.dumps([{'name':r['name'],'version':r['version']} for r in rows],indent=2))
+          PY
+      - name: Install core in disposable production environment and exercise APIs
+        if: matrix.profile == 'core'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/sera-oss"
+          P="$RUNNER_TEMP/sera-oss/bin/python"
+          "$P" -m pip --isolated install --no-index --find-links output/wheels --only-binary=:all: --require-hashes -r output/candidate-requirements.lock
+          "$P" -m pip check
+          "$P" - <<'PY'
+          import numpy as np, xatlas, igl, ikpy, json
+          from ikpy.chain import Chain
+          from ikpy.link import OriginLink, URDFLink
+          from pathlib import Path
+          from importlib.metadata import version
+          result={}
+          v=np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0]],dtype=np.float64)
+          f=np.array([[0,1,2],[0,2,3]],dtype=np.int64)
+          mapping,idx,uv=xatlas.parametrize(v.astype(np.float32),f.astype(np.uint32))
+          result['xatlas']={'version':version('xatlas'),'vertices':len(mapping),'triangles':len(idx),'finite':bool(np.isfinite(uv).all())}
+          normals=igl.per_face_normals(v,f,np.array([0.,0.,0.]))
+          result['libigl']={'version':version('libigl'),'normals':normals.tolist()}
+          links=[OriginLink(),URDFLink(name='hinge',origin_translation=[0,0,0],origin_orientation=[0,0,0],rotation=[0,0,1]),URDFLink(name='tip',origin_translation=[1,0,0],origin_orientation=[0,0,0],rotation=None,joint_type='fixed')]
+          chain=Chain(links=links,active_links_mask=[False,True,False])
+          angles=chain.inverse_kinematics(target_position=[0,1,0])
+          result['ikpy']={'version':version('ikpy'),'target_error':float(np.linalg.norm(chain.forward_kinematics(angles)[:3,3]-[0,1,0]))}
+          result['scope']='synthetic production operations, not game approval'
+          Path('output/runtime_evidence.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+      - name: Save production wheelhouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-wheelhouse-${{ matrix.profile }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
