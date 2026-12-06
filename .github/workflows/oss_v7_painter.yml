@@ -1,0 +1,81 @@
+name: OSS V7 Open Painter CPU production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/oss_v7_painter.yml'
+      - 'tools/oss_v7/open_painter_layers.py'
+permissions:
+  contents: read
+jobs:
+  paint:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/oss-v7-painter-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: caspianmoon/open_painter
+          ref: 6786378c93e4eed4dbfcebb3020813f0801f7b32
+          sparse-checkout: |
+            src/open_painter/evaluation
+            src/open_painter/export
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated CPU runtime
+        run: |
+          set -euo pipefail
+          mkdir -p output/input
+          python -m venv "$RUNNER_TEMP/paint"
+          P="$RUNNER_TEMP/paint/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 Pillow==11.3.0
+          "$P" -m pip check
+          "$P" -m pip freeze > output/runtime-versions.txt
+          echo "PAINT_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Execute upstream CPU blend and ORM packing on authored diagnostic maps
+        run: |
+          set -euo pipefail
+          "$PAINT_PYTHON" - <<'PY'
+          import numpy as np,json
+          from PIL import Image
+          from pathlib import Path
+          p=Path('output/input')
+          a=np.full((1024,1024,3),[64,128,192],np.uint8)
+          orm=np.full_like(a,[255,191,0])
+          allowed=np.zeros((1024,1024),np.uint8);allowed[:,0:512]=255
+          mask=np.zeros_like(allowed);mask[:512,:512]=255;mask[512:,:512]=128
+          for n,data in [('albedo',a),('orm',orm),('allowed',allowed),('mask',mask)]:Image.fromarray(data).save(p/(n+'.png'))
+          plan={'format':'SERA_OPEN_PAINTER_LAYERS_V1','albedo':'albedo.png','orm':'orm.png','allowed_mask':'allowed.png','layers':[{'name':'panel','mask':'mask.png','mode':'NORMAL','opacity':1,'channels':{'albedo':[1,0,0],'roughness':.4,'metallic':.8}}]}
+          (p/'plan.json').write_text(json.dumps(plan))
+          PY
+          "$PAINT_PYTHON" tools/oss_v7/open_painter_layers.py upstream output/input/plan.json output/maps
+          "$PAINT_PYTHON" - <<'PY'
+          import numpy as np,json
+          from PIL import Image
+          from pathlib import Path
+          a=np.asarray(Image.open('output/maps/albedo.png'));o=np.asarray(Image.open('output/maps/orm.png'))
+          assert np.all(a[:512,:512]==[255,0,0])
+          assert np.all(o[:512,:512]==[255,102,204])
+          assert np.all(a[:,512:]==[64,128,192]) and np.all(o[:,512:]==[255,191,0])
+          # Independent half-mask color computation in linear light.
+          lin=lambda x: x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
+          enc=lambda x: 12.92*x if x<=.0031308 else 1.055*x**(1/2.4)-.055
+          opacity=128/255
+          expected=[round(255*enc((1-opacity)*lin(x/255)+opacity*y)) for x,y in zip([64,128,192],[1,0,0])]
+          assert np.all(a[512:,:512]==expected)
+          d={'full_rgb':a[0,0].tolist(),'half_rgb':a[-1,0].tolist(),'half_expected':expected,'full_orm':o[0,0].tolist(),'protected_pixels':524288,'protected_pixels_unchanged':True,'scope':'synthetic authored 2D masks'}
+          print(json.dumps(d));Path('output/verification.json').write_text(json.dumps(d))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oss-v7-open-painter
+          path: output/
+          retention-days: 7
