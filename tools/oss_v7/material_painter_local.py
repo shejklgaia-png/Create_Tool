@@ -35,15 +35,26 @@ def export(port,expected,out):
     if "Godot 4 (ORM)" not in before["export_presets"]:raise RuntimeError("Required preset missing")
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
     data=call(port,"export_textures",{"folder":str(out),"preset":"Godot 4 (ORM)","prefix":"sera_candidate","format":"png","bit_depth":8,"size":1024,"padding":"dilate:8"})
-    files=[]
+    files=[];names=set()
     for f in data["files"]:
         p=Path(f).resolve()
         if not p.is_relative_to(out) or not p.is_file() or p.suffix.lower()!=".png":raise RuntimeError("Unexpected output path/type")
+        rel=str(p.relative_to(out))
+        if rel in names:raise ValueError("Duplicate exported path")
+        names.add(rel)
+        raw=p.read_bytes()
+        if len(raw)<33 or raw[:8]!=b"\x89PNG\r\n\x1a\n" or raw[12:16]!=b"IHDR":raise ValueError("Invalid PNG header")
+        depth=raw[24]
+        height=p.stem.endswith("_Height")
+        # Godot preset deliberately exports Height as 16-bit even for 8-bit color/data selection.
+        modes=("I;16","I;16B","I;16L","I") if height else ("RGB","RGBA","L")
         with Image.open(p) as im:
-            if im.size!=(1024,1024) or im.format!="PNG" or im.mode not in ("RGB","RGBA","L"):raise ValueError("Unexpected image format")
-            im.verify()
-        files.append({"name":str(p.relative_to(out)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
-    if not files:raise RuntimeError("No exported maps")
+            if im.size!=(1024,1024) or im.format!="PNG" or im.mode not in modes or depth!=(16 if height else 8):
+                raise ValueError(f"Unexpected image format: {rel} {im.size} {im.mode} depth={depth}")
+            mode=im.mode;im.verify()
+        files.append({"name":rel,"mode":mode,"bit_depth":depth,"sha256":hashlib.sha256(raw).hexdigest()})
+    if not files or not all(any(Path(n).stem.endswith(s) for n in names) for s in ("_Albedo","_ORM","_Normal")):
+        raise RuntimeError("Missing mandatory exported maps")
     after=probe(port)
     if before["state_sha256"]!=after["state_sha256"]:raise RuntimeError("Document changed during export; quarantine")
     report={"engine":"Material Painter","version":VERSION,"reviewed_state_sha256":expected,"files":files,"quality_approved":False,"status":"candidate_pending_visual","limits":["State snapshot is not a complete document hash; use a separate local copy and do not edit during export","UV/material identity, channel semantics and native render need separate review"]}
