@@ -1,0 +1,132 @@
+name: Modesta CPU lower body R01 production
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/lower_cpu_r01.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/lower-cpu-r01-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      SERA_OSS_REQUIRED: '1'
+      SERA_KNOWLEDGE_OFFLINE: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: e99c8fd7cdf3452a5f7142b5b0421b6f6de83710
+          sparse-checkout: |
+            tools
+            scripts
+            shaders
+            assets
+          path: sera
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU geometry runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/cpu"
+          P="$RUNNER_TEMP/cpu/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 libigl==2.6.3 Pillow==11.3.0
+          "$P" -m pip check
+          echo "SERA_OSS_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Verified Blender 4.5.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          file=blender-4.5.3-linux-x64.tar.xz
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "$base/blender-4.5.3.sha256" -o official.sha256 && curl --fail --location --connect-timeout 15 --max-time 240 "$base/$file" -o "$file"; then break; fi
+          done
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          tar -xJf "$file"
+      - name: Build real quad model and Modesta review
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=sera/tools/modeling_studio/lower_cpu_r01.json
+          sha256sum "$SRC" > output/source.sha256
+          cp "$SRC" output/design.json
+          "$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python sera/tools/modeling_studio/build.py -- "$SRC" output/model
+          sha256sum -c output/source.sha256
+          "$SERA_OSS_PYTHON" - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('output/model');d=json.loads((p/'quad_geometry.json').read_text())
+          assert d['passed']
+          print('QUAD_SUMMARY',json.dumps({'parts':len(d['parts']),'quads':sum(x['faces'] for x in d['parts']),'non_quads':sum(x['non_quads'] for x in d['parts']),'non_manifold':sum(x['non_manifold_edges'] for x in d['parts'])}))
+          r=json.loads((p/'oss_model/receipt.json').read_text())
+          print('OSS_SUMMARY',r['status'],r.get('cpu_pipeline_status'))
+          assert r['status']=='candidate_ready'
+          PY
+      - name: Actual native Godot GL Compatibility rendering on software Mesa
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libgl1 libxkbcommon0 libxcursor1 libxi6 libxinerama1 libxrandr2 libasound2t64
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum -c -
+          unzip -q godot.zip
+          G="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          cd "$GITHUB_WORKSPACE"
+          SRC="$GITHUB_WORKSPACE/output/model/model.glb"
+          python sera/tools/modeling_studio/native_preview/build.py --glb "$SRC" --expected-sha256 "$(sha256sum "$SRC"|cut -d' ' -f1)" --stage "$RUNNER_TEMP/stage" --site output/native --godot "$G"
+          "$G" --headless --editor --path "$RUNNER_TEMP/stage" --import --quit > output/native-import.log 2>&1
+          cat > "$RUNNER_TEMP/stage/capture.gd" <<'GD'
+          extends "res://preview.gd"
+          func _ready() -> void:
+              super._ready()
+              for i in range(12):
+                  await get_tree().process_frame
+              for angle in [0.0, 90.0, 180.0, 45.0]:
+                  yaw = angle
+                  pitch = -12.0
+                  _view()
+                  for i in range(5):
+                      await get_tree().process_frame
+                  await RenderingServer.frame_post_draw
+                  var image := get_viewport().get_texture().get_image()
+                  var path := OS.get_environment("SERA_NATIVE_CAPTURE") + "/view_" + str(int(angle)) + ".png"
+                  if image.save_png(path) != OK:
+                      get_tree().quit(1)
+                      return
+              get_tree().quit()
+          GD
+          sed -i 's#res://preview.gd#res://capture.gd#' "$RUNNER_TEMP/stage/preview.tscn"
+          export SERA_NATIVE_CAPTURE="$GITHUB_WORKSPACE/output/native"
+          LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe timeout 120s xvfb-run -a -s '-screen 0 1280x1600x24' "$G" --path "$RUNNER_TEMP/stage" --rendering-method gl_compatibility --resolution 720x1280 > output/native-render.log 2>&1
+          "$SERA_OSS_PYTHON" - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import hashlib,json,numpy as np
+          p=Path('output/native');files={}
+          for i in (0,90,180,45):
+              f=p/f'view_{i}.png';a=np.asarray(Image.open(f).convert('RGB'))
+              assert a.std()>1
+              files[f.name]=hashlib.sha256(f.read_bytes()).hexdigest()
+          (p/'capture_receipt.json').write_text(json.dumps({'renderer':'actual native Godot GL Compatibility / Mesa software','source_sha256':json.loads((p/'preview_receipt.json').read_text())['model_sha256'],'images':files,'quality_approved':False,'scope':'new lower-body candidate; Android parity not verified'}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lower-cpu-r01-model-and-review
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
