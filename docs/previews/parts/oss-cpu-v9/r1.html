@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SERA CPU制作統合 V9</title>
+<style>
+:root{color-scheme:dark;--bg:#10191e;--panel:#1a282f;--line:#55798a;--ink:#e3edf0;--muted:#a8bdc7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:950px;padding:24px 16px 40px;margin:auto}h1{font-size:24px;letter-spacing:.04em;margin:8px 0}h2{font-size:18px;border-bottom:2px solid var(--line);padding-bottom:6px}p{margin:9px 0}a{color:#9ed5e7}header{border-bottom:2px solid var(--line);padding-bottom:16px}.meta{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}.card{border:1px solid var(--line);background:var(--panel);padding:14px}.card strong{display:block;font-size:16px}.card p{margin:5px 0}.ok{color:#a6d8bb}.warn{color:#f1cc91}.links{display:flex;gap:12px;flex-wrap:wrap}.links a{padding:8px 12px;border:1px solid var(--line);text-decoration:none}code{overflow-wrap:anywhere;font-size:12px}ul{padding-left:22px}.evidence{margin:12px 0;padding:12px;background:var(--panel);border-left:2px solid var(--line)}
+</style></head><body><main><header><a href="../../../index.html">← SERA Preview Portal</a><h1>CPU制作統合 V9</h1><p>制作経路の実行証拠・確認用レポート。GPU不要。モデル・モーションの正式承認ではありません。</p><div class="meta">実行 47720647126 / SERA 9b67cbfb56446477abbac6daf57c3114b610b511</div></header>
+<h2>5経路の実行結果</h2><div class="grid">
+<article class="card"><strong>モデスタ / TripoSR</strong><p class="ok">CPU推論 → GLB → BLEND 成功</p><p>6,100三角面、1メッシュ。三角参考シーン。四角面原本・可動部品は未制作。</p></article>
+<article class="card"><strong>テクスタ / Open Painter</strong><p class="ok">レイヤー合成・5マップ出力</p><p>1024px、保護524,288画素。合成マスク。</p></article>
+<article class="card"><strong>モースタ / FreeMoCap</strong><p class="ok">点群補正 → ヒンジ角度参考</p><p>120フレーム、異常保持1件、軸外角0°。合成データ、リグ未適用。</p></article>
+<article class="card"><strong>テクスタ / Cycles CPU</strong><p class="ok">AO・roughness・metallic・ORM</p><p>1024px、合成材質と実ジオメトリ遮蔽物。</p></article>
+<article class="card"><strong>パーファク / UV</strong><p class="ok">実BST候補生成・xatlas維持</p><p>1,636面、既存V4手動承認は別。</p></article>
+<article class="card"><strong>Godot実描画</strong><p class="ok">4方向の実画面取得</p><p>Godot 4.7.2、GL Compatibility、Mesa llvmpipe。原本BST-S01 R03。終了時のアウトライン解除エラーあり。</p></article></div>
+<h2>実モデルの確認</h2><div class="links"><a href="../../modeling/bst-s01/r03-n1.html">既存のBST-S01 R03-N1ネイティブビューワー</a><a href="https://github.com/shejklgaia-png/Create_Tool/actions/runs/47720647126">実行ログ・成果物（4方向PNGを含む）</a><a href="https://github.com/shejklgaia-png/-/blob/main/tools/OSS_CPU_CHAIN_V9_ja.md">制作入口・入力仕様</a></div>
+<div class="evidence">既存ビューワーと同じGLB SHA256：<code>e5ea1615354d78192d9ab4f60ddd8d9b6d63ed0c567e1998cff7ffdee60ee955</code><br>実画面は既存ブースターのLinuxソフトウェア描画。Web公開・Android実機・生成候補のネイティブ描画は未確認。このレポートは3Dビューアではありません。</div>
+<h2>未承認・残課題</h2><ul><li>TripoSR参考から設定画準拠全Quad、部品分割・機構設計へは作者審査が必要。</li><li>FreeMoCap参考角をSERAの固定リンク・接地・ヒンジ制約付きアニメーションに変換する正式審査は別。</li><li>実装備材質、実モーション、生成候補の実描画、UI全工程の確認、ブラウザ操作確認は未完了。</li><li>全原本非破壊、quality_approved=false。ゲームCI、画像生成、外部GPU契約なし。</li></ul>
+</main></body></html>
