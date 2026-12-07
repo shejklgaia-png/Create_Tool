@@ -2752,6 +2752,23 @@
           "git_blob_sha": "21182a91cf5bebc73c11e41504ef5fb585cb1823"
         }
       ]
+    },
+    {
+      "id": "oss-cpu-v9",
+      "tool": "parts",
+      "title": "CPU制作統合 V9 / 実行結果",
+      "latest": "R1",
+      "updated_at": "2026-12-07T00:15:01.304Z",
+      "updated_for": "R1:1",
+      "versions": [
+        {
+          "version": "R1",
+          "path": "previews/parts/oss-cpu-v9/r1.html",
+          "status": "5経路実行成功・Godot実描画取得／正式承認・HTTPS未確認",
+          "description": "実行証拠レポート。既存実BSTのネイティブ描画4方向・同一SHAの既存ビューに連携。新規生成モデルの3Dビューワーではない。",
+          "git_blob_sha": "8f685a7b06eef6b17167bfb2a54d4ece102c60f8"
+        }
+      ]
     }
   ]
 }
