@@ -1,0 +1,24 @@
+{
+  "parts": [
+    "head",
+    "chest_abdomen",
+    "pelvis",
+    "shoulder",
+    "upper_arm",
+    "forearm",
+    "hand",
+    "thigh",
+    "shin",
+    "foot"
+  ],
+  "atlas_sha256": "aa6834915c80ff95f141ff03136b5ab602835571f0ae25f1f539ccb24e2a03b9",
+  "source": "Original 1169x1279 render, manual polygon crops; no generative image operations",
+  "tile_px": 192,
+  "prepared_px": 512,
+  "grid": 128,
+  "limits": [
+    "single view; screen-right limbs only",
+    "lossy WebP transport",
+    "not assembled, not quad or joint approved"
+  ]
+}
