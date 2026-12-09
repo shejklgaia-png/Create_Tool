@@ -2769,6 +2769,23 @@
           "git_blob_sha": "8f685a7b06eef6b17167bfb2a54d4ece102c60f8"
         }
       ]
+    },
+    {
+      "id": "retopo-chest-local",
+      "tool": "modeling",
+      "title": "SERA 胸部 / Retopo V3 比較（端末読込）",
+      "latest": "V3",
+      "updated_at": "2026-12-09T01:28:00Z",
+      "updated_for": "V3:1",
+      "versions": [
+        {
+          "version": "V3",
+          "path": "previews/modeling/retopo-chest-local/v3.html",
+          "status": "端末JSON読込・暫定WebGL・実機未確認",
+          "description": "非公開の胸部比較データを端末内で読み込む。同期回転・ピンチ・面ID選択・三角面赤表示・陰影と面境界切替。V3候補は改善なしで不採用。ゲーム同等性未確認。",
+          "git_blob_sha": "1235fb768b14d1a3e540f8d09c4df4a333a2d430"
+        }
+      ]
     }
   ]
 }
