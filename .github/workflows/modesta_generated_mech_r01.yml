@@ -1,0 +1,135 @@
+name: Modesta generated mech R01 CPU reference
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/modesta_generated_mech_r01.yml'
+permissions:
+  contents: read
+jobs:
+  triposr:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/modesta-generated-mech-r01-20261207')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: VAST-AI-Research/TripoSR
+          ref: 107cefdc244c39106fa830359024f6a2f1c78871
+          sparse-checkout: |
+            tsr
+            examples
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 9b67cbfb56446477abbac6daf57c3114b610b511
+          sparse-checkout: tools
+          path: sera
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU only runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m venv "$RUNNER_TEMP/cpu"
+          P="$RUNNER_TEMP/cpu/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$P" -m pip --isolated install --only-binary=:all: setuptools==75.8.0 wheel==0.45.1
+          printf '%s\n' 'antlr4-python3-runtime==4.9.3 --hash=sha256:f224469b4168294902bb1efa80a8bf7855f24c99aef99cbefc1bcd3cce77881b' > "$RUNNER_TEMP/antlr.lock"
+          "$P" -m pip --isolated install --no-deps --no-build-isolation --no-binary=antlr4-python3-runtime --require-hashes -r "$RUNNER_TEMP/antlr.lock"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 scipy==1.15.3 scikit-image==0.25.2 Pillow==11.3.0 transformers==4.35.2 huggingface-hub==0.26.5 omegaconf==2.3.0 einops==0.7.0 trimesh==4.7.4 imageio==2.37.0 libigl==2.6.3
+          "$P" -m pip check
+          "$P" -m pip freeze > output/python-versions.txt
+          "$P" -c 'import torch; assert torch.version.cuda is None and not torch.cuda.is_available(); print(torch.__version__)'
+          echo "CPU_PYTHON=$P" >> "$GITHUB_ENV"
+      - name: Retrieve fixed official MIT checkpoint and configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/weights"
+          mkdir -p "$W"
+          base=https://huggingface.co/stabilityai/TripoSR/resolve/c1cf7716aed5aa6c1c5e174657791ef0e1327bde
+          curl --fail --location --retry 1 --max-time 300 "$base/model.ckpt" -o "$W/model.ckpt"
+          echo '429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee  '"$W/model.ckpt" | sha256sum -c -
+          curl --fail --location --retry 1 --max-time 60 "$base/config.yaml" -o "$W/config.yaml"
+          curl --fail --location --retry 1 --max-time 60 https://huggingface.co/facebook/dino-vitb16/resolve/f567a076ac86157a72e04dba41b4d70a82c24d00/config.json -o "$W/dino.json"
+          echo '74ca708ce086bf68e97709ea6b3d91f14717921c04691e84043f0eb8fcc68e62  '"$W/config.yaml" | sha256sum -c -
+          echo 'b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c  '"$W/dino.json" | sha256sum -c -
+          sha256sum "$W/"* > output/model-files.sha256
+          "$CPU_PYTHON" - <<'PY'
+          from PIL import Image
+          import hashlib
+          from pathlib import Path
+          source=Path("tools/production/modesta_generated_mech_r01/input.webp")
+          assert hashlib.sha256(source.read_bytes()).hexdigest()=="ebc07ce22febcdf7f78a93220d19f62d45dd7216ba7bea35a0e8473e13a44737"
+          im=Image.open(source).convert("RGB")
+          assert im.size==(256,256)
+          im.resize((512,512),Image.Resampling.LANCZOS).save("output/input.png")
+          Path("output/input-source.sha256").write_text(hashlib.sha256(source.read_bytes()).hexdigest()+"\n")
+          PY
+      - name: Acquire official Blender for Modesta intake
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blender"
+          cd "$RUNNER_TEMP/blender"
+          file=blender-4.5.3-linux-x64.tar.xz
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "$base/blender-4.5.3.sha256" -o official.sha256 && curl --fail --location --connect-timeout 15 --max-time 240 "$base/$file" -o "$file"; then break; fi
+          done
+          grep -F "$file" official.sha256 > selected.sha256
+          sha256sum -c selected.sha256
+          tar -xJf "$file"
+      - name: Execute actual CPU inference and Modesta reference intake
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/weights"
+          export SERA_OSS_PYTHON="$CPU_PYTHON"
+          export SERA_OSS_REQUIRED=1
+          "$CPU_PYTHON" - <<'PY'
+          import os,json
+          from pathlib import Path
+          rt=Path(os.environ['RUNNER_TEMP']);root=Path.cwd()
+          d={'format':'SERA_CPU_REFERENCE_JOB_V9','device':'cpu','kind':'model','create_tool':str(root),'python':os.environ['CPU_PYTHON'],'upstream':str(root/'upstream'),'image':str(root/'output/input.png'),'weights':str(rt/'weights'),'dino_config':str(rt/'weights/dino.json'),'blender':str(rt/'blender/blender-4.5.3-linux-x64/blender'),'resolution':64}
+          (root/'output/job.json').write_text(json.dumps(d))
+          PY
+          "$CPU_PYTHON" sera/tools/oss_cpu_chain.py output/job.json output/model
+          "$CPU_PYTHON" - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('output/model');r=json.loads((p/'chain_receipt.json').read_text())
+          assert r['status']=='reference_pending_visual' and r['quality_approved'] is False
+          assert hashlib.sha256((p/r['artifact']).read_bytes()).hexdigest()==r['artifact_sha256']
+          b=json.loads((p/'modesta_reference/receipt.json').read_text())
+          assert set(b['face_arity_counts'])=={'3'} and b['reference_only']
+          print(json.dumps(b))
+          PY
+      - name: Capture actual imported reference from four directions (diagnostic, not game parity)
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/blender/blender-4.5.3-linux-x64/blender"
+          "$B" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/production/modesta_generated_mech_r01/render_reference.py -- output/model/reference/reference.glb output/views
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modesta-generated-mech-r01
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
