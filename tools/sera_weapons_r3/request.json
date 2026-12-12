@@ -58,7 +58,7 @@
     }
   },
   "code_sha256": {
-    "portal_runner.py": "c863851b81f59ef9d3b1630fa0eed9002fe299656f3178485fb841dd7c67570f",
+    "portal_runner.py": "ecd4c2a6aacfd6d412a187c7461b724ce476319d9c00e9340aa66de36d379db2",
     "viewer/build_weapon_viewer.py": "3e661573673aba8902ca0812752fc8ebc3ae42f740140bd0be5af04790627261",
     "viewer/check_native_viewer.py": "200a5dd2bf7376956e4092a5b62e649037d81020b4ffa1651349444d9e6c3e90",
     "viewer/weapons_preview.gd": "e90d436473178b2f362d66540c84d674fdccfa9edb0e2cf820c74cf3978874f4",
