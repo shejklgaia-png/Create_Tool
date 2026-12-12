@@ -1,0 +1,24 @@
+{
+  "revision": "1708d2da84d754972b47ba406fc10088af4b65f8",
+  "renderer": "Godot Web GL Compatibility",
+  "baseline_clip": "NEXUS_pose",
+  "sources": {
+    "models/core/Standard.bbmodel": "0ad152fe5d7f81b11da28490fe8ecd47e4d70db42999fe1a84cdc6045755f03b",
+    "models/core/Equipment.bbmodel": "5ac4b9f0c7e8e16194f04e759f55aabe41e8e75166cc39d38dc0fba27f2e3bf0",
+    "models/core/BirdLeg.bbmodel": "702aae0e28e1187beb49ea440b98c94c4865e4ae9cbf696860fd4f5363bd346a",
+    "models/core/Katana.bbmodel": "62f323d4fe08e931071ac418026e26538a111719d2803253f709239f379ce843",
+    "assets/sera_source.json": "0ad152fe5d7f81b11da28490fe8ecd47e4d70db42999fe1a84cdc6045755f03b",
+    "tools/equipment_intake/bst_s01_r03.glb": "e5ea1615354d78192d9ab4f60ddd8d9b6d63ed0c567e1998cff7ffdee60ee955",
+    "models/modular/white_r9.glb": "743529fbbbee82b89db266bbccd97e52774803afcfdafc2290859858b20a9941",
+    "models/modular/aria_r8.glb": "cbcb99a28c15dcf5b5716e8d5429736821bbbb04681c8761dd9ed7138b10d4d2",
+    "models/modular/SERA_Sword_1000T.glb": "c59c305b8172baa826b8063ec6141247e36920c67f1ae97ab5dd59fe30030106",
+    "models/modular/SERA_Shield_1000T.glb": "815c4bfc1131a33dec894ed67044ceddc8607e0f5531e95140c94bc2d5701fda",
+    "scripts/sera_rig.gd": "40dcc44cbd113c9f4286e267c8cde444a827abbf4f5f42a1d3b5b2de29423972",
+    "scripts/sera_equipment.gd": "d740ebf5eff544f0376a76bac3aaa21477cbd9fa91175540aa6fdcc954a37213",
+    "scripts/sera_view_edges.gd": "b4a2b2b0f303a74bb247fa1fe05ae191e693d73915ffff04ffdbb3c661170627",
+    "scripts/sera_nexus_arm_clearance.gd": "ad19697eeb3fcd1829a7950e4f0f12ce304fc02233060bba91bb761ca9e723ae",
+    "scripts/sera_outline_standard.gd": "b0274237f1b74a94dbe13ba768dd12a4c94bbb0e8ef9afd0dea733da7cc3221f",
+    "scripts/sera_fullbody_material_preview.gd": "e2f99a923b51ae49d73b92d5eeb59fe5b7cd8636fe85d8b6c3face9cef6909d1",
+    "scripts/sera_part_preview_lighting.gd": "1943f2e8ebd57b635c234b2fbabd92b6e411159de51b43a584ee19c6b3e23b4c"
+  }
+}
