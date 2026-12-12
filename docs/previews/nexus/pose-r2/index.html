@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101920">
+<title>SERA | NEXUS ポーズエディター</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="emblem" aria-hidden="true"></span><strong>SERA</strong></div>
+  <h1>NEXUS ポーズエディター</h1>
+  <div class="files">
+    <button id="import" type="button" disabled>読込</button>
+    <button id="export" class="accent" type="button" disabled>JSON保存</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main class="workspace">
+  <section class="viewer" aria-label="機体ビューワー">
+    <div class="viewport" id="viewport">
+      <canvas id="canvas" aria-label="ドラッグで機体を回転"></canvas>
+      <div class="gizmo" id="gizmo" aria-hidden="true" hidden>
+        <span class="ring ring-x" data-axis="0"><i></i></span>
+        <span class="ring ring-y" data-axis="1"><i></i></span>
+        <span class="ring ring-z" data-axis="2"><i></i></span>
+        <span class="gizmo-center"></span>
+        <output id="ring-value" hidden></output>
+      </div>
+      <div class="load" id="load" role="status">
+        <div class="load-box">
+          <span class="loader" id="loader" aria-hidden="true"></span>
+          <span id="load-status">本編モデルを読み込み中…</span>
+          <button id="retry" type="button" hidden>再読み込み</button>
+        </div>
+      </div>
+      <div class="view-label"><span></span><b id="machine">セラホワイト</b></div>
+      <div class="zoom" aria-label="拡大縮小">
+        <button id="closer" type="button" disabled aria-label="拡大">＋</button>
+        <button id="farther" type="button" disabled aria-label="縮小">−</button>
+      </div>
+      <div class="angles" aria-label="カメラアングル">
+        <button type="button" disabled data-yaw="0" data-pitch="2">正面</button>
+        <button type="button" disabled data-yaw="32" data-pitch="9">斜め</button>
+        <button type="button" disabled data-yaw="90" data-pitch="3">側面</button>
+        <button type="button" disabled data-yaw="180" data-pitch="3">背面</button>
+        <button id="frame" type="button" disabled>視点リセット</button>
+      </div>
+    </div>
+    <div class="view-edit"><label for="joint">関節</label><select id="joint" disabled></select><button id="joint-reset" type="button" disabled>関節を戻す</button></div>
+    <div class="display">
+      <label><input id="outline" type="checkbox" checked disabled> 枠線</label>
+      <label><input id="shade" type="checkbox" checked disabled> 陰影</label>
+      <label><input id="mark" type="checkbox" checked disabled> 回転リング</label>
+      <button id="compare" type="button" aria-pressed="false" disabled>元の姿勢と比較</button>
+    </div>
+  </section>
+  <aside class="controls" aria-label="ポーズ編集">
+    <div class="machine-row" aria-label="機体プリセット">
+      <button type="button" data-preset="WHT" disabled>セラホワイト</button>
+      <button type="button" data-preset="ARIA" disabled>ARIA</button>
+      <button type="button" data-preset="A" disabled>標準A</button>
+    </div>
+    <details id="loadout" class="equipment">
+      <summary>装備を組み替える</summary>
+      <div class="equipment-grid" id="parts"></div>
+    </details>
+    <div class="rule"></div>
+    <div class="panel-title"><h2>角度・位置</h2></div>
+    <div id="channels">
+      <label class="channel"><span><i class="axis x">X</i><b>前後</b></span><input type="range" id="range0" aria-label="X回転" min="-120" max="120" step="0.5" value="0" disabled><input type="number" id="number0" inputmode="decimal" aria-label="X回転角度" min="-120" max="120" step="0.5" value="0" disabled><small>°</small></label>
+      <label class="channel"><span><i class="axis y">Y</i><b id="axis-y-label">旋回</b></span><input type="range" id="range1" aria-label="Y回転" min="-120" max="120" step="0.5" value="0" disabled><input type="number" id="number1" inputmode="decimal" aria-label="Y回転角度" min="-120" max="120" step="0.5" value="0" disabled><small>°</small></label>
+      <label class="channel"><span><i class="axis z">Z</i><b>傾き</b></span><input type="range" id="range2" aria-label="Z回転" min="-120" max="120" step="0.5" value="0" disabled><input type="number" id="number2" inputmode="decimal" aria-label="Z回転角度" min="-120" max="120" step="0.5" value="0" disabled><small>°</small></label>
+    </div>
+    <label class="channel" id="height-row"><span><i class="axis height">↕</i><b>腰の高さ</b></span><input type="range" id="height" aria-label="腰の高さ" min="-200" max="200" step="1" value="0" disabled><input type="number" id="height-number" inputmode="numeric" aria-label="腰の高さミリメートル" min="-200" max="200" step="1" value="0" disabled><small>mm</small></label>
+    <label class="channel" id="lateral-row" hidden><span><i class="axis height">X</i><b>腰の左右</b></span><input type="range" id="lateral" aria-label="腰の左右" min="-200" max="200" step="1" value="0" disabled><input type="number" id="lateral-number" inputmode="numeric" aria-label="腰の左右ミリメートル" min="-200" max="200" step="1" value="0" disabled><small>mm</small></label>
+    <label class="channel" id="depth-row" hidden><span><i class="axis height">Z</i><b>腰の前後</b></span><input type="range" id="depth" aria-label="腰の前後" min="-200" max="200" step="1" value="0" disabled><input type="number" id="depth-number" inputmode="numeric" aria-label="腰の前後ミリメートル" min="-200" max="200" step="1" value="0" disabled><small>mm</small></label>
+    <label class="mirror"><input type="checkbox" id="mirror" disabled> 左右を連動</label>
+    <p class="hint" id="hint">数値は本編の展示姿勢からの変化量です。</p>
+    <div class="edit-actions"><button id="undo" type="button" disabled>一つ戻す</button><button id="reset" type="button" disabled>全関節をリセット</button></div>
+    <footer><span id="status" role="status">読み込み中</span><a href="source.json" id="revision" aria-label="参照した本編データ"></a></footer>
+  </aside>
+</main>
+<script src="../../modeling/sera-weapons/r3-native/index.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

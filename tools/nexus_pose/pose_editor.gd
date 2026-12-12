@@ -21,6 +21,8 @@ var camera: Camera3D
 var edges: Node3D
 var joints: Dictionary = {}
 var ids: Dictionary = {}
+var rotation_axes: Dictionary = {}
+var thigh_axes: Dictionary = {}
 var rest: Dictionary = {}
 var available: Dictionary = {}
 var parts: Dictionary = {}
@@ -69,6 +71,8 @@ func _ready() -> void:
         if String(joint.name) in EDITABLE:
             joints[String(joint.name)] = joint
             ids[String(joint.name)] = id
+    for name: String in joints:
+        rotation_axes[name] = [0] if name.begins_with("LowerLeg_") else [0, 1, 2]
     for slot in SLOTS:
         available[slot] = equipment.call("options_for", slot)
         var wanted: String = DEFAULT_PARTS[slot]
@@ -86,7 +90,7 @@ func _ready() -> void:
         browser = JavaScriptBridge.get_interface("window")
         bridge = JavaScriptBridge.create_callback(_command)
         browser.seraPoseCommand = bridge
-    _post({"event": "ready", "parts": parts, "options": available, "joints": ids, "clip": baseline})
+    _post({"event": "ready", "parts": parts, "options": available, "joints": ids, "axes": rotation_axes, "clip": baseline})
 
 func _capture_rest() -> void:
     rig.set("current_clip", baseline)
@@ -98,13 +102,29 @@ func _capture_rest() -> void:
     for name in Clearance.POSE_JOINTS:
         arm_pose[name] = (joints[name] as Node3D).quaternion
     Clearance.new().fit(rig, arm_pose)
-    equipment.call("refresh_r24_motion")
+    # Keep pose transforms before the shared mount offsets, which _apply_pose
+    # reapplies once after editing. Equipment fit may change the knee link.
+    equipment.get("attachment_runtime").call("restore")
     rest.clear()
     for name in joints:
         rest[name] = (joints[name] as Node3D).transform
+    for side in ["L", "R"]:
+        var knee: Transform3D = rest["LowerLeg_" + side]
+        thigh_axes["Thigh_" + side] = knee.origin.normalized()
+    equipment.call("refresh_r24_motion")
 
-func _apply_pose(offsets: Dictionary, height_mm: float) -> void:
-    # Restore before applying so moving a slider and A/B comparison never accumulate.
+func _rotation_delta(name: String, degrees: Vector3) -> Quaternion:
+    if name.begins_with("LowerLeg_"):
+        return Quaternion(Vector3.RIGHT, deg_to_rad(degrees.x))
+    if thigh_axes.has(name):
+        var axis: Vector3 = thigh_axes[name]
+        var swing: Quaternion = rig.call("_blockbench_rotation", Vector3(degrees.x, 0.0, degrees.z))
+        var incidental_twist: Quaternion = rig.call("_leg_axis_twist", swing, axis)
+        return (swing * incidental_twist.inverse() * Quaternion(axis, deg_to_rad(degrees.y))).normalized()
+    return rig.call("_blockbench_rotation", degrees)
+
+func _apply_pose(offsets: Dictionary, displacement: Array) -> void:
+    # Restore before applying so dragging and A/B comparison never accumulate.
     equipment.get("attachment_runtime").call("restore")
     for name in rest:
         var joint: Node3D = joints[name]
@@ -112,25 +132,12 @@ func _apply_pose(offsets: Dictionary, height_mm: float) -> void:
         var angles: Array = offsets.get(name, [])
         if angles.size() != 3:
             continue
-        var d := Vector3(float(angles[0]), float(angles[1]), float(angles[2]))
-        if name.begins_with("LowerLeg_"):
-            d.y = 0.0
-            d.z = 0.0
-        elif name.begins_with("Thigh_"):
-            d.y = 0.0
-        if d.is_zero_approx():
-            continue
-        joint.quaternion = (joint.quaternion * rig.call("_blockbench_rotation", d)).normalized()
-        if name.begins_with("Thigh_"):
-            var knee_id: String = ids["LowerLeg_" + name.right(1)]
-            var links: Dictionary = rig.get("bind_positions")
-            var bind_quats: Dictionary = rig.get("bind_rotations")
-            var axis: Vector3 = (links[knee_id] as Vector3).normalized()
-            var bind: Quaternion = bind_quats[ids[name]]
-            var delta := (bind.inverse() * joint.quaternion).normalized()
-            var twist: Quaternion = rig.call("_leg_axis_twist", delta, axis)
-            joint.quaternion = (bind * delta * twist.inverse()).normalized()
-    (joints["Waist"] as Node3D).position.y += clampf(height_mm, -200.0, 200.0) / 1000.0
+        var degrees := Vector3(float(angles[0]), float(angles[1]), float(angles[2]))
+        if not degrees.is_zero_approx():
+            joint.quaternion = (joint.quaternion * _rotation_delta(name, degrees)).normalized()
+    if displacement.size() == 3:
+        var millimetres := Vector3(float(displacement[0]), float(displacement[1]), float(displacement[2]))
+        (joints["Waist"] as Node3D).position += millimetres.clamp(Vector3.ONE * -200.0, Vector3.ONE * 200.0) / 1000.0
     equipment.call("refresh_r24_motion")
     _marker()
 
@@ -237,7 +244,7 @@ func _command(args: Array) -> void:
             _capture_rest()
             _frame()
         selected_joint = String(state.get("joint", "Waist"))
-        _apply_pose(state.get("angles", {}), float(state.get("height", 0.0)))
+        _apply_pose(state.get("angles", {}), state.get("displacement", []))
     elif kind == "visual":
         edges.call("set_contour_enabled", bool(state.get("outline", true)))
         _shade(bool(state.get("shade", true)))
