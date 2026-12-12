@@ -1,0 +1,232 @@
+name: Free toolchain offline production kit
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/free_toolchain_runtime.yml']
+permissions:
+  contents: read
+jobs:
+  public-source-kit:
+    if: github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/free-toolchain-runtime-20261213'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Acquire pinned public sources only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/free-kit" "$RUNNER_TEMP/free-sources"
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, os, pathlib, subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP']); out=root/'free-kit'; src=root/'free-sources'
+          # Public licensed source, no SERA assets, no private repository checkout, no credentials.
+          packages=[
+            ('blender-skills','arjun988/blender-skills','7b6c2b12b00c9774d4e504f785db32ce9761f250',['LICENSE','.claude/skills']),
+            ('gamedev-skills','gamedev-skills/awesome-gamedev-agent-skills','38c4a0267b7fc7e454a53186992ba30d209f04ac',['LICENSE','NOTICE','skills/godot','skills/disciplines']),
+            ('godogen','htdt/godogen','07eaa1d11e82dc15bfdee1fcda994ec09cb6d965',['LICENSE.md','skills/engine-guide']),
+            ('open-3d-skills','Moh4696/open-3d-skills','abb53d2322de84e18c644c4fb43bbddd2cb6ca7e',['LICENSE','requirements.txt','skills/threejs-scene','skills/exploded-view','skills/site-check','skills/frame-capture','skills/render-reel']),
+            ('rea-video','JuneYaooo/rea-video','79840bd201216ffa040a9ac93d4eaf1a0cda0266',['LICENSE','NOTICE','README.md','pyproject.toml','rea_video','skills/rea-video']),
+            ('procedural-animals','majidmanzarpour/threejs-procedural-animals','c95ae49346aa8e140a924376cec6cf0073d99512',['LICENSE','README.md','package.json','src','tools/bake.mjs','llms.txt']),
+            ('unirig','VAST-AI-Research/UniRig','6793c6640ff01c8fb389f3993434124bb43d2933',[]),
+            ('model-viewer','google/model-viewer','13c3c9821c9f97b1901ed2956f4e16b9f2477dbc',[]),
+            ('react-three-fiber','pmndrs/react-three-fiber','d23a8b4b6415ba8df3516a37d379c076c5343e28',[]),
+            ('rapier','dimforge/rapier','475caa3ff4646fd9a796b67d14116256f4962bc7',[]),
+            ('manim','3b1b/manim','fafa083a4fb274bba9cabde0b6e2f50ba6da0622',[]),
+            ('spark','sparkjsdev/spark','9e7ecaffec8122bbec2904223dd92854be8e44a2',[])]
+          env=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_LFS_SKIP_SMUDGE='1',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL=os.devnull)
+          def obtain(spec):
+              ident,repo,sha,paths=spec; d=src/ident
+              row={'id':ident,'repo':repo,'sha':sha,'status':'failed','archive':None}
+              def git(*args):
+                  return subprocess.run(['git','-c','credential.helper=','-c','core.hooksPath=/dev/null','-C',str(d),*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=150,env=env).stdout.strip()
+              try:
+                  d.mkdir()
+                  git('init','--quiet')
+                  git('fetch','--depth=1','--no-tags','--no-recurse-submodules','https://github.com/'+repo+'.git',sha)
+                  if git('rev-parse','FETCH_HEAD')!=sha: raise ValueError('commit mismatch')
+                  row['status']='source-fetched'
+                  if paths:
+                      available=[p for p in paths if subprocess.run(['git','-C',str(d),'cat-file','-e',sha+':'+p],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0]
+                      if not any(p.startswith('LICENSE') for p in available): raise ValueError('license missing')
+                      # Do not repackage example media, models or weights. Limit archives to reviewed source/doc extensions.
+                      names=git('ls-tree','-r','--name-only',sha,'--',*available).splitlines()
+                      allowed={'.md','.txt','.py','.js','.mjs','.cjs','.ts','.tsx','.json','.yaml','.yml','.toml','.html','.css','.glsl','.sh','.gd','.gdshader','.svg','.lock'}
+                      keep=[p for p in names if pathlib.PurePosixPath(p).suffix.lower() in allowed or pathlib.PurePosixPath(p).name in ('LICENSE','NOTICE','COPYING')]
+                      if not keep: raise ValueError('empty source set')
+                      archive=out/(ident+'.zip')
+                      git('archive','--format=zip','--output='+str(archive),sha,'--',*keep)
+                      if archive.stat().st_size>30*1024*1024:
+                          archive.unlink(); raise ValueError('archive exceeds 30 MiB')
+                      row.update(status='selected-source-packed',archive=archive.name,files=len(keep),sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),size=archive.stat().st_size)
+                  print(ident,row['status'],flush=True)
+              except Exception as e:
+                  row['error']=str(e)[:300]; print(ident,row['status'],row['error'],flush=True)
+              finally:
+                  import shutil
+                  shutil.rmtree(d,ignore_errors=True)
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              rows=list(pool.map(obtain,packages))
+          (out/'source-receipt.json').write_text(json.dumps({'scope':'public pinned source only, selected license/source files; optional repos fetched then discarded; no upstream execution','packages':rows},indent=2))
+          assert all(r['status'] in ('source-fetched','selected-source-packed') and not r.get('error') for r in rows)
+          PY
+      - name: Preserve public source kit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: free-toolchain-public-source-kit
+          path: ${{ runner.temp }}/free-kit
+          retention-days: 1
+          if-no-files-found: error
+  offline-cpu:
+    if: github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/free-toolchain-runtime-20261213'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      HF_HUB_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Prepare reviewed pinned public code and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p free-cpu-evidence
+          for spec in 'rea JuneYaooo/rea-video 79840bd201216ffa040a9ac93d4eaf1a0cda0266' 'animals majidmanzarpour/threejs-procedural-animals c95ae49346aa8e140a924376cec6cf0073d99512' 'open3d Moh4696/open-3d-skills abb53d2322de84e18c644c4fb43bbddd2cb6ca7e'; do
+            read -r id repo sha <<< "$spec"
+            git init -q "$id"
+            GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git -C "$id" -c credential.helper= fetch --depth=1 --no-tags https://github.com/"$repo".git "$sha"
+            GIT_LFS_SKIP_SMUDGE=1 git -C "$id" -c core.hooksPath=/dev/null checkout -q --detach FETCH_HEAD
+            test "$(git -C "$id" rev-parse HEAD)" = "$sha"
+          done
+          python3 -m venv "$RUNNER_TEMP/free-python"
+          P="$RUNNER_TEMP/free-python/bin/python"
+          "$P" -m pip --isolated install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86 Pillow==11.3.0 PyYAML==6.0.2 playwright==1.57.0
+          "$P" -m pip check
+          "$P" -m pip freeze > free-cpu-evidence/python-versions.txt
+          cd animals
+          # Install only the exact peer, without upstream dev dependencies or lifecycle scripts.
+          mkdir -p "$RUNNER_TEMP/three-peer"
+          npm install --prefix "$RUNNER_TEMP/three-peer" --ignore-scripts --no-audit --no-fund --save-exact three@0.186.0
+          ln -s "$RUNNER_TEMP/three-peer/node_modules" node_modules
+          cp "$RUNNER_TEMP/three-peer/package-lock.json" "$RUNNER_TEMP/free-cpu-evidence/three-package-lock.json"
+      - name: Local REA video shot analysis (no model services)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ffmpeg -v error -f lavfi -i color=black:s=160x120:r=24:d=1 -f lavfi -i color=white:s=160x120:r=24:d=1 -filter_complex '[0:v][1:v]concat=n=2:v=1:a=0' -c:v libx264 -pix_fmt yuv420p -y free-cpu-evidence/cut-fixture.mp4
+          PYTHONPATH="$RUNNER_TEMP/rea" "$RUNNER_TEMP/free-python/bin/python" - <<'PY'
+          import json, pathlib, os
+          from rea_video.media import video_info
+          from rea_video.shots import build_track, detect_shots
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'free-cpu-evidence'
+          p=str(out/'cut-fixture.mp4')
+          info=video_info(p); tr=build_track(p,info); shots=detect_shots(tr)
+          result={'frames':tr.n,'fps':tr.fps,'shots':[s.to_dict() for s in shots],'scope':'actual pinned REA local shot detector only; no VLM, no model download, no full VIDEO.md pipeline'}
+          (out/'rea-shot-evidence.json').write_text(json.dumps(result,indent=2))
+          print(result)
+          assert tr.n==48 and any(abs(s.start-1)<0.12 for s in shots[1:])
+          PY
+      - name: Run procedural animal CPU geometry and locomotion
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/animals"
+          node --input-type=module - <<'JS'
+          import { createAnimal } from './src/index.js';
+          import fs from 'node:fs';
+          const data=[];
+          for (const id of ['wolf','chicken','spider']) {
+            const a=await createAnimal(id,{seed:3,quality:'crowd',worker:false});
+            const start=a.position.toArray(); a.move({speed:a.gears.walk||1,heading:0});
+            for(let i=0;i<120;i++) a.update(1/60);
+            const end=a.position.toArray(), displacement=Math.hypot(...end.map((n,i)=>n-start[i]));
+            const stats={...a.stats}; const finite=end.every(Number.isFinite)&&Object.values(stats).filter(x=>typeof x==='number').every(Number.isFinite);
+            data.push({id,start,end,displacement,stats,finite}); a.dispose();
+          }
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/free-cpu-evidence/animals.json',JSON.stringify(data,null,2));
+          console.log(data);
+          if(data.some(x=>!x.finite||x.displacement<=0||x.stats.vertices<=0||x.stats.bones<=0))process.exit(1);
+          JS
+      - name: Real Chromium page inspection on a synthetic local fixture
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$RUNNER_TEMP/free-python/bin/python"
+          "$P" -m playwright install --with-deps chromium
+          mkdir -p free-browser-fixture
+          printf '%s\n' '<!doctype html><html><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0"><canvas id="c" width="300" height="300" style="width:100%;max-width:300px"></canvas><script>const c=document.getElementById("c").getContext("2d");function frame(t){c.fillStyle="#34465a";c.fillRect(0,0,300,300);c.fillStyle="#ccddee";c.fillRect(25+20*Math.sin(t/400),50,120,140);requestAnimationFrame(frame)}requestAnimationFrame(frame)</script></body></html>' > free-browser-fixture/index.html
+          "$P" -m http.server 18765 --bind 127.0.0.1 --directory free-browser-fixture > free-cpu-evidence/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 10); do curl -fsS http://127.0.0.1:18765/ >/dev/null && break; sleep 1; done
+          "$P" open3d/skills/site-check/scripts/check.py http://127.0.0.1:18765/ --widths 1440,390 --wait .1 --out free-cpu-evidence/browser
+      - name: Preserve public synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: free-toolchain-cpu-evidence
+          path: ${{ runner.temp }}/free-cpu-evidence
+          retention-days: 1
+          if-no-files-found: error
+  native-production:
+    if: github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'production/free-toolchain-runtime-20261213'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Restore known official Blender and Godot builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir native-evidence
+          archive=blender-4.5.3-linux-x64.tar.xz
+          ok=0
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            rm -f "$archive" blender.sha256
+            if curl -fL --retry 1 --max-time 90 "$base/blender-4.5.3.sha256" -o blender.sha256 &&
+               awk -v a="$archive" '$2==a || $2=="*"a {print}' blender.sha256 > native-evidence/blender.sha256 &&
+               test "$(wc -l < native-evidence/blender.sha256)" -eq 1 &&
+               curl -fL --retry 1 --max-time 240 "$base/$archive" -o "$archive" &&
+               sha256sum -c native-evidence/blender.sha256; then ok=1; break; fi
+          done
+          test "$ok" = 1
+          tar -xf "$archive"
+          curl -fL --retry 1 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | tee native-evidence/godot.sha256 | sha256sum -c -
+          unzip -q godot.zip
+          ./blender-4.5.3-linux-x64/blender --version > native-evidence/blender-version.txt
+          ./Godot_v4.7.2-stable_linux.x86_64 --version > native-evidence/godot-version.txt
+      - name: Execute standalone native modeling and Godot runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ./blender-4.5.3-linux-x64/blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy,json,pathlib; o=bpy.context.active_object; m=o.data; r={'version':bpy.app.version_string,'vertices':len(m.vertices),'faces':len(m.polygons),'quad_faces':sum(len(p.vertices)==4 for p in m.polygons)}; assert r['vertices']==8 and r['quad_faces']==6; pathlib.Path('native-evidence/blender.json').write_text(json.dumps(r)); bpy.ops.wm.save_as_mainfile(filepath=str(pathlib.Path('native-evidence/cube.blend').resolve()))"
+          mkdir -p native-fixture
+          printf '%s\n' 'config_version=5' '[application]' 'config/name="Native production smoke"' '[rendering]' 'renderer/rendering_method="gl_compatibility"' > native-fixture/project.godot
+          cat > native-fixture/smoke.gd <<'GD'
+          extends SceneTree
+          func _initialize():
+              var mesh = BoxMesh.new()
+              var arrays = mesh.get_mesh_arrays()
+              var result = {"version": Engine.get_version_info()["string"], "vertices": arrays[Mesh.ARRAY_VERTEX].size(), "indices": arrays[Mesh.ARRAY_INDEX].size()}
+              print(JSON.stringify(result))
+              quit(0 if result.vertices > 0 and result.indices > 0 else 1)
+          GD
+          ./Godot_v4.7.2-stable_linux.x86_64 --headless --path native-fixture --script res://smoke.gd | tee native-evidence/godot.log
+      - name: Preserve only synthetic native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: free-toolchain-native-evidence
+          path: ${{ runner.temp }}/native-evidence
+          retention-days: 1
+          if-no-files-found: error
