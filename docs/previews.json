@@ -5,10 +5,18 @@
       "id": "nexus-pose-editor",
       "tool": "motion",
       "title": "NEXUS ポーズエディター",
-      "latest": "R1",
-      "updated_at": "2026-12-12T19:29:39Z",
-      "updated_for": "R1",
+      "latest": "R2",
+      "updated_at": "2026-12-12T19:49:16Z",
+      "updated_for": "R2:2",
       "versions": [
+        {
+          "version": "R2",
+          "path": "previews/nexus/pose-r2/",
+          "status": "Godotネイティブ・縦画面タッチ編集検査済",
+          "description": "関節に回転リング。腿の長軸回転、腰のXYZ移動、19関節・53回転軸、R1のJSON読込に対応。",
+          "git_blob_sha": "7e6feb9f492e42322eb7e20a3b0e3c102d12cb36",
+          "manifest": "previews/nexus/pose-r2/publication_manifest.json"
+        },
         {
           "version": "R1",
           "path": "previews/nexus/pose-r1/",

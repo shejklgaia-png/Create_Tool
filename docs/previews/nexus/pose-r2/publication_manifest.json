@@ -1,0 +1,44 @@
+{
+  "version": "R2",
+  "schema": "SERA_NEXUS_POSE_EDITOR_RELEASE_V1",
+  "game_revision": "1708d2da84d754972b47ba406fc10088af4b65f8",
+  "base_clip": "NEXUS_pose",
+  "render_engine": "Godot 4.7.2 GL Compatibility; portal shared runtime",
+  "runtime_path": "previews/modeling/sera-weapons/r3-native/index",
+  "runtime_wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+  "pack_uncompressed_sha256": "9984ad36cc645acea1164f825545c89ba5552b7e860804c70cea5d96f6588162",
+  "assets": {
+    "editor.css": {
+      "sha256": "9043cd09467310e87c8e7a9168bf5b51885bc0f98700887acced211d7bfa5404",
+      "size_bytes": 8093
+    },
+    "editor.js": {
+      "sha256": "f77396ea9e6a5b7db059ac80586760641e55ebaff5834b9180edb24cd39af1dd",
+      "size_bytes": 22203
+    },
+    "index.html": {
+      "sha256": "9d34a9025f52d184050c3066ad16deb472a0b51a75c767b8b53d6febd2f26670",
+      "size_bytes": 6539
+    },
+    "index.pck.gz": {
+      "sha256": "8b613d219c00762f88c3504284abd91d026d7ebf25e21e9b0dd6f3c2385c3908",
+      "size_bytes": 7817622
+    },
+    "source.json": {
+      "sha256": "17878c703112297439e4fbceb6a502d07dcf384fbe574ee22e5c837ef529affd",
+      "size_bytes": 1959
+    }
+  },
+  "review": {
+    "chrome_touch_profile": {
+      "width": 412,
+      "height": 880
+    },
+    "joints": 19,
+    "rotation_axes": 53,
+    "waist_translation_axes": 3,
+    "thigh_bind_axis": "checked both sides on Standard A, White and ARIA",
+    "round_trip": "R2 and R1 JSON confirmed",
+    "android_physical_device": "unverified"
+  }
+}
