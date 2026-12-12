@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>SERA Native Model Preview</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:#eaf1f7;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+#weapon-ui{position:fixed;inset:0 0 auto;z-index:20;padding:12px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:#172330;box-shadow:0 2px 16px #0003}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}.heading strong{font-size:17px;letter-spacing:.06em}.heading span{font-size:12px;color:#a8bdcf}
+.row{display:flex;gap:6px;align-items:center;margin-top:6px}.row>*{min-width:0;flex:1}button{min-height:42px;border:1px solid #40556a;border-radius:9px;background:#24374a;color:#edf5fc;font:inherit;font-size:13px;touch-action:manipulation;cursor:pointer}button[aria-pressed=true]{background:#c6e7ee;color:#122933;border-color:#c6e7ee;font-weight:650}button:focus-visible{outline:3px solid #ffb65e;outline-offset:2px}
+#weapon-info{font-size:12px;line-height:1.5;color:#b9c9d6;margin-top:7px;min-height:18px}.views button{min-height:36px;font-size:12px}
+#canvas{position:fixed!important;inset:var(--controls-height,304px) 0 38px!important;width:100%!important;height:calc(100% - var(--controls-height,304px) - 38px)!important;display:block;touch-action:none;outline:none}
+#gesture-help{position:fixed;bottom:0;left:0;right:0;min-height:30px;padding:4px 12px calc(4px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#aabccd;background:#172330;z-index:10}
+#boot-message{position:fixed;top:50%;left:10%;right:10%;text-align:center;z-index:15;font-size:13px;background:#172330e8;padding:14px;border-radius:10px}#boot-message[hidden]{display:none}
+@media(min-width:760px){#weapon-ui{left:20px;top:20px;width:310px;border-radius:15px;box-sizing:border-box}#canvas{inset:0 0 38px 350px!important;width:calc(100% - 350px)!important;height:calc(100% - 38px)!important}.heading{display:block}.heading span{display:block;margin-top:5px}}
+@media(max-height:570px) and (max-width:759px){#weapon-ui{padding-top:5px;padding-bottom:5px}.heading{margin-bottom:2px}.row{margin-top:3px}button{min-height:32px}.views button{min-height:29px}#weapon-info{margin-top:3px}}
+</style>
+<section id="weapon-ui" aria-label="モデル表示設定">
+ <div class="heading"><strong>SERA / WEAPONS</strong><span>剣と盾 · R3</span></div>
+ <div class="row" role="group" aria-label="装備"><button data-kind="Sword" aria-pressed="true">剣</button><button data-kind="Shield" aria-pressed="false">盾</button></div>
+ <div class="row" role="group" aria-label="ポリゴン予算"><button data-budget="5000" aria-pressed="true">5000</button><button data-budget="2500" aria-pressed="false">2500</button><button data-budget="1000" aria-pressed="false">1000</button></div>
+ <div id="weapon-info" aria-live="polite">モデルを読み込んでいます</div>
+ <div class="row views" role="group" aria-label="視点"><button data-view="0,0">正面</button><button data-view="-90,0">側面</button><button data-view="180,0">背面</button><button data-view="25,-12">斜め</button></div>
+ <div class="row" role="group" aria-label="描画"><button id="outline-toggle" aria-pressed="true">枠線 ON</button><button id="shade-toggle" aria-pressed="true">陰影 ON</button><button id="reset-view">リセット</button></div>
+ <div class="row views"><button id="zoom-out" aria-label="縮小">−</button><button data-view="0,89">上</button><button data-view="0,-89">下</button><button id="zoom-in" aria-label="拡大">＋</button></div>
+</section>
+<div id="gesture-help">ドラッグで回転 · ピンチで拡大・縮小 · 2本指で移動</div>
+<div id="boot-message">3Dモデルを読み込んでいます…</div>
+<script>
+(()=>{
+ 'use strict';let kind='Sword',budget=5000,ready=false;
+ const send=(...args)=>{if(ready&&typeof window.seraNativeCommand==='function')window.seraNativeCommand(...args)};
+ window.seraState=null;window.seraErrors=[];
+ window.addEventListener('error',e=>window.seraErrors.push(String(e.message)));
+ document.querySelectorAll('#weapon-ui button').forEach(b=>b.disabled=true);
+ const canvas=document.getElementById('canvas'),controls=document.getElementById('weapon-ui');
+ const syncCanvasSize=()=>{
+  const controlsHeight=Math.ceil(controls.getBoundingClientRect().height)+'px';
+  if(document.documentElement.style.getPropertyValue('--controls-height')!==controlsHeight)document.documentElement.style.setProperty('--controls-height',controlsHeight);
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<=0||rect.height<=0)return;
+  // Godot's policy 0 reads these backing dimensions on its next size update.
+  // Use the same DPR for both axes, as the official HiDPI resize path does;
+  // the CSS rectangle excludes the controls and must remain CSS-owned.
+  const scale=window.devicePixelRatio||1;
+  const width=Math.max(1,Math.floor(rect.width*scale)),height=Math.max(1,Math.floor(rect.height*scale));
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
+ };
+ // This script precedes index.js/Engine, so the first buffer is already sized.
+ syncCanvasSize();
+ const sizeObserver=new ResizeObserver(syncCanvasSize);
+ sizeObserver.observe(controls);sizeObserver.observe(canvas);
+ window.addEventListener('resize',syncCanvasSize);
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',syncCanvasSize);
+ // A display/DPR change need not change the CSS rectangle or fire its observer.
+ let resolutionQuery;
+ const watchPixelRatio=()=>{
+  if(resolutionQuery)resolutionQuery.removeEventListener('change',watchPixelRatio);
+  resolutionQuery=window.matchMedia(`(resolution: ${window.devicePixelRatio||1}dppx)`);
+  resolutionQuery.addEventListener('change',watchPixelRatio);
+  syncCanvasSize();
+ };
+ watchPixelRatio();
+ window.seraNativeReady=()=>{syncCanvasSize();ready=true;document.querySelectorAll('#weapon-ui button').forEach(b=>b.disabled=false);document.getElementById('boot-message').hidden=true};
+ window.seraShoulderReady=()=>{};window.seraTrialReady=()=>{};window.seraNativeState=()=>{};window.seraShoulderState=()=>{};window.seraTrialState=()=>{};
+ window.seraWeaponState=json=>{const s=JSON.parse(json);window.seraState=s;kind=s.kind;budget=s.budget;document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));document.querySelectorAll('[data-budget]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));document.getElementById('weapon-info').textContent=`${kind==='Sword'?'剣':'盾'} · ${Number(s.quads).toLocaleString()} 四角面 / ${Number(s.triangles).toLocaleString()} tris`;};
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>send('asset',b.dataset.kind,budget));
+ document.querySelectorAll('[data-budget]').forEach(b=>b.onclick=()=>send('asset',kind,Number(b.dataset.budget)));
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>send('view',...b.dataset.view.split(',').map(Number)));
+ for(const [id,op,label] of [['outline-toggle','outline','枠線'],['shade-toggle','shade','陰影']])document.getElementById(id).onclick=e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=label+' '+(on?'ON':'OFF');send(op,on)};
+ document.getElementById('reset-view').onclick=()=>send('reset');document.getElementById('zoom-in').onclick=()=>send('zoom',1.2);document.getElementById('zoom-out').onclick=()=>send('zoom',1/1.2);
+ const msg=document.getElementById('boot-message');window.seraBoot={progress:(a,b)=>{if(!ready)msg.textContent=b?`3Dモデルを読み込んでいます… ${Math.round(a/b*100)}%`:'3Dモデルを準備しています…'},started:()=>{},fail:e=>{msg.hidden=false;msg.textContent='起動できませんでした: '+String(e);window.seraErrors.push(String(e))}};
+})();
+</script>
+
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1278400,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+window.seraBoot.fail(String(err));
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+window.seraBoot.progress(current,total);
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

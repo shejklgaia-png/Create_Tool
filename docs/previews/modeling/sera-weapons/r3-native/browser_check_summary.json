@@ -1,0 +1,59 @@
+{
+  "format": "SERA_WEAPONS_CHROME_SUMMARY_V1",
+  "scope": "SERA剣・盾の3LOD単体モデル確認版。固定SERA描画で6個の実GLBを切替表示します。実Android・ゲーム内装着と動作の検証は未実施です。",
+  "completed_at_utc": "2026-12-12T12:59:00.313834+00:00",
+  "browser_version": "158.0.8127.88",
+  "browser_executed": true,
+  "functional_checks_passed": true,
+  "sandbox_enabled": true,
+  "software_graphics_requested": "ANGLE SwiftShader",
+  "input_wait_policy": {
+    "functional_wait_timeout_ms": 30000,
+    "slow_input_record_threshold_seconds": 10.0,
+    "performance_gate_pass": false,
+    "basis": "The software-rendered run observed input effects after the earlier 10-second action timeout. The normal Playwright 30-second functional wait is used; actual elapsed time and values above 10 seconds remain recorded. No actual-device latency approval."
+  },
+  "input_timing_observations": {
+    "recorded_input_count": 258,
+    "over_10_seconds_count": 58,
+    "performance_gate_pass": false
+  },
+  "checker_sha256": "200a5dd2bf7376956e4092a5b62e649037d81020b4ffa1651349444d9e6c3e90",
+  "observed_report_sha256": "7a1fdd1bc9989c8a194f69f83dfdd58f24a6883635177b36a01647cdabc95720",
+  "receipt_sha256": "5ee52309ee4ffc7fea021ce7b0839770fad9eb17e5b4b6a70adfb536ec2679b3",
+  "unique_glb_sha256_count": 6,
+  "profiles": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 900,
+      "passed": true,
+      "models": [
+        "Sword_5000",
+        "Sword_2500",
+        "Sword_1000",
+        "Shield_5000",
+        "Shield_2500",
+        "Shield_1000"
+      ]
+    },
+    {
+      "name": "mobile_touch_emulation",
+      "width": 375,
+      "height": 812,
+      "passed": true,
+      "models": [
+        "Sword_5000",
+        "Sword_2500",
+        "Sword_1000",
+        "Shield_5000",
+        "Shield_2500",
+        "Shield_1000"
+      ]
+    }
+  ],
+  "actual_android_verified": false,
+  "public_https_verified": false,
+  "aesthetic_review": "pending actual reviewer inspection",
+  "game_adoption_approved": false
+}
