@@ -1,0 +1,46 @@
+{
+  "format": "SERA_WEAPONS_PORTAL_CANDIDATE_V1",
+  "project": "sera-weapons",
+  "preview_version": "R3-NATIVE",
+  "scope": "SERA剣・盾の3LOD単体モデル確認版。固定SERA描画で6個の実GLBを切替表示します。実Android・ゲーム内装着と動作の検証は未実施です。",
+  "source_stage": "detail",
+  "approval_state": "unapproved_review_candidate",
+  "source_request_sha256": "cfcb9aebd1ab48bed916264813988bd5785a88803c6d57f708d78339a7d4d892",
+  "source_commit": "fb45c344a12f79a1e4dd78815d668b55c3a62865",
+  "game_sha": "748a347239e50183e93779045753f9242745e610",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_archive_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+  "template_archive_sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+  "source_glb_sha256_by_key": {
+    "Sword_5000": "f26fcd4081c595ecf77534eac052bb9feb47e508459f53d693b75a3b155fface",
+    "Sword_2500": "c20627fdec80bb458ea257ca605e806a4398c926fa2ce718b46ac97dbecffb80",
+    "Sword_1000": "b58f468a94edf4b2c4077c5bffec2018c9ed2b11f4f88e90b8d3dc1cf18d1174",
+    "Shield_5000": "08e7bd28a31fb6e7fa22b83d237bfae2cdd7f2bf133f624a8688eee5fb511d7a",
+    "Shield_2500": "222d62e91aff2d5528dc2cb908cca6192ef58d55f6d60452eac423b63eaed235",
+    "Shield_1000": "5581eeef33345ac1731ee987d7c37368905bf302a4c00fd094e3b813789c5a3f"
+  },
+  "source_code_sha256": {
+    "portal_runner.py": "ecd4c2a6aacfd6d412a187c7461b724ce476319d9c00e9340aa66de36d379db2",
+    "viewer/build_weapon_viewer.py": "3e661573673aba8902ca0812752fc8ebc3ae42f740140bd0be5af04790627261",
+    "viewer/check_native_viewer.py": "200a5dd2bf7376956e4092a5b62e649037d81020b4ffa1651349444d9e6c3e90",
+    "viewer/weapons_preview.gd": "e90d436473178b2f362d66540c84d674fdccfa9edb0e2cf820c74cf3978874f4",
+    "viewer/weapon_controls.html": "20f3609143bc5139b1b4baa748576030e839297b6284a366566ff901ff9438bb"
+  },
+  "web_files": {
+    "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+    "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.html": "35bf2db4ca154d1a392e60670d7dc4b6288f6eb1d4cf89622acd3d28a983f00c",
+    "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+    "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+    "index.pck": "50751e6abe5fd1b4f0a6572ccb709f8a5ffdb5afc8afd11194ac52ea5c5a0363",
+    "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+  },
+  "native_receipt_sha256": "5ee52309ee4ffc7fea021ce7b0839770fad9eb17e5b4b6a70adfb536ec2679b3",
+  "browser_summary_sha256": "fac47cd473a17006cb7486c6ed35ce2ed70182ec28d298b3478571d7601e9b1b",
+  "actual_android_verified": false,
+  "public_https_verified": false,
+  "game_pixel_parity_verified": false,
+  "aesthetic_review": "pending actual reviewer inspection"
+}

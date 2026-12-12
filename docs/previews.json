@@ -2786,6 +2786,51 @@
           "git_blob_sha": "1235fb768b14d1a3e540f8d09c4df4a333a2d430"
         }
       ]
+    },
+    {
+      "id": "sera-weapons",
+      "tool": "modeling",
+      "title": "SERA 剣と盾 / 3段階LOD",
+      "latest": "R3-NATIVE",
+      "versions": [
+        {
+          "version": "R3-NATIVE",
+          "path": "previews/modeling/sera-weapons/r3-native/index.html",
+          "status": "未承認試作・Godotネイティブ／Chrome操作確認済・HTTPSと実Android未確認",
+          "description": "剣と盾の5000/2500/1000三角形予算。正規描画ソースを直接使用。6モデル入替・全視点・枠線/陰影・拡縮・マウス・タッチエミュレーションを実Chromeで確認。美観・実Android・公開HTTPS・ゲーム内同等性は別途審査。",
+          "source_stage": "detail",
+          "git_blob_sha": "869e5422907be8a402e5f6068eef93f431723884",
+          "source_glb_sha256": "f26fcd4081c595ecf77534eac052bb9feb47e508459f53d693b75a3b155fface",
+          "source_glb_sha256_by_key": {
+            "Sword_5000": "f26fcd4081c595ecf77534eac052bb9feb47e508459f53d693b75a3b155fface",
+            "Sword_2500": "c20627fdec80bb458ea257ca605e806a4398c926fa2ce718b46ac97dbecffb80",
+            "Sword_1000": "b58f468a94edf4b2c4077c5bffec2018c9ed2b11f4f88e90b8d3dc1cf18d1174",
+            "Shield_5000": "08e7bd28a31fb6e7fa22b83d237bfae2cdd7f2bf133f624a8688eee5fb511d7a",
+            "Shield_2500": "222d62e91aff2d5528dc2cb908cca6192ef58d55f6d60452eac423b63eaed235",
+            "Shield_1000": "5581eeef33345ac1731ee987d7c37368905bf302a4c00fd094e3b813789c5a3f"
+          },
+          "native_export_commit": "fb45c344a12f79a1e4dd78815d668b55c3a62865",
+          "native_receipt_sha256": "5ee52309ee4ffc7fea021ce7b0839770fad9eb17e5b4b6a70adfb536ec2679b3",
+          "browser_check_summary_sha256": "fac47cd473a17006cb7486c6ed35ce2ed70182ec28d298b3478571d7601e9b1b",
+          "publication_manifest_sha256": "5dc9eaa4c0f37111dc1581528e247d09a50f609a116a0d86448b4d1bd3c7b080",
+          "delivery_files_sha256": {
+            "browser_check_summary.json": "fac47cd473a17006cb7486c6ed35ce2ed70182ec28d298b3478571d7601e9b1b",
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "35bf2db4ca154d1a392e60670d7dc4b6288f6eb1d4cf89622acd3d28a983f00c",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "50751e6abe5fd1b4f0a6572ccb709f8a5ffdb5afc8afd11194ac52ea5c5a0363",
+            "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "5ee52309ee4ffc7fea021ce7b0839770fad9eb17e5b4b6a70adfb536ec2679b3",
+            "publication_manifest.json": "5dc9eaa4c0f37111dc1581528e247d09a50f609a116a0d86448b4d1bd3c7b080"
+          }
+        }
+      ],
+      "updated_at": "2026-12-12T13:00:34+00:00",
+      "updated_for": "R3-NATIVE:1"
     }
   ]
 }

@@ -1,0 +1,247 @@
+name: SERA weapons R3 - native viewer candidate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/sera_weapons_r3/**'
+      - '.github/workflows/sera_weapons_r3_native.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sera-weapons-r3-native-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  GAME_SHA: 748a347239e50183e93779045753f9242745e610
+  PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
+jobs:
+  build-export:
+    if: >-
+      github.repository == 'shejklgaia-png/Create_Tool' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.head_ref, 'sera-weapons-r3-native/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: portal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 748a347239e50183e93779045753f9242745e610
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify six explicit GLB inputs and reviewed viewer sources
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py verify
+          --payload portal/tools/sera_weapons_r3
+          --repo portal --work "$RUNNER_TEMP/sera-weapons-r3"
+      - name: Cache the fixed official Godot archives
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/sera-weapons-r3/downloads/Godot_v4.7.2-stable_linux.x86_64.zip
+            ${{ runner.temp }}/sera-weapons-r3/downloads/Godot_v4.7.2-stable_export_templates.tpz
+          key: sera-weapons-godot472-cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4-f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011
+      - name: Install and checksum the isolated Godot runtime
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py runtime
+          --work "$RUNNER_TEMP/sera-weapons-r3"
+      - name: Export the real native viewer and freeze the portable input bundle
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py export
+          --payload portal/tools/sera_weapons_r3
+          --repo portal --sera game --work "$RUNNER_TEMP/sera-weapons-r3"
+      - name: Keep actual build evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-weapons-r3-native-build-evidence
+          path: |
+            ${{ runner.temp }}/sera-weapons-r3/evidence
+            ${{ runner.temp }}/sera-weapons-r3/logs
+            ${{ runner.temp }}/sera-weapons-r3/native-stage-logs
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Pass the identical export and all six inputs to the matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-weapons-r3-native-build-bundle
+          path: |
+            ${{ runner.temp }}/sera-weapons-r3/native-site
+            ${{ runner.temp }}/sera-weapons-r3/native-stage
+            ${{ runner.temp }}/sera-weapons-r3/models
+            ${{ runner.temp }}/sera-weapons-r3/models.json
+            ${{ runner.temp }}/sera-weapons-r3/runtime_receipt.json
+            ${{ runner.temp }}/sera-weapons-r3/export_bundle.json
+            ${{ runner.temp }}/sera-weapons-r3/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  browser-cases:
+    needs: build-export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        model: [Sword_5000, Sword_2500, Sword_1000, Shield_5000, Shield_2500, Shield_1000]
+        profile: [desktop, mobile_touch_emulation]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: portal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 748a347239e50183e93779045753f9242745e610
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare evidence storage before dependency or browser failures
+        run: |
+          mkdir -p "$RUNNER_TEMP/sera-weapons-r3/browser-case"
+          python --version > "$RUNNER_TEMP/sera-weapons-r3/browser-case/python-version.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: sera-weapons-r3-native-build-bundle
+          path: ${{ runner.temp }}/sera-weapons-r3
+      - name: Install fixed browser-check dependencies
+        run: >-
+          python -m pip install 'Pillow==11.3.0' 'playwright==1.62.0'
+          2>&1 | tee "$RUNNER_TEMP/sera-weapons-r3/browser-case/dependencies.log"
+      - name: Install Japanese fonts for actual Chrome screenshots
+        run: |
+          sudo apt-get update 2>&1 | tee "$RUNNER_TEMP/sera-weapons-r3/browser-case/fonts-update.log"
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk 2>&1 | tee "$RUNNER_TEMP/sera-weapons-r3/browser-case/fonts-install.log"
+          fc-match -f '%{family}\n' 'sans-serif:lang=ja' > "$RUNNER_TEMP/sera-weapons-r3/browser-case/japanese-font.txt"
+      - name: Preflight all six models and exercise this complete selected case
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py browser-case
+          --payload portal/tools/sera_weapons_r3 --repo portal --sera game
+          --work "$RUNNER_TEMP/sera-weapons-r3"
+          --model '${{ matrix.model }}' --profile '${{ matrix.profile }}'
+          --timeout-seconds 1200
+      - name: Preserve actual case evidence even after failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-weapons-r3-native-case-${{ matrix.model }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/sera-weapons-r3/browser-case
+          if-no-files-found: warn
+          retention-days: 14
+
+  aggregate:
+    needs: [build-export, browser-cases]
+    if: >-
+      always() && needs['build-export'].result == 'success' &&
+      github.repository == 'shejklgaia-png/Create_Tool' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.head_ref, 'sera-weapons-r3-native/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: portal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shejklgaia-png/-
+          ref: 748a347239e50183e93779045753f9242745e610
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sera-weapons-r3-native-build-bundle
+          path: ${{ runner.temp }}/sera-weapons-r3
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sera-weapons-r3-native-case-*
+          path: ${{ runner.temp }}/sera-weapons-r3-cases
+          merge-multiple: false
+      - name: Verify all twelve real case reports before creating a candidate
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py aggregate
+          --payload portal/tools/sera_weapons_r3 --repo portal --sera game
+          --work "$RUNNER_TEMP/sera-weapons-r3"
+          --cases "$RUNNER_TEMP/sera-weapons-r3-cases"
+      - name: Preserve original and aggregated observations, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-weapons-r3-native-observed-evidence
+          path: |
+            ${{ runner.temp }}/sera-weapons-r3/browser-check
+            ${{ runner.temp }}/sera-weapons-r3/evidence
+            ${{ runner.temp }}/sera-weapons-r3-cases
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Pass only the fully verified public candidate to the commit job
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-weapons-r3-native-candidate
+          path: ${{ runner.temp }}/sera-weapons-r3/candidate
+          if-no-files-found: error
+          retention-days: 14
+
+  commit-candidate:
+    needs: aggregate
+    if: >-
+      github.repository == 'shejklgaia-png/Create_Tool' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.head_ref, 'sera-weapons-r3-native/')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: portal
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sera-weapons-r3-native-candidate
+          path: ${{ runner.temp }}/sera-weapons-r3-candidate
+      - name: Fetch the PR base without repository credentials
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git -C portal fetch --no-tags --depth=1 origin "$BASE_SHA"
+      - name: Add only the verified new version and portal history
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py stage
+          --payload portal/tools/sera_weapons_r3
+          --repo portal --candidate "$RUNNER_TEMP/sera-weapons-r3-candidate"
+      - name: Push the generated commit to the same PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python portal/tools/sera_weapons_r3/portal_runner.py push
+          --repo portal
