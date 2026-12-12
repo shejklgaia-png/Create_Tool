@@ -1,0 +1,29 @@
+name: R17.7 pinned public motion production input
+on:
+  push:
+    branches: ['production/r177-source-intake-20261213']
+    paths: ['.github/workflows/r177_source_intake.yml']
+permissions:
+  contents: read
+jobs:
+  source-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Retrieve only the pinned public SERA production inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet source
+          git -C source remote add origin https://github.com/shejklgaia-png/-.git
+          git -C source -c credential.helper= -c core.hooksPath=/dev/null fetch --depth=1 --no-tags --no-recurse-submodules origin 99b8bb98b510eed139cc535996717a0d15e7e803
+          test "$(git -C source rev-parse FETCH_HEAD)" = 99b8bb98b510eed139cc535996717a0d15e7e803
+          mkdir -p output
+          git -C source archive --format=zip --output="$PWD/output/r177_inputs.zip" FETCH_HEAD assets/sera_r176_motion_data.gd assets/sera_v116_motion_data.gd assets/sera_source.json scripts/sera_rig.gd scripts/sera_modular_armor.gd models/modular/white_r9.glb models/modular/aria_r8.glb
+          git -C source ls-tree -r FETCH_HEAD assets/sera_r176_motion_data.gd assets/sera_v116_motion_data.gd assets/sera_source.json scripts/sera_rig.gd scripts/sera_modular_armor.gd models/modular/white_r9.glb models/modular/aria_r8.glb > output/source_git_blobs.txt
+          sha256sum output/r177_inputs.zip > output/archive.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r177-pinned-source-input
+          path: output/
+          retention-days: 1
