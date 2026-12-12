@@ -2,6 +2,24 @@
   "schema": "sera.preview.portal.v1",
   "projects": [
     {
+      "id": "nexus-pose-editor",
+      "tool": "motion",
+      "title": "NEXUS ポーズエディター",
+      "latest": "R1",
+      "updated_at": "2026-12-12T19:29:39Z",
+      "updated_for": "R1",
+      "versions": [
+        {
+          "version": "R1",
+          "path": "previews/nexus/pose-r1/",
+          "status": "Godotネイティブ・縦画面ブラウザ編集とJSON往復確認済",
+          "description": "本編NEXUS_pose・セラホワイト／ARIA／標準A。19関節、腰高、左右連動、元の姿勢との比較、端末保存、JSON読込と書出。",
+          "git_blob_sha": "da956fcf2eac0426ffb58439fb3b3680552d2540",
+          "manifest": "previews/nexus/pose-r1/publication_manifest.json"
+        }
+      ]
+    },
+    {
       "id": "f1-a03-intake",
       "tool": "parts",
       "title": "A03 F1 MECHANICAL 両腕・装備設定",
