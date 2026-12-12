@@ -13,11 +13,17 @@ def wait_clock(page,t):
     page.wait_for_function("(t)=>window.seraNativeLastState?.time>=t",arg=t,timeout=120000)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel="chrome",headless=True,args=["--no-sandbox","--enable-webgl","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-dev-shm-usage"])
-    page=browser.new_page(viewport={"width":440,"height":850},device_scale_factor=1,is_mobile=True,has_touch=True)
+    page=browser.new_page(viewport={"width":440,"height":850},device_scale_factor=1,is_mobile=True,has_touch=True,record_video_dir=str(a.evidence/"video"),record_video_size={"width":440,"height":850})
     page.on("pageerror",lambda e:report["errors"].append(str(e)))
     page.on("console",lambda msg:report["errors"].append(msg.text) if msg.type=="error" else None)
     page.goto(url,wait_until="domcontentloaded",timeout=60000)
-    page.wait_for_function("window.seraNativeReady===true",timeout=120000)
+    try:
+        page.wait_for_function("window.seraNativeReady===true",timeout=90000)
+    except Exception:
+        page.screenshot(path=str(a.evidence/"boot-failure.png"))
+        report["status"]=page.locator("#status").inner_text()
+        (a.evidence/"report.json").write_text(json.dumps(report,indent=2))
+        raise
     page.locator("#viewport").screenshot(path=str(a.evidence/"00-ready.png"))
     cases=[("start_stop",0,4.6),("start_stop",252,4.6),("turn90",0,3.5),("turn180",0,3.5),("idle90",0,2.8),("idle180",0,3.5),("moving_target",0,3.5),("sweep",0,9.4)]
     for i,(seq,angle,end) in enumerate(cases):
@@ -43,11 +49,11 @@ with sync_playwright() as pw:
         turns=sorted(set(x["turn_stage"] for x in trace))
         speeds=[x["speed"] for x in trace]
         row={"sequence":seq,"angle":angle,"frames":len(trace),"transition":stages,"turn":turns,"max_speed":max(speeds),"end_speed":speeds[-1],"files":files}
-        assert len(trace)>20 and all(math.isfinite(v) for x in trace for v in [x["speed"],x["sole_l"],x["sole_r"],x["waist_y"]])
+        row["finite"]=len(trace)>20 and all(math.isfinite(v) for x in trace for v in [x["speed"],x["sole_l"],x["sole_r"],x["waist_y"]])
         if seq in ("start_stop","turn90","turn180","moving_target","sweep"):
-            assert 1 in stages and 2 in stages and max(speeds)>3.9 and speeds[-1]<0.06,(seq,row)
+            row["pass"]=row["finite"] and 1 in stages and 2 in stages and max(speeds)>3.9 and speeds[-1]<0.06
         if seq.startswith("idle"):
-            assert 1 in turns and 2 in turns and max(speeds)<0.06,(seq,row)
+            row["pass"]=row["finite"] and 1 in turns and 2 in turns and max(speeds)<0.06
         report["cases"].append(row)
         (a.evidence/"report.json").write_text(json.dumps(report,indent=2))
     # Exercise physical pointer controls in the actual mobile browser, not just bridge commands.
@@ -65,6 +71,8 @@ with sync_playwright() as pw:
     page.locator("#viewport").screenshot(path=str(a.evidence/"11-pointer-idle.png"))
     report["pointer"]=True
     (a.evidence/"report.json").write_text(json.dumps(report,indent=2))
+    page.close()
     browser.close()
 server.shutdown()
 print(json.dumps(report,ensure_ascii=False))
+assert all(row.get("pass",False) for row in report["cases"]), report

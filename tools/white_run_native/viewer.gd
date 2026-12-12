@@ -143,7 +143,7 @@ func _target_model() -> void:
 func _reset() -> void:
     actor.position = Vector3.ZERO
     actor.rotation = Vector3.ZERO
-    target.position = Vector3(0,0,-6)
+    target.position = Vector3(0,0,-12) if mode=="test" and sequence in ["start_stop","turn90","turn180"] else Vector3(0,0,-6)
     target_velocity = Vector3.ZERO
     route_index = 1
     target_clock = 0.0
