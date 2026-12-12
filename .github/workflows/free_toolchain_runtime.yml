@@ -28,12 +28,12 @@ jobs:
             ('open-3d-skills','Moh4696/open-3d-skills','abb53d2322de84e18c644c4fb43bbddd2cb6ca7e',['LICENSE','requirements.txt','skills/threejs-scene','skills/exploded-view','skills/site-check','skills/frame-capture','skills/render-reel']),
             ('rea-video','JuneYaooo/rea-video','79840bd201216ffa040a9ac93d4eaf1a0cda0266',['LICENSE','NOTICE','README.md','pyproject.toml','rea_video','skills/rea-video']),
             ('procedural-animals','majidmanzarpour/threejs-procedural-animals','c95ae49346aa8e140a924376cec6cf0073d99512',['LICENSE','README.md','package.json','src','tools/bake.mjs','llms.txt']),
-            ('unirig','VAST-AI-Research/UniRig','6793c6640ff01c8fb389f3993434124bb43d2933',[]),
-            ('model-viewer','google/model-viewer','13c3c9821c9f97b1901ed2956f4e16b9f2477dbc',[]),
-            ('react-three-fiber','pmndrs/react-three-fiber','d23a8b4b6415ba8df3516a37d379c076c5343e28',[]),
-            ('rapier','dimforge/rapier','475caa3ff4646fd9a796b67d14116256f4962bc7',[]),
-            ('manim','3b1b/manim','fafa083a4fb274bba9cabde0b6e2f50ba6da0622',[]),
-            ('spark','sparkjsdev/spark','9e7ecaffec8122bbec2904223dd92854be8e44a2',[])]
+            ('unirig','VAST-AI-Research/UniRig','6793c6640ff01c8fb389f3993434124bb43d2933',['LICENSE','README.md','src','configs','blender','launch','run.py','requirements.txt']),
+            ('model-viewer','google/model-viewer','13c3c9821c9f97b1901ed2956f4e16b9f2477dbc',['LICENSE','README.md','package.json','packages/model-viewer/src','packages/model-viewer/package.json']),
+            ('react-three-fiber','pmndrs/react-three-fiber','d23a8b4b6415ba8df3516a37d379c076c5343e28',['LICENSE','readme.md','package.json','packages/fiber/src','packages/fiber/package.json','docs/API','docs/getting-started']),
+            ('rapier','dimforge/rapier','475caa3ff4646fd9a796b67d14116256f4962bc7',['LICENSE','README.md','Cargo.toml','src','crates','bindings']),
+            ('manim','3b1b/manim','fafa083a4fb274bba9cabde0b6e2f50ba6da0622',['LICENSE.md','README.md','manimlib','requirements.txt','pyproject.toml','setup.py','setup.cfg','MANIFEST.in']),
+            ('spark','sparkjsdev/spark','9e7ecaffec8122bbec2904223dd92854be8e44a2',['LICENSE','README.md','package.json','src','rust','tsconfig.json','vite.config.ts'])]
           env=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_LFS_SKIP_SMUDGE='1',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL=os.devnull)
           def obtain(spec):
               ident,repo,sha,paths=spec; d=src/ident
@@ -51,7 +51,7 @@ jobs:
                       if not any(p.startswith('LICENSE') for p in available): raise ValueError('license missing')
                       # Do not repackage example media, models or weights. Limit archives to reviewed source/doc extensions.
                       names=git('ls-tree','-r','--name-only',sha,'--',*available).splitlines()
-                      allowed={'.md','.txt','.py','.js','.mjs','.cjs','.ts','.tsx','.json','.yaml','.yml','.toml','.html','.css','.glsl','.sh','.gd','.gdshader','.svg','.lock'}
+                      allowed={'.md','.txt','.py','.js','.mjs','.cjs','.ts','.tsx','.json','.yaml','.yml','.toml','.html','.css','.glsl','.sh','.gd','.gdshader','.lock','.rs','.wgsl','.vert','.frag','.c','.h','.cpp','.cfg','.in','.tex','.xml'}
                       keep=[p for p in names if pathlib.PurePosixPath(p).suffix.lower() in allowed or pathlib.PurePosixPath(p).name in ('LICENSE','NOTICE','COPYING')]
                       if not keep: raise ValueError('empty source set')
                       archive=out/(ident+'.zip')
@@ -68,7 +68,7 @@ jobs:
               return row
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               rows=list(pool.map(obtain,packages))
-          (out/'source-receipt.json').write_text(json.dumps({'scope':'public pinned source only, selected license/source files; optional repos fetched then discarded; no upstream execution','packages':rows},indent=2))
+          (out/'source-receipt.json').write_text(json.dumps({'scope':'public pinned source only, selected license/source files from all twelve; no upstream execution','packages':rows},indent=2))
           assert all(r['status'] in ('source-fetched','selected-source-packed') and not r.get('error') for r in rows)
           PY
       - name: Preserve public source kit
@@ -95,6 +95,9 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           mkdir -p free-cpu-evidence
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version > free-cpu-evidence/ffmpeg-version.txt
           for spec in 'rea JuneYaooo/rea-video 79840bd201216ffa040a9ac93d4eaf1a0cda0266' 'animals majidmanzarpour/threejs-procedural-animals c95ae49346aa8e140a924376cec6cf0073d99512' 'open3d Moh4696/open-3d-skills abb53d2322de84e18c644c4fb43bbddd2cb6ca7e'; do
             read -r id repo sha <<< "$spec"
             git init -q "$id"
@@ -113,6 +116,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/three-peer" --ignore-scripts --no-audit --no-fund --save-exact three@0.186.0
           ln -s "$RUNNER_TEMP/three-peer/node_modules" node_modules
           cp "$RUNNER_TEMP/three-peer/package-lock.json" "$RUNNER_TEMP/free-cpu-evidence/three-package-lock.json"
+          npm pack three@0.186.0 --ignore-scripts --pack-destination "$RUNNER_TEMP/free-cpu-evidence"
       - name: Local REA video shot analysis (no model services)
         shell: bash
         run: |
