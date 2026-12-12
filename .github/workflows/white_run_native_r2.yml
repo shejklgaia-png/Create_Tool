@@ -7,11 +7,15 @@ on:
       - '.github/workflows/white_run_native_r2.yml'
 permissions:
   contents: read
-  actions: read
 jobs:
-  build-preview:
+  frame-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        case: [start0,start252,turn90,turn180,idle90,idle180,moving_target,sweep]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,49 +24,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: white-run-native-site
-          run-id: 49041699182
-          github-token: ${{ github.token }}
-          path: portal/docs/previews/motion/sera-white-run/r176-native-r2
-      - uses: actions/upload-artifact@v4
-        with:
-          name: white-run-native-site
-          path: portal/docs/previews/motion/sera-white-run/r176-native-r2
-          if-no-files-found: error
-      - name: Browser visual evidence and interaction
+      - name: Exact-frame review and normal/half speed video
         run: |
           python -m pip install 'playwright==1.62.0' 'Pillow==11.3.0'
           python -m playwright install ffmpeg
-          python portal/tools/white_run_native/browser_review.py --docs portal/docs --evidence "$RUNNER_TEMP/white-run-evidence"
+          python portal/tools/white_run_native/frame_review.py --docs portal/docs --evidence "$RUNNER_TEMP/review" --case '${{ matrix.case }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: white-run-native-evidence
-          path: |
-            ${{ runner.temp }}/white-run-evidence
-            ${{ runner.temp }}/sera-weapons-r3/import.log
-            ${{ runner.temp }}/sera-weapons-r3/export.log
+          name: white-run-exact-${{ matrix.case }}
+          path: ${{ runner.temp }}/review
           if-no-files-found: warn
-  stage-candidate:
-    needs: build-preview
-    if: github.repository == 'shejklgaia-png/Create_Tool' && github.ref == 'refs/heads/production/white-run-native-r2'
-    permissions:
-      contents: write
+  collect:
+    needs: frame-review
+    if: always()
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: white-run-native-site
-          path: docs/previews/motion/sera-white-run/r176-native-r2
-      - uses: actions/download-artifact@v4
-        with:
-          name: white-run-native-evidence
-          path: /tmp/white-run-evidence
-      - name: Commit generated viewer only to production branch
+          pattern: white-run-exact-*
+          path: review
+      - name: Collect compact review evidence
         run: |
-          git add -- docs/previews/motion/sera-white-run/r176-native-r2
-          git -c user.name='SERA production' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage native motion preview after browser checks'
-          git push origin HEAD:refs/heads/production/white-run-native-r2
+          mkdir -p summary
+          for d in review/*; do
+            test -d "$d" || continue
+            name="$(basename "$d")"
+            mkdir -p "summary/$name"
+            for f in contact.jpg report.json trace.json; do
+              test ! -f "$d/$f" || cp "$d/$f" "summary/$name/"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: white-run-exact-summary
+          path: summary
+          if-no-files-found: error
