@@ -16,11 +16,13 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
 import sys
 import threading
+import time
 import traceback
 
 KEYS = [f"{kind}_{budget}" for kind in ("Sword", "Shield") for budget in (5000, 2500, 1000)]
@@ -34,10 +36,14 @@ RENDERER_REQUIRED = {
     "shaders/sera_visible_mesh_id_outline_core.gdshaderinc",
 }
 CAPTURE_MODE = "actual_page_screenshot_with_exact_canvas_crop"
+INPUT_TIMEOUT_MS = 30000
+SLOW_INPUT_SECONDS = 10.0
 CAPTURE_GEOMETRY_JS = """() => {
-  const r=document.querySelector('#canvas').getBoundingClientRect();
+  const c=document.querySelector('#canvas'),r=c.getBoundingClientRect();
   return {device_pixel_ratio:devicePixelRatio,scroll_x:scrollX,scroll_y:scrollY,
     viewport:{width:innerWidth,height:innerHeight},
+    drawing_buffer:{width:c.width,height:c.height},
+    runtime_viewport:window.seraState ? window.seraState.viewport_size : null,
     canvas:{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
 }"""
 
@@ -111,6 +117,10 @@ def preflight(args):
     require(receipt.get("render_policy") == "SERA_GAME_NATIVE_RENDER_REQUIRED_V1", "Canonical native renderer policy missing")
     require(receipt.get("exported") is True, "Viewer is not exported")
     require(str(receipt.get("engine_version", "")).startswith("4.7.2.stable"), "Godot 4.7.2 export required")
+    require(receipt.get("canvas_sizing", {}).get("canvas_resize_policy") == 0, "Export must size the drawing buffer from the actual CSS canvas")
+    configurations = re.findall(r'(?m)^const GODOT_CONFIG = (\{[^\n]+\});[ \t]*$', (args.site / "index.html").read_text())
+    require(len(configurations) == 1 and json.loads(configurations[0]).get("canvasResizePolicy") == 0, "Actual exported HTML still uses window-sized canvas resizing")
+    require(receipt.get("weapon_builder_sha256") == sha(args.viewer_source / "build_weapon_viewer.py"), "Weapon builder differs from the actual exported receipt")
     catalog = receipt.get("weapon_catalog", {})
     originals = load(args.models)
     require(set(catalog) == set(KEYS) == set(originals), "Exactly the six weapon/LOD catalog entries are required")
@@ -186,6 +196,9 @@ def identity_errors(state, key, entry):
         errors.append("Invalid pan state")
     if type(state.get("outline")) is not bool or type(state.get("shade")) is not bool:
         errors.append("Invalid rendering-toggle state")
+    viewport = state.get("viewport_size")
+    if not (isinstance(viewport, list) and len(viewport) == 2 and all(finite_number(value) and value > 0 for value in viewport)):
+        errors.append("Missing or invalid actual Godot viewport size")
     return errors
 
 def image_difference(before, after):
@@ -211,6 +224,12 @@ def exact_canvas_crop(page_png, geometry):
     require(aligned(box["width"], "canvas width") == right - left and aligned(box["height"], "canvas height") == bottom - top, "Inconsistent canvas rectangle")
     require(0 <= left < right <= width and 0 <= top < bottom <= height, "Canvas crop is outside the actual viewport")
     require(right - left >= 200 and bottom - top >= 200, "Canvas crop is too small")
+    require(geometry["drawing_buffer"] == {"width": right - left, "height": bottom - top}, "Actual drawing buffer differs from the DPR=1 CSS canvas; refusing a stretched render")
+    runtime = geometry["runtime_viewport"]
+    require(isinstance(runtime, list) and len(runtime) == 2 and all(finite_number(value) and value >= 200 for value in runtime), "Missing or degenerate actual Godot viewport for aspect verification")
+    css_aspect = (right - left) / (bottom - top)
+    pixel_tolerance = max(1 / (right - left), 1 / (bottom - top), 1 / runtime[0], 1 / runtime[1])
+    require(abs((runtime[0] / runtime[1]) / css_aspect - 1) <= pixel_tolerance, "Actual Godot viewport aspect differs from the CSS canvas and drawing buffer")
     with Image.open(io.BytesIO(page_png)) as page_image:
         require(page_image.format == "PNG" and page_image.size == (width, height), "Page PNG size differs from the DPR=1 viewport; refusing crop")
         page_image.load()
@@ -224,7 +243,7 @@ class ViewCheck:
         self.page, self.context, self.output = page, context, output
         self.entry, self.key, self.touch = entry, key, touch
         self.output.mkdir(parents=True)
-        self.record = {"key": key, "expected": entry, "operations": [], "screenshots": {}, "passed": False}
+        self.record = {"key": key, "expected": entry, "operations": [], "input_timings": [], "capture_attempts": {}, "screenshots": {}, "passed": False}
 
     def state(self):
         return self.page.evaluate("() => window.seraState ? JSON.parse(JSON.stringify(window.seraState)) : null")
@@ -239,23 +258,38 @@ class ViewCheck:
         require(not identity_errors(state, self.key, self.entry), "Wrong model/state: " + "; ".join(identity_errors(state, self.key, self.entry)))
         return state
 
-    def click(self, selector):
+    def click(self, selector, timeout_ms=INPUT_TIMEOUT_MS):
         locator = self.page.locator(selector)
-        locator.tap(timeout=10000) if self.touch else locator.click(timeout=10000)
+        observed = {"selector": selector, "input": "tap" if self.touch else "click", "timeout_ms": timeout_ms, "navigation_expected": False, "started_at_utc": now(), "completed": False}
+        started = time.monotonic()
+        try:
+            locator.tap(timeout=timeout_ms) if self.touch else locator.click(timeout=timeout_ms, no_wait_after=True)
+            observed["completed"] = True
+        except Exception as exc:
+            observed["failure"] = type(exc).__name__ + ": " + str(exc)
+            raise
+        finally:
+            observed["elapsed_seconds"] = time.monotonic() - started
+            observed["over_10_seconds"] = observed["elapsed_seconds"] > SLOW_INPUT_SECONDS
+            self.record["input_timings"].append(observed)
 
     def capture(self, name):
         self.settle()
         full = self.output / (name + ".png")
         canvas = self.output / (name + "_canvas.png")
         geometry_before = self.page.evaluate(CAPTURE_GEOMETRY_JS)
+        attempt = {"page": full.name, "geometry_before": geometry_before, "completed": False}
+        self.record["capture_attempts"][name] = attempt
         page_pixels = self.page.screenshot(path=str(full), full_page=True)
         geometry_after = self.page.evaluate(CAPTURE_GEOMETRY_JS)
+        attempt.update({"page_sha256": sha(full), "geometry_after": geometry_after})
         require(geometry_before == geometry_after, "Canvas geometry changed during the page screenshot")
         pixels, crop_box = exact_canvas_crop(page_pixels, geometry_before)
         canvas.write_bytes(pixels)
         page_sha256 = sha(full)
         self.record["screenshots"][name] = {"captured_at_utc": now(), "page": full.name, "page_sha256": page_sha256, "canvas": canvas.name, "canvas_sha256": sha(canvas), "state": self.state(),
                                             "capture_mode": CAPTURE_MODE, "canvas_bbox": geometry_before["canvas"], "crop_box_pixels": crop_box, "source_page_sha256": page_sha256, "capture_geometry": geometry_before, "geometry_stable_across_capture": True}
+        self.record["capture_attempts"][name]["completed"] = True
         return pixels
 
     def reset(self):
@@ -326,10 +360,13 @@ class ViewCheck:
         session = self.context.new_cdp_session(self.page)
         box, x, y = self.canvas_center()
         span = min(40, box["width"] * .12)
+        active_touch = False
         def points(values):
             return [{"id": index, "x": a, "y": b, "radiusX": 6, "radiusY": 6, "force": 1} for index, a, b in values]
         def dispatch(kind, values):
+            nonlocal active_touch
             session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points(values)})
+            active_touch = bool(values)
         try:
             before = self.reset()
             dispatch("touchStart", [(0, x - span, y)])
@@ -362,7 +399,10 @@ class ViewCheck:
             self.reset()
         finally:
             try:
-                dispatch("touchEnd", [])
+                self.record["touch_cleanup"] = {"active_touch_at_cleanup": active_touch, "extra_touch_end_sent": False}
+                if active_touch:
+                    dispatch("touchEnd", [])
+                    self.record["touch_cleanup"]["extra_touch_end_sent"] = True
             finally:
                 session.detach()
 
@@ -389,7 +429,7 @@ class ViewCheck:
                 coordinates = locator.get_attribute("data-view")
                 yaw, pitch = [float(value) for value in coordinates.split(",")]
                 label = locator.inner_text()
-                locator.tap() if self.touch else locator.click()
+                self.click(f'[data-view="{coordinates}"]', timeout_ms=30000)
                 observed = self.wait({"yaw": yaw, "pitch": pitch})
                 self.capture(f"view_{index:02d}")
                 self.record["operations"].append({"action": "view", "label": label, "requested": [yaw, pitch], "observed": observed})
@@ -411,9 +451,21 @@ class ViewCheck:
 
 def check_selection_sequence(page, catalog, touch, record, phase):
     """Check ordered UI transitions only; do not claim full-case coverage."""
+    record["input_timings"] = []
     def click(selector):
         locator = page.locator(selector)
-        locator.tap(timeout=10000) if touch else locator.click(timeout=10000)
+        timing = {"selector": selector, "input": "tap" if touch else "click", "timeout_ms": INPUT_TIMEOUT_MS, "navigation_expected": False, "started_at_utc": now(), "completed": False}
+        started = time.monotonic()
+        try:
+            locator.tap(timeout=INPUT_TIMEOUT_MS) if touch else locator.click(timeout=INPUT_TIMEOUT_MS, no_wait_after=True)
+            timing["completed"] = True
+        except Exception as exc:
+            timing["failure"] = type(exc).__name__ + ": " + str(exc)
+            raise
+        finally:
+            timing["elapsed_seconds"] = time.monotonic() - started
+            timing["over_10_seconds"] = timing["elapsed_seconds"] > SLOW_INPUT_SECONDS
+            record["input_timings"].append(timing)
     record["started_at_utc"] = now()
     try:
         for key in KEYS:
@@ -560,6 +612,8 @@ def main():
     args.out.mkdir(parents=True)
     report = {"format": "SERA_WEAPONS_VIEWER_BROWSER_CHECK_V1", "scope": args.scope, "started_at_utc": now(), "checker_sha256": sha(__file__), "browser_executed": False, "functional_checks_passed": False, "profiles": [], "actual_android_verified": False, "public_https_verified": False, "aesthetic_review": "pending actual reviewer inspection", "release_approval": False, "capture_mode": CAPTURE_MODE,
               "selected_models": selected_models, "selected_profiles": selected_profiles,
+              "input_wait_policy": {"functional_wait_timeout_ms": INPUT_TIMEOUT_MS, "slow_input_record_threshold_seconds": SLOW_INPUT_SECONDS, "performance_gate_pass": False,
+                                    "basis": "The software-rendered run observed input effects after the earlier 10-second action timeout. The normal Playwright 30-second functional wait is used; actual elapsed time and values above 10 seconds remain recorded. No actual-device latency approval."},
               "test_scope": {
                   "mode": "full_matrix" if full_matrix_requested else "selected_cases",
                   "preflight_models": list(KEYS),

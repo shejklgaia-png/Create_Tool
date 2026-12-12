@@ -366,6 +366,10 @@ def create_candidate(payload, repo, sera, work, report):
     summary = {"format": "SERA_WEAPONS_CHROME_SUMMARY_V1", "scope": request["scope"], "completed_at_utc": report["completed_at_utc"],
                "browser_version": report["browser_version"], "browser_executed": True, "functional_checks_passed": True,
                "sandbox_enabled": report["sandbox_enabled"], "software_graphics_requested": report["software_graphics_requested"],
+               "input_wait_policy": copy.deepcopy(report["input_wait_policy"]),
+               "input_timing_observations": {"recorded_input_count": sum(len(model["input_timings"]) for row in report["profiles"] for model in row["models"]) + sum(len(row["selection_sequence"]["input_timings"]) for row in report["profiles"]),
+                                             "over_10_seconds_count": sum(item["over_10_seconds"] for row in report["profiles"] for model in row["models"] for item in model["input_timings"]) + sum(item["over_10_seconds"] for row in report["profiles"] for item in row["selection_sequence"]["input_timings"]),
+                                             "performance_gate_pass": False},
                "checker_sha256": report["checker_sha256"], "observed_report_sha256": sha(work / "browser-check/browser_check.json"),
                "receipt_sha256": report["preflight"]["receipt_sha256"], "unique_glb_sha256_count": report["preflight"]["unique_glb_sha256_count"],
                "profiles": [{"name": row["profile"]["name"], "width": row["profile"]["width"], "height": row["profile"]["height"], "passed": row["passed"], "models": [model["key"] for model in row["models"]]} for row in report["profiles"]],
@@ -404,6 +408,9 @@ def validate_browser_case(folder, request, bundle, bundle_sha, preflight, checke
     require(report["actual_android_verified"] is False and report["public_https_verified"] is False and report["release_approval"] is False, "Case claims an unperformed approval")
     require(report["checker_sha256"] == request["code_sha256"]["viewer/check_native_viewer.py"] and report["capture_mode"] == checker.CAPTURE_MODE, "Case used a different checker/capture method")
     require(report["sandbox_enabled"] is True and report["software_graphics_requested"] == "ANGLE SwiftShader", "Browser sandbox/rendering conditions changed")
+    require(report["input_wait_policy"]["functional_wait_timeout_ms"] == checker.INPUT_TIMEOUT_MS
+            and report["input_wait_policy"]["slow_input_record_threshold_seconds"] == checker.SLOW_INPUT_SECONDS
+            and report["input_wait_policy"]["performance_gate_pass"] is False, "Functional wait policy or performance scope changed")
     require(report["selected_models"] == [key] and report["selected_profiles"] == [profile], "Case selection differs from the matrix")
     require(preflight_identity(report["preflight"]) == preflight_identity(preflight), "Case preflight differs beyond runner-local paths")
     scope = report["test_scope"]
@@ -481,12 +488,12 @@ def aggregate_browser_cases(payload, repo, sera, work, cases):
         # Version, capture, sandbox and software-rendering conditions must agree.
         first = observed[(KEYS[0], PROFILE_NAMES[0])][1]
         for _, report, _, _ in observed.values():
-            for field in ("browser_version", "installed_version", "capture_mode", "checker_sha256", "sandbox_enabled", "software_graphics_requested"):
+            for field in ("browser_version", "installed_version", "capture_mode", "checker_sha256", "sandbox_enabled", "software_graphics_requested", "input_wait_policy"):
                 require(report[field] == first[field], "Browser case environment differs: " + field)
         output = work / "browser-check"
         require(not output.exists(), "Aggregation output must be new; keep older partial evidence")
         output.mkdir()
-        merged = {field: copy.deepcopy(first[field]) for field in ("format", "scope", "browser_version", "installed_version", "capture_mode", "checker_sha256", "sandbox_enabled", "software_graphics_requested")}
+        merged = {field: copy.deepcopy(first[field]) for field in ("format", "scope", "browser_version", "installed_version", "capture_mode", "checker_sha256", "sandbox_enabled", "software_graphics_requested", "input_wait_policy")}
         merged.update({"started_at_utc": min(item[1]["started_at_utc"] for item in observed.values()),
                        "completed_at_utc": max(item[1]["completed_at_utc"] for item in observed.values()), "aggregated_at_utc": utc(),
                        "browser_executed": True, "functional_checks_passed": True, "status": "functional_checks_completed",

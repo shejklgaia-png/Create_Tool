@@ -14,6 +14,7 @@ func _ready() -> void:
     if file != null:
         weapon_catalog = JSON.parse_string(file.get_as_text())
     super._ready()
+    get_viewport().size_changed.connect(_weapon_state)
     yaw = 25.0
     pitch = -12.0
     _select_asset("Sword", 5000)
@@ -51,6 +52,14 @@ func _select_asset(kind: String, budget: int) -> void:
     if kind not in ["Sword", "Shield"] or budget not in [5000, 2500, 1000]:
         return
     var path := "res://assets/%s_%d.glb" % [kind, budget]
+    if kind == weapon_kind and budget == weapon_budget and loaded_resource_path == path and is_instance_valid(model_root) and loaded_meshes > 0:
+        touches.clear()
+        drag = false
+        zoom = 1.0
+        pan = Vector2.ZERO
+        _view()
+        _weapon_state()
+        return
     var scene := load(path) as PackedScene
     if scene == null:
         push_error("Missing weapon asset: " + path)
@@ -135,6 +144,7 @@ func _weapon_state() -> void:
         return
     var key := "%s_%d" % [weapon_kind, weapon_budget]
     var entry: Dictionary = weapon_catalog.get(key, {})
+    var viewport_size := get_viewport().get_visible_rect().size
     var state := {
         "kind": weapon_kind, "budget": weapon_budget,
         "triangles": entry.get("triangles", 0),
@@ -142,6 +152,7 @@ func _weapon_state() -> void:
         "sha256": entry.get("sha256", ""),
         "loaded_resource_path": loaded_resource_path,
         "loaded_triangles": loaded_triangles, "loaded_meshes": loaded_meshes,
+        "viewport_size": [viewport_size.x, viewport_size.y],
         "pan": [pan.x, pan.y],
         "yaw": yaw, "pitch": pitch, "zoom": zoom,
         "outline": outline_enabled, "shade": shade_enabled

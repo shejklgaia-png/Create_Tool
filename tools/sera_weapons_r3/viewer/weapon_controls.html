@@ -28,8 +28,36 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;col
  window.seraState=null;window.seraErrors=[];
  window.addEventListener('error',e=>window.seraErrors.push(String(e.message)));
  document.querySelectorAll('#weapon-ui button').forEach(b=>b.disabled=true);
- new ResizeObserver(entries=>{document.documentElement.style.setProperty('--controls-height',Math.ceil(entries[0].target.getBoundingClientRect().height)+'px');window.dispatchEvent(new Event('resize'))}).observe(document.getElementById('weapon-ui'));
- window.seraNativeReady=()=>{ready=true;document.querySelectorAll('#weapon-ui button').forEach(b=>b.disabled=false);document.getElementById('boot-message').hidden=true};
+ const canvas=document.getElementById('canvas'),controls=document.getElementById('weapon-ui');
+ const syncCanvasSize=()=>{
+  const controlsHeight=Math.ceil(controls.getBoundingClientRect().height)+'px';
+  if(document.documentElement.style.getPropertyValue('--controls-height')!==controlsHeight)document.documentElement.style.setProperty('--controls-height',controlsHeight);
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<=0||rect.height<=0)return;
+  // Godot's policy 0 reads these backing dimensions on its next size update.
+  // Use the same DPR for both axes, as the official HiDPI resize path does;
+  // the CSS rectangle excludes the controls and must remain CSS-owned.
+  const scale=window.devicePixelRatio||1;
+  const width=Math.max(1,Math.floor(rect.width*scale)),height=Math.max(1,Math.floor(rect.height*scale));
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
+ };
+ // This script precedes index.js/Engine, so the first buffer is already sized.
+ syncCanvasSize();
+ const sizeObserver=new ResizeObserver(syncCanvasSize);
+ sizeObserver.observe(controls);sizeObserver.observe(canvas);
+ window.addEventListener('resize',syncCanvasSize);
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',syncCanvasSize);
+ // A display/DPR change need not change the CSS rectangle or fire its observer.
+ let resolutionQuery;
+ const watchPixelRatio=()=>{
+  if(resolutionQuery)resolutionQuery.removeEventListener('change',watchPixelRatio);
+  resolutionQuery=window.matchMedia(`(resolution: ${window.devicePixelRatio||1}dppx)`);
+  resolutionQuery.addEventListener('change',watchPixelRatio);
+  syncCanvasSize();
+ };
+ watchPixelRatio();
+ window.seraNativeReady=()=>{syncCanvasSize();ready=true;document.querySelectorAll('#weapon-ui button').forEach(b=>b.disabled=false);document.getElementById('boot-message').hidden=true};
  window.seraShoulderReady=()=>{};window.seraTrialReady=()=>{};window.seraNativeState=()=>{};window.seraShoulderState=()=>{};window.seraTrialState=()=>{};
  window.seraWeaponState=json=>{const s=JSON.parse(json);window.seraState=s;kind=s.kind;budget=s.budget;document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));document.querySelectorAll('[data-budget]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));document.getElementById('weapon-info').textContent=`${kind==='Sword'?'剣':'盾'} · ${Number(s.quads).toLocaleString()} 四角面 / ${Number(s.triangles).toLocaleString()} tris`;};
  document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>send('asset',b.dataset.kind,budget));

@@ -15,6 +15,21 @@ HERE = Path(__file__).resolve().parent
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+def set_canvas_resize_policy(html):
+    """Let the controls size the buffer to their CSS canvas, not the window."""
+    matches = list(re.finditer(r'(?m)^const GODOT_CONFIG = (\{[^\n]+\});[ \t]*$', html))
+    if len(matches) != 1:
+        raise ValueError('Expected exactly one JSON GODOT_CONFIG in the official export')
+    match = matches[0]
+    config = json.loads(match.group(1))
+    if config.get('canvasResizePolicy') not in (0, 1, 2):
+        raise ValueError('Unexpected Godot canvas resize configuration')
+    # Official policy 0 observes externally set canvas.width/height and updates
+    # the engine framebuffer without replacing the controls' CSS dimensions.
+    config['canvasResizePolicy'] = 0
+    encoded = json.dumps(config, separators=(',', ':'))
+    return html[:match.start(1)] + encoded + html[match.end(1):]
+
 def run_godot(arguments, log_path):
     """Godot can return zero after a script failure; require clean observed output."""
     result = subprocess.run(arguments, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -108,6 +123,7 @@ def main():
         marker = '<script src="index.js"></script>'
         if marker not in html:
             raise ValueError('Unexpected Godot export template')
+        html = set_canvas_resize_policy(html)
         html = html.replace(marker,(HERE/'weapon_controls.html').read_text()+'\n'+marker,1)
         html = html.replace("'onProgress': function (current, total) {",
                             "'onProgress': function (current, total) {\nwindow.seraBoot.progress(current,total);",1)
@@ -115,6 +131,10 @@ def main():
                             "function displayFailureNotice(err) {\nwindow.seraBoot.fail(String(err));",1)
         html_path.write_text(html.replace('lang="en"','lang="ja"',1))
         receipt['exported'] = True
+        receipt['canvas_sizing'] = {'canvas_resize_policy':0,
+                                   'buffer_source':'CSS canvas bounding rectangle multiplied by devicePixelRatio on both axes',
+                                   'rounding':'floor, matching the official Godot HiDPI resize path',
+                                   'browser_verified':False}
         receipt['observed_godot_validation'] = {'import':imported, 'export':exported}
         receipt['engine_version'] = subprocess.check_output([a.godot,'--version'],text=True).strip()
         receipt['web_files'] = {f.name:sha(f) for f in sorted(a.site.iterdir()) if f.is_file() and f.name!='preview_receipt.json'}
