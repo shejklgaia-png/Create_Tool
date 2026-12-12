@@ -3,6 +3,8 @@
 
 Run on the dedicated execution host after exporting the viewer. --preflight-only
 checks files and hashes without claiming that a browser was launched.
+Optional --model and --profile select browser cases only. Every invocation still
+preflights all six GLBs and canonical sources; a subset pass is not a full pass.
 """
 import argparse
 from collections import defaultdict
@@ -31,6 +33,13 @@ RENDERER_REQUIRED = {
     "scripts/sera_outline_standard.gd", "scripts/sera_part_preview_lighting.gd",
     "shaders/sera_visible_mesh_id_outline_core.gdshaderinc",
 }
+CAPTURE_MODE = "actual_page_screenshot_with_exact_canvas_crop"
+CAPTURE_GEOMETRY_JS = """() => {
+  const r=document.querySelector('#canvas').getBoundingClientRect();
+  return {device_pixel_ratio:devicePixelRatio,scroll_x:scrollX,scroll_y:scrollY,
+    viewport:{width:innerWidth,height:innerHeight},
+    canvas:{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
+}"""
 
 def require(condition, message):
     if not condition:
@@ -187,6 +196,29 @@ def image_difference(before, after):
     delta = ImageChops.difference(a, b)
     return {"changed": delta.getbbox() is not None, "difference_bbox": delta.getbbox(), "before_sha256": hashlib.sha256(before).hexdigest(), "after_sha256": hashlib.sha256(after).hexdigest()}
 
+def exact_canvas_crop(page_png, geometry):
+    """Extract unchanged integer-aligned pixels from one actual page capture."""
+    from PIL import Image
+    require(geometry["device_pixel_ratio"] == 1, "Exact canvas crop requires DPR=1")
+    require(geometry["scroll_x"] == 0 and geometry["scroll_y"] == 0, "Exact canvas crop requires an unscrolled viewport")
+    def aligned(value, name):
+        require(finite_number(value) and abs(value - round(value)) <= 1e-6, "Non-integer/nonfinite capture geometry: " + name)
+        return int(round(value))
+    width = aligned(geometry["viewport"]["width"], "viewport width")
+    height = aligned(geometry["viewport"]["height"], "viewport height")
+    box = geometry["canvas"]
+    left, top, right, bottom = [aligned(box[name], name) for name in ("x", "y", "right", "bottom")]
+    require(aligned(box["width"], "canvas width") == right - left and aligned(box["height"], "canvas height") == bottom - top, "Inconsistent canvas rectangle")
+    require(0 <= left < right <= width and 0 <= top < bottom <= height, "Canvas crop is outside the actual viewport")
+    require(right - left >= 200 and bottom - top >= 200, "Canvas crop is too small")
+    with Image.open(io.BytesIO(page_png)) as page_image:
+        require(page_image.format == "PNG" and page_image.size == (width, height), "Page PNG size differs from the DPR=1 viewport; refusing crop")
+        page_image.load()
+        canvas_image = page_image.crop((left, top, right, bottom))
+        output = io.BytesIO()
+        canvas_image.save(output, format="PNG")
+    return output.getvalue(), [left, top, right, bottom]
+
 class ViewCheck:
     def __init__(self, page, context, output, entry, key, touch):
         self.page, self.context, self.output = page, context, output
@@ -215,9 +247,15 @@ class ViewCheck:
         self.settle()
         full = self.output / (name + ".png")
         canvas = self.output / (name + "_canvas.png")
-        self.page.screenshot(path=str(full), full_page=True)
-        pixels = self.page.locator("#canvas").screenshot(path=str(canvas))
-        self.record["screenshots"][name] = {"captured_at_utc": now(), "page": full.name, "page_sha256": sha(full), "canvas": canvas.name, "canvas_sha256": sha(canvas), "state": self.state()}
+        geometry_before = self.page.evaluate(CAPTURE_GEOMETRY_JS)
+        page_pixels = self.page.screenshot(path=str(full), full_page=True)
+        geometry_after = self.page.evaluate(CAPTURE_GEOMETRY_JS)
+        require(geometry_before == geometry_after, "Canvas geometry changed during the page screenshot")
+        pixels, crop_box = exact_canvas_crop(page_pixels, geometry_before)
+        canvas.write_bytes(pixels)
+        page_sha256 = sha(full)
+        self.record["screenshots"][name] = {"captured_at_utc": now(), "page": full.name, "page_sha256": page_sha256, "canvas": canvas.name, "canvas_sha256": sha(canvas), "state": self.state(),
+                                            "capture_mode": CAPTURE_MODE, "canvas_bbox": geometry_before["canvas"], "crop_box_pixels": crop_box, "source_page_sha256": page_sha256, "capture_geometry": geometry_before, "geometry_stable_across_capture": True}
         return pixels
 
     def reset(self):
@@ -371,6 +409,43 @@ class ViewCheck:
             save(self.output / "model_check.json", self.record)
         return self.record
 
+def check_selection_sequence(page, catalog, touch, record, phase):
+    """Check ordered UI transitions only; do not claim full-case coverage."""
+    def click(selector):
+        locator = page.locator(selector)
+        locator.tap(timeout=10000) if touch else locator.click(timeout=10000)
+    record["started_at_utc"] = now()
+    try:
+        for key in KEYS:
+            phase["value"] = "selection_sequence:" + key
+            kind, budget = key.split("_")
+            step = {"key": key, "observed": None, "identity_errors": [], "selection_ui": {}, "framing_reset": False, "passed": False}
+            record["steps"].append(step)
+            click(f'[data-kind="{kind}"]')
+            page.wait_for_function("kind => window.seraState && window.seraState.kind===kind", arg=kind, timeout=15000)
+            click(f'[data-budget="{budget}"]')
+            page.wait_for_function("expected => window.seraState && Object.entries(expected).every(([key,value]) => window.seraState[key]===value)", arg={"kind": kind, "budget": int(budget), "sha256": catalog[key]["sha256"]}, timeout=15000)
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            state = page.evaluate("() => window.seraState ? JSON.parse(JSON.stringify(window.seraState)) : null")
+            step["observed"] = state
+            step["identity_errors"] = identity_errors(state, key, catalog[key])
+            require(not step["identity_errors"], "Selection sequence identity mismatch for " + key + ": " + "; ".join(step["identity_errors"]))
+            ui = {"kind_pressed": page.locator(f'[data-kind="{kind}"]').get_attribute("aria-pressed"),
+                  "budget_pressed": page.locator(f'[data-budget="{budget}"]').get_attribute("aria-pressed"),
+                  "active_kind_count": page.locator('[data-kind][aria-pressed="true"]').count(),
+                  "active_budget_count": page.locator('[data-budget][aria-pressed="true"]').count()}
+            step["selection_ui"] = ui
+            require(ui["kind_pressed"] == "true" and ui["budget_pressed"] == "true" and ui["active_kind_count"] == 1 and ui["active_budget_count"] == 1, "Selection sequence UI mismatch for " + key)
+            step["framing_reset"] = state["zoom"] == 1 and state["pan"] == [0, 0]
+            require(step["framing_reset"], "Selection sequence did not reset framing for " + key)
+            step["passed"] = True
+        record["passed"] = [step["key"] for step in record["steps"]] == KEYS and all(step["passed"] for step in record["steps"])
+    except Exception as exc:
+        record["failure"] = type(exc).__name__ + ": " + str(exc)
+        raise
+    finally:
+        record["completed_at_utc"] = now()
+
 def check_layout(page):
     layout = page.evaluate("""() => {
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
@@ -410,7 +485,7 @@ def browser_checks(args, report):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=executable, headless=True, chromium_sandbox=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
             report.update({"browser_executed": True, "browser_version": browser.version, "browser_executable": executable, "installed_version": installed_version, "sandbox_enabled": True, "software_graphics_requested": "ANGLE SwiftShader"})
-            for profile in PROFILES:
+            for profile in (item for item in PROFILES if item["name"] in report["selected_profiles"]):
                 result = {"profile": profile, "models": [], "console": [], "page_errors": [], "request_errors": [], "http_errors": [], "passed": False, "actual_android": False}
                 report["profiles"].append(result)
                 context = browser.new_context(viewport={"width": profile["width"], "height": profile["height"]}, device_scale_factor=1, is_mobile=profile["touch"], has_touch=profile["touch"])
@@ -429,13 +504,22 @@ def browser_checks(args, report):
                     result["layout"] = check_layout(page)
                     result["initial_state"] = page.evaluate("() => window.seraState")
                     require(not identity_errors(result["initial_state"], "Sword_5000", report["preflight"]["catalog"]["Sword_5000"]), "Initial model differs from catalog")
-                    for key in KEYS:
+                    if report["selected_models"] == ["Sword_5000"]:
+                        result["selection_sequence"] = {
+                            "format": "SERA_WEAPONS_SELECTION_SEQUENCE_V1",
+                            "scope": "Supplementary sequential selection identity/UI/framing check only; not full case coverage for the other five models.",
+                            "requested_keys": list(KEYS), "steps": [], "passed": False,
+                            "full_case_coverage": False, "additional_screenshots": False,
+                        }
+                        check_selection_sequence(page, report["preflight"]["catalog"], profile["touch"], result["selection_sequence"], phase)
+                        require(result["selection_sequence"]["passed"], "Supplementary model selection sequence failed")
+                    for key in report["selected_models"]:
                         phase["value"] = key
                         check = ViewCheck(page, context, folder / key, report["preflight"]["catalog"][key], key, profile["touch"])
                         result["models"].append(check.run())
                     result["application_errors"] = page.evaluate("() => Array.isArray(window.seraErrors) ? [...window.seraErrors] : ['Missing seraErrors array']")
                     console_errors = [item for item in result["console"] if item["type"] == "error"]
-                    result["passed"] = len(result["models"]) == 6 and all(item["passed"] for item in result["models"]) and not console_errors and not result["page_errors"] and not result["request_errors"] and not result["http_errors"] and not result["application_errors"]
+                    result["passed"] = [item["key"] for item in result["models"]] == report["selected_models"] and all(item["passed"] for item in result["models"]) and not console_errors and not result["page_errors"] and not result["request_errors"] and not result["http_errors"] and not result["application_errors"]
                 except Exception as exc:
                     result["failure"] = type(exc).__name__ + ": " + str(exc)
                     try:
@@ -462,14 +546,31 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--chrome", type=Path)
     parser.add_argument("--scope", required=True, help="Honest scope, e.g. calibration coupon selectors or real silhouette weapons")
+    parser.add_argument("--model", choices=KEYS, help="Run browser checks for one model; default: all six. Preflight always checks all six.")
+    parser.add_argument("--profile", choices=[item["name"] for item in PROFILES], help="Run browser checks for one profile; default: both profiles.")
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
+    selected_models = [args.model] if args.model else list(KEYS)
+    selected_profiles = [args.profile] if args.profile else [item["name"] for item in PROFILES]
+    full_matrix_requested = selected_models == KEYS and selected_profiles == [item["name"] for item in PROFILES]
     for field in ("site", "stage", "models", "sera", "viewer_source"):
         setattr(args, field, getattr(args, field).resolve(strict=True))
     args.out = args.out.resolve()
     require(not args.out.exists(), "Use a fresh result directory")
     args.out.mkdir(parents=True)
-    report = {"format": "SERA_WEAPONS_VIEWER_BROWSER_CHECK_V1", "scope": args.scope, "started_at_utc": now(), "checker_sha256": sha(__file__), "browser_executed": False, "functional_checks_passed": False, "profiles": [], "actual_android_verified": False, "public_https_verified": False, "aesthetic_review": "pending actual reviewer inspection", "release_approval": False}
+    report = {"format": "SERA_WEAPONS_VIEWER_BROWSER_CHECK_V1", "scope": args.scope, "started_at_utc": now(), "checker_sha256": sha(__file__), "browser_executed": False, "functional_checks_passed": False, "profiles": [], "actual_android_verified": False, "public_https_verified": False, "aesthetic_review": "pending actual reviewer inspection", "release_approval": False, "capture_mode": CAPTURE_MODE,
+              "selected_models": selected_models, "selected_profiles": selected_profiles,
+              "test_scope": {
+                  "mode": "full_matrix" if full_matrix_requested else "selected_cases",
+                  "preflight_models": list(KEYS),
+                  "requested_cases": [{"model": key, "profile": name} for name in selected_profiles for key in selected_models],
+                  "requested_case_count": len(selected_models) * len(selected_profiles),
+                  "full_matrix_case_count": len(KEYS) * len(PROFILES),
+                  "full_matrix_requested": full_matrix_requested,
+                  "observed_cases": [], "observed_case_count": 0, "passed_case_count": 0,
+                  "full_matrix_functional_checks_passed": False,
+                  "functional_checks_passed_means": "All requested selected browser cases passed; no claim about unselected cases. Every invocation preflights all six models and canonical source hashes.",
+              }}
     exit_code = 1
     try:
         report["preflight"] = preflight(args)
@@ -478,7 +579,7 @@ def main():
             exit_code = 0
         else:
             browser_checks(args, report)
-            report["functional_checks_passed"] = report["browser_executed"] and len(report["profiles"]) == len(PROFILES) and all(profile["passed"] for profile in report["profiles"])
+            report["functional_checks_passed"] = report["browser_executed"] and [profile["profile"]["name"] for profile in report["profiles"]] == selected_profiles and all(profile["passed"] for profile in report["profiles"])
             report["status"] = "functional_checks_completed" if report["functional_checks_passed"] else "browser_checks_failed"
             exit_code = 0 if report["functional_checks_passed"] else 1
     except Exception as exc:
@@ -487,9 +588,11 @@ def main():
         report["traceback"] = traceback.format_exc()
     finally:
         report["completed_at_utc"] = now()
-        report["limits"] = "Real desktop Chrome and mobile touch emulation only. Source hashes and runtime identity are checked; screenshots require visual interpretation. No real Android, public HTTPS, aesthetic approval, or game integration claim."
+        observed_cases = [{"model": model["key"], "profile": profile["profile"]["name"], "passed": model["passed"] is True} for profile in report["profiles"] for model in profile["models"]]
+        report["test_scope"].update({"observed_cases": observed_cases, "observed_case_count": len(observed_cases), "passed_case_count": sum(case["passed"] for case in observed_cases), "full_matrix_functional_checks_passed": full_matrix_requested and report["functional_checks_passed"]})
+        report["limits"] = "functional_checks_passed covers selected_models x selected_profiles only; a subset pass is not a full six-model/two-profile pass. Real desktop Chrome and mobile touch emulation only. Source hashes and runtime identity are checked; screenshots require visual interpretation. No real Android, public HTTPS, aesthetic approval, or game integration claim."
         save(args.out / "browser_check.json", report)
-    print(json.dumps({"status": report["status"], "browser_executed": report["browser_executed"], "functional_checks_passed": report["functional_checks_passed"], "report": str(args.out / "browser_check.json")}, ensure_ascii=False))
+    print(json.dumps({"status": report["status"], "browser_executed": report["browser_executed"], "functional_checks_passed": report["functional_checks_passed"], "selected_models": selected_models, "selected_profiles": selected_profiles, "test_scope": report["test_scope"], "report": str(args.out / "browser_check.json")}, ensure_ascii=False))
     raise SystemExit(exit_code)
 
 if __name__ == "__main__":
