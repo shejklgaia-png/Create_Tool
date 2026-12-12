@@ -1,0 +1,67 @@
+{
+  "format": "SERA_WEAPONS_PORTAL_REQUEST_V1",
+  "project": "sera-weapons",
+  "preview_version": "R3-NATIVE",
+  "source_stage": "detail",
+  "scope": "SERA剣・盾の3LOD単体モデル確認版。固定SERA描画で6個の実GLBを切替表示します。実Android・ゲーム内装着と動作の検証は未実施です。",
+  "approval_state": "unapproved_review_candidate",
+  "game_sha": "748a347239e50183e93779045753f9242745e610",
+  "portal_manifest_before_sha256": "7ab029c069cd96d415c02b8381682ef5dfb4d9468d979d21e6543a99e9418bf0",
+  "assets": {
+    "Sword_5000": {
+      "data_file": "inputs/Sword_5000.glb.b64",
+      "triangle_budget": 5000,
+      "sha256": "f26fcd4081c595ecf77534eac052bb9feb47e508459f53d693b75a3b155fface",
+      "byte_length": 361896,
+      "base64_sha256": "62249559da5c730264f08bb20504fca2cd5997543ae72f5371bce62603e5f0d0",
+      "triangles": 4632
+    },
+    "Sword_2500": {
+      "data_file": "inputs/Sword_2500.glb.b64",
+      "triangle_budget": 2500,
+      "sha256": "c20627fdec80bb458ea257ca605e806a4398c926fa2ce718b46ac97dbecffb80",
+      "byte_length": 189664,
+      "base64_sha256": "a11d03b5509095be300f8174a881c43500e3a2154152aeb77f6308a8e273bd29",
+      "triangles": 2208
+    },
+    "Sword_1000": {
+      "data_file": "inputs/Sword_1000.glb.b64",
+      "triangle_budget": 1000,
+      "sha256": "b58f468a94edf4b2c4077c5bffec2018c9ed2b11f4f88e90b8d3dc1cf18d1174",
+      "byte_length": 85204,
+      "base64_sha256": "35f23083e400b01b953b415647a729b30daf3967c5036334d7d5176fa5fcfc26",
+      "triangles": 968
+    },
+    "Shield_5000": {
+      "data_file": "inputs/Shield_5000.glb.b64",
+      "triangle_budget": 5000,
+      "sha256": "08e7bd28a31fb6e7fa22b83d237bfae2cdd7f2bf133f624a8688eee5fb511d7a",
+      "byte_length": 342152,
+      "base64_sha256": "789f698ef69d23b1a7b5f5080822ee4efaf579f4a0dade3c76cf7b94ba45865e",
+      "triangles": 4568
+    },
+    "Shield_2500": {
+      "data_file": "inputs/Shield_2500.glb.b64",
+      "triangle_budget": 2500,
+      "sha256": "222d62e91aff2d5528dc2cb908cca6192ef58d55f6d60452eac423b63eaed235",
+      "byte_length": 179500,
+      "base64_sha256": "24dcf57ef2b3033b6b23160f5fc3db9e36a2a0e1b37fcbe0e99ef9a6c56e323c",
+      "triangles": 2156
+    },
+    "Shield_1000": {
+      "data_file": "inputs/Shield_1000.glb.b64",
+      "triangle_budget": 1000,
+      "sha256": "5581eeef33345ac1731ee987d7c37368905bf302a4c00fd094e3b813789c5a3f",
+      "byte_length": 94540,
+      "base64_sha256": "5a70cdb7540f71c77438f4b91a3759eaf52dd82b4b1345479ec183631cac8aec",
+      "triangles": 1000
+    }
+  },
+  "code_sha256": {
+    "portal_runner.py": "1a74f9fa159e4a2929e18d7675defd77b8dc8f851a9b1d0f0d939a30fb451053",
+    "viewer/build_weapon_viewer.py": "4d00d934e68826d56a69f08acdc05dc8dfdc50d3392acf560ea8e0ce72718498",
+    "viewer/check_native_viewer.py": "d3871cb63f9b7199a05ed4cd11a39145c64480091a32951feca915b263515e22",
+    "viewer/weapons_preview.gd": "b368af25b91b4fceb34036d488c5560939d537f2b20168866e3e25a71c05e400",
+    "viewer/weapon_controls.html": "291fe51859eec87b9e81a33f818c9163f7d4cb0e29d5ddbcf8b9845fc71e56d0"
+  }
+}
