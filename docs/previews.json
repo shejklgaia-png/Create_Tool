@@ -2,6 +2,24 @@
   "schema": "sera.preview.portal.v1",
   "projects": [
     {
+      "id": "sera-white-run",
+      "tool": "motion",
+      "title": "SERA White 標準360°走行",
+      "latest": "R17.6",
+      "updated_at": "2026-12-12T23:27:58.941Z",
+      "updated_for": "R17.6:1",
+      "versions": [
+        {
+          "version": "R17.6",
+          "path": "previews/motion/sera-white-run/r176/",
+          "status": "WebGL暫定版・実ブラウザ起動未確認",
+          "description": "White R9 + WR04/WL03実GLB、124方向×32位相の承認済み原本、操作・固定方向・コマ送り・R17.7 draft3ローカル読込比較。Godot完全再現ではない。",
+          "git_blob_sha": "34c590595ddec2f879004243004323b2a85d0db3",
+          "manifest": "previews/motion/sera-white-run/r176/publication_manifest.json"
+        }
+      ]
+    },
+    {
       "id": "nexus-pose-editor",
       "tool": "motion",
       "title": "NEXUS ポーズエディター",

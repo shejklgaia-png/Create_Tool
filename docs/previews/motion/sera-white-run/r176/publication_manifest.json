@@ -1,0 +1,28 @@
+{
+  "version": "R17.6",
+  "source_game_commit": "99b8bb98b510eed139cc535996717a0d15e7e803",
+  "assets": {
+    "r176.gd": "bc0e5000af2593b98ca3e9977d96aff85866c297",
+    "white.glb": "598c6eaaa3158b186089cdf13ef9ee424ff3fa93",
+    "wr04.glb": "9c37c648fab6373f9411de7f983fef539714bff1",
+    "wl03.glb": "58f8b39644989ea0dbd9c42564ad5045e3b55fa7"
+  },
+  "source_paths": {
+    "r176.gd": "assets/sera_r176_motion_data.gd",
+    "white.glb": "models/modular/white_r9.glb",
+    "wr04.glb": "models/modular/SERA_Sword_1000T.glb",
+    "wl03.glb": "models/modular/SERA_Shield_1000T.glb"
+  },
+  "candidate": {
+    "version": "R17.7 draft3",
+    "status": "unapproved; local import only",
+    "zip_sha256": "8fd3b36a94e507ec30dde3e131c4575db2ff479e135a7e48a904bd0cf8aa459f",
+    "gd_sha256": "e0c40990bcd291bd47a75874f7aa2660871a0925d9cb765231473214557b8715"
+  },
+  "standard_viewer": "1.3.1",
+  "renderer": "Three.js 0.170.0 (pinned CDN), provisional WebGL",
+  "limitations": [
+    "No Godot native renderer or V107 transitions/support correction/floor bias.",
+    "Actual browser execution not yet verified."
+  ]
+}
