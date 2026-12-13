@@ -1,0 +1,29 @@
+{
+  "version": "R17.6-NATIVE-R2",
+  "source_commit": "172115d4cbe1e6a47dd52ea8c051cadf0f79a7c4",
+  "game_commit": "99b8bb98b510eed139cc535996717a0d15e7e803",
+  "engine": "Godot 4.7.2",
+  "git_blobs": {
+    "index.html": "ed05efcb61b50394a8b3b0a2eac80115d474f23d",
+    "index.pck.gz": "63e7a0ecdbb1bf4005551576a47b46bbb334a84c",
+    "source.json": "7a7d2ad97662eb8b3566ea3e5f9017b21a2c6c61",
+    "viewer.js": "4976bfa1e473a781089120122e534880bbf0508e"
+  },
+  "checks": {
+    "browser": "Chrome mobile viewport emulation",
+    "input_run": 49041836721,
+    "exact_frame_run": 49042792207,
+    "exact_frame_cases": 8,
+    "exact_frames": 93,
+    "normal_and_half_speed_recordings": true,
+    "summary_artifact": 16645254414,
+    "script_errors": 0
+  },
+  "limitations": [
+    "Publication explicitly requested; not a declaration of animation quality approval.",
+    "Collision-free production arena; camera differs from game.",
+    "Recorded minimum sole height -0.1066m versus floor -0.0335m; remaining floor penetration needs evaluation.",
+    "Idle target-facing residuals and moving-target convergence need separate quality review.",
+    "R17.7 candidate not integrated; Android device and public HTTPS execution not yet confirmed."
+  ]
+}
