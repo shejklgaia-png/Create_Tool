@@ -1,0 +1,32 @@
+{
+  "version": "R17.6-NATIVE-R3",
+  "source_commit": "55c71e812d3558a04a9164fa68a691e34b8dd13e",
+  "game_commit": "99b8bb98b510eed139cc535996717a0d15e7e803",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "artifact_id": 16649357215,
+  "git_blobs": {
+    "index.html": "d80105a7b18b8c39443411065911de0b91730e1c",
+    "index.pck.gz": "e77281979566fa9c66e1d731f766ebd0676e0f94",
+    "source.json": "a081acbdc826528c9e7b964e0235f7fd48c391ee",
+    "viewer.js": "4976bfa1e473a781089120122e534880bbf0508e"
+  },
+  "sha256": {
+    "index.html": "b03ebb58c9d16b69f495369837af38aa7542f981050d546e1de14e60ef8c2208",
+    "index.pck.gz": "0d22288b90147243036bbc27192abdb25da593490299d5bd41db274681f82ec0",
+    "source.json": "0c6d19e5366521a6f88d2cb22efe5c3817ec89bed39408b03e881b21045699dd",
+    "viewer.js": "d48f855f7a3ae852834fc5eb31d324a487457823d5522100e41c97bb66471e1f"
+  },
+  "checks": {
+    "production_run": 49050577659,
+    "exact_frame_cases": 8,
+    "exact_frames": 93,
+    "trace_samples": 847,
+    "script_errors": 0,
+    "visual_quality": "partial pass; not approved"
+  },
+  "limitations": [
+    "Review preview explicitly requested; not a game adoption or quality approval.",
+    "Head can lead torso excessively at 180 degrees; excessive pelvic descent after 90-degree reversal; residual sole penetration.",
+    "Public HTTPS and physical Android operation not yet verified."
+  ]
+}

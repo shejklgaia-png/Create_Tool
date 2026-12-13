@@ -5,10 +5,18 @@
       "id": "sera-white-run",
       "tool": "motion",
       "title": "SERA White 標準360°走行",
-      "latest": "R17.6-NATIVE-R2",
-      "updated_at": "2026-12-13T00:53:56.712Z",
-      "updated_for": "R17.6-NATIVE-R2:2",
+      "latest": "R17.6-NATIVE-R3",
+      "updated_at": "2026-12-13T01:34:54.544463Z",
+      "updated_for": "R17.6-NATIVE-R3:1",
       "versions": [
+        {
+          "version": "R17.6-NATIVE-R3",
+          "path": "previews/motion/sera-white-run/r176-native-r3/",
+          "status": "Godotネイティブ・8ケース実描画確認済・品質修正待ち",
+          "description": "頭部の補間、前足荷重制動、膝屈曲・骨盤前屈のR3試作。首の先行過多・沈み込み・接地に残課題あり。本編未採用。セラホワイト＋WR04/WL03。",
+          "git_blob_sha": "d80105a7b18b8c39443411065911de0b91730e1c",
+          "manifest": "previews/motion/sera-white-run/r176-native-r3/publication_manifest.json"
+        },
         {
           "version": "R17.6-NATIVE-R2",
           "path": "previews/motion/sera-white-run/r176-native-r2/",
