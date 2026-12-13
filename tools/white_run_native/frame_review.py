@@ -18,7 +18,7 @@ cases={
 seq,angle,times=cases[a.case]
 server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHandler,directory=str(a.docs)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-url=f"http://127.0.0.1:{server.server_port}/previews/motion/sera-white-run/r176-native-r3/"
+url=f"http://127.0.0.1:{server.server_port}/previews/motion/sera-white-run/r176-native-r4/"
 report={"case":a.case,"frames":[],"errors":[],"failed_requests":[]}
 def sheet(paths,name):
     tiles=[]
@@ -65,6 +65,15 @@ with sync_playwright() as pw:
             page.evaluate("()=>window.seraViewerSend('view',{yaw:135,pitch:12})")
     trace=page.evaluate("()=>window.seraGetTrace()")
     (a.evidence/"trace.json").write_text(json.dumps(trace))
+    limits={"neck_local":[15,20,10],"head_local":[25,45,12],"head_chest":[30,60,15]}
+    assert len(trace)>10
+    observations=trace+[f["state"] for f in report["frames"]]
+    maxima={k:[max(abs(float(x[k][i])) for x in observations) for i in range(3)] for k in limits}
+    report["local_limits_deg"]=limits
+    report["local_max_deg"]=maxima
+    report["samples_checked"]=len(observations)
+    for k,limit in limits.items():
+        assert all(math.isfinite(v) and v<=limit[i]+.03 for i,v in enumerate(maxima[k])),(a.case,k,maxima[k],limit)
     sheet(images,"contact.jpg")
     for speed in (1,.5):
         page.evaluate("""({s,a,rate})=>{document.getElementById('angle').value=a;window.seraTest(s);window.seraViewerSend('view',{yaw:90,pitch:10});window.seraViewerSend('zoom',{value:4});window.seraViewerSend('rate',{value:rate});}""",{"s":seq,"a":angle,"rate":speed})
@@ -78,4 +87,4 @@ with sync_playwright() as pw:
     (a.evidence/"report.json").write_text(json.dumps(report,indent=2))
     ctx.close();browser.close()
 server.shutdown()
-print(json.dumps({"case":a.case,"frames":len(report["frames"]),"continuous":report["continuous"],"pass":True}))
+print(json.dumps({"case":a.case,"frames":len(report["frames"]),"continuous":report["continuous"],"local_max_deg":report["local_max_deg"],"samples_checked":report["samples_checked"],"pass":True}))

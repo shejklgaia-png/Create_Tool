@@ -10,9 +10,9 @@ spec=importlib.util.spec_from_file_location("pose",portal/"tools/nexus_pose/buil
 pose=importlib.util.module_from_spec(spec);spec.loader.exec_module(pose)
 stage=work/"stage"
 pose.prepare(game,stage,out)
-# R3 is an isolated preview candidate. Never edit the canonical game checkout.
+# R4 is an isolated preview candidate. Never edit the canonical game checkout.
 for key in ("sera_rig.gd","sera_v107_locomotion.gd"):
-    shutil.copy2(source/"r3_candidate"/key,stage/"scripts"/key)
+    shutil.copy2(source/"r4_candidate"/key,stage/"scripts"/key)
 shutil.copy2(source/"viewer.gd",stage/"pose_editor.gd")
 shutil.copy2(game/"scripts/sera_motion_direction.gd",stage/"scripts/sera_motion_direction.gd")
 project=(stage/"project.godot").read_text().replace("SERA NEXUS Pose Editor","SERA White Run Native").replace("viewport_width=660","viewport_width=540").replace("viewport_height=660","viewport_height=960")
@@ -34,5 +34,5 @@ shutil.copy2(source/"index.html",out/"index.html")
 shutil.copy2(source/"viewer.js",out/"viewer.js")
 ref=json.loads((out/"source.json").read_text())
 ref["baseline_sources"] = {key:hashlib.sha256((game/key).read_bytes()).hexdigest() for key in ("scripts/sera_rig.gd","scripts/sera_v107_locomotion.gd")}
-ref.update({"baseline_clip":"R17.6 / V107","candidate":"R3 head yaw interpolation and leading-foot braking; not adopted in game","arena":"isolated native production viewer, R3 overlay on pinned canonical rig","native_engine":receipt["engine_version"],"sources":{**ref["sources"],**{x:hashlib.sha256((stage/x).read_bytes()).hexdigest() for x in ["scripts/sera_rig.gd","scripts/sera_v107_locomotion.gd","scripts/sera_r176_run.gd","assets/sera_r176_motion_data.gd","scripts/sera_motion_direction.gd"]}}})
+ref.update({"baseline_clip":"R17.6 / V107","candidate":"R4 local neck/head stops on R3 head smoothing and leading-foot braking; not adopted in game","arena":"isolated native production viewer, R4 overlay on pinned canonical rig","native_engine":receipt["engine_version"],"sources":{**ref["sources"],**{x:hashlib.sha256((stage/x).read_bytes()).hexdigest() for x in ["scripts/sera_rig.gd","scripts/sera_v107_locomotion.gd","scripts/sera_r176_run.gd","assets/sera_r176_motion_data.gd","scripts/sera_motion_direction.gd"]}}})
 (out/"source.json").write_text(json.dumps(ref,ensure_ascii=False,indent=2)+"\n")

@@ -162,6 +162,7 @@ func _reset() -> void:
     rig.call("_apply_animation",0.0)
     equipment.call("snap_grounded_sole_to_floor",true)
     rig.call("enable_v107_locomotion")
+    rig.call("set_locomotion_head_target",target.global_position,false)
     rig.call("set_locomotion_head_target",target.global_position,true)
     rig.call("_process",STEP)
     camera_focus = Vector3(0,1.0,-0.6)
@@ -251,7 +252,7 @@ func _tick(dt: float) -> void:
     rig.call("set_locomotion_head_target",target.position,true)
     rig.call("_process",dt)
     _apply_visibility()
-    if int(clock*60.0)%2==0 and samples.size()<3000:
+    if samples.size()<3000:
         samples.append(_state())
 
 func _apply_visibility() -> void:
@@ -276,10 +277,16 @@ func _state() -> Dictionary:
     var yaw: float = atan2(-aim.x,-aim.z)
     var head: Node3D = rig.get_node("Waist/Torso/Chest/Neck/Head")
     var head_dir: Vector3 = -head.global_basis.z
+    var neck_node: Node3D = head.get_parent() as Node3D
+    var neck_deg: Vector3 = neck_node.basis.orthonormalized().get_euler(EULER_ORDER_YXZ) * (180.0/PI)
+    var head_deg: Vector3 = head.basis.orthonormalized().get_euler(EULER_ORDER_YXZ) * (180.0/PI)
+    var combined_deg: Vector3 = (neck_node.basis.orthonormalized()*head.basis.orthonormalized()).get_euler(EULER_ORDER_YXZ) * (180.0/PI)
     return {"event":"state","clock":clock,"time":sequence_t,"sequence":sequence,"clip":clip,"speed":v.length(),
         "transition":int(m.get("transition")),"transition_time":float(m.get("transition_time")),"turn_stage":int(m.get("turn_stage")),
         "heading":fposmod(rad_to_deg(atan2(h.x,h.y)),360.0),"phase":fposmod(float(rig.get("clip_time")),length)/length,
         "body":rad_to_deg(body),"target_yaw":rad_to_deg(yaw),"head":rad_to_deg(atan2(-head_dir.x,-head_dir.z)),
+        "neck_local":[neck_deg.x,neck_deg.y,neck_deg.z],"head_local":[head_deg.x,head_deg.y,head_deg.z],
+        "head_chest":[combined_deg.x,combined_deg.y,combined_deg.z],
         "x":actor.position.x,"z":actor.position.z,"tx":target.position.x,"tz":target.position.z,
         "target_speed":target_velocity.length(),"warps":warp_count,
         "left":[left.global_position.x,left.global_position.y,left.global_position.z],"right":[right.global_position.x,right.global_position.y,right.global_position.z],
