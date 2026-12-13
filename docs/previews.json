@@ -5,10 +5,18 @@
       "id": "sera-white-run",
       "tool": "motion",
       "title": "SERA White 標準360°走行",
-      "latest": "R17.6-NATIVE-R3",
-      "updated_at": "2026-12-13T01:34:54.544463Z",
-      "updated_for": "R17.6-NATIVE-R3:1",
+      "latest": "R17.6-NATIVE-R4",
+      "updated_at": "2026-12-13T01:43:06.886Z",
+      "updated_for": "R17.6-NATIVE-R4:4",
       "versions": [
+        {
+          "version": "R17.6-NATIVE-R4",
+          "path": "previews/motion/sera-white-run/r176-native-r4/",
+          "status": "Godotネイティブビルド済・首可動限界の確認用候補（ブラウザ検査中）",
+          "description": "R3の頭部補間・前足荷重制動を維持。首±20°、頭部±45°、胸→頭の合成±60°を左右旋回上限とし、上下・傾きも制限。HUDに局所角度。暫定値、本編未採用。",
+          "git_blob_sha": "0b8b0c615a67957e85eb741c3693ab1f4abc320b",
+          "manifest": "previews/motion/sera-white-run/r176-native-r4/publication_manifest.json"
+        },
         {
           "version": "R17.6-NATIVE-R3",
           "path": "previews/motion/sera-white-run/r176-native-r3/",

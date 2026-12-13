@@ -1,0 +1,46 @@
+{
+  "version": "R17.6-NATIVE-R4",
+  "production_commit": "e28e673c25c63747ffce3bfb98f96bb6f0607093",
+  "game_commit": "99b8bb98b510eed139cc535996717a0d15e7e803",
+  "source_candidate": "R3 / 55c71e812d3558a04a9164fa68a691e34b8dd13e",
+  "engine": "Godot 4.7.2",
+  "git_blobs": {
+    "index.html": "0b8b0c615a67957e85eb741c3693ab1f4abc320b",
+    "index.pck.gz": "8ef957b7c0a640acc493405237993f4b0bec0358",
+    "source.json": "3ece743e04c60dd81048954eff3cbdb370675642",
+    "viewer.js": "6c5f80a0a4c66ab58f49284470a7f66d74f3506d"
+  },
+  "site_artifact": 16650495166,
+  "local_limits_deg_xyz": {
+    "neck": [
+      15,
+      20,
+      10
+    ],
+    "head": [
+      25,
+      45,
+      12
+    ],
+    "head_relative_chest": [
+      30,
+      60,
+      15
+    ]
+  },
+  "checks": {
+    "native_build": "success",
+    "artifact_git_blob_match": true,
+    "braking_and_run_source_sha256_match_R3": true,
+    "independent_envelope_samples": 10000,
+    "independent_envelope_violations": 0,
+    "browser_review_run": 49052358859,
+    "browser_review": "in progress at publication"
+  },
+  "limitations": [
+    "Provisional joint limits, not verified physical mechanical clearance.",
+    "R3 braking and grounding issues remain outside scope.",
+    "Game source unchanged. R4 is a preview candidate.",
+    "Public HTTPS and Android not yet verified."
+  ]
+}
