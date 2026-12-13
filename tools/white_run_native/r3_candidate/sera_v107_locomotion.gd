@@ -168,9 +168,9 @@ func prepare_transition(rig: Node3D, wanted: Vector3, is_run: bool, is_wait: boo
                     action_brake_goal.origin.y += clampf(floor_y-lead_y, -0.025, 0.035)
                 else:
                     action_brake_goal = end_frame*_foot_local(rig, action_lead, 0.0, 0.0, true)
-                    var from: Vector3 = action_feet[action_lead].origin
-                    var advance: float = (action_end+action_direction*0.28-from).dot(action_direction)
-                    var plan: Vector3 = from+action_direction*clampf(advance, 0.0, 0.32)
+                    var captured_origin: Vector3 = action_feet[action_lead].origin
+                    var advance: float = (action_end+action_direction*0.28-captured_origin).dot(action_direction)
+                    var plan: Vector3 = captured_origin+action_direction*clampf(advance, 0.0, 0.32)
                     action_brake_goal.origin.x = plan.x
                     action_brake_goal.origin.z = plan.z
                 action_settled = false
@@ -298,9 +298,7 @@ func apply_transition(rig: Node3D) -> void:
             targets[i] = targets[i].interpolate_with(goal[i], join)
     if u < 0.99999:
         var support: int = o
-        if starting:
-            support = o if t < START_TOE_OFF else k
-        elif t < 0.36 and (action_brake_grounded or t >= action_reach):
+        if not starting and t < 0.36 and (action_brake_grounded or t >= action_reach):
             support = k
         _fit_action(rig, chain, targets, support)
     # Exact endpoint already is the corresponding local RUN/WAIT sample.
