@@ -1,0 +1,35 @@
+{
+  "revision": "99b8bb98b510eed139cc535996717a0d15e7e803",
+  "renderer": "Godot Web GL Compatibility",
+  "baseline_clip": "R17.6 / V107",
+  "sources": {
+    "models/core/Standard.bbmodel": "0ad152fe5d7f81b11da28490fe8ecd47e4d70db42999fe1a84cdc6045755f03b",
+    "models/core/Equipment.bbmodel": "5ac4b9f0c7e8e16194f04e759f55aabe41e8e75166cc39d38dc0fba27f2e3bf0",
+    "models/core/BirdLeg.bbmodel": "702aae0e28e1187beb49ea440b98c94c4865e4ae9cbf696860fd4f5363bd346a",
+    "models/core/Katana.bbmodel": "62f323d4fe08e931071ac418026e26538a111719d2803253f709239f379ce843",
+    "assets/sera_source.json": "0ad152fe5d7f81b11da28490fe8ecd47e4d70db42999fe1a84cdc6045755f03b",
+    "tools/equipment_intake/bst_s01_r03.glb": "e5ea1615354d78192d9ab4f60ddd8d9b6d63ed0c567e1998cff7ffdee60ee955",
+    "models/modular/white_r9.glb": "7771a08725b459c94b1b6513298dd154f5b081aeea1eb9c1e70dc8ed7a445bfe",
+    "models/modular/aria_r8.glb": "00c3445c8c820ecf9114fe7017eab8ea75f90c3bd8e7016626d12cd25a55fdec",
+    "models/modular/SERA_Sword_1000T.glb": "c59c305b8172baa826b8063ec6141247e36920c67f1ae97ab5dd59fe30030106",
+    "models/modular/SERA_Shield_1000T.glb": "815c4bfc1131a33dec894ed67044ceddc8607e0f5531e95140c94bc2d5701fda",
+    "scripts/sera_rig.gd": "ccec22df8ebab621b473fd4d497b4d8224ab58fd95cebf7be896d4705e6203d6",
+    "scripts/sera_equipment.gd": "76d7eec5e08094eb706811c3acd45ebd53bafcff2ef947f9cbe4258f4a740f8c",
+    "scripts/sera_view_edges.gd": "b4a2b2b0f303a74bb247fa1fe05ae191e693d73915ffff04ffdbb3c661170627",
+    "scripts/sera_nexus_arm_clearance.gd": "ad19697eeb3fcd1829a7950e4f0f12ce304fc02233060bba91bb761ca9e723ae",
+    "scripts/sera_outline_standard.gd": "b0274237f1b74a94dbe13ba768dd12a4c94bbb0e8ef9afd0dea733da7cc3221f",
+    "scripts/sera_fullbody_material_preview.gd": "e2f99a923b51ae49d73b92d5eeb59fe5b7cd8636fe85d8b6c3face9cef6909d1",
+    "scripts/sera_part_preview_lighting.gd": "1943f2e8ebd57b635c234b2fbabd92b6e411159de51b43a584ee19c6b3e23b4c",
+    "scripts/sera_v107_locomotion.gd": "653c4ba084afccc48593af4701b78bb95121dd1655ed96ac2dc146d766c81892",
+    "scripts/sera_r176_run.gd": "a3f3156c65d65da257f5506954a3c411287978efbfa76dd10187b04dfce0975e",
+    "assets/sera_r176_motion_data.gd": "114b76318f2197fa65d336bc47fd20d854ec9bc4e1d44020bde547c64a34a695",
+    "scripts/sera_motion_direction.gd": "8bedfef5395f60d1d2b99712116160d047e1ae197d0d308295be880b0b6c596e"
+  },
+  "baseline_sources": {
+    "scripts/sera_rig.gd": "93f475709346c8d334cb9342cc15016a8345a98ed8abec379a8e7d1dd9fb15aa",
+    "scripts/sera_v107_locomotion.gd": "a4afc89573e2157829dc8e59bc2e6b385b7f5a3c76578ff523cb1461dedb959c"
+  },
+  "candidate": "R4 local neck/head stops on R3 head smoothing and leading-foot braking; not adopted in game",
+  "arena": "isolated native production viewer, R4 overlay on pinned canonical rig",
+  "native_engine": "4.7.2.stable.official.ed1daf0bf"
+}
