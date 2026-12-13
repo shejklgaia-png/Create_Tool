@@ -18,7 +18,7 @@ cases={
 seq,angle,times=cases[a.case]
 server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHandler,directory=str(a.docs)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-url=f"http://127.0.0.1:{server.server_port}/previews/motion/sera-white-run/r176-native-r2/"
+url=f"http://127.0.0.1:{server.server_port}/previews/motion/sera-white-run/r176-native-r3/"
 report={"case":a.case,"frames":[],"errors":[],"failed_requests":[]}
 def sheet(paths,name):
     tiles=[]

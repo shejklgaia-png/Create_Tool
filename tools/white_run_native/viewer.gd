@@ -85,7 +85,7 @@ func _ready() -> void:
         browser = JavaScriptBridge.get_interface("window")
         bridge = JavaScriptBridge.create_callback(_command)
         browser.seraNativeCommand = bridge
-    _post({"event":"ready","source":"99b8bb98b510eed139cc535996717a0d15e7e803","parts":PARTS})
+    _post({"event":"ready","source":"99b8bb98b510eed139cc535996717a0d15e7e803","candidate":"r176-native-r3","parts":PARTS})
     _emit_state()
 
 func _floor() -> void:
