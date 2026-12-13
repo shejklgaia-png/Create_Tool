@@ -1,0 +1,65 @@
+name: Stage inspected R3 preview for publication
+on:
+  push:
+    branches: ['publication/white-run-native-r3']
+    paths: ['.github/workflows/white_run_r3_publication.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: white-run-native-site
+          run-id: '49050577659'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r3
+      - name: Verify exact reviewed bytes and add separate preview version
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/r3
+        run: |
+          python3 - <<'PY'
+          import os, json, hashlib, shutil, subprocess, datetime
+          from pathlib import Path
+          source=Path(os.environ['ARTIFACT_DIR'])
+          dest=Path('docs/previews/motion/sera-white-run/r176-native-r3')
+          assert not dest.exists()
+          expected={
+            'index.html': ('b03ebb58c9d16b69f495369837af38aa7542f981050d546e1de14e60ef8c2208','d80105a7b18b8c39443411065911de0b91730e1c'),
+            'index.pck.gz': ('0d22288b90147243036bbc27192abdb25da593490299d5bd41db274681f82ec0','e77281979566fa9c66e1d731f766ebd0676e0f94'),
+            'source.json': ('0c6d19e5366521a6f88d2cb22efe5c3817ec89bed39408b03e881b21045699dd','a081acbdc826528c9e7b964e0235f7fd48c391ee'),
+            'viewer.js': ('d48f855f7a3ae852834fc5eb31d324a487457823d5522100e41c97bb66471e1f','4976bfa1e473a781089120122e534880bbf0508e')
+          }
+          assert {p.name for p in source.iterdir()} == set(expected)
+          for name,(sha,blob) in expected.items():
+              b=(source/name).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==sha, name
+              assert hashlib.sha1(('blob '+str(len(b))+chr(0)).encode()+b).hexdigest()==blob, name
+          meta=json.loads((source/'source.json').read_text())
+          assert meta['revision']=='99b8bb98b510eed139cc535996717a0d15e7e803'
+          assert meta['candidate'].startswith('R3 ')
+          for p in ['docs/previews/motion/shared/standard-viewer.js','docs/previews/modeling/sera-weapons/r3-native/index.js','docs/previews/modeling/sera-weapons/r3-native/index.wasm']:
+              assert Path(p).is_file(),p
+          shutil.copytree(source,dest)
+          version='R17.6-NATIVE-R3'
+          path='previews/motion/sera-white-run/r176-native-r3/'
+          manifest={'version':version,'source_commit':'55c71e812d3558a04a9164fa68a691e34b8dd13e','game_commit':meta['revision'],'engine':meta['native_engine'],'artifact_id':16649357215,'git_blobs':{k:v[1] for k,v in expected.items()},'sha256':{k:v[0] for k,v in expected.items()},'checks':{'production_run':49050577659,'exact_frame_cases':8,'exact_frames':93,'trace_samples':847,'script_errors':0,'visual_quality':'partial pass; not approved'},'limitations':['Review preview explicitly requested; not a game adoption or quality approval.','Head can lead torso excessively at 180 degrees; excessive pelvic descent after 90-degree reversal; residual sole penetration.','Public HTTPS and physical Android operation not yet verified.']}
+          (dest/'publication_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          registry=Path('docs/previews.json')
+          data=json.loads(registry.read_text())
+          project=next(x for x in data['projects'] if x['id']=='sera-white-run')
+          assert not any(x['version']==version for x in project['versions'])
+          project['versions'].insert(0,{'version':version,'path':path,'status':'Godotネイティブ・8ケース実描画確認済・品質修正待ち','description':'頭部の補間、前足荷重制動、膝屈曲・骨盤前屈のR3試作。首の先行過多・沈み込み・接地に残課題あり。本編未採用。セラホワイト＋WR04/WL03。','git_blob_sha':expected['index.html'][1],'manifest':path+'publication_manifest.json'})
+          project['latest']=version
+          project['updated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
+          project['updated_for']=version+':1'
+          registry.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print('Exact four artifact files verified:', expected)
+          PY
+          git add docs/previews.json docs/previews/motion/sera-white-run/r176-native-r3
+          git -c user.name='SERA preview publication' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage exact reviewed R3 native preview bytes'
+          git push origin HEAD:refs/heads/publication/white-run-native-r3
