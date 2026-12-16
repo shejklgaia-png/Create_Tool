@@ -1,0 +1,179 @@
+{
+  "schema": "sera.portal.bgm.v1",
+  "tracks": [
+    {
+      "id": "base",
+      "title": "スクラップ・サンクチュアリ",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/BGM/scrap_sanctuary_seamless.ogg"
+    },
+    {
+      "id": "nexus",
+      "title": "NEXUS メカ・サンクチュアリ",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/BGM/nexus_mecha_sanctuary_seamless.ogg"
+    },
+    {
+      "id": "sector",
+      "title": "電脳セクター",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/BGM/dennou_sector_seamless.ogg"
+    },
+    {
+      "id": "neural-flow",
+      "title": "Neural Flow",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/assets/neural_flow_loop.ogg"
+    },
+    {
+      "id": "training-intro",
+      "title": "トレーニング：イントロ",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/BGM/sera_training_v08_intro.ogg"
+    },
+    {
+      "id": "training-loop",
+      "title": "トレーニング：ループ",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/BGM/sera_training_v08_loop.ogg"
+    },
+    {
+      "id": "phase-lock-opening",
+      "title": "PHASE LOCK R03：オープニング",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/opening/audio/phase_lock_r03/phase_op.ogg"
+    },
+    {
+      "id": "phase-lock-battle",
+      "title": "PHASE LOCK R03：戦闘",
+      "category": "ゲーム内BGM",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/opening/audio/phase_lock_r03/phase_battle.ogg"
+    },
+    {
+      "id": "phase-lock-r02",
+      "title": "PHASE LOCK（初期版）",
+      "category": "制作曲：オープニング",
+      "src": "media/bgm/phase-lock-r02.mp3"
+    },
+    {
+      "id": "to-you",
+      "title": "To You",
+      "category": "制作曲：オープニング",
+      "src": "media/bgm/to-you.mp3"
+    },
+    {
+      "id": "distant-signal",
+      "title": "Distant Signal",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/distant-signal.mp3"
+    },
+    {
+      "id": "signal-battle",
+      "title": "Signal Battle",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/signal-battle.mp3"
+    },
+    {
+      "id": "faultline-relay",
+      "title": "Faultline Relay",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/faultline-relay.mp3"
+    },
+    {
+      "id": "breakline-preview",
+      "title": "BREAKLINE（短尺案）",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/breakline-preview.mp3"
+    },
+    {
+      "id": "offset-full-draft",
+      "title": "OFFSET（フル版）",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/offset-full-draft.mp3"
+    },
+    {
+      "id": "undercurrent-preview",
+      "title": "UNDERCURRENT（短尺案）",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/undercurrent-preview.mp3"
+    },
+    {
+      "id": "eddy-current",
+      "title": "Eddy Current",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/eddy-current.mp3"
+    },
+    {
+      "id": "eddy-current-rhythm",
+      "title": "Eddy Current（リズム版）",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/eddy-current-rhythm.mp3"
+    },
+    {
+      "id": "neon-tidelines-preview",
+      "title": "Neon Tidelines",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/neon-tidelines-preview.mp3"
+    },
+    {
+      "id": "training-lowcore-preview",
+      "title": "Lowcore（トレーニング）",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-lowcore-preview.mp3"
+    },
+    {
+      "id": "training-v01",
+      "title": "トレーニング v01 · Simulation Lounge",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v01.mp3"
+    },
+    {
+      "id": "training-v02",
+      "title": "トレーニング v02 · Simulation Groove",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v02.mp3"
+    },
+    {
+      "id": "training-v03",
+      "title": "トレーニング v03 · Machine Groove",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v03.mp3"
+    },
+    {
+      "id": "training-v04",
+      "title": "トレーニング v04 · Neutral Grid",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v04.mp3"
+    },
+    {
+      "id": "training-v05",
+      "title": "トレーニング v05 · No Bells",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v05.mp3"
+    },
+    {
+      "id": "training-v06",
+      "title": "トレーニング v06 · FM Return",
+      "category": "制作曲：トレーニング",
+      "src": "media/bgm/training-v06.mp3"
+    },
+    {
+      "id": "walker-v01",
+      "title": "WALKER v01",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/walker-v01.mp3"
+    },
+    {
+      "id": "walker-v02",
+      "title": "WALKER v02",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/walker-v02.mp3"
+    },
+    {
+      "id": "cold-dnb-v01",
+      "title": "Cold DnB v01",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/cold-dnb-v01.mp3"
+    }
+  ]
+}
