@@ -40,13 +40,13 @@
     {
       "id": "phase-lock-opening",
       "title": "PHASE LOCK R03：オープニング",
-      "category": "ゲーム内BGM",
+      "category": "採用済み・ゲーム再生未接続",
       "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/opening/audio/phase_lock_r03/phase_op.ogg"
     },
     {
       "id": "phase-lock-battle",
       "title": "PHASE LOCK R03：戦闘",
-      "category": "ゲーム内BGM",
+      "category": "採用済み・ゲーム再生未接続",
       "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/opening/audio/phase_lock_r03/phase_battle.ogg"
     },
     {
