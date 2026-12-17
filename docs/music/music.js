@@ -40,7 +40,7 @@ function run(){
    label.className='title';label.textContent=track.title;b.append(mark,label);
    b.addEventListener('click',()=>select(track));li.append(b);groups.get(group).append(li);found++;
   }
-  status.textContent=found?found+'曲':'一致する曲はありません。';
+  status.textContent=found?found+'件の音源':'一致する音源はありません。';
  }
  input.addEventListener('input',draw);audio.addEventListener('error',()=>{by('audio-message').textContent='この音源を読み込めませんでした。';});
  fetch('bgm-catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(c=>{songs=tracksFromCatalog(c);draw();}).catch(()=>{status.textContent='曲目を読み込めませんでした。ページを再読み込みしてください。';});
