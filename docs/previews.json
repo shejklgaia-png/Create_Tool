@@ -2904,10 +2904,29 @@
       "id": "sera-13",
       "tool": "modeling",
       "title": "セラ13 連結スタビライザー",
-      "latest": "R1",
-      "updated_at": "2026-12-18T05:03:23.155Z",
-      "updated_for": "R1:1",
+      "latest": "R2",
+      "updated_at": "2026-12-18T06:40:27.112Z",
+      "updated_for": "R2:2",
       "versions": [
+        {
+          "version": "R2",
+          "path": "previews/modeling/sera-13/r2.html",
+          "status": "ゲーム向け試作・本編未採用",
+          "description": "左右の親指を人差し指側に直し、頭部を約42 mm下げて胸の装甲に収めました。全身の面と陰影を整え、5部位で6,000三角形を維持しています。「拡大」で右手・頭部・左手を確認できます。",
+          "source_glb_sha256": "5d4e55e149d555c15a05fd1d7aa79332e42b22e6f6c6dcd46cf853b680a55bde",
+          "git_blob_sha": "b5149e6a3a4aef777c6310f874761cd8f561eb0c",
+          "glb": "previews/modeling/sera-13/r2.glb",
+          "sha256": "850d457e228893fd0f7669ec0d5b8fa915f562c90790a0e749bf1a90387d0bd5",
+          "catalogue": "assembly-30ce68d.html",
+          "catalogue_sha256": "4654b858036238f49924c6b71630ac0bdd3c64e70368e85ac9d15db5bc07cc06",
+          "triangles": {
+            "H13": 144,
+            "T11": 856,
+            "A11": 2032,
+            "L12": 1960,
+            "B08": 1008
+          }
+        },
         {
           "version": "R1",
           "path": "previews/modeling/sera-13/r1.html",
