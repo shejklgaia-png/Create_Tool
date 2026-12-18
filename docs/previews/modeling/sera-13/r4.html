@@ -494,7 +494,13 @@ function rig(T,D,textures=[]){
    const p=joint['Shoulder_'+s];
    const socket=joint['Shoulder_Girdle_'+(s==='R'?'L':'R')];
    const center=joint.Chest.worldToLocal(socket.localToWorld(new V(-sign(s)*.249,-.02,-.010)));
-   center.add(new V(sign(s)*.100,0,.044));
+   const armFamily=active.family.arms;
+   if(armFamily==='WHT'){
+    // The stock arm's physical inner face is inboard of its animated pivot.
+    // Seat that face on the R24 socket instead of applying the generic AP offset.
+    const faceOffset=new V(-sign(s)*.071,.026,0).applyQuaternion(p.quaternion);
+    center.sub(faceOffset).add(new V(-sign(s)*.008,0,0));
+   }else if(armFamily!=='C')center.add(new V(sign(s)*.100,0,.044));
    p.position.copy(center).sub(joint['UpperArm_'+s].position.clone().applyQuaternion(p.quaternion));
   }
   joint.Neck.position.copy(joint.Chest.worldToLocal(joint.Frame_Thorax.localToWorld(new V(0,.273,0)))); 
@@ -509,8 +515,16 @@ function rig(T,D,textures=[]){
    const pre=s==='R'?'L__':'R__', sg=sign(s), j=k=>joint[pre+k+'_R'];
    const local=joint[pre+'F1_Root'], sh=joint['Shoulder_'+s],upper=joint['UpperArm_'+s],fore=joint['Forearm_'+s],hand=joint['Hand_'+s];
    const arm=matrixQ([0,-sg,0],[0,0,1],[-sg,0,0]);
-   local.position.copy(upper.position).applyQuaternion(sh.quaternion).add(sh.position).add(new V(-sg*.137*1.2,0,0));
+   // A03's plug is an authored point in the mechanical root's own space.
+   // Subtract the transformed point, not a signed offset in chest space.
+   // Match the real F1 seating on the T04 chest panel at x=±.1923 m.
+   if(torso==='WHT')sh.position.x+=sg*.189-(upper.position.clone().applyQuaternion(sh.quaternion).x+sh.position.x);
+   const plugPoint=upper.position.clone().applyQuaternion(sh.quaternion).add(sh.position);
    local.quaternion.copy(sh.quaternion).multiply(mount);local.scale.setScalar(1.2);
+   local.position.copy(plugPoint);
+   if(torso==='C'||torso==='WHT')
+    local.position.sub(new V(sg*.137,0,0).multiplyScalar(1.2).applyQuaternion(local.quaternion));
+   else local.position.x-=sg*.137*1.2;
    const rot=mount.clone().invert().multiply(upper.quaternion).multiply(arm);
    let {x,y,z}=new Euler().setFromQuaternion(rot,'XYZ');
    const v=new V(sg,0,0).applyQuaternion(fore.quaternion).applyQuaternion(arm.clone().invert());
