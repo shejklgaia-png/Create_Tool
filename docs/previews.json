@@ -2899,6 +2899,35 @@
       ],
       "updated_at": "2026-12-12T13:00:34+00:00",
       "updated_for": "R3-NATIVE:1"
+    },
+    {
+      "id": "sera-13",
+      "tool": "modeling",
+      "title": "セラ13 連結スタビライザー",
+      "latest": "R1",
+      "updated_at": "2026-12-18T05:03:23.155Z",
+      "updated_for": "R1:1",
+      "versions": [
+        {
+          "version": "R1",
+          "path": "previews/modeling/sera-13/r1.html",
+          "status": "ゲーム向け試作・本編未採用",
+          "description": "セラ13の頭部・胴体・腕部・脚部・ブースターを組み換えられます。機体一式で6,000三角形。B08の基部と2つのヒンジを左右連動で調整できます。既存のモーションを使ったブラウザ表示です。",
+          "source_glb_sha256": "199678996d038d040b51e630fb1288d50bbd9f86e4c66608f052fdd6518b1f9a",
+          "git_blob_sha": "49d928b35307e105ec9ebfda9efbc943bb5e0825",
+          "glb": "previews/modeling/sera-13/r1.glb",
+          "sha256": "ae58102f30c7483cc9058fafc1988cc1ac082ef80ac130a131758e295dfc9dc0",
+          "catalogue": "assembly-30ce68d.html",
+          "catalogue_sha256": "4654b858036238f49924c6b71630ac0bdd3c64e70368e85ac9d15db5bc07cc06",
+          "triangles": {
+            "H13": 212,
+            "T11": 856,
+            "A11": 1672,
+            "L12": 2228,
+            "B08": 1032
+          }
+        }
+      ]
     }
   ]
 }
