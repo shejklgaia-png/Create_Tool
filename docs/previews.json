@@ -2904,10 +2904,29 @@
       "id": "sera-13",
       "tool": "modeling",
       "title": "セラ13 連結スタビライザー",
-      "latest": "R2",
-      "updated_at": "2026-12-18T06:40:27.112Z",
-      "updated_for": "R2:2",
+      "latest": "R3",
+      "updated_at": "2026-12-18T07:16:52.340Z",
+      "updated_for": "R3:3",
       "versions": [
+        {
+          "version": "R3",
+          "path": "previews/modeling/sera-13/r3.html",
+          "status": "ゲーム向け試作・本編未採用",
+          "description": "R1の輪郭に合わせて、肩・胸・前腕・腰・脚の装甲に面取りを追加しました。R2で修正した親指と低い頭部を維持し、全身6,000三角形・5部位です。「R1と比較」で同じ角度のまま旧版に切り替えられます。",
+          "source_glb_sha256": "829b4d80b560ec3f799fab5b10baaec580a8f25f015fe609dfdf20c46bc0400f",
+          "git_blob_sha": "f35531e669c91e90111a6af8ac3d0279002730cf",
+          "glb": "previews/modeling/sera-13/r3.glb",
+          "sha256": "19f5a944242b49a43e27914e3f8bef25c002e2610af21232ed43e3c47a030eec",
+          "catalogue": "assembly-30ce68d.html",
+          "catalogue_sha256": "4654b858036238f49924c6b71630ac0bdd3c64e70368e85ac9d15db5bc07cc06",
+          "triangles": {
+            "H13": 120,
+            "T11": 868,
+            "A11": 1916,
+            "L12": 2208,
+            "B08": 888
+          }
+        },
         {
           "version": "R2",
           "path": "previews/modeling/sera-13/r2.html",
