@@ -174,6 +174,60 @@
       "title": "Cold DnB v01",
       "category": "制作曲：戦闘・アクション",
       "src": "media/bgm/cold-dnb-v01.mp3"
+    },
+    {
+      "id": "prism-drive-ambient",
+      "title": "Prism Drive（アンビエント版）",
+      "category": "制作曲：ボス戦・アンビエント",
+      "src": "media/bgm/prism-drive-ambient.mp3"
+    },
+    {
+      "id": "ghost-relay-ambient",
+      "title": "Ghost Relay（アンビエント版）",
+      "category": "制作曲：ボス戦・アンビエント",
+      "src": "media/bgm/ghost-relay-ambient.mp3"
+    },
+    {
+      "id": "prism-drive-r2",
+      "title": "Prism Drive（R2・音質改善版）",
+      "category": "制作曲：ボス戦・戦闘版",
+      "src": "media/bgm/prism-drive-r2.mp3"
+    },
+    {
+      "id": "ghost-relay-r2",
+      "title": "Ghost Relay（R2・音質改善版）",
+      "category": "制作曲：ボス戦・戦闘版",
+      "src": "media/bgm/ghost-relay-r2.mp3"
+    },
+    {
+      "id": "prism-drive-r1",
+      "title": "Prism Drive（R1・初期版）",
+      "category": "制作曲：ボス戦・戦闘版",
+      "src": "media/bgm/prism-drive-r1.mp3"
+    },
+    {
+      "id": "ghost-relay-r1",
+      "title": "Ghost Relay（R1・初期版）",
+      "category": "制作曲：ボス戦・戦闘版",
+      "src": "media/bgm/ghost-relay-r1.mp3"
+    },
+    {
+      "id": "boss-ambient-ab",
+      "title": "Prism Drive / Ghost Relay（アンビエント比較）",
+      "category": "制作曲：ボス戦・比較試聴",
+      "src": "media/bgm/boss-ambient-ab.mp3"
+    },
+    {
+      "id": "boss-texture-before-after",
+      "title": "Prism Drive / Ghost Relay（R1→R2 音質比較）",
+      "category": "制作曲：ボス戦・比較試聴",
+      "src": "media/bgm/boss-texture-before-after.mp3"
+    },
+    {
+      "id": "boss-r1-ab",
+      "title": "Prism Drive / Ghost Relay（初期戦闘版比較）",
+      "category": "制作曲：ボス戦・比較試聴",
+      "src": "media/bgm/boss-r1-ab.mp3"
     }
   ]
 }
