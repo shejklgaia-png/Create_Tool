@@ -228,6 +228,24 @@
       "title": "Prism Drive / Ghost Relay（初期戦闘版比較）",
       "category": "制作曲：ボス戦・比較試聴",
       "src": "media/bgm/boss-r1-ab.mp3"
+    },
+    {
+      "id": "rime",
+      "title": "Rime（176 BPM）",
+      "category": "制作曲：ボス戦・Rime / Jawlock",
+      "src": "media/bgm/rime.mp3"
+    },
+    {
+      "id": "jawlock",
+      "title": "Jawlock（188 BPM）",
+      "category": "制作曲：ボス戦・Rime / Jawlock",
+      "src": "media/bgm/jawlock.mp3"
+    },
+    {
+      "id": "rime-jawlock-ab",
+      "title": "Rime / Jawlock（打楽器から合奏へ）",
+      "category": "制作曲：ボス戦・Rime / Jawlock",
+      "src": "media/bgm/rime-jawlock-ab.mp3"
     }
   ]
 }
