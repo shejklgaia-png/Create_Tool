@@ -2985,6 +2985,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "fin-mech",
+      "tool": "modeling",
+      "title": "Fin mech 可動ビューワー",
+      "latest": "R11-N1",
+      "updated_at": "2026-12-23T04:26:41Z",
+      "updated_for": "R11-N1:1",
+      "versions": [
+        {
+          "version": "R11-N1",
+          "path": "previews/modeling/fin-mech/r11-n1/index.html",
+          "status": "ゲーム向け試作・本編未採用 / Godotネイティブ描画 / 実Android未確認",
+          "description": "Fin mech R11の全身。本編の装甲シェーダー・枠線・装備プレビュー照明で表示。待機と前後左右の移動は、本編v595で実際に使う姿勢を採取し、Fin mechの関節と脚の長さに合わせて移したもの。膝・股・肘・腕・腰・首の手動操作、外装の透過表示。既存パーツとの組み換えは未対応。",
+          "git_blob_sha": "c1b5d4a80546aa2a36f27c9befb2dcc0bd729c20",
+          "source_glb_sha256": "7e5364e575deefbf86cedbe6621804c37052ed2043511dacbe42140ecd5ba0d0",
+          "viewer_model_sha256": "6f8e64f147970c510044536339a8fc8953895449a39b737465f73bc4d5fecfba",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "9d8063634ac5fcae9180a58aed8921ea97e91265b2d3ac3b0f1f12449ae26ac2",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "fa9f96b42ab3f01436a15561c9d63de0a536a09adb0150aca2575b6ed02bfd76",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "119a5195ceb4a5d9fbd31e54fee634c2038fdb7649c1092410266b20f9f9bcdd"
+          }
+        }
+      ]
     }
   ]
 }
