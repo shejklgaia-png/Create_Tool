@@ -3060,10 +3060,30 @@
       "id": "heavy-white",
       "tool": "modeling",
       "title": "重装ホワイト 可動ビューワー",
-      "latest": "R19-N1",
-      "updated_at": "2026-12-23T22:22:18Z",
-      "updated_for": "R19-N1:5",
+      "latest": "R20-N1",
+      "updated_at": "2026-12-23T23:54:02Z",
+      "updated_for": "R20-N1:6",
       "versions": [
+        {
+          "version": "R20-N1",
+          "path": "previews/modeling/heavy-white/r20-n1/index.html",
+          "status": "試作・本編未登録 / 本編のコピーで組み換え試験済み / Godotネイティブ描画 / 実Android未確認",
+          "description": "重装ホワイトR20（試作）。腹・背中・腕・首・ふくらはぎの管と機構を、黒い筋肉の束に置き換えた。あまり見えない円は角数を減らし、浮いた面を装甲の裏の隙間へ回した。ゲーム用メッシュは6,994三角形、身長2.3m。動きは、本編のコピーに試験登録し、本編のリグで記録したもの（16種）。既存10機体との組み換え88通りを測定し、例を6種収録。全四角面の原本58,325面への切り替えに対応。",
+          "git_blob_sha": "a0f6571acd8c6e5da3d5576a2abc2fb55763e90c",
+          "source_glb_sha256": "629f908280dc5adb4e37c4b05a13c0340dafc7bdcef17585d203f2744f7d8e8c",
+          "viewer_model_sha256": "4f5f29325fa48830cafa9cce17764e152ec31486316785cdedeed046644666b2",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "633aa6564415a2793abf0d008346ddac7a7b06252201037822f21f456750fa7c",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "25d96ddfb2a9579e5a2ec7b21021e1275a462c1e6bb192c6d350cf9a85ae0598",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "4cdb6709fdf9cbc8b3e4461751927757672091ed6da947a941e78aada1d78954"
+          }
+        },
         {
           "version": "R19-N1",
           "path": "previews/modeling/heavy-white/r19-n1/index.html",
