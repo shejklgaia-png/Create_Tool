@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+		<title>Heavy white R19 | SERA</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.icon.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+:root{--ground:#101b22;--panel:#182932;--line:#33505d;--ink:#eef6f8;--soft:#a9c0c9;--mark:#ffcf5a;--foot:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ground);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+#app-top{position:fixed;inset:0 0 auto;z-index:20;box-sizing:border-box;height:calc(50px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;display:flex;align-items:center;gap:10px;background:var(--panel)}
+#app-top a{color:var(--soft);text-decoration:none;font-size:13px;min-height:44px;display:flex;align-items:center;padding-right:10px;border-right:1px solid var(--line)}
+#app-top strong{font-size:16px;letter-spacing:.03em}#app-top span{margin-left:auto;font-size:12px;color:var(--soft)}
+#views{position:fixed;z-index:18;top:calc(58px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:6px;pointer-events:none}
+#views button{pointer-events:auto;flex:0 1 auto;padding:0 13px}#views button:not([aria-pressed=true]){background:#182932d9}
+#views .gap{flex:1}
+#panel{position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;padding:8px 12px calc(10px + var(--foot));background:var(--panel)}
+.tabs,.row{display:flex;gap:6px}.tabs{margin-bottom:8px}.tabs button{flex:1;background:none;border-color:transparent;border-bottom:2px solid transparent;border-radius:0;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mark)}
+button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#223843;color:var(--ink);font:inherit;font-size:13px;padding:0 6px;touch-action:manipulation;cursor:pointer}
+button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:#1b1a10;font-weight:650}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7fdbe0;outline-offset:2px}button:disabled,input:disabled{opacity:.45}
+.page{min-height:94px}.page[hidden],.row[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two button,.three button{line-height:1.35;padding:6px 4px}
+.row{margin-top:8px;align-items:center}.row input{flex:1;min-width:0}#play{flex:0 0 74px}#speed{flex:0 0 64px}
+input[type=range]{accent-color:var(--mark);height:32px;margin:0}
+.joints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.joints label{display:grid;grid-template-columns:auto 1fr;font-size:13px}.joints output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}.joints input{grid-column:1/3;width:100%}
+.note{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--soft)}
+#canvas{position:fixed!important;top:calc(50px + env(safe-area-inset-top,0px));left:0;width:100%!important;height:calc(100% - 50px - env(safe-area-inset-top,0px) - var(--panel-height,232px))!important;display:block;touch-action:none;outline:none}
+#boot{position:fixed;z-index:15;top:40%;left:12%;right:12%;text-align:center;font-size:14px;line-height:1.6;background:var(--panel);padding:16px;border-radius:12px}#boot[hidden]{display:none}
+#status{display:none!important}
+@media(min-width:800px){#panel{top:50px;left:auto;bottom:0;width:340px}#canvas{width:calc(100% - 340px)!important;height:calc(100% - 50px)!important}#views{right:350px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.joints{grid-template-columns:1fr}}
+</style>
+<header id="app-top"><a href="../../../../index.html">← 一覧</a><strong>重装ホワイト</strong><span>R19 · 2.3m · 試作</span></header>
+<div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="35">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><i class="gap"></i><button id="reset">全体</button></div>
+<section id="panel" aria-label="操作">
+ <div class="tabs" role="tablist"><button role="tab" data-tab="motion" aria-selected="true">動き</button><button role="tab" data-tab="fight" aria-selected="false">戦闘</button><button role="tab" data-tab="joints" aria-selected="false">関節</button><button role="tab" data-tab="mixes" aria-selected="false">組み換え</button><button role="tab" data-tab="look" aria-selected="false">表示</button></div>
+ <div class="page" id="motion">
+  <div class="grid"><button data-clip="nexus">ネクサス</button><button data-clip="wait">待機</button><button data-clip="boost">ブースト</button><button data-clip="jump">ジャンプ</button><button data-clip="run_front">前進</button><button data-clip="run_back">後退</button><button data-clip="run_left">左移動</button><button data-clip="run_right">右移動</button></div>
+ </div>
+ <div class="page" id="fight" hidden>
+  <div class="grid"><button data-clip="combo">3連撃</button><button data-clip="bash">盾打ち</button><button data-clip="guard">ガード</button><button data-clip="damage">被弾</button><button data-clip="step_front">前ステップ</button><button data-clip="step_back">後ステップ</button><button data-clip="step_left">左ステップ</button><button data-clip="step_right">右ステップ</button></div>
+ </div>
+ <div class="page" id="joints" hidden>
+  <div class="joints">
+   <label>膝（2軸） <output></output><input type="range" data-joint="knee" min="0" max="80" value="0"></label>
+   <label>腿の前後 <output></output><input type="range" data-joint="thigh" min="-40" max="40" value="0"></label>
+   <label>肘（2軸） <output></output><input type="range" data-joint="elbow" min="0" max="116" value="31"></label>
+   <label>腕の開き <output></output><input type="range" data-joint="lift" min="10" max="75" value="22"></label>
+   <label>腹（2段） <output></output><input type="range" data-joint="belly" min="-10" max="20" value="0"></label>
+   <label>頭の向き <output></output><input type="range" data-joint="head" min="-40" max="40" value="0"></label>
+  </div>
+  <div class="row"><button id="straight" style="flex:1">立ち姿に戻す</button></div>
+ </div>
+ <div class="page" id="mixes" hidden>
+  <div class="grid three"><button data-mix="mix_wht_arms">ホワイトに<br>重装の腕</button><button data-mix="mix_fin_legs">フィンに<br>重装の脚</button><button data-mix="mix_s04_limbs">S04に<br>重装の腕と脚</button><button data-mix="mix_r07_head_arms">R07に<br>重装の頭と腕</button><button data-mix="mix_vsp_arms">重装に<br>ベスパの腕</button><button data-mix="mix_aria_torso">ARIAに<br>重装の胴</button></div>
+  <p class="note">本編のコピーに試験登録し、装備の仕組みで組み換えたものです。姿勢はネクサス。「動き」か「関節」で全身に戻ります。</p>
+ </div>
+ <div class="page" id="look" hidden>
+  <div class="grid two"><button data-set="game">ゲーム用メッシュ<br>6,993三角形</button><button data-set="master">原本<br>62,297四角面</button></div>
+  <div class="grid" style="margin-top:6px"><button data-toggle="armor" aria-pressed="true">外装</button><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="weapon" aria-pressed="true">武器</button><button data-toggle="floor" aria-pressed="true">床</button></div>
+  <p class="note">動きは、本編のコピーでこの機体を装備させ、本編の処理のまま記録したものです。本編への登録はまだです。1本指で回転、2本指で移動と拡大。</p>
+ </div>
+ <div class="row" id="transport"><button id="play">停止</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"><button id="speed" aria-label="再生速度">1×</button></div>
+</section>
+<div id="boot" role="status">重装ホワイトを読み込んでいます…</div>
+<script>
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+ const canvas=$('canvas'),panel=$('panel');let ready=false,state={},seeking=false,speed=1;
+ const send=(...a)=>{if(ready)window.heavyCommand(...a)};
+ window.heavyErrors=[];window.addEventListener('error',e=>window.heavyErrors.push(String(e.message)));
+ const live=on=>all('#panel button,#panel input,#views button').forEach(b=>{if(b.getAttribute('role')!=='tab')b.disabled=!on});live(false);
+ // Godot reads the backing size; CSS owns the visible rectangle.
+ const fit=()=>{
+  if(innerWidth<800)document.documentElement.style.setProperty('--panel-height',Math.ceil(panel.getBoundingClientRect().height)+'px');
+  const r=canvas.getBoundingClientRect(),k=window.devicePixelRatio||1,w=Math.max(1,Math.floor(r.width*k)),h=Math.max(1,Math.floor(r.height*k));
+  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
+ };
+ fit();const watch=new ResizeObserver(()=>requestAnimationFrame(fit));watch.observe(panel);watch.observe(canvas);addEventListener('resize',fit);
+ window.heavyReady=()=>{fit();ready=true;live(true);$('boot').hidden=true;
+  const ask=new URLSearchParams(location.search).get('clip');if(ask&&all('[data-clip]').some(b=>b.dataset.clip===ask))send('clip',ask);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)send('play',false)};
+ window.heavyState=json=>{state=JSON.parse(json);window.heavyLast=state;
+  all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(!state.manual&&!state.mix&&b.dataset.clip===state.clip)));
+  all('[data-mix]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mix===state.mix)));
+  all('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===state.set)));
+  $('play').textContent=state.playing&&!state.manual?'停止':'再生';$('seek').disabled=state.manual;
+  if(!seeking)$('seek').value=state.length?Math.round(state.time/state.length*1000):0;
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
+ const page=id=>{all('.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));$('transport').hidden=['joints','look','mixes'].includes(id);fit()};
+ all('[role=tab]').forEach(b=>b.onclick=()=>page(b.dataset.tab));
+ all('[data-clip]').forEach(b=>b.onclick=()=>{send('clip',b.dataset.clip);send('play',true)});
+ all('[data-mix]').forEach(b=>b.onclick=()=>send('mix',b.dataset.mix));
+ all('[data-set]').forEach(b=>b.onclick=()=>send('set',b.dataset.set));
+ $('play').onclick=()=>send('play',state.manual||!state.playing);
+ $('speed').onclick=()=>{speed={1:.5,.5:.25,.25:1}[speed];$('speed').textContent=speed+'×';send('speed',speed)};
+ $('seek').oninput=e=>{seeking=true;send('seek',e.target.value/1000)};$('seek').onchange=()=>seeking=false;
+ const joint=i=>i.parentElement.querySelector('output').textContent=i.value+'°';
+ all('[data-joint]').forEach(i=>{joint(i);i.oninput=()=>{joint(i);send('joint',i.dataset.joint,Number(i.value))}});
+ $('straight').onclick=()=>{all('[data-joint]').forEach(i=>{i.value=i.defaultValue;joint(i)});send('joints_reset')};
+ all('[data-toggle]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));send(b.dataset.toggle,on)});
+ all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view),4));$('reset').onclick=()=>send('reset');
+ window.seraBoot={progress:(a,b)=>{if(!ready&&b)$('boot').textContent='重装ホワイトを読み込んでいます… '+Math.round(a/b*100)+'%'},started:()=>{},fail:e=>{$('boot').hidden=false;$('boot').textContent='起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）';window.heavyErrors.push(String(e))}};
+})();
+</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16694656,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+window.seraBoot.fail(String(err));
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+window.seraBoot.progress(current,total);
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
