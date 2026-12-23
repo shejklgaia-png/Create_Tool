@@ -3060,10 +3060,30 @@
       "id": "heavy-white",
       "tool": "modeling",
       "title": "重装ホワイト 可動ビューワー",
-      "latest": "R16-N1",
-      "updated_at": "2026-12-23T11:21:44Z",
-      "updated_for": "R16-N1:2",
+      "latest": "R17-N1",
+      "updated_at": "2026-12-23T17:53:03Z",
+      "updated_for": "R17-N1:3",
       "versions": [
+        {
+          "version": "R17-N1",
+          "path": "previews/modeling/heavy-white/r17-n1/index.html",
+          "status": "試作・本編未登録 / 本編のコピーで組み換え試験済み / Godotネイティブ描画 / 実Android未確認",
+          "description": "重装ホワイトR17。脇の黒いブロックを、背骨側から脇へ回り込む広背筋の形に作り直した。装甲の内側に黒い芯を入れ、軽量化で開いていた隙間を塞いだ。ゲーム用メッシュは7,986三角形、身長2.5m。動きは、本編のコピーに試験登録し、本編のリグで記録したもの（16種）。既存10機体との組み換え88通りを測定し、例を6種収録。全四角面の原本65,475面への切り替えに対応。",
+          "git_blob_sha": "3957ff2467ffd3a30e47fbe81efbfebb19c627a0",
+          "source_glb_sha256": "6a15ea8d08918e8d52f4c828fa9fbc0a82bbe61ddf8c461111640275767debdd",
+          "viewer_model_sha256": "30f5e0b0ab214fdac9138bfca49e300d615b06de6c47dadb95514c16f4d3e034",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "eb96de175c688ab4f628e074552bfd961c12a097ac3eae14856cb29d3fb1deba",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "b4fa6763676ef5ebbe51041e2e4fc019a1af0f3e97862249289dd8350dffb906",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "512f98a024f258c0f2a06f615ab5fdbb13b1d2dd9e505d92d5c253a13965bf64"
+          }
+        },
         {
           "version": "R16-N1",
           "path": "previews/modeling/heavy-white/r16-n1/index.html",
