@@ -2990,10 +2990,30 @@
       "id": "fin-mech",
       "tool": "modeling",
       "title": "Fin mech 可動ビューワー",
-      "latest": "R11-N1",
-      "updated_at": "2026-12-23T04:26:41Z",
-      "updated_for": "R11-N1:1",
+      "latest": "R12-N1",
+      "updated_at": "2026-12-23T04:58:03Z",
+      "updated_for": "R12-N1:2",
       "versions": [
+        {
+          "version": "R12-N1",
+          "path": "previews/modeling/fin-mech/r12-n1/index.html",
+          "status": "ゲーム向け試作・本編未採用 / Godotネイティブ描画 / 実Android未確認",
+          "description": "Fin mech R12の全身。脚の中心軸を基準に、太もも・膝・すね・足首・足を細くした版（長さ、ローラー、ポッド、膝装甲、二又の足は維持）。股関節の円盤は脚と平行。腰の板が腿に合わせて跳ね上がる。待機と前後左右の移動は、本編v595の姿勢を足首の位置から解き直し、足の開きを元の動きに近づけ、素手の腕に直したもの。既存パーツとの組み換えは未対応。",
+          "git_blob_sha": "7676cc4ffd39a8c8b0dd580433781455ae56d885",
+          "source_glb_sha256": "661bc3eba05978c445c0cc23ed67de2a7a12f03afc1b4f832c059952bbce0862",
+          "viewer_model_sha256": "9c61b82ccec3e595b6fcd3fed2ee9cbb2d0d5467640ecdb7d9688c3805973b33",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "c54056b1cb8ee6ce587fa10a1bf3e0c513b753a9d1826433a8d16a9e55426808",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "ee119fb8211a7bf1575ca568467698fead52d626884f0edcd247e3fe22f93e8b",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "f6042250503839d9fb83cdd5d4c22fc007bc580243ce1e7c45fe9ec4b3a6496a"
+          }
+        },
         {
           "version": "R11-N1",
           "path": "previews/modeling/fin-mech/r11-n1/index.html",
