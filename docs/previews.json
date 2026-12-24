@@ -3190,10 +3190,30 @@
       "id": "orange-mech",
       "tool": "modeling",
       "title": "オレンジ機（仮称） 可動ビューワー",
-      "latest": "R02-N1",
-      "updated_at": "2026-12-23T20:09:23Z",
-      "updated_for": "R02-N1:2",
+      "latest": "R03-N1",
+      "updated_at": "2026-12-24T00:21:55Z",
+      "updated_for": "R03-N1:3",
       "versions": [
+        {
+          "version": "R03-N1",
+          "path": "previews/modeling/orange-mech/r03-n1/index.html",
+          "status": "試作・本編未登録 / 本編のコピーで組み換え試験済み / Godotネイティブ描画 / 実Android未確認",
+          "description": "オレンジ機（仮称）R03。三面図へ近づけ、細部の密度を高めた版。股、膝裏、肘、足首、かかと、兜の後ろ、背中を、部品の役割と動く軸から作り直した。溝、継ぎ目、ボルト、窓、円盤の輪は、原本では面で作り、ゲーム用では絵1枚へ焼いた。上限なしの原本（全四角面24,866面）を作ってから、ゲーム用に6,988三角形へ削減。円は10角形を外形の基準として設計。白い装甲はR02と同じ。本編のコピーに試験登録し、全機体・全背部との換装と55種の動作を確認した。長いつま先が床へ入らないよう、足を床に合わせる処理を試験用に足している。組み換え例4種を収録。",
+          "git_blob_sha": "5d0a5d968c3eb3d0db68ad4cd2aff68dd9feadd3",
+          "source_glb_sha256": "3d54c0fa4c95d340bbedcb46f87b4f7acdf4ca5639120b718219e8d672ea800b",
+          "viewer_model_sha256": "d6adbd5c99d94fd53df4a64dcfe39dd3de25696f4071117706f4b056ae00b867",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "299841bed103ef9452d876c315a052601557561d9ce92382b6f2f1f10a26e05a",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "cd6c1d19742d16a466a9572bfb0612cf3081500e678197f2ab2a4a4d8201450a",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "85cb7509558b15be8bb54609bc5af23207de89b3932063a9121e6e9a51dc0da8"
+          }
+        },
         {
           "version": "R02-N1",
           "path": "previews/modeling/orange-mech/r02-n1/index.html",
