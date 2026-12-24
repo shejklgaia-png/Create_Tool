@@ -331,16 +331,30 @@
    }
   },
   {
-   "id": "HWT",
+   "id": "R07",
    "name": "重装ホワイト",
    "kind": "player",
    "state": "ready",
-   "game": "R07 Fitの新しい形として準備済み（本編へのマージ待ち）",
-   "note": "改訂R23。本編では「R07 Fit」（H10・T08・A08・L09・B06）を引き継ぐ。",
-   "href": "previews/modeling/heavy-white/r23-n1/index.html",
-   "search": "ヘビーホワイト Heavy white R23",
+   "game_name": "R07 Fit",
+   "parts": {
+    "head": "H10",
+    "torso": "T08",
+    "arms": "A08",
+    "legs": "L09",
+    "booster": "B06"
+   },
+   "game": "本編v621へ登録済み（まだ配信していません）",
+   "note": "改訂R23。旧「R07 Fit」の型式とセーブを引き継いだ新しい形。背部は従来の部品。",
    "studio": {
     "machine": "heavy-white"
+   },
+   "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit",
+   "pack": {
+    "file": "R07-r2.pck",
+    "bytes": 2846484,
+    "sha256": "aec6dd445c7a92f41d43a61276f7a1c95b112e68aa8f8cbe4f4d6f1db9a11e81",
+    "model_sha256": "29ed9ecc3f76b42c77956ba24985cebef5420b3ff48904f9cd1c5298cdf6143c",
+    "built_from": "SERA v621"
    }
   },
   {

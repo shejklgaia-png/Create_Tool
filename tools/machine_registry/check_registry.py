@@ -9,7 +9,7 @@ game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 data = json.loads((docs/"machines.json").read_text(encoding="utf-8")); machines = data["machines"]; by = {m["id"]: m for m in machines}
 page = (docs/"index.html").read_text(encoding="utf-8"); bad = []
-TAKEN_OFF = {"R07"}   # still in the game; the user had it removed from the portal and Motion Studio (2026-12-24)
+TAKEN_OFF = set()   # rig sets kept in the game but taken off the portal and Motion Studio at the user's request (R07: replaced by 重装ホワイト in v621)
 # Game -> portal
 armor = (game/"scripts/sera_modular_armor.gd").read_text(encoding="utf-8"); neon = (game/"scripts/sera_neon_profile.gd").read_text(encoding="utf-8")
 names = dict(re.findall(r'^const (\w+) := "(\w+)"', armor, re.M)); names["NeonArmor.SET"] = re.search(r'const SET :?= "(\w+)"', neon)[1]
