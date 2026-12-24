@@ -540,7 +540,7 @@
    "state": "ready",
    "game_name": "ボスH 浮遊砲",
    "game": "本編に登録済み（配信待ち）",
-   "state_note": "次の配信でゲートから戦えます",
+   "state_note": "配信後にゲートから戦えます",
    "studio": {
     "machine": "sera-boss-h"
    },
@@ -560,7 +560,7 @@
    "state": "ready",
    "game_name": "ボスB 双刃",
    "game": "本編に登録済み（配信待ち）",
-   "state_note": "次の配信でゲートから戦えます",
+   "state_note": "配信後にゲートから戦えます",
    "studio": {
     "machine": "sera-boss-b"
    },
@@ -580,7 +580,7 @@
    "state": "ready",
    "game_name": "ボスG 双砲",
    "game": "本編に登録済み（配信待ち）",
-   "state_note": "次の配信でゲートから戦えます",
+   "state_note": "配信後にゲートから戦えます",
    "studio": {
     "machine": "sera-boss-g"
    },
@@ -600,7 +600,7 @@
    "state": "ready",
    "game_name": "ボスI 送風",
    "game": "本編に登録済み（配信待ち）",
-   "state_note": "次の配信でゲートから戦えます",
+   "state_note": "配信後にゲートから戦えます",
    "studio": {
     "machine": "sera-boss-i"
    },
