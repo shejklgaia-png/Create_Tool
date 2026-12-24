@@ -984,17 +984,17 @@
    "kind": "weapon_l",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
-   "release": "更新103で配信",
-   "note": "二股の頂と長い刃を持つ、細い盾。",
+   "release": "更新105で配信",
+   "note": "二股の頂と長い刃を持つ、細長い大型の盾。",
    "studio": {
     "parts": true
    },
-   "search": "盾 shield J04 fang 細身 刃",
+   "search": "盾 shield J04 fang 細身 刃 大型 大盾",
    "pack": {
-    "file": "WL08-r1.pck",
-    "bytes": 512836,
-    "sha256": "d6398353fb4c0bfc743b922aaf560d130c8ba1766ced2991faa88f6f4c9e4ce3",
-    "model_sha256": "418b193bfbfbe9c513b9f6123a62b30e5e3b301c6fac76c1940bcf44b4caa45c",
+    "file": "WL08-r2.pck",
+    "bytes": 515588,
+    "sha256": "b2f49d237eb3bb391bcf1082ebbfcb79ae63ca0642b57b72b8c7b43177fdc40b",
+    "model_sha256": "768113550ff7bd9739f5888736125d68f4d5608c05a9b134bebf34f32376604b",
     "built_from": "SERA v621"
    }
   },
@@ -1084,17 +1084,17 @@
    "kind": "weapon_l",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
-   "release": "更新103で配信",
-   "note": "上が尖った三角の盾。",
+   "release": "更新105で配信",
+   "note": "上が尖った三角の、大型の盾。",
    "studio": {
     "parts": true
    },
-   "search": "盾 shield J09 peak 三角",
+   "search": "盾 shield J09 peak 三角 大型 大盾",
    "pack": {
-    "file": "WL13-r1.pck",
-    "bytes": 569524,
-    "sha256": "3c24fcde12e22cd56cb1b22665916f89b489b2b052236a6bb19b0fb355981418",
-    "model_sha256": "ef513a945d9cff33e917b590c131ba9b6eaa24174de4d40f128b14c8858dd3b4",
+    "file": "WL13-r2.pck",
+    "bytes": 570724,
+    "sha256": "b288a6f8c6276fbb03956f4b73ea99fd03a71ebbe8277c22455a7bedb6714965",
+    "model_sha256": "d52e7ab1ae0b44720a05716ca22c8699370f0988fdbc7cf7c4975b86e42c5593",
     "built_from": "SERA v621"
    }
   },
@@ -1104,17 +1104,17 @@
    "kind": "weapon_l",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
-   "release": "更新103で配信",
-   "note": "冠のような頂と、縦に走る刃を持つ盾。",
+   "release": "更新105で配信",
+   "note": "冠のような頂と、縦に走る刃を持つ大型の盾。",
    "studio": {
     "parts": true
    },
-   "search": "盾 shield J10 crown 冠",
+   "search": "盾 shield J10 crown 冠 大型 大盾",
    "pack": {
-    "file": "WL14-r1.pck",
-    "bytes": 567332,
-    "sha256": "17af02850f3252984e429fedc33a0d01909d457903129da87d1261274584ec2c",
-    "model_sha256": "add3763d8d8c9764c331275f7f157f3c13560caa38c3dbb4732c9141123ceea4",
+    "file": "WL14-r2.pck",
+    "bytes": 571668,
+    "sha256": "6c15e8615f43d2ee354b096ed67e497bc142f4ca78e53da5020d57be1f9be96e",
+    "model_sha256": "bc2c2ae0531cfa8162a551bd0cabd1545d7a68342e913bd69385c3cee2c2bfed",
     "built_from": "SERA v621"
    }
   }
