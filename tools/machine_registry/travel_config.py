@@ -23,7 +23,7 @@ def keys(rows,dur):
     if k[-1][0]<dur: k.append([dur]+k[-1][1:])
     return [[round(v,3) if i<4 else round(v,1) for i,v in enumerate(x)] for x in k]
 def go(dur,ahead=0,left=0,yaw=0): return [[0,0,0,0,0],[round(dur,4),round(left*dur,3),0,round(ahead*dur,3),round(yaw*dur,2)]]
-KIND=dict.fromkeys('sera-white aria d02 vespa s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy krg'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad'.split(),'boss')|{'target':'npc'}
+KIND=dict.fromkeys('sera-white aria d02 vespa s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy krg heavy-white'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad'.split(),'boss')|{'target':'npc'}
 RUN,BOOST=4.0625,6.09375; T={m:{} for m in KIND}
 for m in KIND:
     c=clips(m)

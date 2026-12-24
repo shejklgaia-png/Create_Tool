@@ -335,10 +335,13 @@
    "name": "重装ホワイト",
    "kind": "player",
    "state": "ready",
-   "game": "未登録",
-   "note": "改訂R23。形とゲーム用モデルはできていて、本編へ入れるかの判断待ち。",
+   "game": "R07 Fitの新しい形として準備済み（本編へのマージ待ち）",
+   "note": "改訂R23。本編では「R07 Fit」（H10・T08・A08・L09・B06）を引き継ぐ。",
    "href": "previews/modeling/heavy-white/r23-n1/index.html",
-   "search": "ヘビーホワイト Heavy white R23"
+   "search": "ヘビーホワイト Heavy white R23",
+   "studio": {
+    "machine": "heavy-white"
+   }
   },
   {
    "id": "KRG",
