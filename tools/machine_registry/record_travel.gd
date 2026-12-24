@@ -13,6 +13,8 @@ func _initialize() -> void:
     _kite()
     _simple("tusker", {"爪の薙ぎ払い": 11.0, "爪の突き": 12.5, "牙の突き上げ": 7.5, "砲撃": 15.0, "突進": 16.0}, "突進")
     _simple("orblance", {"砲撃": 12.0, "ビーム薙ぎ": 10.0, "跳躍攻撃": 9.0, "ダッシュ突進": 16.0}, "ダッシュ突進")
+    for kind in ["H", "B", "G", "I"]:
+        _quartet(kind)
     _players()
     var f := FileAccess.open(OS.get_cmdline_user_args()[0] + "/travel_raw.json", FileAccess.WRITE)
     f.store_string(JSON.stringify(out))
@@ -69,6 +71,29 @@ func _simple(id: String, gaps: Dictionary, runs: String) -> void:
         for i in 900:
             _log(id, moves, target, 0.0)
             moves.advance(1.0 / 60.0, goal, false)
+            if moves.phase != "attack":
+                break
+
+## The four white machines share one set of scripts. The gaps keep the run inside the clip's own dash.
+func _quartet(kind: String) -> void:
+    var kinds: GDScript = load("res://quartet_gate/quartet_kinds.gd")
+    var target := Node3D.new()
+    world.add_child(target)
+    target.position = Vector3(0, BASE, 0)
+    var actor: Node3D = load("res://quartet_gate/quartet_actor.gd").new()
+    if not actor.load_model(kind, kinds.clips(kind), BASE):
+        push_error("model " + kind)
+    target.add_child(actor)
+    var moves: RefCounted = load("res://quartet_gate/quartet_moves.gd").new()
+    moves.setup(world, target, actor, kinds.KINDS[kind])
+    moves.begin()
+    for key: String in kinds.KINDS[kind].moves:
+        target.position = Vector3(0, BASE, 0)
+        target.rotation = Vector3.ZERO
+        moves._begin(key)
+        for i in 900:
+            _log("sera-boss-" + kind.to_lower(), moves, target, 0.0)
+            moves.advance(1.0 / 60.0, Vector3(0, 0, 8.0), false)
             if moves.phase != "attack":
                 break
 

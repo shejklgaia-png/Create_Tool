@@ -23,7 +23,7 @@ def keys(rows,dur):
     if k[-1][0]<dur: k.append([dur]+k[-1][1:])
     return [[round(v,3) if i<4 else round(v,1) for i,v in enumerate(x)] for x in k]
 def go(dur,ahead=0,left=0,yaw=0): return [[0,0,0,0,0],[round(dur,4),round(left*dur,3),0,round(ahead*dur,3),round(yaw*dur,2)]]
-KIND=dict.fromkeys('sera-white aria d02 vespa s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy krg heavy-white'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad'.split(),'boss')|{'target':'npc'}
+KIND=dict.fromkeys('sera-white aria d02 vespa s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy krg heavy-white'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad sera-boss-h sera-boss-b sera-boss-g sera-boss-i'.split(),'boss')|{'target':'npc'}
 RUN,BOOST=4.0625,6.09375; T={m:{} for m in KIND}
 for m in KIND:
     c=clips(m)
@@ -34,6 +34,9 @@ c=clips('bittaran'); T['bittaran']={'Approach':[[0]*5,[round(c['Approach'],4),0,
 c=clips('tusker'); T['tusker']={'Drive-loop':go(c['Drive-loop'],5.445),'SteerL-loop':go(c['SteerL-loop'],5.2,yaw=18.4),'SteerR-loop':go(c['SteerR-loop'],5.2,yaw=-18.4),'Charge-loop':go(c['Charge-loop'],10.89)}
 for n in ('Claw','ClawGrab','Tusk','ChargeEnd'): T['tusker'][n]=keys(raw['tusker'][n],c[n])
 c=clips('orblance'); T['orblance']={'Walk-loop':[[0]*5,[round(c['Walk-loop'],4),0,0,2.6,0]],'Turn-loop':go(c['Turn-loop'],yaw=57.3),'Dash-loop':go(c['Dash-loop'],17),'Attack_JumpSlam':keys(raw['orblance']['Attack_JumpSlam'],c['Attack_JumpSlam'])}
+# 白い大型機4体。進む動作は1周で6m。体ごと進む技だけを書く
+for m,n in (('sera-boss-h',()),('sera-boss-b',('Attack_BladeRush','Attack_BladeSweep')),('sera-boss-g',()),('sera-boss-i',('Attack_TurboRam',))):
+    c=clips(m); T[m]={'Move-loop':go(c['Move-loop'],3.0)}|{x:keys(raw[m][x],c[x]) for x in n}
 c=clips('kite'); T['kite']={'Walk-loop':go(c['Walk-loop'],1.14)}
 for n,r in raw['kite'].items():
     if n!='天鉤・空振り': T['kite'][n]=keys(r,c[n])

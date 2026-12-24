@@ -160,5 +160,53 @@
    "Hit": "被弾",
    "Defeat": "撃破"
   }
+ },
+ "BOSSH": {
+  "model": "res://quartet_gate/SERA_BOSS_H.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "移動",
+   "Hit": "被弾",
+   "Intro_Boot": "起動",
+   "Defeat": "撃破",
+   "Attack_Drones": "浮遊砲の斉射",
+   "Attack_HornShot": "大角の射出"
+  }
+ },
+ "BOSSB": {
+  "model": "res://quartet_gate/SERA_BOSS_B.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "移動",
+   "Hit": "被弾",
+   "Intro_Boot": "起動",
+   "Defeat": "撃破",
+   "Attack_BladeRush": "双刃の突進",
+   "Attack_BladeSweep": "双刃のなぎ払い"
+  }
+ },
+ "BOSSG": {
+  "model": "res://quartet_gate/SERA_BOSS_G.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "移動",
+   "Hit": "被弾",
+   "Intro_Boot": "起動",
+   "Defeat": "撃破",
+   "Attack_TwinCannon": "双砲の同時砲撃",
+   "Attack_Barrage": "左右の連射"
+  }
+ },
+ "BOSSI": {
+  "model": "res://quartet_gate/SERA_BOSS_I.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "移動",
+   "Hit": "被弾",
+   "Intro_Boot": "起動",
+   "Defeat": "撃破",
+   "Attack_FanGale": "ファンの送風",
+   "Attack_TurboRam": "噴射の体当たり"
+  }
  }
 }

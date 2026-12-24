@@ -534,6 +534,86 @@
    }
   },
   {
+   "id": "BOSSH",
+   "name": "ボスH 浮遊砲",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ボスH 浮遊砲",
+   "game": "本編に登録済み（配信待ち）",
+   "state_note": "次の配信でゲートから戦えます",
+   "studio": {
+    "machine": "sera-boss-h"
+   },
+   "search": "BOSS H 白 角 ドローン",
+   "pack": {
+    "file": "BOSSH-r1.pck",
+    "bytes": 749596,
+    "sha256": "f6f9feedd4f737721ab22de8af87881def8ca5d902236390d477d3448934a87b",
+    "model_sha256": "6a3acdd4ddfcfe40a0e34d419c6e10347808688abea18d682af6c20c37004601",
+    "built_from": "SERA v622"
+   }
+  },
+  {
+   "id": "BOSSB",
+   "name": "ボスB 双刃",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ボスB 双刃",
+   "game": "本編に登録済み（配信待ち）",
+   "state_note": "次の配信でゲートから戦えます",
+   "studio": {
+    "machine": "sera-boss-b"
+   },
+   "search": "BOSS B 白 剣 刃 ブレード",
+   "pack": {
+    "file": "BOSSB-r1.pck",
+    "bytes": 636156,
+    "sha256": "f616d9c8fbe190be6feaade5d2ffa89a09591a1452689d3312b4a3d50c52601c",
+    "model_sha256": "2b403e8adcc2dcdcb9634007c95bcb9583f440557daca182815052367353e47d",
+    "built_from": "SERA v622"
+   }
+  },
+  {
+   "id": "BOSSG",
+   "name": "ボスG 双砲",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ボスG 双砲",
+   "game": "本編に登録済み（配信待ち）",
+   "state_note": "次の配信でゲートから戦えます",
+   "studio": {
+    "machine": "sera-boss-g"
+   },
+   "search": "BOSS G 白 大砲 キャノン",
+   "pack": {
+    "file": "BOSSG-r1.pck",
+    "bytes": 680940,
+    "sha256": "5d2906937769de9fc539b147db1db8b64ebba495b6a80e535109921d203976aa",
+    "model_sha256": "fffe5761833c6a08c2e7f77a9270bc180c87119e5a8c91d6a581ec7b7df6c50f",
+    "built_from": "SERA v622"
+   }
+  },
+  {
+   "id": "BOSSI",
+   "name": "ボスI 送風",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ボスI 送風",
+   "game": "本編に登録済み（配信待ち）",
+   "state_note": "次の配信でゲートから戦えます",
+   "studio": {
+    "machine": "sera-boss-i"
+   },
+   "search": "BOSS I 白 ファン ホイール",
+   "pack": {
+    "file": "BOSSI-r1.pck",
+    "bytes": 665996,
+    "sha256": "c90d7382c4fa717075535a88ecb2bb0d072a807e85beae3a912539da6aa998ce",
+    "model_sha256": "9434d1fe4f964d9c2532063ab23028a2bdb5f49294002d20901a83dd7c3508f4",
+    "built_from": "SERA v622"
+   }
+  },
+  {
    "id": "KNUCKLE",
    "name": "スマッシャーV",
    "kind": "boss",

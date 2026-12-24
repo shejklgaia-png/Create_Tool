@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T23:02:30Z",
+      "updated_at": "2026-12-24T23:06:12Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル（未配信）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -26,6 +26,10 @@
             "packs/ARIA-r1.pck": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
             "packs/BIKEMAN-r1.pck": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
             "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
+            "packs/BOSSB-r1.pck": "f616d9c8fbe190be6feaade5d2ffa89a09591a1452689d3312b4a3d50c52601c",
+            "packs/BOSSG-r1.pck": "5d2906937769de9fc539b147db1db8b64ebba495b6a80e535109921d203976aa",
+            "packs/BOSSH-r1.pck": "f6f9feedd4f737721ab22de8af87881def8ca5d902236390d477d3448934a87b",
+            "packs/BOSSI-r1.pck": "c90d7382c4fa717075535a88ecb2bb0d072a807e85beae3a912539da6aa998ce",
             "packs/D02-r1.pck": "9a4665ce4d89d5a6f7c2bbf60a1bb1cce9f0df52288d2e2fbcab4df490fac3ee",
             "packs/DANSEUSE-r1.pck": "346ea666c20343159dcf33863f962a6f7292060cc7ddfce946d13f3261b223e0",
             "packs/FIN-r1.pck": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
