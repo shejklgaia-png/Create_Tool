@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T14:59:39Z",
+      "updated_at": "2026-12-24T22:22:55Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14はv621）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -63,7 +63,17 @@
             "packs/WR04-r1.pck": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
             "packs/WR05-r1.pck": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
             "packs/WR06-r1.pck": "846fc82cef103f61083e3d4d79c14e5be5d275aaf4930a4c03706f29019c329a",
-            "packs/WR07-r1.pck": "da0fd3722c2474d8bb36a9ec1ccad40be1d36286a53416029b97ef421f2d94b4"
+            "packs/WR07-r1.pck": "da0fd3722c2474d8bb36a9ec1ccad40be1d36286a53416029b97ef421f2d94b4",
+            "packs/WR08-r1.pck": "5c6b39869be50fc1ee29b3356182e71ee295270c16034a27126d1b1ea819327d",
+            "packs/WR09-r1.pck": "7a358ed94a8b15c8f39b4c04d113339387a7a7ec85e436ad83441ce9d1709368",
+            "packs/WR10-r1.pck": "e850f1721bcbc15f3f79d28635d3393570937205b77ede60b27be2bca33cebd8",
+            "packs/WR11-r1.pck": "fb9b307f3bd313b10ef9f28df7c251bab73c4ddab5f143a1d49beb4ebf432edb",
+            "packs/WR12-r1.pck": "5c4ea08fb8c4deb1f8bea9beccfe6353c44bea1166272c10caf83ccb8486fe6f",
+            "packs/WR13-r1.pck": "8289593b0898cd58258fb315c1f0ccb6f49739cef1a60d8978a44fa810d2c375",
+            "packs/WR14-r1.pck": "42899b434f675d7d83f4db002e1aa7039c8b29e96df80f27f75bcdd8670f3cdb",
+            "packs/WR15-r1.pck": "7fa413b3489643ce0fda1313974d0f8b1503ab3c8ea93ed74501a039e3aa94c9",
+            "packs/WR16-r1.pck": "e9bc1707bb8c4b20dedb7291833aee893b7401183416573ea53537f0f970f48c",
+            "packs/WR17-r1.pck": "7aea9fbf34332fbc714e65f5c4ddf5d49ac8854b49070bfda57cc459446197ae"
           }
         }
       ]

@@ -681,6 +681,206 @@
    }
   },
   {
+   "id": "WR08",
+   "name": "雷鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "銅色のコイルを背負った、長い一枚刃の斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ライコウ raikou コイル 銅 白",
+   "pack": {
+    "file": "WR08-r1.pck",
+    "bytes": 587308,
+    "sha256": "5c6b39869be50fc1ee29b3356182e71ee295270c16034a27126d1b1ea819327d",
+    "model_sha256": "7670b6d23c77d441b97f08f4d56a81c3483e4a22f8a9e7b06ecceb1de28ee0f3",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR09",
+   "name": "翼鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "青い翼が背へ伸びる、柄が細く反った斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ヨクコウ yokukou 翼 青 wing",
+   "pack": {
+    "file": "WR09-r1.pck",
+    "bytes": 591148,
+    "sha256": "7a358ed94a8b15c8f39b4c04d113339387a7a7ec85e436ad83441ce9d1709368",
+    "model_sha256": "ec1d2c1a64354f4ce93f3fbb30dff79e951f8c8e8af9e76d1687f7132b34f468",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR10",
+   "name": "砕鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "背が槌、刃側に赤いガードが付く重い斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe サイコウ saikou ハンマー 槌 赤 hammer",
+   "pack": {
+    "file": "WR10-r1.pck",
+    "bytes": 590828,
+    "sha256": "e850f1721bcbc15f3f79d28635d3393570937205b77ede60b27be2bca33cebd8",
+    "model_sha256": "902eed3f58d37e6d4f74a803071497dc6fd1842110f64bbedcaf3f8ab350cbb7",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR11",
+   "name": "弦鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "骨組みで三日月形の刃を張った、軍用色の斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ゲンコウ genkou 三日月 緑 オリーブ",
+   "pack": {
+    "file": "WR11-r1.pck",
+    "bytes": 575996,
+    "sha256": "fb9b307f3bd313b10ef9f28df7c251bab73c4ddab5f143a1d49beb4ebf432edb",
+    "model_sha256": "58d583c81f93b72bde9665d653fe00567bb4fadfb2999d62c4c74201a2376b5c",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR12",
+   "name": "灼鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "中央の窓が橙に光り、背にも小さな刃を持つ斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe シャッコウ shakkou 橙 発光",
+   "pack": {
+    "file": "WR12-r1.pck",
+    "bytes": 580700,
+    "sha256": "5c4ea08fb8c4deb1f8bea9beccfe6353c44bea1166272c10caf83ccb8486fe6f",
+    "model_sha256": "02a09b5d234022e95923f6d8abaed40e94126938f6b85bb420c93db569f7fa6e",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR13",
+   "name": "円鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "大きな穴の開いた円盤刃に、三連の送風口が付く斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe エンコウ enkou 円盤 丸 緑",
+   "pack": {
+    "file": "WR13-r1.pck",
+    "bytes": 613228,
+    "sha256": "8289593b0898cd58258fb315c1f0ccb6f49739cef1a60d8978a44fa810d2c375",
+    "model_sha256": "9cf4d74bc1d798a08ccc987ae62315f6b0525c01851fd952a0583337add9898f",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR14",
+   "name": "弧鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "柄から続く黒い弧で刃を抱える、細身の斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ココウ kokou 弧 白 軽い",
+   "pack": {
+    "file": "WR14-r1.pck",
+    "bytes": 569404,
+    "sha256": "42899b434f675d7d83f4db002e1aa7039c8b29e96df80f27f75bcdd8670f3cdb",
+    "model_sha256": "9126f44e5e3d3506bba9bea0e1c7e4616c522ddd0312e452a86b1bd230ace89a",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR15",
+   "name": "双鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "左右に刃を持つ両刃の斧。中央に赤い核。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ソウコウ soukou 両刃 紫 double",
+   "pack": {
+    "file": "WR15-r1.pck",
+    "bytes": 604700,
+    "sha256": "7fa413b3489643ce0fda1313974d0f8b1503ab3c8ea93ed74501a039e3aa94c9",
+    "model_sha256": "b263845325db5ea0be2bc1f04a5123669548fb2a3a22da032b0ac504ffc3188e",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR16",
+   "name": "噴鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "背に二つの噴射口を積んだ、橙色の斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe フンコウ funkou 噴射 橙 ブースター",
+   "pack": {
+    "file": "WR16-r1.pck",
+    "bytes": 591244,
+    "sha256": "e9bc1707bb8c4b20dedb7291833aee893b7401183416573ea53537f0f970f48c",
+    "model_sha256": "5fa49a5ee7b2145c073ed9e43183127944970ab5b7a5f965a399ed7d355ca273",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WR17",
+   "name": "牙鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新104で配信",
+   "note": "牙のように垂れる大きな曲刃に、紫の光が走る斧。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手斧 アックス 斧 axe ガコウ gakou 牙 鎌 紫 scythe",
+   "pack": {
+    "file": "WR17-r1.pck",
+    "bytes": 581772,
+    "sha256": "7aea9fbf34332fbc714e65f5c4ddf5d49ac8854b49070bfda57cc459446197ae",
+    "model_sha256": "2f256cf6803100f8e41ace24403afd92842a9470f9715ba865be4f9261c4d7ad",
+    "built_from": "SERA v621"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",
