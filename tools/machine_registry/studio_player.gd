@@ -8,12 +8,31 @@ const NAMES := {"nexus": "ネクサス", "wait": "待機-loop", "run_front": "�
 
 func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dictionary) -> void:
     var id := path.get_base_dir().get_file()
+    # A fitting that never moves on its own (thruster nozzles, coloured shells) belongs to the joint that carries it.
     var called := {}
-    for node: Node in nodes:
-        called[String(node.name).trim_prefix("SPLIT_%s_" % id).replace("BOOSTER_" + id, "BOOSTER")] = node
+    var carrier := {}
+    var fixed := {}
+    for k in nodes.size():
+        var node: Node3D = nodes[k]
+        var moves := false
+        for clip: String in clips:
+            for row: Array in clips[clip][0]:
+                moves = moves or not (row[k] as Transform3D).is_equal_approx(clips["wait"][0][0][k])
+        var word := String(node.name)
+        if moves or rig.bones.values().has(node) or word.begins_with("SPLIT_") or word.begins_with("BOOSTER_") or word in ["Sword", "Shield"]:
+            word = word.trim_prefix("SPLIT_%s_" % id).trim_prefix(id + "_").replace("BOOSTER_" + id, "BOOSTER")
+            while called.has(word):
+                word += "b"
+            called[word] = node
+            carrier[node] = node
+            fixed[node] = Transform3D.IDENTITY
+        else:
+            carrier[node] = carrier[node.get_parent()]
+            fixed[node] = fixed[node.get_parent()] * (clips["wait"][0][0][k] as Transform3D)
     var above := {}
     for word: String in called:
-        above[word] = String(called.find_key(called[word].get_parent())) if called.values().has(called[word].get_parent()) else ""
+        var parent: Node = called[word].get_parent()
+        above[word] = String(called.find_key(carrier[parent])) if carrier.has(parent) else ""
     if called.has("Abdomen_2"):
         above["Abdomen_2"] = "Abdomen_1"
         above["Chest"] = "Abdomen_2"
@@ -26,7 +45,7 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
         above["BOOSTER"] = "Waist"
     var holds := {}
     for mesh: Node in meshes:
-        holds[mesh.get_parent()] = true
+        holds[carrier[mesh.get_parent()]] = true
     if not holds.has(called["Torso"]) and not above.values().has("Torso"):
         called.erase("Torso")
     var order: Array[String] = []
@@ -79,12 +98,13 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
     var parts := []
     var floor_at := INF
     for m: MeshInstance3D in meshes:
-        var word: String = called.find_key(m.get_parent())
+        var word: String = called.find_key(carrier[m.get_parent()])
+        var at: Transform3D = fixed[m.get_parent()] * m.transform
         var materials := []
         for s in m.mesh.get_surface_count():
             materials.append(m.get_active_material(s))
-        parts.append({"node": order.find(word), "at": m.transform, "mesh": m.mesh, "materials": materials})
+        parts.append({"node": order.find(word), "at": at, "mesh": m.mesh, "materials": materials})
         if word not in ["Sword", "Shield"]:
-            floor_at = minf(floor_at, ((rest[word] * m.transform) * m.mesh.get_aabb()).position.y)
+            floor_at = minf(floor_at, ((rest[word] * at) * m.mesh.get_aabb()).position.y)
     joints[order.find("Waist")].t[1] = -floor_at
     Dump.write(path.get_base_dir(), joints, parts, made)

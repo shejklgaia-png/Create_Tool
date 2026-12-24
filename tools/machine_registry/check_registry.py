@@ -34,7 +34,15 @@ for m in machines:
         used.add(where["machine"])
         if where["machine"] not in folders: bad.append(f'{m["id"]} のスタジオ登録先 {where["machine"]} がない')
     if m["state"] == "done" and not (pack or m.get("href")): bad.append(f'{m["id"]} は実装済みなのに3Dで見られない')
-    if m["state"] == "done" and not where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオにない')
+    # The parts screen alone does not count: the user looks for every machine in the studio's own list.
+    if m["state"] == "done" and "machine" not in where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオのキャラ一覧にない')
+made = (studio/"web/motion.html").read_text(encoding="utf-8"); tabs = json.loads(re.search(r"window\.KIND=(\{.*?\})", made)[1])
+for x in sorted(folders):
+    kind = json.loads((studio/"machines"/x/"config.json").read_text(encoding="utf-8")).get("kind")
+    if kind not in ("player", "boss", "npc"): bad.append(f"スタジオの {x} の config.json に kind がない")
+    elif tabs.get(x) != kind: bad.append(f"スタジオの {x} が一覧のタブに反映されていない(app/make_web.py を実行)")
+    for m in machines:
+        if (m.get("studio") or {}).get("machine") == x and m["kind"] != kind: bad.append(f"スタジオの {x} の kind がポータルの {m['kind']} と違う")
 bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used-STUDIO_ONLY)]
 print(len(machines), "機体を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))

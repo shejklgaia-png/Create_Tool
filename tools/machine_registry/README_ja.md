@@ -21,7 +21,9 @@
    - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）
    - プレイヤー機体：複製の中で `studio_player.gd -- 出力先 ID`、続けて `make_studio_glb.py data 出力先/ID model.glb Waist`（ひじ・膝・腹の中間関節を親にして、1か所ずつ動かせる形に直す）
    - クアッド・訓練用ターゲット：`studio_model.gd -- 出力先 QUAD`（または `TARGET`）、続けて同じく `data`
-   - 台帳の `studio` に `{"machine": "<id>"}` を書く。
+   - 設定の `kind`（`player`・`boss`・`npc`）で一覧のタブが決まる。`travel` は、ゲームがその動作に付けている移動。動作の中身はその場の動きなので、これがないとスタジオで進まない。ボスは複製の中で `record_travel.gd -- 出力先`（本編の技表を動かして記録）、続けてスタジオのフォルダで `travel_config.py 出力先/travel_raw.json`。新しい機体は両方の表に足す。本編に移動の数値がない動作には書かない。
+   - 機体を足したら、スタジオの `app/make_web.py` を実行する（タブ分けの表が画面の中に入っているため）。
+   - 台帳の `studio` に `{"machine": "<id>"}` を書く。「パーツ組み換え」だけの登録（`{"parts": true}`）は登録済みに数えない。
 7. `check_registry.py 本編 モーションスタジオ` で3か所の登録漏れを調べる。
 
 公開ページなので、原画・設計図・編集原本・個人情報は置かない。

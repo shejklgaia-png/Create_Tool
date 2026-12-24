@@ -49,7 +49,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "sera-white"
    },
    "assembly": "WHT",
    "search": "Sera white",
@@ -76,7 +77,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "aria"
    },
    "assembly": "ARIA",
    "search": "アリア",
@@ -104,7 +106,8 @@
    "game": "登録済み（装備して遊べます）",
    "note": "左腕がない機体。",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "d02"
    },
    "assembly": "D02",
    "search": "はそん",
@@ -132,7 +135,8 @@
    "game": "登録済み（装備して遊べます）",
    "note": "攻撃の動きと武器は本編でも未実装。",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "vespa"
    },
    "assembly": "VSP",
    "search": "Vespa",
@@ -159,7 +163,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "r07"
    },
    "assembly": "R07",
    "pack": {
@@ -184,7 +189,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "s04"
    },
    "assembly": "S04",
    "search": "旧式重装備04",
@@ -210,7 +216,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "neon"
    },
    "assembly": "NEON",
    "pack": {
@@ -236,7 +243,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "sera-01"
    },
    "search": "SERA01",
    "pack": {
@@ -262,7 +270,8 @@
    },
    "game": "登録済み（装備して遊べます）",
    "studio": {
-    "parts": true
+    "parts": true,
+    "machine": "heavy-sera"
    },
    "search": "Finmech フィンメック フィン機",
    "pack": {
