@@ -21,6 +21,9 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
         for pair in [["LowerLeg_", "Knee_"], ["Forearm_", "Elbow_"]]:
             if called.has(pair[1] + side):
                 above[pair[0] + side] = pair[1] + side
+    # The Kurogane pack hangs on the waist and stays level, although the game keeps its node under the chest.
+    if id == "KRG" and called.has("BOOSTER"):
+        above["BOOSTER"] = "Waist"
     var holds := {}
     for mesh: Node in meshes:
         holds[mesh.get_parent()] = true

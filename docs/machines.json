@@ -363,7 +363,7 @@
    "id": "KRG",
    "name": "レイブン",
    "kind": "player",
-   "state": "work",
+   "state": "done",
    "game_name": "黒鋼機",
    "parts": {
     "head": "H19",
@@ -372,15 +372,17 @@
     "legs": "L18",
     "booster": "B14"
    },
-   "game": "試し登録済み（まだ配信していません）",
-   "state_note": "手と胸などを修正中",
+   "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane",
    "pack": {
-    "file": "KRG-r1.pck",
-    "bytes": 649500,
-    "sha256": "8554e13cf09c19ee1ea46ac9d96c01fe5e93ba1df2e1ba951661f511a2b965be",
-    "model_sha256": "8bbc74c1d8e3fbbe82a7fac79120b584d354ab9badcfa5fa73a39c43d115a0bb",
-    "built_from": "SERA v617"
+    "file": "KRG-r2.pck",
+    "bytes": 629932,
+    "sha256": "8bf6f4cced92e5eb81092e0611096e1e2b385f1c527fb063c8109c48649bb2ae",
+    "model_sha256": "4d2a080b7b45adb8618a2a5b3cd642f9bfd2a1de5409a701b541af45e8e6e61e",
+    "built_from": "SERA v620"
+   },
+   "studio": {
+    "machine": "krg"
    }
   },
   {
