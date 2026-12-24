@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T23:06:12Z",
+      "updated_at": "2026-12-24T23:08:55Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル（未配信）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル（未配信）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -80,6 +80,7 @@
             "packs/WR13-r1.pck": "8289593b0898cd58258fb315c1f0ccb6f49739cef1a60d8978a44fa810d2c375",
             "packs/WR14-r1.pck": "42899b434f675d7d83f4db002e1aa7039c8b29e96df80f27f75bcdd8670f3cdb",
             "packs/WR15-r1.pck": "7fa413b3489643ce0fda1313974d0f8b1503ab3c8ea93ed74501a039e3aa94c9",
+            "packs/WR15-r2.pck": "00e178a532910ac3b323eaf77ea5793a44fad041aedc5cda1e24119651dcd3d8",
             "packs/WR16-r1.pck": "e9bc1707bb8c4b20dedb7291833aee893b7401183416573ea53537f0f970f48c",
             "packs/WR17-r1.pck": "7aea9fbf34332fbc714e65f5c4ddf5d49ac8854b49070bfda57cc459446197ae"
           }

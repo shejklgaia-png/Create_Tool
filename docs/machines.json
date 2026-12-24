@@ -923,18 +923,18 @@
    "kind": "weapon_r",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
-   "release": "更新104で配信",
-   "note": "左右に刃を持つ両刃の斧。中央に赤い核。",
+   "release": "更新106で配信",
+   "note": "両手で使う大きな両刃の斧。盾は持たない。中央に赤い核。",
    "studio": {
     "parts": true
    },
-   "search": "片手斧 アックス 斧 axe ソウコウ soukou 両刃 紫 double",
+   "search": "両手斧 両手武器 斧 axe greataxe heavy ソウコウ soukou 両刃 紫 double 大型",
    "pack": {
-    "file": "WR15-r1.pck",
-    "bytes": 604700,
-    "sha256": "7fa413b3489643ce0fda1313974d0f8b1503ab3c8ea93ed74501a039e3aa94c9",
-    "model_sha256": "b263845325db5ea0be2bc1f04a5123669548fb2a3a22da032b0ac504ffc3188e",
-    "built_from": "SERA v621"
+    "file": "WR15-r2.pck",
+    "bytes": 618412,
+    "sha256": "00e178a532910ac3b323eaf77ea5793a44fad041aedc5cda1e24119651dcd3d8",
+    "model_sha256": "a52aff2da48f2d24d6444f73e78cdfeda42aaccaec3e34c054dff23554a0eab7",
+    "built_from": "SERA v622"
    }
   },
   {

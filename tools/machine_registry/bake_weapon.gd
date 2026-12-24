@@ -36,7 +36,7 @@ func _bake(out: String, id: String) -> void:
         shown[m]["wait"] = [m.is_visible_in_tree()]
     clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
-        var strikes: Array = HeavySword.CLIPS if item == "GS" else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
+        var strikes: Array = HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
         for strike: String in strikes:
             for m: Node in shown:
                 shown[m][strike] = []
