@@ -334,7 +334,7 @@
    "id": "R07",
    "name": "重装ホワイト",
    "kind": "player",
-   "state": "ready",
+   "state": "done",
    "game_name": "R07 Fit",
    "parts": {
     "head": "H10",
@@ -343,10 +343,11 @@
     "legs": "L09",
     "booster": "B06"
    },
-   "game": "本編v621へ登録済み（まだ配信していません）",
-   "note": "改訂R23。旧「R07 Fit」の型式とセーブを引き継いだ新しい形。背部は従来の部品。",
+   "game": "登録済み（装備して遊べます）",
+   "note": "改訂R23。旧「R07 Fit」の型式とセーブを引き継いだ新しい形。背部は従来の部品。更新102で配信。",
    "studio": {
-    "machine": "heavy-white"
+    "machine": "heavy-white",
+    "parts": true
    },
    "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit",
    "pack": {
