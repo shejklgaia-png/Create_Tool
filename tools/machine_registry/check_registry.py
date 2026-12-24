@@ -41,7 +41,13 @@ for m in machines:
 # Weapons: game catalog -> delivered -> portal rack -> Motion Studio parts screen (user rule, 2026-12-24)
 catalog = (game/"scripts/sera_prototype_catalog.gd").read_text(encoding="utf-8"); weapons = {m["id"]: m for m in data["weapons"]}
 icons = json.loads((studio/"parts/icons.json").read_text(encoding="utf-8")); parts = (studio/"parts/parts.pck").read_bytes()
+retired = set(re.findall(r'"(\w+)"', re.search(r"^const RETIRED_BLUEPRINTS := \[(.*?)\]", catalog, re.M | re.S)[1]))
+# A part retired in the game must not stay on the other two sites.
+for x in sorted(retired):
+    if x in weapons or f'data-search="{x} ' in page: bad.append(f"ゲームから消えた {x} がポータルに残っている")
+    if x in icons: bad.append(f"ゲームから消えた {x} の絵がモーションスタジオに残っている(parts_src/icons.py を実行)")
 for x in re.findall(r'"(W[RL]\w+)"', re.search(r"^const ORDER = \[(.*?)\]", catalog, re.M | re.S)[1]):
+    if x in retired: continue
     if x not in weapons: bad.append(f"ゲームの武装 {x} がポータルにない")
     model = re.search(rf'"{x}": \{{"name": "[^"]*", "slot": "weapon_[rl]",\s*"rig_set": "\w+", "source_model": "([^"]*)"', catalog)
     if x not in icons: bad.append(f"武装 {x} の絵がモーションスタジオにない(parts_src/icons.py を実行)")

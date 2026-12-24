@@ -184,7 +184,7 @@ function resolve(catalog,wanted) {
  if(selected.head==='H12'||selected.torso==='T09'){selected.booster=null;reason.booster='内蔵ノズル';}
  if(selected.arms==='A07'){selected.weapon_r=selected.weapon_l=null;reason.weapon_r=reason.weapon_l='武器腕';}
  else if(selected.arms==='A06'){
-  if(['WR05','WR03'].includes(selected.weapon_r)){selected.weapon_r='WR01';reason.change='破損腕では両手武器を使えないため、標準ブレードを表示';}
+  if(['WR05','WR03'].includes(selected.weapon_r)){selected.weapon_r='WR04';reason.change='破損腕では両手武器を使えないため、メカニカルソードを表示';}
   selected.weapon_l=null;reason.weapon_l='破損腕';
  }
  else if(['WR03','WR05'].includes(selected.weapon_r)){selected.weapon_l=null;reason.weapon_l='両手武器';}
@@ -1053,7 +1053,7 @@ async function start(){
  sun(3,4,-3,0xfff4df,2.18);sun(-3,2,2,0xc5eaff,1.51);
  let wanted={...defaultSet},active,playing=false,auto=false,shade=true,lines=true,dirty=true,cur=0,clip='NEXUS_pose',duration=0,marked=false;
  let yaw=0,pitch=.035,zoom=1,panX=0,panY=0,w=0,h=0,cameraSpan=2.4;
- const GONE=new Set(['H10','T08','A08','L09','B06']); // R07 Fit was taken off the portal (user request, 2026-12-24)
+ const GONE=new Set(['H10','T08','A08','L09','B06','L03','L04','WR01','WR02','WL01','WL02']); // taken off the portal (user request, 2026-12-24): R07 Fit, bird legs, legs D, standard and heavy blades, standard and reinforced shields
  const entryParams=new URLSearchParams(location.search);
  const entrySet=entryParams.get('set')||(!entryParams.has('part')&&!entryParams.has('clip')?'S13':''), entryPart=entryParams.get('part'), entryClip=entryParams.get('clip');
  if(Object.hasOwn(SETS,entrySet)&&entrySet!=='R07')wanted=preset(D.catalog,entrySet);
@@ -1255,6 +1255,7 @@ async function start(){
  $('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(wanted));if(active.selected.booster==='B08')localStorage.setItem(wingKey,JSON.stringify(fields.map(n=>+$(n).value)));$('saved').textContent='このブラウザに構成を保存しました。';}catch{$('saved').textContent='このブラウザでは保存できません。';}};
  $('recall').onclick=()=>{
   try{const v=JSON.parse(localStorage.getItem(key)||'null');if(!v){$('saved').textContent='保存した構成がありません。';return;}
+   for(const k in SLOTS)if(GONE.has(v[k]))v[k]=defaultSet[k];
    for(let k in SLOTS){if(!Object.hasOwn(D.catalog,v[k])||D.catalog[v[k]].s!==k||D.catalog[v[k]].restricted)throw Error();}
    wanted=Object.fromEntries(Object.keys(SLOTS).map(k=>[k,v[k]]));refresh();if(active.selected.booster==='B08'){const v=JSON.parse(localStorage.getItem(wingKey)||'null');if(Array.isArray(v)&&v.length===3&&v.every((a,i)=>Number.isFinite(a)&&a>=+$(fields[i]).min&&a<=+$(fields[i]).max)){changeWing(v);frameAll();}}$('saved').textContent='保存した構成に切り替えました。';
   }catch{$('saved').textContent='このブラウザでは構成を読み込めません。';}

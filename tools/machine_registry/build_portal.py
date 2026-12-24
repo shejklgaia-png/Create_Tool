@@ -19,6 +19,8 @@ def card(cls, state, search, href, label, image, code, name, badge):
     tail = '<svg aria-hidden="true"><use href="#open"/></svg>' if href else "<em>画像のみ</em>"
     return (f'<{tag} class="{cls}" data-state="{state}" data-search="{esc(search)}"{link} aria-label="{esc(label)}"><span class="pic">{mark}'
         f'<img alt="" loading="lazy" decoding="async" src="{esc(image)}"></span><span class="meta"><span>{esc(code)}</span>{tail}</span><b>{esc(name)}</b></{tag}>')
+# Parts the user had removed from the game, the portal and Motion Studio (2026-12-24): bird legs and heavy legs D.
+GONE = {"L03", "L04"}
 racks = {}
 order = lambda m: list(STATES).index(m["state"])
 for kind, title in KINDS.items():
@@ -48,7 +50,7 @@ for slot, title in RACKS.items():
         made.append(card("card part", m["state"], words, f'{VIEWER}{m["id"]}&part={slot}', f'{name} {code} {STATES[m["state"]]}', f'machines/{m["id"]}-{slot}.webp', code, name, m["state"] != "done"))
     for one in old.get(slot, []):
         code = re.search(r'data-search="(\S+)', one)[1]
-        if code not in codes: made.append(one if "data-state=" in one else one.replace('class="card"', 'class="card" data-state="done"'))
+        if code not in codes and code not in GONE: made.append(one if "data-state=" in one else one.replace('class="card"', 'class="card" data-state="done"'))
     racks[slot] = (title, made)
 old_state = [k for k, (_, c) in racks.items() if not c]; assert not old_state, old_state
 new = '<div id="racks">'+"\n".join(f'<section class="rack" data-kind="{k}"><h3 class="mhead">{t}<span>{len(c)}</span></h3><div class="cards">{"".join(c)}</div></section>' for k, (t, c) in racks.items())+"\n</div>\n"

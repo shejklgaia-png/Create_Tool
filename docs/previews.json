@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T11:26:50Z",
+      "updated_at": "2026-12-24T11:45:29Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -46,12 +46,8 @@
             "packs/TUSKER-r1.pck": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
             "packs/VSP-r1.pck": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
             "packs/WHT-r1.pck": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac",
-            "packs/WL01-r1.pck": "7ba6579891fcf5daa49162f8bec963afde44e19da97a677d96301afac7fd1763",
-            "packs/WL02-r1.pck": "b17237e683d0c430e15545a507f6394f78ded410de770cab70e5f3ead78a418a",
             "packs/WL03-r1.pck": "3d8f8c09aa74a215d9a0f02c28837f7cb353029f37f4a722fc3fc698d9ac7f61",
             "packs/WL04-r1.pck": "95803e659cac18df674b6cb8fdf19ec3c99740c7e7aeef06babe330cd4a65f66",
-            "packs/WR01-r1.pck": "4ca349e96a1e3ba4183d20713a4808c3db3df4d8aaa6acbe3f3c334b49eec5ae",
-            "packs/WR02-r1.pck": "ac2fa0632cfd0495e7b73c8bb283bf68d2766f3facb13b8e490bc65c3f273b36",
             "packs/WR03-r1.pck": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
             "packs/WR04-r1.pck": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
             "packs/WR05-r1.pck": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
@@ -2995,7 +2991,7 @@
       "tool": "modeling",
       "title": "セラ13 連結スタビライザー",
       "latest": "R4",
-      "updated_at": "2026-12-18T07:50:52.391Z",
+      "updated_at": "2026-12-24T11:45:29Z",
       "updated_for": "R4:4",
       "versions": [
         {
@@ -3004,9 +3000,9 @@
           "status": "ゲーム本編採用済み",
           "description": "R1の形状を基に装甲を面取り。肩とブースター、膝と太ももなどの干渉を軽減し、修正した親指と低い頭部を維持しました。5部位・6,000三角形。「肩」「膝」で拡大し、「R1と比較」で同じ姿勢を見比べられます。 本編へ実装済み（H13/T11/A11/L12/B08）。このページの動作は公開時のプレビューです。",
           "source_glb_sha256": "5120004da92c286f53fc412515caea383ce9e3d56bfb494932d82423268b3a5a",
-          "git_blob_sha": "37530eea57e7870fda0d0fe11bcb43ca13ce867a",
+          "git_blob_sha": "6087c497d37b6ac03f48be234376821f4c4d8f79",
           "glb": "previews/modeling/sera-13/r4.glb",
-          "sha256": "6107ea0dbddf16f1ccb4d43394f8cfe8b48f2697b755b1744805b83716663ea4",
+          "sha256": "ac4869b2ac02b0a48d4838c17f2cdda5ddb4fd27efb88638dcef6ed3c8e0d436",
           "catalogue": "assembly-30ce68d.html",
           "catalogue_sha256": "4654b858036238f49924c6b71630ac0bdd3c64e70368e85ac9d15db5bc07cc06",
           "triangles": {

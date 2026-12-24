@@ -34,4 +34,7 @@
 5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
 6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。
 
+## 本編から消した装備
+本編の `sera_prototype_catalog.gd` の `RETIRED_BLUEPRINTS` に入った型式は、ポータルとモーションスタジオにも残さない。2026-12-24のユーザー指示で、標準ブレード（WR01）、重装ブレード（WR02）、標準シールド（WL01）、強化シールド（WL02）、鳥脚（L03）、重装D脚部（L04）を外した。頼まれない限り戻さない。台帳・3Dデータ・画像を消し、`build_portal.py` と旧「組み換え」画面の `GONE` に型式を書く。残りは `check_registry.py` が見つける。
+
 公開ページなので、原画・設計図・編集原本・個人情報は置かない。

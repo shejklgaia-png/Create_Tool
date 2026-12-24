@@ -567,44 +567,6 @@
  ],
  "weapons": [
   {
-   "id": "WR01",
-   "name": "標準ブレード",
-   "kind": "weapon_r",
-   "state": "done",
-   "game": "登録済み（装備して遊べます）",
-   "release": "配信済み",
-   "studio": {
-    "parts": true
-   },
-   "search": "",
-   "pack": {
-    "file": "WR01-r1.pck",
-    "bytes": 498404,
-    "sha256": "4ca349e96a1e3ba4183d20713a4808c3db3df4d8aaa6acbe3f3c334b49eec5ae",
-    "model_sha256": "7dd15c64da0473f412d6c1064da7f96d919a2e7c52be6f24e483dff9ecf3576c",
-    "built_from": "SERA v620"
-   }
-  },
-  {
-   "id": "WR02",
-   "name": "重装ブレード",
-   "kind": "weapon_r",
-   "state": "done",
-   "game": "登録済み（装備して遊べます）",
-   "release": "配信済み",
-   "studio": {
-    "parts": true
-   },
-   "search": "",
-   "pack": {
-    "file": "WR02-r1.pck",
-    "bytes": 465348,
-    "sha256": "ac2fa0632cfd0495e7b73c8bb283bf68d2766f3facb13b8e490bc65c3f273b36",
-    "model_sha256": "bac322a2aeb1ed5f8a620b5331586c75f555d9ad454125f0dc90f632c72119a5",
-    "built_from": "SERA v620"
-   }
-  },
-  {
    "id": "WR03",
    "name": "カタナ",
    "kind": "weapon_r",
@@ -700,44 +662,6 @@
     "bytes": 586796,
     "sha256": "da0fd3722c2474d8bb36a9ec1ccad40be1d36286a53416029b97ef421f2d94b4",
     "model_sha256": "e765e685c411443854e5e2ae248f2bba66158c3abd4d2731baa7e1ad620be4e9",
-    "built_from": "SERA v620"
-   }
-  },
-  {
-   "id": "WL01",
-   "name": "標準シールド",
-   "kind": "weapon_l",
-   "state": "done",
-   "game": "登録済み（装備して遊べます）",
-   "release": "配信済み",
-   "studio": {
-    "parts": true
-   },
-   "search": "盾",
-   "pack": {
-    "file": "WL01-r1.pck",
-    "bytes": 439700,
-    "sha256": "7ba6579891fcf5daa49162f8bec963afde44e19da97a677d96301afac7fd1763",
-    "model_sha256": "92c4a523c3063029fad77580e5602083e99e3a991a260f637ccb2d2e33a73c51",
-    "built_from": "SERA v620"
-   }
-  },
-  {
-   "id": "WL02",
-   "name": "強化シールド",
-   "kind": "weapon_l",
-   "state": "done",
-   "game": "登録済み（装備して遊べます）",
-   "release": "配信済み",
-   "studio": {
-    "parts": true
-   },
-   "search": "盾",
-   "pack": {
-    "file": "WL02-r1.pck",
-    "bytes": 439716,
-    "sha256": "b17237e683d0c430e15545a507f6394f78ded410de770cab70e5f3ead78a418a",
-    "model_sha256": "bcdd3d79ff2fdb6dc37069a2dde55a7a75dd74003c550f758c0e8cfe161adf7f",
     "built_from": "SERA v620"
    }
   },
