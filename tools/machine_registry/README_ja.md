@@ -1,0 +1,22 @@
+# 機体の登録（ポータルサイト）
+
+`docs/machines.json` が全機体（プレイヤー・ボス・NPC）の台帳。一覧ページの機体欄と、共通ビューワーの「登録情報」はここから作る。カードを手で書き換えない。
+
+## 状態
+| 値 | 表示 | 意味 |
+| --- | --- | --- |
+| `done` | 実装済み | 配信しているゲームで遊べる |
+| `ready` | 未実装 | モデルはできているが、ゲーム本編にまだ入っていない |
+| `work` | 制作中 | 形や動きを作っている、または直している |
+
+## 機体を足す・直す
+1. `docs/machines.json` に項目を足す。`id` は変えない。`name` は制作チャットの名前、`game_name` はゲーム内の名前。
+2. 本編の複製（読み込み済みのもの）の中で3Dデータを書き出す。
+   - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）
+   - ボス・NPC・本編に未登録のモデル：`models.json` に出典・正面の向き・動きの日本語名を書き、`bake_boss.gd -- models.json 出力先 ID [手元モデルのフォルダ]`
+3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。
+4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。
+5. `build_site.py パック置き場 [ID ...]`、続けて `build_portal.py`。公開済みのパックは上書きせず `ID-r2.pck` になる。
+6. `check_registry.py 本編 モーションスタジオ` で3か所の登録漏れを調べる。
+
+公開ページなので、原画・設計図・編集原本・個人情報は置かない。

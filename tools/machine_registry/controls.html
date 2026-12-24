@@ -1,0 +1,119 @@
+<style>
+:root{--ground:#101b22;--panel:#182932;--line:#33505d;--ink:#eef6f8;--soft:#a9c0c9;--mark:#ffcf5a;--done:#8fe0a8;--ready:#8fc9ff;--work:#ffbd7a;--foot:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9bbc7;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+[hidden]{display:none!important}
+#app-top{position:fixed;inset:0 0 auto;z-index:20;box-sizing:border-box;height:calc(50px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;display:flex;align-items:center;gap:10px;background:var(--panel)}
+#app-top a{color:var(--soft);text-decoration:none;font-size:13px;min-height:44px;display:flex;align-items:center;padding-right:10px;border-right:1px solid var(--line);white-space:nowrap}
+#app-top strong{font-size:16px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.state{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:650;border:1px solid currentColor;border-radius:99px;padding:3px 10px}
+.state[data-state=done]{color:var(--done)}.state[data-state=ready]{color:var(--ready)}.state[data-state=work]{color:var(--work)}
+#views{position:fixed;z-index:18;top:calc(58px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:6px;pointer-events:none}
+#views button{pointer-events:auto;flex:0 1 auto;padding:0 13px}#views button:not([aria-pressed=true]){background:#182932d9}
+#views .gap{flex:1}
+#panel{position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;padding:8px 12px calc(10px + var(--foot));background:var(--panel)}
+.tabs,.row{display:flex;gap:6px}.tabs{margin-bottom:8px}.tabs button{flex:1 1 auto;white-space:nowrap;padding:0 2px;background:none;border-color:transparent;border-bottom:2px solid transparent;border-radius:0;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mark)}
+button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#223843;color:var(--ink);font:inherit;font-size:13px;padding:0 6px;touch-action:manipulation;cursor:pointer}
+button small{color:inherit;opacity:.75}
+button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:#1b1a10;font-weight:650}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7fdbe0;outline-offset:2px}button:disabled,input:disabled{opacity:.45}
+.page{min-height:150px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:166px;overflow-y:auto;overscroll-behavior:contain}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row{margin-top:8px;align-items:center}.row input{flex:1;min-width:0}#play{flex:0 0 74px}#speed{flex:0 0 64px}
+input[type=range]{accent-color:var(--mark);height:32px;margin:0}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;font-size:13px;line-height:1.5;max-height:206px;overflow-y:auto}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}dd a{color:var(--mark)}
+.note{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--soft)}
+#canvas{position:fixed!important;top:calc(106px + env(safe-area-inset-top,0px));left:0;width:100%!important;height:calc(100% - 106px - env(safe-area-inset-top,0px) - var(--panel-height,232px))!important;display:block;touch-action:none;outline:none}
+#boot{position:fixed;z-index:15;top:36%;left:12%;right:12%;text-align:center;font-size:14px;line-height:1.6;background:var(--panel);padding:16px;border-radius:12px}
+#status{display:none!important}
+@media(min-width:800px){#panel{top:50px;left:auto;bottom:0;width:340px}#canvas{width:calc(100% - 340px)!important;height:calc(100% - 106px)!important}#views{right:350px}#boot{right:calc(340px + 12%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(100vh - 190px)}dl{max-height:none}}
+</style>
+<header id="app-top"><a href="../../../../index.html">← 一覧</a><strong id="name"></strong><span class="state" id="state"></span></header>
+<div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="30">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><i class="gap"></i><button id="reset">全体</button></div>
+<section id="panel" aria-label="操作">
+ <div class="tabs" role="tablist"><button role="tab" data-tab="motion" aria-selected="true">動き</button><button role="tab" data-tab="parts" aria-selected="false">部位</button><button role="tab" data-tab="look" aria-selected="false">表示</button><button role="tab" data-tab="facts" aria-selected="false">登録情報</button></div>
+ <div class="page" id="motion">
+  <div class="grid" id="clips"></div>
+  <div class="row"><button id="play">停止</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"><button id="speed" aria-label="再生速度">1×</button></div>
+ </div>
+ <div class="page" id="parts" hidden><div class="grid three" id="slots"></div></div>
+ <div class="page" id="look" hidden>
+  <div class="grid three"><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="weapon" aria-pressed="true">武器</button><button data-toggle="floor" aria-pressed="true">床</button></div>
+  <p class="note">1本指で回転、2本指で移動と拡大。床の1マスは0.5mです。色と枠線は、ゲーム本編と同じ描画を使っています。</p>
+ </div>
+ <div class="page" id="facts" hidden><dl id="list"></dl></div>
+</section>
+<div id="boot" role="status">読み込んでいます…</div>
+<script>
+// One page for every machine: ?m=ID picks the pack listed in docs/machines.json, &part= opens one slot.
+window.machineBoot=(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+ const canvas=$('canvas'),panel=$('panel'),ask=new URLSearchParams(location.search);
+ const STATES={done:'実装済み',ready:'未実装',work:'制作中'},KINDS={player:'プレイヤー機体',boss:'ボス機体',npc:'NPC・標的'},SLOTS={head:'頭部',torso:'胴部',arms:'腕部',legs:'脚部',booster:'背部'};
+ let ready=false,state={},seeking=false,speed=1,entry={};
+ const send=(...a)=>{if(ready)window.machineCommand(...a)};
+ window.machineErrors=[];addEventListener('error',e=>window.machineErrors.push(String(e.message)));
+ const fail=text=>{$('boot').hidden=false;$('boot').textContent=text};
+ const live=on=>all('#panel button,#panel input,#views button').forEach(b=>{if(b.getAttribute('role')!=='tab')b.disabled=!on});live(false);
+ // Godot reads the backing size; CSS owns the visible rectangle.
+ const fit=()=>{
+  if(innerWidth<800)document.documentElement.style.setProperty('--panel-height',Math.ceil(panel.getBoundingClientRect().height)+'px');
+  const r=canvas.getBoundingClientRect(),k=window.devicePixelRatio||1,w=Math.max(1,Math.floor(r.width*k)),h=Math.max(1,Math.floor(r.height*k));
+  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
+ };
+ fit();const watch=new ResizeObserver(()=>requestAnimationFrame(fit));watch.observe(panel);watch.observe(canvas);addEventListener('resize',fit);
+ const button=(host,label,small,data)=>{const b=document.createElement('button');b.append(label);if(small){const s=document.createElement('small');s.textContent=small;b.append(document.createElement('br'),s)}Object.assign(b.dataset,data);host.append(b);return b};
+ const fact=(term,text,href)=>{if(!text)return;const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=term;if(href){const a=document.createElement('a');a.href=href;a.textContent=text;d.append(a)}else d.textContent=text;$('list').append(t,d)};
+ function describe(){
+  document.title=entry.name+' | SERA';$('name').textContent=entry.name;$('state').textContent=STATES[entry.state];$('state').dataset.state=entry.state;
+  fact('状態',STATES[entry.state]+(entry.state_note?'（'+entry.state_note+'）':''));
+  fact('種別',KINDS[entry.kind]);fact('ゲーム内名',entry.game_name);
+  fact('型式',Object.values(entry.parts||{}).join(' / '));
+  fact('ゲーム本編',entry.game);fact('モーションスタジオ',entry.studio?'登録済み':'未登録');
+  fact('補足',entry.note);
+  if(entry.assembly)fact('組み換え','組み換え画面で開く','../../sera-13/r4.html?set='+entry.assembly);
+ }
+ window.machineReady=json=>{
+  const info=JSON.parse(json),named=info.clips.filter(c=>c.id);
+  for(const c of named)button($('clips'),c.label,'',{clip:c.id});
+  if(named.length>8)$('clips').classList.add('many');
+  if(!named.length){all('[data-tab=motion]')[0].hidden=true;page('look')}
+  if(info.slots.length){button($('slots'),'全身','',{part:''});for(const s of info.slots)button($('slots'),SLOTS[s],(entry.parts||{})[s]||'',{part:s})}
+  else all('[data-tab=parts]')[0].hidden=true;
+  if(!info.weapon)all('[data-toggle=weapon]')[0].hidden=true;
+  all('[data-clip]').forEach(b=>b.onclick=()=>send('clip',b.dataset.clip));
+  all('[data-part]').forEach(b=>b.onclick=()=>send('part',b.dataset.part));
+  fit();ready=true;live(true);$('boot').hidden=true;
+  const part=ask.get('part');if(part&&info.slots.includes(part)){page('parts');send('part',part)}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)send('play',false);
+ };
+ window.machineState=json=>{state=window.machineLast=JSON.parse(json);
+  if(document.title!==entry.name+' | SERA')document.title=entry.name+' | SERA'; // Godot sets its own title at start
+  all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));
+  all('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===state.part)));
+  $('play').textContent=state.playing?'停止':'再生';
+  if(!seeking)$('seek').value=state.length?Math.round(state.time/state.length*1000):0;
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
+ const page=id=>{all('.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)))};
+ all('[role=tab]').forEach(b=>b.onclick=()=>page(b.dataset.tab));
+ $('play').onclick=()=>send('play',!state.playing);
+ $('speed').onclick=()=>{speed={1:.5,.5:.25,.25:1}[speed];$('speed').textContent=speed+'×';send('speed',speed)};
+ $('seek').oninput=e=>{seeking=true;send('seek',e.target.value/1000)};$('seek').onchange=()=>seeking=false;
+ all('[data-toggle]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));send(b.dataset.toggle,on)});
+ all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view)));$('reset').onclick=()=>send('reset');
+ window.seraBoot={progress:(a,b)=>{if(!ready&&b)$('boot').textContent=(entry.name||'')+'を読み込んでいます… '+Math.round(a/b*100)+'%'},started:()=>{},fail:e=>{fail('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.machineErrors.push(String(e))}};
+ return async config=>{
+  try{
+   const list=(await(await fetch('../../../../machines.json',{cache:'no-cache'})).json()).machines;
+   entry=list.find(m=>m.id===ask.get('m')&&m.pack);
+   if(!entry){fail('この機体は見つかりません。「← 一覧」から選んでください。');return null}
+   describe();
+   config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,'index.wasm':config.fileSizes['index.wasm']};
+   return config;
+  }catch(e){window.seraBoot.fail(e);return null}
+ };
+})();
+</script>

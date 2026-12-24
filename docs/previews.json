@@ -2,6 +2,56 @@
   "schema": "sera.preview.portal.v1",
   "projects": [
     {
+      "id": "machine-viewer",
+      "tool": "modeling",
+      "title": "全機体 共通ビューワー",
+      "latest": "R01",
+      "updated_at": "2026-12-24T08:27:00Z",
+      "updated_for": "R01:1",
+      "versions": [
+        {
+          "version": "R01",
+          "path": "previews/modeling/machine-viewer/r01.html",
+          "status": "Godotネイティブ描画 / PCのブラウザで全24機を確認 / 実Android未確認",
+          "description": "プレイヤー14機、ボス8機、訓練用ターゲット、流線型R01を1つのページで表示。プレイヤー機体は本編v618のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体、part で部位を選ぶ。機体の台帳は machines.json。",
+          "git_blob_sha": "b010cb705331ac290ead06b7c468fa7f6fce3f65",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "be9163d1b6901dc538752b9932d6fc29c9f2b767367d5c9e4cd656e78b408567",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "packs/ARIA-r1.pck": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
+            "packs/BIKEMAN-r1.pck": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
+            "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
+            "packs/D02-r1.pck": "9a4665ce4d89d5a6f7c2bbf60a1bb1cce9f0df52288d2e2fbcab4df490fac3ee",
+            "packs/FIN-r1.pck": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
+            "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
+            "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
+            "packs/KNUCKLE-r1.pck": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
+            "packs/KRG-r1.pck": "8554e13cf09c19ee1ea46ac9d96c01fe5e93ba1df2e1ba951661f511a2b965be",
+            "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
+            "packs/ORBLANCE-r1.pck": "f55e271d701f8a3808e0ce9a4bafa26215af80e4a17702d233e66d78621245d3",
+            "packs/ORG-r1.pck": "7c891bc5597e971956d6ab14b97c64dbf087a7d50a8c9e8e698171c4a3e41839",
+            "packs/PAK-r1.pck": "1084dcec343bd3578c5b366f6a6e8763d8826af4ff0c6cb1274ead1113f97f01",
+            "packs/QUAD-r1.pck": "ec7f00cc6593ace648d4a8f340d3b187cf8952b7fb8bf40aaa1c155f5dde34dc",
+            "packs/R07-r1.pck": "a1281289385d9d84022a826468f98573248acf9565e68e72f0b3121f8eb4b26b",
+            "packs/S01-r1.pck": "9cd40dc2117e199f56ebb80cebb909cd1b2db56a703394234402c1e340e3c32e",
+            "packs/S04-r1.pck": "0d3f71b5419b71324550520c0f50af0204e3c10172469b3625a73a70f765e0a9",
+            "packs/S13-r1.pck": "a567a08f17ee08ca7e51a25997a3cb3a43ef2317b4a93dd3a2a977812ef7f5ed",
+            "packs/STREAM-r1.pck": "fe2a9dfc570af93737ce36fd70945b3b7a9a533c69a29c57f1189823d3bbab75",
+            "packs/TARGET-r1.pck": "df969697b9d36a19889cab8e89201507c92bc39ffe1019efbff20538b88206a2",
+            "packs/TIN-r1.pck": "e31ea8349bb523c65242137b6597d91b498bbc6f671138c597f4fb6b73696fdc",
+            "packs/TUSKER-r1.pck": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
+            "packs/VSP-r1.pck": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
+            "packs/WHT-r1.pck": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac"
+          }
+        }
+      ]
+    },
+    {
       "id": "backpack-mech",
       "tool": "modeling",
       "title": "バックパック機 可動ビューワー",

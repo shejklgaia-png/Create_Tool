@@ -1,0 +1,574 @@
+{
+ "schema": "sera.machines.v1",
+ "states": {
+  "done": "実装済み：配信しているゲームで遊べる",
+  "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
+  "work": "制作中：形や動きを作っている、または直している"
+ },
+ "machines": [
+  {
+   "id": "S13",
+   "name": "セラ13",
+   "kind": "player",
+   "state": "done",
+   "game_name": "セラ13",
+   "parts": {
+    "head": "H13",
+    "torso": "T11",
+    "arms": "A11",
+    "legs": "L12",
+    "booster": "B08"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "state_note": "頭部の改訂R05は次の更新で配信",
+   "note": "重装型。頭部は胴体に固定した円い蓋の形。",
+   "studio": {
+    "machine": "sera-13-heavy"
+   },
+   "search": "SERA13 重装型 重装13",
+   "pack": {
+    "file": "S13-r1.pck",
+    "bytes": 3320572,
+    "sha256": "a567a08f17ee08ca7e51a25997a3cb3a43ef2317b4a93dd3a2a977812ef7f5ed",
+    "model_sha256": "45c69f16f64f573c6eebf5bb2421f0ba85fae63b41eca30dd35fcb20a66dc242",
+    "built_from": "SERA v618"
+   }
+  },
+  {
+   "id": "WHT",
+   "name": "セラホワイト",
+   "kind": "player",
+   "state": "done",
+   "game_name": "セラホワイト",
+   "parts": {
+    "head": "H06",
+    "torso": "T04",
+    "arms": "A04",
+    "legs": "L05",
+    "booster": "B09"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "WHT",
+   "search": "Sera white",
+   "pack": {
+    "file": "WHT-r1.pck",
+    "bytes": 594052,
+    "sha256": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac",
+    "model_sha256": "9e939097e464849a8e963fd8d1c5f03c72f4cc3d40f45ccd735c1761a1424c44",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "ARIA",
+   "name": "ARIA",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ARIA",
+   "parts": {
+    "head": "H07",
+    "torso": "T05",
+    "arms": "A05",
+    "legs": "L06",
+    "booster": "B04"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "ARIA",
+   "search": "アリア",
+   "pack": {
+    "file": "ARIA-r1.pck",
+    "bytes": 4565964,
+    "sha256": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
+    "model_sha256": "14a9d1695957274003674f5ab7c1a4addade00ba47f661d5014e5f2b339af7cc",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "D02",
+   "name": "破損D02",
+   "kind": "player",
+   "state": "done",
+   "game_name": "破損",
+   "parts": {
+    "head": "H08",
+    "torso": "T06",
+    "arms": "A06",
+    "legs": "L07",
+    "booster": "B07"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "左腕がない機体。",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "D02",
+   "search": "はそん",
+   "pack": {
+    "file": "D02-r1.pck",
+    "bytes": 11910012,
+    "sha256": "9a4665ce4d89d5a6f7c2bbf60a1bb1cce9f0df52288d2e2fbcab4df490fac3ee",
+    "model_sha256": "2ed8502f6b9a230599f2d4f17c43974ad96e23e44732902ba074262a317ba1ea",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "VSP",
+   "name": "ベスパ",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ベスパ",
+   "parts": {
+    "head": "H09",
+    "torso": "T07",
+    "arms": "A07",
+    "legs": "L08",
+    "booster": "B05"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "攻撃の動きと武器は本編でも未実装。",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "VSP",
+   "search": "Vespa",
+   "pack": {
+    "file": "VSP-r1.pck",
+    "bytes": 1485020,
+    "sha256": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
+    "model_sha256": "5fefe148024fc5770e342c5bbb3d8e28ba6a3288429112460d9c2ca674c89331",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "R07",
+   "name": "R07 Fit",
+   "kind": "player",
+   "state": "done",
+   "game_name": "R07 Fit",
+   "parts": {
+    "head": "H10",
+    "torso": "T08",
+    "arms": "A08",
+    "legs": "L09",
+    "booster": "B06"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "R07",
+   "pack": {
+    "file": "R07-r1.pck",
+    "bytes": 534012,
+    "sha256": "a1281289385d9d84022a826468f98573248acf9565e68e72f0b3121f8eb4b26b",
+    "model_sha256": "05d553a6e0182dccfe6bd5468d5f62de833d8fa6d73069ce75ddf1de04f7999d",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "S04",
+   "name": "旧式重装機04",
+   "kind": "player",
+   "state": "done",
+   "game_name": "旧式重装機04",
+   "parts": {
+    "head": "H11",
+    "torso": "T09",
+    "arms": "A09",
+    "legs": "L10"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "S04",
+   "search": "旧式重装備04",
+   "pack": {
+    "file": "S04-r1.pck",
+    "bytes": 2654148,
+    "sha256": "0d3f71b5419b71324550520c0f50af0204e3c10172469b3625a73a70f765e0a9",
+    "model_sha256": "72429b6011f460466131177bacc9e0c88927b0cb2fab4234ce2202e281fc6d75",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "NEON",
+   "name": "ネオン",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ネオン",
+   "parts": {
+    "head": "H12",
+    "torso": "T10",
+    "arms": "A10",
+    "legs": "L11"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "assembly": "NEON",
+   "pack": {
+    "file": "NEON-r1.pck",
+    "bytes": 819436,
+    "sha256": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
+    "model_sha256": "c5b4b4217c11c2b392c03611d037e459cdba59b513106b4243f6bc52808049c3",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "S01",
+   "name": "セラ01",
+   "kind": "player",
+   "state": "done",
+   "game_name": "セラ01",
+   "parts": {
+    "head": "H14",
+    "torso": "T12",
+    "arms": "A12",
+    "legs": "L13",
+    "booster": "B10"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "search": "SERA01",
+   "pack": {
+    "file": "S01-r1.pck",
+    "bytes": 565476,
+    "sha256": "9cd40dc2117e199f56ebb80cebb909cd1b2db56a703394234402c1e340e3c32e",
+    "model_sha256": "ba09169e9c8c3a749a01821d8d22a29c99b26e4a21c7309f2bcd9e8cfb8ddbc1",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "FIN",
+   "name": "重装セラ",
+   "kind": "player",
+   "state": "done",
+   "game_name": "フィン",
+   "parts": {
+    "head": "H15",
+    "torso": "T13",
+    "arms": "A13",
+    "legs": "L14",
+    "booster": "B11"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "parts": true
+   },
+   "search": "Finmech フィンメック フィン機",
+   "pack": {
+    "file": "FIN-r1.pck",
+    "bytes": 2086724,
+    "sha256": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
+    "model_sha256": "0a7536fa4da28b7dc47d6e97a71169a982ba1a65b519ec4b2f6283f3c51494a3",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "TIN",
+   "name": "クラシック",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ブリキ",
+   "parts": {
+    "head": "H16",
+    "torso": "T14",
+    "arms": "A14",
+    "legs": "L15"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "pack": {
+    "file": "TIN-r1.pck",
+    "bytes": 1859292,
+    "sha256": "e31ea8349bb523c65242137b6597d91b498bbc6f671138c597f4fb6b73696fdc",
+    "model_sha256": "5aa909c29c2a505bf44a23fc8507e2b42d2d352f7896a285f9a88a795a47d3a6",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "PAK",
+   "name": "スカベンジャー",
+   "kind": "player",
+   "state": "done",
+   "game_name": "バックパック機",
+   "parts": {
+    "head": "H17",
+    "torso": "T15",
+    "arms": "A15",
+    "legs": "L16",
+    "booster": "B12"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "search": "Backpack",
+   "pack": {
+    "file": "PAK-r1.pck",
+    "bytes": 2405460,
+    "sha256": "1084dcec343bd3578c5b366f6a6e8763d8826af4ff0c6cb1274ead1113f97f01",
+    "model_sha256": "5382bcf020beb5487747eb0c8c733d3783abade03290580367024eccd52d4580",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "ORG",
+   "name": "オレンジ",
+   "kind": "player",
+   "state": "done",
+   "game_name": "オレンジ機",
+   "parts": {
+    "head": "H18",
+    "torso": "T16",
+    "arms": "A16",
+    "legs": "L17",
+    "booster": "B13"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "search": "Orange",
+   "pack": {
+    "file": "ORG-r1.pck",
+    "bytes": 1005540,
+    "sha256": "7c891bc5597e971956d6ab14b97c64dbf087a7d50a8c9e8e698171c4a3e41839",
+    "model_sha256": "7f48cf0998e49652792006260ea14b11c9cc975c4f9a8fdc2c69870a6f2e0c11",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "HWT",
+   "name": "重装ホワイト",
+   "kind": "player",
+   "state": "ready",
+   "game": "未登録",
+   "note": "改訂R22。形とゲーム用モデルはできていて、本編へ入れるかの判断待ち。",
+   "href": "previews/modeling/heavy-white/r22-n1/index.html",
+   "search": "ヘビーホワイト Heavy white R22"
+  },
+  {
+   "id": "KRG",
+   "name": "レイブン",
+   "kind": "player",
+   "state": "work",
+   "game_name": "黒鋼機",
+   "parts": {
+    "head": "H19",
+    "torso": "T17",
+    "arms": "A17",
+    "legs": "L18",
+    "booster": "B14"
+   },
+   "game": "試し登録済み（まだ配信していません）",
+   "state_note": "手と胸などを修正中",
+   "search": "Raven kurogane",
+   "pack": {
+    "file": "KRG-r1.pck",
+    "bytes": 649500,
+    "sha256": "8554e13cf09c19ee1ea46ac9d96c01fe5e93ba1df2e1ba951661f511a2b965be",
+    "model_sha256": "8bbc74c1d8e3fbbe82a7fac79120b584d354ab9badcfa5fa73a39c43d115a0bb",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "STREAM",
+   "name": "流線型",
+   "kind": "player",
+   "state": "work",
+   "game": "未登録",
+   "state_note": "R01・形の候補",
+   "studio": {
+    "machine": "r01"
+   },
+   "search": "Stream R01",
+   "pack": {
+    "file": "STREAM-r1.pck",
+    "bytes": 367596,
+    "sha256": "fe2a9dfc570af93737ce36fd70945b3b7a9a533c69a29c57f1189823d3bbab75",
+    "model_sha256": "b6cd041916521a98798019923a64c9bfd0449ec21808861e5b9a898790be5c86",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "TYPES",
+   "name": "TYPE-S",
+   "kind": "player",
+   "state": "work",
+   "game": "未登録",
+   "state_note": "R14・12月2日から更新なし",
+   "href": "previews/modeling/type-s/r14-n1/index.html",
+   "search": "type s R14"
+  },
+  {
+   "id": "GF01",
+   "name": "SERA-GF-01",
+   "kind": "player",
+   "state": "work",
+   "game": "未登録",
+   "state_note": "A14・12月2日から更新なし",
+   "href": "previews/modeling/gf01/a14-n1.html",
+   "search": "GF01 A14"
+  },
+  {
+   "id": "BITTARAN",
+   "name": "ビットタラン",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ビットタラン",
+   "game": "登録済み（ゲートから戦えます）",
+   "pack": {
+    "file": "BITTARAN-r1.pck",
+    "bytes": 5421816,
+    "sha256": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
+    "model_sha256": "acd10996b4201637edb252402a378abb64484ec85d5f8abb05a3367b7045af4f",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "KITE",
+   "name": "カイト",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "カイト",
+   "game": "登録済み（ゲートから戦えます）",
+   "studio": {
+    "machine": "kite"
+   },
+   "pack": {
+    "file": "KITE-r1.pck",
+    "bytes": 1943484,
+    "sha256": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
+    "model_sha256": "44cf0160ccaa8f342296bccc7489c837b89bf6979baa7d73a6bb457c8672d13a",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "BIKEMAN",
+   "name": "バイシクルスター",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "バイクマン",
+   "game": "登録済み（待機の動きだけ）",
+   "studio": {
+    "machine": "sera-boss"
+   },
+   "search": "Bikeman",
+   "pack": {
+    "file": "BIKEMAN-r1.pck",
+    "bytes": 7147212,
+    "sha256": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
+    "model_sha256": "5b73c17f0933f7a41acd14f2da3a072c9b3e8875f482adb16f01bb78b8a4c75d",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "GHELI",
+   "name": "キラービー",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ガトリングヘリ",
+   "game": "登録済み（ゲートから戦えます）",
+   "pack": {
+    "file": "GHELI-r1.pck",
+    "bytes": 1188924,
+    "sha256": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
+    "model_sha256": "6c056d15c2bf756eb571b4d7db9bd5f0fa143238a815eda6793cd3d87d538df4",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "TUSKER",
+   "name": "トラッキー",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "六輪牙獣 TUSKER",
+   "game": "登録済み（ゲートから戦えます）",
+   "pack": {
+    "file": "TUSKER-r1.pck",
+    "bytes": 879148,
+    "sha256": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
+    "model_sha256": "6a9dbb649e42527d182982dd4d82a811bad6379fe1b86d48617db57118941d6a",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "ORBLANCE",
+   "name": "ベール",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "オーブランス",
+   "game": "登録済み（ゲートから戦えます）",
+   "search": "ORBLANCE Veil",
+   "pack": {
+    "file": "ORBLANCE-r1.pck",
+    "bytes": 931980,
+    "sha256": "f55e271d701f8a3808e0ce9a4bafa26215af80e4a17702d233e66d78621245d3",
+    "model_sha256": "eb3b6a8865ebd16d10af22d3a9926e7da547c0194efebac058d7574fe2e07af6",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "QUAD",
+   "name": "クアッド",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "クアッド",
+   "game": "登録済み（配信版だけに入っています）",
+   "search": "Quad",
+   "pack": {
+    "file": "QUAD-r1.pck",
+    "bytes": 723828,
+    "sha256": "ec7f00cc6593ace648d4a8f340d3b187cf8952b7fb8bf40aaa1c155f5dde34dc",
+    "model_sha256": "06d1a353910e8788c43715d6b9838975b4b6dff2a8e87847109d081d63f6330c",
+    "built_from": "SERA v584"
+   }
+  },
+  {
+   "id": "KNUCKLE",
+   "name": "スマッシャーV",
+   "kind": "boss",
+   "state": "ready",
+   "game": "未登録",
+   "game_name": "ナックル（仮）",
+   "state_note": "本編へ入れる承認待ち",
+   "search": "Knuckle smasher",
+   "pack": {
+    "file": "KNUCKLE-r1.pck",
+    "bytes": 2435160,
+    "sha256": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
+    "model_sha256": "58955b32910b6127d160c0947ea32df532d5c175ed93b9b4959807021447bf48",
+    "built_from": "SERA v617"
+   }
+  },
+  {
+   "id": "POPE",
+   "name": "教皇シルベスタイン",
+   "kind": "boss",
+   "state": "work",
+   "game": "未登録",
+   "state_note": "翼の付け根などを修正中",
+   "note": "画像は修正前の姿。3D表示は修正が終わってから登録します。",
+   "search": "POPE Silvestein"
+  },
+  {
+   "id": "TARGET",
+   "name": "訓練用ターゲット",
+   "kind": "npc",
+   "state": "done",
+   "game_name": "訓練用ターゲット",
+   "game": "登録済み（訓練で出ます）",
+   "search": "target 標的 的",
+   "pack": {
+    "file": "TARGET-r1.pck",
+    "bytes": 163436,
+    "sha256": "df969697b9d36a19889cab8e89201507c92bc39ffe1019efbff20538b88206a2",
+    "model_sha256": "5dc2d87a1b15d7ffd6f590b9493938625404bd616c70dd178f43eb465ca40541",
+    "built_from": "SERA v617"
+   }
+  }
+ ]
+}

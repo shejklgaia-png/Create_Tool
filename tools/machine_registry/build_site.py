@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Put viewer packs and the shared page into the portal.
+usage: build_site.py PACKS_FOLDER [ID ...]
+Copies PACKS_FOLDER/<ID>.pck (made by build_pack.py) to the shared viewer, records its size and hash in
+docs/machines.json, and rewrites the page from controls.html. A published pack is never overwritten: a
+machine that changed gets the next file name (S13-r2.pck). The Godot web engine is shared by all machines."""
+import hashlib, json, re, shutil, sys
+from pathlib import Path
+here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"
+site = docs/"previews/modeling/machine-viewer/r01"; engine = docs/"previews/modeling/sera-weapons/r3-native"
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+(site/"packs").mkdir(parents=True, exist_ok=True)
+theirs = json.loads((engine/"publication_manifest.json").read_text())["web_files"]
+for name in ("index.js", "index.wasm", "index.audio.worklet.js", "index.audio.position.worklet.js", "index.icon.png", "index.apple-touch-icon.png"):
+    assert sha(engine/name) == theirs[name], name
+    if not (site/name).is_file(): shutil.copy2(engine/name, site/name)
+html = (engine/"index.html").read_text(encoding="utf-8")
+def swap(pattern, new):
+    global html
+    html, n = re.subn(pattern, lambda _: new, html, flags=re.S); assert n == 1, (pattern, n)
+a = html.index("<style>", html.index("</noscript>")); b = html.index('<script src="index.js"></script>')
+html = html[:a]+(here/"controls.html").read_text(encoding="utf-8")+html[b:]
+swap(r"<title>.*?</title>", "<title>機体ビューワー | SERA</title>")
+swap(r"user-scalable=no, initial-scale=1\.0", "initial-scale=1.0, viewport-fit=cover")
+html = html.replace('src="index.png"', 'src="index.icon.png"')
+# The engine starts only after the page knows which machine to load.
+swap(r'"index\.pck":\d+,', "")
+swap(r"const engine = new Engine\(GODOT_CONFIG\);\n\n\(function \(\) \{", "window.machineBoot(GODOT_CONFIG).then((chosen) => {\n\tif (!chosen) return;\n\tconst engine = new Engine(chosen);")
+swap(r"\}\(\)\);\n\t\t</script>\n\t</body>", "});\n\t\t</script>\n\t</body>")
+(site/"index.html").write_text(html, encoding="utf-8")
+book = docs/"machines.json"; data = json.loads(book.read_text(encoding="utf-8")); by = {m["id"]: m for m in data["machines"]}
+packs = Path(sys.argv[1])
+for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
+    src = packs/(name+".pck"); made = json.loads((packs/(name+".json")).read_text()); old = by[name].get("pack")
+    assert made["pack_sha256"] == sha(src), name
+    if old and old["sha256"] == made["pack_sha256"]: continue
+    k = 1+int(re.search(r"-r(\d+)\.pck$", old["file"])[1]) if old else 1
+    target = site/"packs"/f"{name}-r{k}.pck"; assert not target.exists(), target
+    shutil.copy2(src, target)
+    by[name]["pack"] = dict(file=target.name, bytes=made["bytes"], sha256=made["pack_sha256"], model_sha256=made["model_sha256"], built_from=made["game_version"])
+book.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
+print("page", len(html), "packs", sum(1 for m in data["machines"] if m.get("pack")))

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Rewrite the machine list of docs/index.html from docs/machines.json. usage: build_portal.py
+Machine cards and the part cards of machines that have their own pack are generated here; the older
+part cards already in the page are kept. Edit machines.json, then run this. Never edit the cards by hand."""
+import html, json, re
+from pathlib import Path
+docs = Path(__file__).resolve().parents[2]/"docs"; page = docs/"index.html"
+data = json.loads((docs/"machines.json").read_text(encoding="utf-8")); machines = data["machines"]
+STATES = dict(done="実装済み", ready="未実装", work="制作中"); KINDS = dict(player="プレイヤー機体", boss="ボス機体", npc="NPC・標的")
+SLOTS = dict(head="頭部", torso="胴部", arms="腕部", legs="脚部", booster="ブースター")
+RACKS = dict(head="頭部", torso="胴体", arms="腕部", legs="脚部", booster="ブースター")
+esc = lambda s: html.escape(str(s), quote=True); VIEWER = "previews/modeling/machine-viewer/r01/index.html?m="
+assert len({m["id"] for m in machines}) == len(machines)
+def card(cls, state, search, href, label, image, code, name, badge):
+    assert (docs/image).is_file(), image
+    tag, link = ("a", f' href="{esc(href)}"') if href else ("div", "")
+    mark = f'<span class="state" data-state="{state}">{STATES[state]}</span>' if badge else ""
+    tail = '<svg aria-hidden="true"><use href="#open"/></svg>' if href else "<em>画像のみ</em>"
+    return (f'<{tag} class="{cls}" data-state="{state}" data-search="{esc(search)}"{link} aria-label="{esc(label)}"><span class="pic">{mark}'
+        f'<img alt="" loading="lazy" decoding="async" src="{esc(image)}"></span><span class="meta"><span>{esc(code)}</span>{tail}</span><b>{esc(name)}</b></{tag}>')
+racks = {}
+order = lambda m: list(STATES).index(m["state"])
+for kind, title in KINDS.items():
+    mine = sorted((m for m in machines if m["kind"] == kind), key=order); cards = []
+    for m in mine:
+        href = VIEWER+m["id"] if m.get("pack") else m.get("href")
+        if href and not m.get("pack"): assert (docs/href).is_file(), href
+        words = " ".join([m["id"], m["name"], m.get("game_name", ""), m.get("search", ""), *m.get("parts", {}).values(), title, STATES[m["state"]]])
+        cards.append(card("card unit", m["state"], words, href, f'{m["name"]} {title} {STATES[m["state"]]}', f'machines/{m["id"]}.webp', m["id"], m["name"], True))
+    racks[kind] = (title, cards)
+text = page.read_text(encoding="utf-8")
+a = text.index('<div id="racks">'); b = text.index('<div id="empty"'); body = text[a:b]
+old = {k: re.findall(r'<a class="card".*?</a>', s, re.S) for k, s in re.findall(r'<section class="rack" data-kind="(\w+)">(.*?)</section>', body, re.S)}
+for slot, title in dict(RACKS, weapon_r="右武器", weapon_l="左装備").items():
+    made, codes = [], set()
+    for m in sorted(machines, key=order):
+        if slot not in m.get("parts", {}) or not m.get("pack") or not (docs/f'machines/{m["id"]}-{slot}.webp').is_file(): continue
+        code = m["parts"][slot]; codes.add(code); name = f'{m["name"]} {SLOTS[slot]}'
+        words = " ".join([code, m["id"], name, m.get("game_name", ""), m.get("search", ""), slot, STATES[m["state"]]])
+        made.append(card("card part", m["state"], words, f'{VIEWER}{m["id"]}&part={slot}', f'{name} {code} {STATES[m["state"]]}', f'machines/{m["id"]}-{slot}.webp', code, name, m["state"] != "done"))
+    for one in old.get(slot, []):
+        code = re.search(r'data-search="(\S+)', one)[1]
+        if code not in codes: made.append(one if "data-state=" in one else one.replace('class="card"', 'class="card" data-state="done"'))
+    racks[slot] = (title, made)
+old_state = [k for k, (_, c) in racks.items() if not c]; assert not old_state, old_state
+new = '<div id="racks">'+"\n".join(f'<section class="rack" data-kind="{k}"><h3 class="mhead">{t}<span>{len(c)}</span></h3><div class="cards">{"".join(c)}</div></section>' for k, (t, c) in racks.items())+"\n</div>\n"
+text = text[:a]+new+text[b:]
+parts = sum(len(c) for k, (_, c) in racks.items() if k not in KINDS)
+def swap(pattern, value):
+    global text
+    text, n = re.subn(pattern, lambda _: value, text, count=1, flags=re.S); assert n == 1, pattern
+swap(r"<h2>機体・パーツ一覧</h2><p>.*?</p>", f"<h2>機体・パーツ一覧</h2><p>全{len(machines)}機体・パーツ{parts}点。タップすると3Dで開きます。</p>")
+tab = lambda k, t: f'<button data-kind="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>'
+swap(r'<div id="tabs".*?</div>', '<div id="tabs" aria-label="分類">'+tab("all", "すべて")+"".join(tab(k, t) for k, (t, _) in racks.items())+"</div>")
+count = {s: sum(m["state"] == s for m in machines) for s in STATES}
+chips = f'<div id="states" role="group" aria-label="状態"><button data-state="all" aria-pressed="true">全状態</button>'+"".join(f'<button data-state="{s}" aria-pressed="false"><i></i>{t} {count[s]}</button>' for s, t in STATES.items())+"</div>"
+legend = '<p id="legend">'+"<br>".join(esc(data["states"][s]) for s in STATES)+"</p>"
+if '<div id="states"' in text: swap(r'<div id="states".*?</div>\n<p id="legend">.*?</p>', chips+"\n"+legend)
+else: swap(r'<p id="status"', chips+"\n"+legend+'\n<p id="status"')
+page.write_text(text, encoding="utf-8")
+print(len(machines), "machines", count, parts, "parts", len(text), "bytes")

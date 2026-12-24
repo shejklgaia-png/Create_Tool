@@ -1,0 +1,201 @@
+extends SceneTree
+## Runs inside a copy of the game project (res://machine_registry/bake_boss.gd).
+## Boss, enemy and unregistered models: the model file with its own clips, dressed with the
+## game's character material (sera_fullbody_material_preview.gd) exactly as the battles do.
+## args: machines_source.json, output folder, comma separated ids, optional folder for local models
+const Cel = preload("res://scripts/sera_fullbody_material_preview.gd")
+const Scaffold = preload("res://scripts/sera_target_scaffold.gd")
+const TargetParts = preload("res://scripts/target_parts.gd")
+var needs := {}
+
+func _initialize() -> void:
+    await process_frame
+    var args := OS.get_cmdline_user_args()
+    var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+    for id: String in args[2].split(","):
+        needs = {}
+        await _bake(id, source[id], args[1] + "/" + id, args[3] if args.size() > 3 else "")
+    quit()
+
+func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
+    DirAccess.make_dir_recursive_absolute(out)
+    var top := Node3D.new()
+    top.name = "Machine"
+    root.add_child(top)
+    var player: AnimationPlayer
+    if spec.has("training_target"):
+        _training_target(top)
+        await process_frame
+    else:
+        var model := _load(String(spec.model).replace("local://", local + "/"))
+        top.add_child(model)
+        for node in model.find_children("*", "AnimationPlayer", true, false):
+            player = node
+        if spec.has("bank"):
+            if player != null:
+                player.free()
+            player = AnimationPlayer.new()
+            player.name = "AnimationPlayer"
+            model.add_child(player)
+            player.root_node = NodePath("..")
+            player.add_animation_library("", load(spec.bank))
+        for pattern: String in spec.get("hide", []):
+            for node in model.find_children(pattern, "Node3D", true, false):
+                node.visible = false
+    var meshes: Array[MeshInstance3D] = []
+    for mesh: MeshInstance3D in top.find_children("*", "MeshInstance3D", true, false):
+        if mesh.mesh == null or not mesh.is_visible_in_tree():
+            continue
+        Cel.apply_imported_character_surfaces(mesh)
+        if mesh.skin != null:
+            mesh.set_meta(&"sera_outline_share_skin", true)
+        meshes.append(mesh)
+        for s in mesh.mesh.get_surface_count():
+            _need(mesh.get_active_material(s))
+    var clips := []
+    var labels: Dictionary = spec.get("clips", {})
+    if player != null:
+        var library := AnimationLibrary.new()
+        for wanted: String in labels:
+            var motion := (player.get_animation(wanted) as Animation).duplicate(true) as Animation
+            var loop: bool = wanted.ends_with("-loop") or wanted in spec.get("loops", [])
+            motion.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+            for key in motion.get_meta_list():
+                motion.remove_meta(key)
+            # Slashes and spaces are not allowed in library keys.
+            var key := "c%02d" % clips.size()
+            library.add_animation(key, motion)
+            clips.append({"id": key, "source": wanted, "label": labels[wanted], "loop": loop, "length": motion.length})
+        for name in player.get_animation_library_list():
+            player.remove_animation_library(name)
+        player.add_animation_library("", library)
+        player.name = "AnimationPlayer"
+    var points := _corners(meshes)
+    if clips.is_empty():
+        clips.append({"id": "", "label": "全体", "loop": false, "box": _bounds(points)})
+    else:
+        for clip: Dictionary in clips:
+            var box := AABB()
+            player.play(clip.id)
+            for k in 17:
+                player.seek(minf(clip.length * k / 16.0, clip.length - 0.0001), true)
+                for mesh in meshes:
+                    if mesh.skin != null:
+                        (mesh.get_node(mesh.skeleton) as Skeleton3D).force_update_all_bone_transforms()
+                        break
+                var now := _bounds(points)
+                var one := AABB(Vector3(now[0], now[1], now[2]), Vector3(now[3] - now[0], now[4] - now[1], now[5] - now[2]))
+                box = one if k == 0 else box.merge(one)
+            clip["box"] = [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z]
+        player.stop(true)
+    var whole := AABB()
+    for clip: Dictionary in clips:
+        var b: Array = clip.box
+        var one := AABB(Vector3(b[0], b[1], b[2]), Vector3(b[3] - b[0], b[4] - b[1], b[5] - b[2]))
+        whole = one if whole.size == Vector3.ZERO else whole.merge(one)
+    for mesh in meshes:
+        if mesh.skin != null:
+            mesh.custom_aabb = (mesh.global_transform.affine_inverse() * whole).grow(1.0)
+    for node in top.find_children("*", "", true, false):
+        node.scene_file_path = ""
+        node.set_script(null)
+        node.owner = top
+    var packed := PackedScene.new()
+    packed.pack(top)
+    print("SAVE ", id, " ", error_string(ResourceSaver.save(packed, out + "/model.scn", ResourceSaver.FLAG_COMPRESS)), " meshes ", meshes.size(), " clips ", clips.size())
+    _write(out + "/machine.json", {"id": id, "front": spec.get("front", 1), "slots": [], "weapon": false, "clips": clips})
+    _write(out + "/needs.json", needs.keys())
+    top.queue_free()
+    await process_frame
+
+func _load(path: String) -> Node3D:
+    if FileAccess.file_exists(path):
+        var parser := GLTFDocument.new()
+        var state := GLTFState.new()
+        state.handle_binary_image = GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
+        if parser.append_from_file(path, state) == OK:
+            return parser.generate_scene(state, 30, false, false) as Node3D
+    return (load(path) as PackedScene).instantiate() as Node3D
+
+## The same red core and five modules as main.gd's training target, at rest.
+func _training_target(top: Node3D) -> void:
+    var made: Dictionary = Scaffold.create_anchor(top, Vector3(0, 1.53, 0), Vector3(2.0, 2.0, 3.4), 0)
+    var parts := TargetParts.new()
+    parts.name = "TargetParts"
+    (made.marker as Node3D).add_child(parts)
+    (made.collider as Node).queue_free()
+    for area in top.find_children("*", "CollisionObject3D", true, false):
+        area.queue_free()
+
+func _need(material: Material) -> void:
+    var shader := material as ShaderMaterial
+    if shader == null:
+        return
+    _note(shader.shader.code)
+    var path := shader.shader.resource_path
+    if path != "" and not path.contains("::"):
+        needs[path] = true
+    for u: Dictionary in shader.shader.get_shader_uniform_list():
+        var value: Variant = shader.get_shader_parameter(u["name"])
+        if value is Texture2D and value.resource_path != "" and not value.resource_path.contains("::"):
+            needs[value.resource_path] = true
+
+func _note(code: String) -> void:
+    for hit in RegEx.create_from_string("#include \"(res://[^\"]+)\"").search_all(code):
+        if not needs.has(hit.get_string(1)):
+            needs[hit.get_string(1)] = true
+            _note(FileAccess.get_file_as_string(hit.get_string(1)))
+
+## [node or skeleton, bone, corners]: enough to measure any pose of rigid and skinned meshes.
+func _corners(meshes: Array[MeshInstance3D]) -> Array:
+    var result := []
+    for mesh in meshes:
+        if mesh.skin == null:
+            result.append([mesh, -1, _eight(mesh.mesh.get_aabb())])
+            continue
+        var skeleton := mesh.get_node(mesh.skeleton) as Skeleton3D
+        var boxes := {}
+        for s in mesh.mesh.get_surface_count():
+            var arrays := mesh.mesh.surface_get_arrays(s)
+            var spots: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+            var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+            var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+            var each := bones.size() / spots.size()
+            for i in spots.size():
+                for j in each:
+                    if weights[i * each + j] < 0.3:
+                        continue
+                    var bind := bones[i * each + j]
+                    var at: Vector3 = mesh.skin.get_bind_pose(bind) * spots[i]
+                    boxes[bind] = (boxes[bind] as AABB).expand(at) if boxes.has(bind) else AABB(at, Vector3.ZERO)
+        for bind: int in boxes:
+            var bone := mesh.skin.get_bind_bone(bind)
+            if bone < 0:
+                bone = skeleton.find_bone(mesh.skin.get_bind_name(bind))
+            result.append([skeleton, bone, _eight(boxes[bind])])
+    return result
+
+func _eight(box: AABB) -> PackedVector3Array:
+    var result := PackedVector3Array()
+    for k in 8:
+        result.append(box.get_endpoint(k))
+    return result
+
+func _bounds(points: Array) -> Array:
+    var lo := Vector3.INF
+    var hi := -Vector3.INF
+    for row: Array in points:
+        var place: Transform3D = row[0].global_transform
+        if row[1] >= 0:
+            place *= (row[0] as Skeleton3D).get_bone_global_pose(row[1])
+        elif not (row[0] as Node3D).is_visible_in_tree():
+            continue
+        for corner: Vector3 in row[2]:
+            lo = lo.min(place * corner)
+            hi = hi.max(place * corner)
+    return [lo.x, lo.y, lo.z, hi.x, hi.y, hi.z]
+
+func _write(path: String, value: Variant) -> void:
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    file.store_string(JSON.stringify(value))
+    file.close()

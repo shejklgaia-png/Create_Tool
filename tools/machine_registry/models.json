@@ -1,0 +1,164 @@
+{
+ "BITTARAN": {
+  "model": "res://models/bosses/bittaran_r5.glb",
+  "loops": [
+   "Wait",
+   "Idle",
+   "Approach"
+  ],
+  "clips": {
+   "Idle": "待機",
+   "Wait": "静止",
+   "Approach": "前進",
+   "Turn": "左旋回",
+   "Turn_R": "右旋回",
+   "なぎ払い": "なぎ払い 左",
+   "なぎ払い_R": "なぎ払い 右",
+   "弾き": "弾き 左",
+   "弾き_R": "弾き 右",
+   "踏みつけ_L": "踏みつけ 左",
+   "踏みつけ_R": "踏みつけ 右",
+   "後足踏みつけ_L": "後足踏みつけ 左",
+   "後足踏みつけ_R": "後足踏みつけ 右",
+   "後足なぎ払い_L": "後足なぎ払い 左",
+   "後足なぎ払い_R": "後足なぎ払い 右",
+   "R2_EyeSweep": "レーザーなぎ払い",
+   "前脚ダウン_L": "前脚ダウン 左",
+   "前脚ダウン_R": "前脚ダウン 右",
+   "後足ダウン_L": "後足ダウン 左",
+   "後足ダウン_R": "後足ダウン 右"
+  }
+ },
+ "KITE": {
+  "model": "res://kite_gate/KITE.glb",
+  "bank": "res://kite_gate/kite_motion_bank.res",
+  "loops": [
+   "Idle",
+   "Walk"
+  ],
+  "clips": {
+   "Idle": "待機",
+   "Walk": "歩行",
+   "浮遊・斜閃": "浮遊・斜閃",
+   "浮遊・銀弧": "浮遊・銀弧",
+   "浮遊・交差双閃": "浮遊・交差双閃",
+   "前方着地打ち": "前方着地打ち",
+   "変形発進": "変形発進",
+   "低空直線通過": "低空直線通過",
+   "二方向の折り返し": "二方向の折り返し",
+   "着地払い": "着地払い",
+   "よろけ着地": "よろけ着地",
+   "地上突進": "地上突進",
+   "キリモミ・銀鷹": "キリモミ・銀鷹",
+   "螺旋上昇から低空突入": "螺旋上昇から低空突入",
+   "サイドスライド": "サイドスライド",
+   "天鉤・反転落とし": "天鉤・反転落とし",
+   "天鉤・空振り": "天鉤・空振り",
+   "Transform_Back": "変形解除",
+   "Hit": "被弾",
+   "Down": "撃破"
+  }
+ },
+ "BIKEMAN": {
+  "model": "res://bikeman_gate/BIKEMAN.glb",
+  "clips": {
+   "Idle-loop": "待機"
+  }
+ },
+ "GHELI": {
+  "model": "res://gheli_gate/GATLING_HELI.glb",
+  "clips": {
+   "Hover-loop": "滞空",
+   "Gatling_Sweep": "掃射",
+   "Gear_Up": "脚を上げる",
+   "Gear_Down": "脚を下ろす",
+   "Down": "撃破"
+  }
+ },
+ "TUSKER": {
+  "model": "res://tusker_gate/TUSKER.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Claw": "爪の薙ぎ払い",
+   "ClawGrab": "爪の突き",
+   "Tusk": "牙の突き上げ",
+   "Cannon": "砲撃",
+   "ChargeReady": "突進の構え",
+   "Charge-loop": "突進",
+   "ChargeEnd": "突進の終わり",
+   "TruckIn": "トラックに変形",
+   "TruckIdle-loop": "トラック待機",
+   "Drive-loop": "走行",
+   "SteerL-loop": "左旋回",
+   "SteerR-loop": "右旋回",
+   "TruckOut": "変形解除",
+   "Roar": "咆哮",
+   "Hit": "被弾",
+   "Down": "撃破"
+  }
+ },
+ "QUAD": {
+  "model": "res://models/bosses/sera_quad/SERA_Quad_20k.glb",
+  "hide": [
+   "Flash_*",
+   "Shockwave",
+   "Muzzle_Heat"
+  ],
+  "loops": [
+   "WeightShift_360"
+  ],
+  "clips": {
+   "WeightShift_360": "重心移動",
+   "MainCannon_Fire": "主砲",
+   "Vulcan_Fire": "バルカン"
+  }
+ },
+ "ORBLANCE": {
+  "model": "res://orblance_gate/ORBLANCE.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行",
+   "Turn-loop": "旋回",
+   "Dash-loop": "突進",
+   "Attack_OrbCannon": "オーブ砲",
+   "Attack_BeamLance": "ビームランス",
+   "Attack_JumpSlam": "跳躍叩きつけ",
+   "Intro_Boot": "起動",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  }
+ },
+ "TARGET": {
+  "training_target": true
+ },
+ "KNUCKLE": {
+  "model": "local://KNUCKLE.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行",
+   "Punch": "殴り",
+   "Slam": "叩きつけ",
+   "Sweep": "なぎ払い",
+   "Roar": "咆哮",
+   "Hit": "被弾",
+   "ArmBreak_R": "右腕の破壊",
+   "Down": "撃破"
+  }
+ },
+ "STREAM": {
+  "model": "local://STREAM.glb",
+  "front": -1,
+  "loops": [
+   "Idle",
+   "Walk",
+   "Boost"
+  ],
+  "clips": {
+   "Idle": "待機",
+   "Walk": "歩行",
+   "Boost": "ブースト",
+   "Crouch": "屈み",
+   "Reach": "腕上げ"
+  }
+ }
+}
