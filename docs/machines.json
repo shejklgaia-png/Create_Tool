@@ -648,6 +648,9 @@
    "game": "未登録",
    "state_note": "形と動きを調整中",
    "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは11種類、ゲーム用モデルは19,936三角形。",
+   "studio": {
+    "machine": "danseuse"
+   },
    "search": "Danseuse バレエ ダンサー 舞踏機 白磁",
    "pack": {
     "file": "DANSEUSE-r1.pck",
