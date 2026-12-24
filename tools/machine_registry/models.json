@@ -144,5 +144,21 @@
    "ArmBreak_R": "右腕の破壊",
    "Down": "撃破"
   }
+ },
+ "DANSEUSE": {
+  "model": "local://DANSEUSE.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行",
+   "Dash-loop": "滑走突進",
+   "Attack_Pirouette": "回転蹴り",
+   "Attack_GrandJete": "跳躍つま先突き",
+   "Attack_AxeHeel": "踵落とし",
+   "Attack_RibbonSweep": "リボン薙ぎ",
+   "Attack_HandLance": "貫手",
+   "Intro": "登場",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  }
  }
 }

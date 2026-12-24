@@ -96,6 +96,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     for mesh in meshes:
         if mesh.skin != null:
             mesh.custom_aabb = (mesh.global_transform.affine_inverse() * whole).grow(1.0)
+            _widen(mesh.mesh as ArrayMesh, mesh.custom_aabb)
     for node in top.find_children("*", "", true, false):
         node.scene_file_path = ""
         node.set_script(null)
@@ -107,6 +108,16 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     _write(out + "/needs.json", needs.keys())
     top.queue_free()
     await process_frame
+
+## The game draws the outline only inside get_aabb(), which is the bind pose of a skinned mesh and
+## ignores custom_aabb. Without this, hands and feet that reach out of the bind pose lose their outline.
+func _widen(mesh: ArrayMesh, reach: AABB) -> void:
+    if mesh == null:
+        return
+    var surfaces: Array = mesh.get("_surfaces")
+    for surface: Dictionary in surfaces:
+        surface["aabb"] = (surface["aabb"] as AABB).merge(reach)
+    mesh.set("_surfaces", surfaces)
 
 func _load(path: String) -> Node3D:
     if FileAccess.file_exists(path):

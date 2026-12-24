@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T22:57:04Z",
+      "updated_at": "2026-12-24T23:02:30Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -27,6 +27,7 @@
             "packs/BIKEMAN-r1.pck": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
             "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
             "packs/D02-r1.pck": "9a4665ce4d89d5a6f7c2bbf60a1bb1cce9f0df52288d2e2fbcab4df490fac3ee",
+            "packs/DANSEUSE-r1.pck": "346ea666c20343159dcf33863f962a6f7292060cc7ddfce946d13f3261b223e0",
             "packs/FIN-r1.pck": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
             "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",

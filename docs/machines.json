@@ -561,6 +561,23 @@
    "search": "POPE Silvestein"
   },
   {
+   "id": "DANSEUSE",
+   "name": "ダンスーズ",
+   "kind": "boss",
+   "state": "work",
+   "game": "未登録",
+   "state_note": "形と動きを調整中",
+   "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは11種類、ゲーム用モデルは19,936三角形。",
+   "search": "Danseuse バレエ ダンサー 舞踏機 白磁",
+   "pack": {
+    "file": "DANSEUSE-r1.pck",
+    "bytes": 1068284,
+    "sha256": "346ea666c20343159dcf33863f962a6f7292060cc7ddfce946d13f3261b223e0",
+    "model_sha256": "511618bbd694cf5a3e4a777229512af8d2b5553c1ca53a63fb47daff60f76220",
+    "built_from": "SERA v621"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",
