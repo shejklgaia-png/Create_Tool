@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find machines that are missing from the game, the portal or Motion Studio.
+"""Find machines and weapons that are missing from the game, the portal or Motion Studio.
 usage: check_registry.py GAME_ROOT STUDIO_ROOT
 Every machine must be playable in the game, viewable in the portal and editable in Motion Studio
 (user rule, 2026-12-24). Exit 1 means something is missing. Reads only."""
@@ -7,7 +7,7 @@ import hashlib, json, re, sys
 from pathlib import Path
 game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents[2]/"docs"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-machines = json.loads((docs/"machines.json").read_text(encoding="utf-8"))["machines"]; by = {m["id"]: m for m in machines}
+data = json.loads((docs/"machines.json").read_text(encoding="utf-8")); machines = data["machines"]; by = {m["id"]: m for m in machines}
 page = (docs/"index.html").read_text(encoding="utf-8"); bad = []
 TAKEN_OFF = {"R07"}   # still in the game; the user had it removed from the portal and Motion Studio (2026-12-24)
 # Game -> portal
@@ -38,6 +38,20 @@ for m in machines:
     if m["state"] == "done" and not (pack or m.get("href")): bad.append(f'{m["id"]} は実装済みなのに3Dで見られない')
     # The parts screen alone does not count: the user looks for every machine in the studio's own list.
     if m["state"] == "done" and "machine" not in where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオのキャラ一覧にない')
+# Weapons: game catalog -> delivered -> portal rack -> Motion Studio parts screen (user rule, 2026-12-24)
+catalog = (game/"scripts/sera_prototype_catalog.gd").read_text(encoding="utf-8"); weapons = {m["id"]: m for m in data["weapons"]}
+icons = json.loads((studio/"parts/icons.json").read_text(encoding="utf-8")); parts = (studio/"parts/parts.pck").read_bytes()
+for x in re.findall(r'"(W[RL]\w+)"', re.search(r"^const ORDER = \[(.*?)\]", catalog, re.M | re.S)[1]):
+    if x not in weapons: bad.append(f"ゲームの武装 {x} がポータルにない")
+    model = re.search(rf'"{x}": \{{"name": "[^"]*", "slot": "weapon_[rl]",\s*"rig_set": "\w+", "source_model": "([^"]*)"', catalog)
+    if x not in icons: bad.append(f"武装 {x} の絵がモーションスタジオにない(parts_src/icons.py を実行)")
+    if model and model[1].endswith(".glb") and (model[1]+".import").encode() not in parts: bad.append(f"武装 {x} がモーションスタジオの機体データにない(parts_src/build.sh を実行)")
+for m in weapons.values():
+    f = docs/"previews/modeling/machine-viewer/r01/packs"/m["pack"]["file"] if m.get("pack") else None
+    if not f or not f.is_file() or sha(f) != m["pack"]["sha256"]: bad.append(f'武装 {m["id"]} の3Dデータがないか、台帳と違う')
+    if f'machines/{m["id"]}.webp"' not in page: bad.append(f'武装 {m["id"]} が一覧ページにない(build_portal.py を実行)')
+    if m["state"] == "done" and not m.get("release"): bad.append(f'武装 {m["id"]} は実装済みなのに配信の記録がない')
+    if m["state"] == "done" and f'"{m["id"]}": {{' not in catalog: bad.append(f'武装 {m["id"]} は実装済みなのにゲームにない')
 made = (studio/"web/motion.html").read_text(encoding="utf-8"); tabs = json.loads(re.search(r"window\.KIND=(\{.*?\})", made)[1])
 for x in sorted(folders):
     kind = json.loads((studio/"machines"/x/"config.json").read_text(encoding="utf-8")).get("kind")
@@ -46,5 +60,5 @@ for x in sorted(folders):
     for m in machines:
         if (m.get("studio") or {}).get("machine") == x and m["kind"] != kind: bad.append(f"スタジオの {x} の kind がポータルの {m['kind']} と違う")
 bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used)]
-print(len(machines), "機体を確認"); [print("要対応:", x) for x in bad]
+print(len(machines), "機体と", len(weapons), "武装を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))

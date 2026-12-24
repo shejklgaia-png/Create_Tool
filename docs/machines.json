@@ -561,5 +561,220 @@
     "built_from": "SERA v617"
    }
   }
+ ],
+ "weapons": [
+  {
+   "id": "WR01",
+   "name": "標準ブレード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "",
+   "pack": {
+    "file": "WR01-r1.pck",
+    "bytes": 498404,
+    "sha256": "4ca349e96a1e3ba4183d20713a4808c3db3df4d8aaa6acbe3f3c334b49eec5ae",
+    "model_sha256": "7dd15c64da0473f412d6c1064da7f96d919a2e7c52be6f24e483dff9ecf3576c",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR02",
+   "name": "重装ブレード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "",
+   "pack": {
+    "file": "WR02-r1.pck",
+    "bytes": 465348,
+    "sha256": "ac2fa0632cfd0495e7b73c8bb283bf68d2766f3facb13b8e490bc65c3f273b36",
+    "model_sha256": "bac322a2aeb1ed5f8a620b5331586c75f555d9ad454125f0dc90f632c72119a5",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR03",
+   "name": "カタナ",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "note": "鞘に納めて構え、斬る時に抜く。両手で使うため、盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "刀 日本刀 katana 鞘",
+   "pack": {
+    "file": "WR03-r1.pck",
+    "bytes": 699804,
+    "sha256": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
+    "model_sha256": "eed0e0f396096c697418cab8ba878f5bad9a37e3fa5740c35c69004a41032a9f",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR04",
+   "name": "メカニカルソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 mechanical sword",
+   "pack": {
+    "file": "WR04-r1.pck",
+    "bytes": 545172,
+    "sha256": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
+    "model_sha256": "e0145e1d8d81dd07b99f30c1e658aed4dfb56b189cb2eaaaafdf28bfb14255ae",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR05",
+   "name": "スラスター大剣",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "note": "両手で使う大剣。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "両手剣 heavy greatsword",
+   "pack": {
+    "file": "WR05-r1.pck",
+    "bytes": 648564,
+    "sha256": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
+    "model_sha256": "e31483910159565653babd531917df271b6232aeac9ff910173375f111171b1b",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR06",
+   "name": "断鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新100で配信",
+   "note": "黒い鉈形の刃に、金の板と鋲。裂鋼と基本デザインを共有。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ダンコウ danko 鉈 マチェット",
+   "pack": {
+    "file": "WR06-r1.pck",
+    "bytes": 582396,
+    "sha256": "846fc82cef103f61083e3d4d79c14e5be5d275aaf4930a4c03706f29019c329a",
+    "model_sha256": "cea48e8c525cd9a5366902d115f2dca270fc22c58e1261619861c0b46b97868f",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WR07",
+   "name": "裂鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新100で配信",
+   "note": "先が反り上がったマチェット形。断鋼と基本デザインを共有。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 レッコウ rekkou マチェット machete 鉈",
+   "pack": {
+    "file": "WR07-r1.pck",
+    "bytes": 586796,
+    "sha256": "da0fd3722c2474d8bb36a9ec1ccad40be1d36286a53416029b97ef421f2d94b4",
+    "model_sha256": "e765e685c411443854e5e2ae248f2bba66158c3abd4d2731baa7e1ad620be4e9",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WL01",
+   "name": "標準シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾",
+   "pack": {
+    "file": "WL01-r1.pck",
+    "bytes": 439700,
+    "sha256": "7ba6579891fcf5daa49162f8bec963afde44e19da97a677d96301afac7fd1763",
+    "model_sha256": "92c4a523c3063029fad77580e5602083e99e3a991a260f637ccb2d2e33a73c51",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WL02",
+   "name": "強化シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾",
+   "pack": {
+    "file": "WL02-r1.pck",
+    "bytes": 439716,
+    "sha256": "b17237e683d0c430e15545a507f6394f78ded410de770cab70e5f3ead78a418a",
+    "model_sha256": "bcdd3d79ff2fdb6dc37069a2dde55a7a75dd74003c550f758c0e8cfe161adf7f",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WL03",
+   "name": "メカニカルシールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 mechanical shield",
+   "pack": {
+    "file": "WL03-r1.pck",
+    "bytes": 499076,
+    "sha256": "3d8f8c09aa74a215d9a0f02c28837f7cb353029f37f4a722fc3fc698d9ac7f61",
+    "model_sha256": "6d181082f1e66bd5304f02cee22acca2aa7483efb6b744b70961e6f7ed0e7f72",
+    "built_from": "SERA v620"
+   }
+  },
+  {
+   "id": "WL04",
+   "name": "黒鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "配信済み",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 KRG クロガネ",
+   "pack": {
+    "file": "WL04-r1.pck",
+    "bytes": 438548,
+    "sha256": "95803e659cac18df674b6cb8fdf19ec3c99740c7e7aeef06babe330cd4a65f66",
+    "model_sha256": "fe7ba16e3f56ba652502b2efdf5342a156e64f5670f25a5e0cb7d7a1b8f6d1b8",
+    "built_from": "SERA v620"
+   }
+  }
  ]
 }

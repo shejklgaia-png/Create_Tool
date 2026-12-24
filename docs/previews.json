@@ -4,22 +4,22 @@
     {
       "id": "machine-viewer",
       "tool": "modeling",
-      "title": "全機体 共通ビューワー",
+      "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-24T08:27:00Z",
+      "updated_at": "2026-12-24T11:26:50Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲットを1つのページで表示。プレイヤー機体は本編v618のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体、part で部位を選ぶ。機体の台帳は machines.json。",
-          "git_blob_sha": "b010cb705331ac290ead06b7c468fa7f6fce3f65",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "be9163d1b6901dc538752b9932d6fc29c9f2b767367d5c9e4cd656e78b408567",
+            "index.html": "310902528ce299c8eebced8173c10b201e6d3aafc1cbd008109a32bb176dcb7e",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -32,6 +32,7 @@
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
             "packs/KNUCKLE-r1.pck": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
             "packs/KRG-r1.pck": "8554e13cf09c19ee1ea46ac9d96c01fe5e93ba1df2e1ba951661f511a2b965be",
+            "packs/KRG-r2.pck": "8bf6f4cced92e5eb81092e0611096e1e2b385f1c527fb063c8109c48649bb2ae",
             "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
             "packs/ORBLANCE-r1.pck": "f55e271d701f8a3808e0ce9a4bafa26215af80e4a17702d233e66d78621245d3",
             "packs/ORG-r1.pck": "7c891bc5597e971956d6ab14b97c64dbf087a7d50a8c9e8e698171c4a3e41839",
@@ -44,7 +45,18 @@
             "packs/TIN-r1.pck": "e31ea8349bb523c65242137b6597d91b498bbc6f671138c597f4fb6b73696fdc",
             "packs/TUSKER-r1.pck": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
             "packs/VSP-r1.pck": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
-            "packs/WHT-r1.pck": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac"
+            "packs/WHT-r1.pck": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac",
+            "packs/WL01-r1.pck": "7ba6579891fcf5daa49162f8bec963afde44e19da97a677d96301afac7fd1763",
+            "packs/WL02-r1.pck": "b17237e683d0c430e15545a507f6394f78ded410de770cab70e5f3ead78a418a",
+            "packs/WL03-r1.pck": "3d8f8c09aa74a215d9a0f02c28837f7cb353029f37f4a722fc3fc698d9ac7f61",
+            "packs/WL04-r1.pck": "95803e659cac18df674b6cb8fdf19ec3c99740c7e7aeef06babe330cd4a65f66",
+            "packs/WR01-r1.pck": "4ca349e96a1e3ba4183d20713a4808c3db3df4d8aaa6acbe3f3c334b49eec5ae",
+            "packs/WR02-r1.pck": "ac2fa0632cfd0495e7b73c8bb283bf68d2766f3facb13b8e490bc65c3f273b36",
+            "packs/WR03-r1.pck": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
+            "packs/WR04-r1.pck": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
+            "packs/WR05-r1.pck": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
+            "packs/WR06-r1.pck": "846fc82cef103f61083e3d4d79c14e5be5d275aaf4930a4c03706f29019c329a",
+            "packs/WR07-r1.pck": "da0fd3722c2474d8bb36a9ec1ccad40be1d36286a53416029b97ef421f2d94b4"
           }
         }
       ]

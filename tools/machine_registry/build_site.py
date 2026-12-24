@@ -20,7 +20,7 @@ def swap(pattern, new):
     html, n = re.subn(pattern, lambda _: new, html, flags=re.S); assert n == 1, (pattern, n)
 a = html.index("<style>", html.index("</noscript>")); b = html.index('<script src="index.js"></script>')
 html = html[:a]+(here/"controls.html").read_text(encoding="utf-8")+html[b:]
-swap(r"<title>.*?</title>", "<title>機体ビューワー | SERA</title>")
+swap(r"<title>.*?</title>", "<title>機体・武装ビューワー | SERA</title>")
 swap(r"user-scalable=no, initial-scale=1\.0", "initial-scale=1.0, viewport-fit=cover")
 html = html.replace('src="index.png"', 'src="index.icon.png"')
 # The engine starts only after the page knows which machine to load.
@@ -28,7 +28,7 @@ swap(r'"index\.pck":\d+,', "")
 swap(r"const engine = new Engine\(GODOT_CONFIG\);\n\n\(function \(\) \{", "window.machineBoot(GODOT_CONFIG).then((chosen) => {\n\tif (!chosen) return;\n\tconst engine = new Engine(chosen);")
 swap(r"\}\(\)\);\n\t\t</script>\n\t</body>", "});\n\t\t</script>\n\t</body>")
 (site/"index.html").write_text(html, encoding="utf-8")
-book = docs/"machines.json"; data = json.loads(book.read_text(encoding="utf-8")); by = {m["id"]: m for m in data["machines"]}
+book = docs/"machines.json"; data = json.loads(book.read_text(encoding="utf-8")); by = {m["id"]: m for m in data["machines"]+data["weapons"]}
 packs = Path(sys.argv[1])
 for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
     src = packs/(name+".pck"); made = json.loads((packs/(name+".json")).read_text()); old = by[name].get("pack")
@@ -39,4 +39,4 @@ for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
     shutil.copy2(src, target)
     by[name]["pack"] = dict(file=target.name, bytes=made["bytes"], sha256=made["pack_sha256"], model_sha256=made["model_sha256"], built_from=made["game_version"])
 book.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
-print("page", len(html), "packs", sum(1 for m in data["machines"] if m.get("pack")))
+print("page", len(html), "packs", sum(1 for m in by.values() if m.get("pack")))

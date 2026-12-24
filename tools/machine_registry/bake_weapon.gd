@@ -1,0 +1,119 @@
+extends "res://machine_registry/bake_player.gd"
+## Weapons and shields for the shared viewer. Runs like bake_player.gd, inside a copy of the game.
+## Records the item on its own ("solo") and in the hands of the standard machine, moved by the live rig.
+## args: output folder, comma separated catalog ids (WR06,WL04)
+const BODY := "WHT"
+## Rig sets whose mesh is not modelled straight up: a half turn, or the lean of the plate, in degrees.
+const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
+const HeavySword = preload("res://scripts/sera_wr05.gd")
+const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
+    "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "guard": "ガード", "Bash": "盾殴り"}
+
+var now := ""
+
+func _bake(out: String, id: String) -> void:
+    var spec: Dictionary = Catalog.spec(id)
+    var kind := String(spec.slot)
+    var item := String(spec.rig_set)
+    await _new_rig([BODY, BODY, BODY, BODY, BODY])
+    gear.select_part(kind, item, false)
+    assert(gear.current_for(kind) == item)
+    for i in 60:
+        rig._process(1.0 / 60.0)
+    var meshes := _meshes()
+    solo = _solo(meshes, item, kind)
+    shown = {}
+    # The katana swaps the blade in the sheath for the one in the hand; keep both and record the swap.
+    if item == "K":
+        for m: Node in gear.katana_drawn_meshes + gear.katana_sheathed_blade_meshes:
+            shown[m] = {}
+            if not meshes.has(m):
+                meshes.append(m)
+    var nodes := _chain(meshes)
+    var rest := _row(nodes)
+    var clips := {"solo": [[rest, rest], 1.0]}
+    for m: Node in shown:
+        shown[m]["wait"] = [m.is_visible_in_tree()]
+    clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
+    if kind == "weapon_r":
+        var strikes: Array = HeavySword.CLIPS if item == "GS" else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
+        for strike: String in strikes:
+            for m: Node in shown:
+                shown[m][strike] = []
+            now = strike
+            rig.start_strike(strike)
+            clips[strike] = _strike(nodes, strike)
+    else:
+        rig.start_guard()
+        var rows := _run(nodes, 75)
+        rig.finish_guard()
+        rows.append_array(_run(nodes, 40))
+        clips["guard"] = [rows, rows.size() / 60.0]
+        _settle()
+        rig.start_bash()
+        clips["Bash"] = _strike(nodes, "Bash")
+    slot_of = {}
+    _save(out + "/model.scn", meshes, nodes, rest, clips)
+    boxes["solo"] = _solo_box()
+    var list := []
+    for clip: String in clips:
+        var label: String = NAMES.get(clip, "")
+        if label == "":
+            label = "斬撃%d" % (HeavySword.CLIPS.find(clip) + 1)
+        list.append({"id": clip, "label": label, "loop": clip in ["solo", "wait"], "box": boxes[clip]})
+    var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": [], "weapon": false, "clips": list}))
+    file.close()
+    file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
+    file.store_string(JSON.stringify(needs.keys()))
+    file.close()
+
+func _run(nodes: Array, count: int) -> Array:
+    var rows := []
+    for i in count:
+        rows.append(_row(nodes))
+        for m: Node in shown:
+            shown[m][now].append(m.is_visible_in_tree())
+        rig._process(1.0 / 60.0)
+    return rows
+
+func _strike(nodes: Array, clip: String) -> Array:
+    var rows := _run(nodes, roundi(float(rig.animations[clip]["length"]) * 60.0))
+    rig.finish_attack(false, false, true)
+    rows.append_array(_run(nodes, 40))
+    _settle()
+    return [rows, rows.size() / 60.0]
+
+## The item in its own space, stood up with the tip or the top edge upward and its face to the front.
+func _solo(meshes: Array, item: String, kind: String) -> Array:
+    var mine := []
+    for mesh: Variant in gear.available[item].get(kind, []):
+        for m: Node in meshes:
+            if mesh != null and (m == mesh or mesh.is_ancestor_of(m)):
+                mine.append(m)
+    assert(not mine.is_empty())
+    print("SOLO ", item, " ", mine.map(func(m: Node) -> String: return "%s %s" % [m.name, m.mesh.get_aabb()]))
+    var first: Transform3D = mine[0].global_transform.orthonormalized()
+    # The viewer turns the model half way round (front -1); turn the item back.
+    var stand := Basis(Vector3.UP, PI) * Basis(Vector3.BACK, deg_to_rad(LEAN.get(item, 0.0))) * _stand(mine[0], kind)
+    return mine.map(func(m: Node3D) -> Array: return [m, Transform3D(stand, Vector3.ZERO) * first.affine_inverse() * m.global_transform])
+
+func _stand(m: MeshInstance3D, kind: String) -> Basis:
+    var box := m.mesh.get_aabb()
+    var size := box.size
+    var middle := box.get_center()
+    # Longest side up, thinnest side to the front.
+    var up := size.max_axis_index()
+    var face := size.min_axis_index()
+    var y := Vector3.ZERO
+    var z := Vector3.ZERO
+    y[up] = (signf(middle[up]) if middle[up] != 0.0 else 1.0) if kind == "weapon_r" else 1.0
+    z[face] = 1.0
+    return Basis(y.cross(z), y, z).transposed()
+
+func _solo_box() -> Array:
+    var all := AABB()
+    for item: Array in solo:
+        var one: AABB = item[1] * item[0].mesh.get_aabb()
+        all = one if all.size == Vector3.ZERO else all.merge(one)
+    return [all.position.x, all.position.y, all.position.z, all.end.x, all.end.y, all.end.z]

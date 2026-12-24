@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-		<title>機体ビューワー | SERA</title>
+		<title>機体・武装ビューワー | SERA</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -158,12 +158,13 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}dd a{color:var(--mark)}
 </section>
 <div id="boot" role="status">読み込んでいます…</div>
 <script>
-// One page for every machine: ?m=ID picks the pack listed in docs/machines.json, &part= opens one slot.
+// One page for every machine and weapon: ?m=ID picks the pack listed in docs/machines.json, &part= opens one slot.
 window.machineBoot=(()=>{
  'use strict';
  const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
  const canvas=$('canvas'),panel=$('panel'),ask=new URLSearchParams(location.search);
- const STATES={done:'実装済み',ready:'未実装',work:'制作中'},KINDS={player:'プレイヤー機体',boss:'ボス機体',npc:'NPC・標的'},SLOTS={head:'頭部',torso:'胴部',arms:'腕部',legs:'脚部',booster:'背部'};
+ const STATES={done:'実装済み',ready:'未実装',work:'制作中'},KINDS={player:'プレイヤー機体',boss:'ボス機体',npc:'NPC・標的',weapon_r:'武装（右手）',weapon_l:'武装（左手）'},SLOTS={head:'頭部',torso:'胴部',arms:'腕部',legs:'脚部',booster:'背部'};
+ const armament=()=>entry.kind.startsWith('weapon');
  let ready=false,state={},seeking=false,speed=1,entry={};
  const send=(...a)=>{if(ready)window.machineCommand(...a)};
  window.machineErrors=[];addEventListener('error',e=>window.machineErrors.push(String(e.message)));
@@ -182,8 +183,8 @@ window.machineBoot=(()=>{
   document.title=entry.name+' | SERA';$('name').textContent=entry.name;$('state').textContent=STATES[entry.state];$('state').dataset.state=entry.state;
   fact('状態',STATES[entry.state]+(entry.state_note?'（'+entry.state_note+'）':''));
   fact('種別',KINDS[entry.kind]);fact('ゲーム内名',entry.game_name);
-  fact('型式',Object.values(entry.parts||{}).join(' / '));
-  fact('ゲーム本編',entry.game);fact('モーションスタジオ',entry.studio?'登録済み':'未登録');
+  fact('型式',armament()?entry.id:Object.values(entry.parts||{}).join(' / '));
+  fact('ゲーム本編',entry.game);fact('配信',entry.release);fact('モーションスタジオ',entry.studio?(armament()?'登録済み（パーツ組み換えで選べます）':'登録済み'):'未登録');
   fact('補足',entry.note);
   if(entry.assembly)fact('組み換え','組み換え画面で開く','../../sera-13/r4.html?set='+entry.assembly);
  }
@@ -206,6 +207,7 @@ window.machineBoot=(()=>{
   all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));
   all('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===state.part)));
   $('play').textContent=state.playing?'停止':'再生';
+  $('play').disabled=$('seek').disabled=$('speed').disabled=state.clip==='solo'; // a weapon on its own does not move
   if(!seeking)$('seek').value=state.length?Math.round(state.time/state.length*1000):0;
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
  const page=id=>{all('.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)))};
@@ -218,9 +220,9 @@ window.machineBoot=(()=>{
  window.seraBoot={progress:(a,b)=>{if(!ready&&b)$('boot').textContent=(entry.name||'')+'を読み込んでいます… '+Math.round(a/b*100)+'%'},started:()=>{},fail:e=>{fail('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.machineErrors.push(String(e))}};
  return async config=>{
   try{
-   const list=(await(await fetch('../../../../machines.json',{cache:'no-cache'})).json()).machines;
+   const book=await(await fetch('../../../../machines.json',{cache:'no-cache'})).json(),list=[...book.machines,...book.weapons||[]];
    entry=list.find(m=>m.id===ask.get('m')&&m.pack);
-   if(!entry){fail('この機体は見つかりません。「← 一覧」から選んでください。');return null}
+   if(!entry){fail('この機体・武装は見つかりません。「← 一覧」から選んでください。');return null}
    describe();
    config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,'index.wasm':config.fileSizes['index.wasm']};
    return config;

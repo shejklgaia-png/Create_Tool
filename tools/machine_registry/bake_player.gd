@@ -19,6 +19,10 @@ var needs := {}
 var slot_of := {}
 var unowned := {}
 var boxes := {}
+## Loose copies shown by a clip of their own: [mesh node, place in the model]. bake_weapon.gd fills it.
+var solo := []
+## Meshes the game shows and hides during a clip: mesh -> {clip: one bool per frame}.
+var shown := {}
 
 func _initialize() -> void:
     await process_frame
@@ -204,10 +208,12 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
         node.owner = top
         copy[nodes[k]] = node
     var materials := {}
-    for m: MeshInstance3D in meshes:
+    var made := {}
+    for item: Array in meshes.map(func(one: Node) -> Array: return [one, null]) + solo:
+        var m: MeshInstance3D = item[0]
         var part := MeshInstance3D.new()
-        part.name = String(m.name).replace("@", "")
-        part.transform = m.transform
+        part.name = String(m.name).replace("@", "") if item[1] == null else "Solo_" + String(m.name).replace("@", "")
+        part.transform = m.transform if item[1] == null else item[1]
         part.mesh = ArrayMesh.new()
         for s in m.mesh.get_surface_count():
             part.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, m.mesh.surface_get_arrays(s))
@@ -223,8 +229,12 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                         if value is Texture2D and value.resource_path != "":
                             needs[value.resource_path] = true
             part.mesh.surface_set_material(s, materials.get(source))
-        copy[m.get_parent()].add_child(part)
+        (copy[m.get_parent()] if item[1] == null else top).add_child(part)
         part.owner = top
+        if item[1] == null:
+            made[m] = part
+        else:
+            part.set_meta("solo", true)
         part.layers = m.layers
         for key in m.get_meta_list():
             if key in KEPT_META:
@@ -249,6 +259,16 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                     motion.position_track_insert_key(place, time, rows[f][k].origin)
                     motion.rotation_track_insert_key(turn, time, rows[f][k].basis.get_rotation_quaternion())
             motion.optimize(0.0004, 0.002)
+            for m: Node in shown:
+                if not shown[m].has(clip):
+                    continue
+                var seen: Array = shown[m][clip]
+                var track := motion.add_track(Animation.TYPE_VALUE)
+                motion.track_set_path(track, NodePath(str(top.get_path_to(made[m])) + ":visible"))
+                motion.value_track_set_update_mode(track, Animation.UPDATE_DISCRETE)
+                for f in seen.size():
+                    if f == 0 or seen[f] != seen[f - 1]:
+                        motion.track_insert_key(track, minf(f * motion.length / maxf(seen.size() - 1, 1), motion.length), seen[f])
             motion.loop_mode = Animation.LOOP_NONE if clip.to_lower().begins_with("melee") else Animation.LOOP_LINEAR
             library.add_animation(clip, motion)
             boxes[clip] = _box(meshes, nodes, rows)

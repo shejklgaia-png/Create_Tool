@@ -1,4 +1,4 @@
-# 機体の登録（ポータルサイト）
+# 機体と武装の登録（ポータルサイト）
 
 `docs/machines.json` が全機体（プレイヤー・ボス・NPC）の台帳。一覧ページの機体欄と、共通ビューワーの「登録情報」はここから作る。カードを手で書き換えない。
 
@@ -25,5 +25,13 @@
    - 機体を足したら、スタジオの `app/make_web.py` を実行する（タブ分けの表が画面の中に入っているため）。
    - 台帳の `studio` に `{"machine": "<id>"}` を書く。「パーツ組み換え」だけの登録（`{"parts": true}`）は登録済みに数えない。
 7. `check_registry.py 本編 モーションスタジオ` で3か所の登録漏れを調べる。ユーザーの指示で外した機体（2026-12-24：R07 Fit、流線型）は戻さない。R07 Fit はゲームに残っているので `check_registry.py` の `TAKEN_OFF` に書いてある。
+
+## 武装を足す・直す
+1. 本編の main に登録し、Android向けに配信する。
+2. `docs/machines.json` の `weapons` に項目を足す。`id` は型式（`WR08` など）、`kind` は右手が `weapon_r`、左手が `weapon_l`、`release` は配信した更新番号。
+3. 本編の複製の中で `godot --headless --path 複製 -s res://machine_registry/bake_weapon.gd -- 出力先 WR08`。標準機のセラホワイトに持たせ、単体・装備・攻撃（盾はガードと盾殴り）を本編のリグから記録する。単体の向きが逆さや斜めになる時は `LEAN` に角度を足す。
+4. `build_pack.py`、`build_site.py`、`build_portal.py` は機体と同じ。画像は本編の装備アイコンを余白だけ切り、`docs/machines/WR08.webp` に置く。
+5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
+6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。
 
 公開ページなので、原画・設計図・編集原本・個人情報は置かない。

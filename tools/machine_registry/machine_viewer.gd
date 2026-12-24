@@ -13,6 +13,10 @@ var player: AnimationPlayer
 var slotted := {}
 var others: Array[Node3D] = []
 var weapons: Array[Node3D] = []
+## A weapon pack also holds the weapon on its own; only its "solo" clip shows it.
+var solo: Array[Node3D] = []
+var body: Array[Node3D] = []
+var floor_on := true
 var box := AABB()
 var clip := ""
 var part := ""
@@ -54,6 +58,8 @@ func _ready() -> void:
                 slotted.get_or_add(node.get_meta("slot"), []).append(node)
             else:
                 others.append(node)
+    for node: Node3D in model.find_children("*", "MeshInstance3D", true, false):
+        (solo if node.has_meta("solo") else body).append(node)
     for node in model.find_children("*", "AnimationPlayer", true, false):
         player = node
     floor_grid = _grid()
@@ -83,6 +89,12 @@ func _process(delta: float) -> void:
 
 func _play(wanted: String) -> void:
     clip = wanted
+    if not solo.is_empty():
+        for node in solo:
+            node.visible = clip == "solo"
+        for node in body:
+            node.visible = clip != "solo"
+        floor_grid.visible = floor_on and clip != "solo"
     for entry: Dictionary in info.clips:
         if entry.id == wanted:
             var b: Array = entry.box
@@ -134,7 +146,8 @@ func _command(args: Array) -> void:
         "outline":
             ink.set_contour_enabled(bool(value))
         "floor":
-            floor_grid.visible = bool(value)
+            floor_on = bool(value)
+            floor_grid.visible = floor_on and clip != "solo"
         "zoom":
             zoom = clampf(zoom * float(value), 0.6, 8.0)
             _view()
@@ -222,7 +235,8 @@ void fragment() {
 func _still(asked: PackedStringArray) -> void:
     get_window().size = Vector2i(int(asked[1]), int(asked[2]))
     playing = false
-    floor_grid.visible = "floor" in asked
+    floor_on = "floor" in asked
+    floor_grid.visible = floor_on
     armed = not "bare" in asked
     for k in range(3, asked.size()):
         var word := asked[k].split("@")
