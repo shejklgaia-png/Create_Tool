@@ -20,7 +20,6 @@
     "booster": "B08"
    },
    "game": "登録済み（装備して遊べます）",
-   "state_note": "頭部の改訂R05は次の更新で配信",
    "note": "重装型。頭部は胴体に固定した円い蓋の形。",
    "studio": {
     "machine": "sera-13-heavy"
@@ -145,33 +144,6 @@
     "bytes": 1485020,
     "sha256": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
     "model_sha256": "5fefe148024fc5770e342c5bbb3d8e28ba6a3288429112460d9c2ca674c89331",
-    "built_from": "SERA v617"
-   }
-  },
-  {
-   "id": "R07",
-   "name": "R07 Fit",
-   "kind": "player",
-   "state": "done",
-   "game_name": "R07 Fit",
-   "parts": {
-    "head": "H10",
-    "torso": "T08",
-    "arms": "A08",
-    "legs": "L09",
-    "booster": "B06"
-   },
-   "game": "登録済み（装備して遊べます）",
-   "studio": {
-    "parts": true,
-    "machine": "r07"
-   },
-   "assembly": "R07",
-   "pack": {
-    "file": "R07-r1.pck",
-    "bytes": 534012,
-    "sha256": "a1281289385d9d84022a826468f98573248acf9565e68e72f0b3121f8eb4b26b",
-    "model_sha256": "05d553a6e0182dccfe6bd5468d5f62de833d8fa6d73069ce75ddf1de04f7999d",
     "built_from": "SERA v617"
    }
   },
@@ -392,25 +364,6 @@
    },
    "studio": {
     "machine": "krg"
-   }
-  },
-  {
-   "id": "STREAM",
-   "name": "流線型",
-   "kind": "player",
-   "state": "work",
-   "game": "未登録",
-   "state_note": "R01・形の候補",
-   "studio": {
-    "machine": "r01"
-   },
-   "search": "Stream R01",
-   "pack": {
-    "file": "STREAM-r1.pck",
-    "bytes": 367596,
-    "sha256": "fe2a9dfc570af93737ce36fd70945b3b7a9a533c69a29c57f1189823d3bbab75",
-    "model_sha256": "b6cd041916521a98798019923a64c9bfd0449ec21808861e5b9a898790be5c86",
-    "built_from": "SERA v617"
    }
   },
   {

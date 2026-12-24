@@ -9,14 +9,16 @@ game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 machines = json.loads((docs/"machines.json").read_text(encoding="utf-8"))["machines"]; by = {m["id"]: m for m in machines}
 page = (docs/"index.html").read_text(encoding="utf-8"); bad = []
-STUDIO_ONLY = {"sera-lowpoly"}   # an early study of the body, not a machine of the game
+TAKEN_OFF = {"R07"}   # still in the game; the user had it removed from the portal and Motion Studio (2026-12-24)
 # Game -> portal
 armor = (game/"scripts/sera_modular_armor.gd").read_text(encoding="utf-8"); neon = (game/"scripts/sera_neon_profile.gd").read_text(encoding="utf-8")
 names = dict(re.findall(r'^const (\w+) := "(\w+)"', armor, re.M)); names["NeonArmor.SET"] = re.search(r'const SET :?= "(\w+)"', neon)[1]
 table = re.search(r"const REQUIRED := \{(.*?)\n\}", armor, re.S)[1]
 for key, slots in re.findall(r'^\s*([\w.]+|"\w+"): \[(.*?)\]', table, re.M):
     one = key.strip('"') if key[0] == '"' else names.get(key, key); need = set(re.findall(r"\w+", slots))
-    if one not in by: bad.append(f"ゲームのプレイヤー機体 {one} がポータルにない")
+    if one in TAKEN_OFF:
+        if one in by: bad.append(f"外す指示のあった {one} がポータルにある")
+    elif one not in by: bad.append(f"ゲームのプレイヤー機体 {one} がポータルにない")
     elif not need <= set(by[one].get("parts", {})): bad.append(f"{one} の部位の型式が足りない")
 gates = re.search(r"const BOSS_ENTRIES = \[(.*?)\n\]", (game/"scripts/command_nexus.gd").read_text(encoding="utf-8"), re.S)[1]
 for name in re.findall(r'"name": "(.+?)  /', gates):
@@ -43,6 +45,6 @@ for x in sorted(folders):
     elif tabs.get(x) != kind: bad.append(f"スタジオの {x} が一覧のタブに反映されていない(app/make_web.py を実行)")
     for m in machines:
         if (m.get("studio") or {}).get("machine") == x and m["kind"] != kind: bad.append(f"スタジオの {x} の kind がポータルの {m['kind']} と違う")
-bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used-STUDIO_ONLY)]
+bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used)]
 print(len(machines), "機体を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))

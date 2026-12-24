@@ -23,15 +23,13 @@ def keys(rows,dur):
     if k[-1][0]<dur: k.append([dur]+k[-1][1:])
     return [[round(v,3) if i<4 else round(v,1) for i,v in enumerate(x)] for x in k]
 def go(dur,ahead=0,left=0,yaw=0): return [[0,0,0,0,0],[round(dur,4),round(left*dur,3),0,round(ahead*dur,3),round(yaw*dur,2)]]
-KIND=dict.fromkeys('sera-white aria d02 vespa r07 s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy r01 sera-lowpoly krg'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad'.split(),'boss')|{'target':'npc'}
+KIND=dict.fromkeys('sera-white aria d02 vespa s04 neon sera-01 heavy-sera classic scavenger orange sera-13-heavy krg'.split(),'player')|dict.fromkeys('kite sera-boss bittaran killer-bee tusker orblance quad'.split(),'boss')|{'target':'npc'}
 RUN,BOOST=4.0625,6.09375; T={m:{} for m in KIND}
 for m in KIND:
     c=clips(m)
     if '前進-loop' in c:
         for n,a in {'前進-loop':(RUN,0),'後退-loop':(-RUN,0),'左移動-loop':(0,RUN),'右移動-loop':(0,-RUN),'ブースト-loop':(BOOST,0)}.items(): T[m][n]=go(c[n],*a)
-c=clips('sera-13-heavy'); T['sera-13-heavy']={'走り-loop':go(c['走り-loop'],8.9),'ブースト-loop':go(c['ブースト-loop'],BOOST)}
-c=clips('sera-lowpoly'); n='RUN360_V16_DIRECT_000deg-loop'; T['sera-lowpoly']={n:go(c[n],7.35)}
-c=clips('r01'); T['r01']={'Walk':go(c['Walk'],.69),'Boost':go(c['Boost'],BOOST)}
+c=clips('sera-13-heavy'); T['sera-13-heavy'].update({'走り-loop':go(c['走り-loop'],8.9),'ブースト_以前-loop':go(c['ブースト_以前-loop'],BOOST)})
 c=clips('bittaran'); T['bittaran']={'Approach':[[0]*5,[round(c['Approach'],4),0,0,1.25,0]],'Turn':go(c['Turn'],yaw=-32/c['Turn']),'Turn_R':go(c['Turn_R'],yaw=32/c['Turn_R'])}
 c=clips('tusker'); T['tusker']={'Drive-loop':go(c['Drive-loop'],5.445),'SteerL-loop':go(c['SteerL-loop'],5.2,yaw=18.4),'SteerR-loop':go(c['SteerR-loop'],5.2,yaw=-18.4),'Charge-loop':go(c['Charge-loop'],10.89)}
 for n in ('Claw','ClawGrab','Tusk','ChargeEnd'): T['tusker'][n]=keys(raw['tusker'][n],c[n])

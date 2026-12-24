@@ -144,21 +144,5 @@
    "ArmBreak_R": "右腕の破壊",
    "Down": "撃破"
   }
- },
- "STREAM": {
-  "model": "local://STREAM.glb",
-  "front": -1,
-  "loops": [
-   "Idle",
-   "Walk",
-   "Boost"
-  ],
-  "clips": {
-   "Idle": "待機",
-   "Walk": "歩行",
-   "Boost": "ブースト",
-   "Crouch": "屈み",
-   "Reach": "腕上げ"
-  }
  }
 }
