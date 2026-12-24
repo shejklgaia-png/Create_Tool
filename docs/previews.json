@@ -3190,10 +3190,30 @@
       "id": "orange-mech",
       "tool": "modeling",
       "title": "オレンジ機（仮称） 可動ビューワー",
-      "latest": "R03-N1",
-      "updated_at": "2026-12-24T00:21:55Z",
-      "updated_for": "R03-N1:3",
+      "latest": "R04-N1",
+      "updated_at": "2026-12-24T01:32:38Z",
+      "updated_for": "R04-N1:4",
       "versions": [
+        {
+          "version": "R04-N1",
+          "path": "previews/modeling/orange-mech/r04-n1/index.html",
+          "status": "試作・本編未登録 / 本編のコピーで組み換え試験済み / Godotネイティブ描画 / 実Android未確認",
+          "description": "オレンジ機（仮称）R04。つま先に関節を足した版。足裏の切れ込みを軸に、上へ55度、下へ18度曲がる。かかとが上がると、つま先は床に平らに残って曲がり、空中では軽く下がる。走行・ブースト・斬撃・ジャンプ・回避・格納庫の立ち姿に対応。「関節」に「かかとを上げる」と「つま先」を足した。足先以外の形と色はR03と同じ。上限なしの原本は全四角面25,106面、ゲーム用は6,978三角形。本編のコピーに試験登録し、全機体・全背部との換装と55種の動作を確認した。組み換え例4種を収録。",
+          "git_blob_sha": "e09724eb9f92b6bc411a70673eb036764b83e665",
+          "source_glb_sha256": "a23e82a830d4d335cb937a83c898a5af8e5d891b122b004d55c813da5bd01d90",
+          "viewer_model_sha256": "d2bfecb743736f9a0ac651ae3a4cbe3625ccf7f1ade85c07ce40fe2f1375c643",
+          "delivery_files_sha256": {
+            "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "122f18f0acb1917facfd7e397082802c85c78636db6529828b6f9cbb911e6e7b",
+            "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+            "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+            "index.pck": "aa024dfa12b0b0414d425f344b561e29e6363d28d341e8e5db00ee23d2e60f66",
+            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+            "preview_receipt.json": "161c1b7ac930ca15d96bf74377809809d247456892d76a906e7e942b49f1b342"
+          }
+        },
         {
           "version": "R03-N1",
           "path": "previews/modeling/orange-mech/r03-n1/index.html",
