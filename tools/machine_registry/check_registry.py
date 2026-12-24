@@ -8,9 +8,7 @@ from pathlib import Path
 game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents[2]/"docs"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 machines = json.loads((docs/"machines.json").read_text(encoding="utf-8"))["machines"]; by = {m["id"]: m for m in machines}
-page = (docs/"index.html").read_text(encoding="utf-8"); bad, late = [], []
-# Registered before the rule existed. Remove an ID here once it is in Motion Studio; never add one.
-BEFORE_RULE = {"TIN", "PAK", "ORG", "BITTARAN", "GHELI", "TUSKER", "ORBLANCE", "QUAD", "TARGET"}
+page = (docs/"index.html").read_text(encoding="utf-8"); bad = []
 STUDIO_ONLY = {"sera-lowpoly"}   # an early study of the body, not a machine of the game
 # Game -> portal
 armor = (game/"scripts/sera_modular_armor.gd").read_text(encoding="utf-8"); neon = (game/"scripts/sera_neon_profile.gd").read_text(encoding="utf-8")
@@ -36,7 +34,7 @@ for m in machines:
         used.add(where["machine"])
         if where["machine"] not in folders: bad.append(f'{m["id"]} のスタジオ登録先 {where["machine"]} がない')
     if m["state"] == "done" and not (pack or m.get("href")): bad.append(f'{m["id"]} は実装済みなのに3Dで見られない')
-    if m["state"] == "done" and not where: (late if m["id"] in BEFORE_RULE else bad).append(f'{m["id"]} {m["name"]} がモーションスタジオにない')
+    if m["state"] == "done" and not where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオにない')
 bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used-STUDIO_ONLY)]
-print(len(machines), "機体を確認"); [print("規約より前の未登録:", x) for x in late]; [print("要対応:", x) for x in bad]
+print(len(machines), "機体を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))

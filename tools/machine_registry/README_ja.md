@@ -17,6 +17,11 @@
 3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。
 4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。
 5. `build_site.py パック置き場 [ID ...]`、続けて `build_portal.py`。公開済みのパックは上書きせず `ID-r2.pck` になる。
-6. `check_registry.py 本編 モーションスタジオ` で3か所の登録漏れを調べる。
+6. モーションスタジオに出す `model.glb` を作り、`sera-motion/machines/<id>/` に置く。設定と顔写真は同リポジトリの `CLAUDE.md`。
+   - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）
+   - プレイヤー機体：複製の中で `studio_player.gd -- 出力先 ID`、続けて `make_studio_glb.py data 出力先/ID model.glb Waist`（ひじ・膝・腹の中間関節を親にして、1か所ずつ動かせる形に直す）
+   - クアッド・訓練用ターゲット：`studio_model.gd -- 出力先 QUAD`（または `TARGET`）、続けて同じく `data`
+   - 台帳の `studio` に `{"machine": "<id>"}` を書く。
+7. `check_registry.py 本編 モーションスタジオ` で3か所の登録漏れを調べる。
 
 公開ページなので、原画・設計図・編集原本・個人情報は置かない。

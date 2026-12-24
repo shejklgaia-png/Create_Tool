@@ -286,6 +286,9 @@
     "legs": "L15"
    },
    "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "machine": "classic"
+   },
    "pack": {
     "file": "TIN-r1.pck",
     "bytes": 1859292,
@@ -308,6 +311,9 @@
     "booster": "B12"
    },
    "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "machine": "scavenger"
+   },
    "search": "Backpack",
    "pack": {
     "file": "PAK-r1.pck",
@@ -331,6 +337,9 @@
     "booster": "B13"
    },
    "game": "登録済み（装備して遊べます）",
+   "studio": {
+    "machine": "orange"
+   },
    "search": "Orange",
    "pack": {
     "file": "ORG-r1.pck",
@@ -420,6 +429,9 @@
    "state": "done",
    "game_name": "ビットタラン",
    "game": "登録済み（ゲートから戦えます）",
+   "studio": {
+    "machine": "bittaran"
+   },
    "pack": {
     "file": "BITTARAN-r1.pck",
     "bytes": 5421816,
@@ -472,6 +484,9 @@
    "state": "done",
    "game_name": "ガトリングヘリ",
    "game": "登録済み（ゲートから戦えます）",
+   "studio": {
+    "machine": "killer-bee"
+   },
    "pack": {
     "file": "GHELI-r1.pck",
     "bytes": 1188924,
@@ -487,6 +502,9 @@
    "state": "done",
    "game_name": "六輪牙獣 TUSKER",
    "game": "登録済み（ゲートから戦えます）",
+   "studio": {
+    "machine": "tusker"
+   },
    "pack": {
     "file": "TUSKER-r1.pck",
     "bytes": 879148,
@@ -502,6 +520,9 @@
    "state": "done",
    "game_name": "オーブランス",
    "game": "登録済み（ゲートから戦えます）",
+   "studio": {
+    "machine": "orblance"
+   },
    "search": "ORBLANCE Veil",
    "pack": {
     "file": "ORBLANCE-r1.pck",
@@ -518,6 +539,9 @@
    "state": "done",
    "game_name": "クアッド",
    "game": "登録済み（配信版だけに入っています）",
+   "studio": {
+    "machine": "quad"
+   },
    "search": "Quad",
    "pack": {
     "file": "QUAD-r1.pck",
@@ -561,6 +585,9 @@
    "state": "done",
    "game_name": "訓練用ターゲット",
    "game": "登録済み（訓練で出ます）",
+   "studio": {
+    "machine": "target"
+   },
    "search": "target 標的 的",
    "pack": {
     "file": "TARGET-r1.pck",
