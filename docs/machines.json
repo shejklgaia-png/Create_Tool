@@ -717,6 +717,206 @@
     "model_sha256": "fe7ba16e3f56ba652502b2efdf5342a156e64f5670f25a5e0cb7d7a1b8f6d1b8",
     "built_from": "SERA v620"
    }
+  },
+  {
+   "id": "WL05",
+   "name": "衛鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "五角の細長い盾。先が尖り、中央に縦の発光線が入る。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J01 kite 五角",
+   "pack": {
+    "file": "WL05-r1.pck",
+    "bytes": 533524,
+    "sha256": "c41b7ed3be16ea06eeb70b930b12cba6af9f95a1e3094e07b112fad81ff4f3a9",
+    "model_sha256": "e1e3279bfd2610f26cf2acf515a9ba5c60bcb03ecb0d3f43d76cd9e70402624f",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL06",
+   "name": "壁鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "四角い大盾。左右に油圧の柱を見せる。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J02 tower 四角 大盾",
+   "pack": {
+    "file": "WL06-r1.pck",
+    "bytes": 549828,
+    "sha256": "e649e057beb402294058306073e2421146b68e966914c84844d86dd5a5b793f1",
+    "model_sha256": "bcc6f8278ba436de446842abd4a8f14b1c3e7cc0fe804353259ec541013b00a0",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL07",
+   "name": "旋鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "丸い盾。6枚の板が渦を巻く。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J03 round 円形 丸",
+   "pack": {
+    "file": "WL07-r1.pck",
+    "bytes": 597860,
+    "sha256": "aa4ade2020fecbc5a1a897cea503c02732fe535c639ea4232eacb8df5b780bc2",
+    "model_sha256": "8789bc52ea0876966dc421db9a3eb331991bf0dac1fb2f478828f614f2a4be7a",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL08",
+   "name": "牙鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "二股の頂と長い刃を持つ、細い盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J04 fang 細身 刃",
+   "pack": {
+    "file": "WL08-r1.pck",
+    "bytes": 512836,
+    "sha256": "d6398353fb4c0bfc743b922aaf560d130c8ba1766ced2991faa88f6f4c9e4ce3",
+    "model_sha256": "418b193bfbfbe9c513b9f6123a62b30e5e3b301c6fac76c1940bcf44b4caa45c",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL09",
+   "name": "鎧鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "山形の板を重ねた、胸当てのような盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J05 chevron 胸当て 六角",
+   "pack": {
+    "file": "WL09-r1.pck",
+    "bytes": 549508,
+    "sha256": "693c1d9eb2bf218dc8b896db516cd2d4b2939fbd298b7fc8d7c82681d7a167ef",
+    "model_sha256": "f7f6c21893701c93dd1523ff162e5867ed020a8836ca3a8370dc100e8911e25d",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL10",
+   "name": "翼鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "片翼の形をした、左右非対称の盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J06 wing 片翼 非対称",
+   "pack": {
+    "file": "WL10-r1.pck",
+    "bytes": 565156,
+    "sha256": "d9facbf409a25364cddff61ac3fbd2092a113787ff7218400384b09467076204",
+    "model_sha256": "99a8f7952275b2c6537f6062711e88c5aeeff2d18c686c4d439aed5ac451ae29",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL11",
+   "name": "叉鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "下が二股に分かれた盾。中央のすき間は向こうが見える。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J07 fork 二股",
+   "pack": {
+    "file": "WL11-r1.pck",
+    "bytes": 566020,
+    "sha256": "5cb87c3119ca5c012909865ab54d09880af770060181074180fcf5421e722f63",
+    "model_sha256": "4ea6d74d7a78ec4d79b9927294c77160d2c031eae48c9df85ca6c240a195e1ab",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL12",
+   "name": "殻鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "左右にあばら状の板が並ぶ、小判形の盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J08 shell 小判 甲羅",
+   "pack": {
+    "file": "WL12-r1.pck",
+    "bytes": 591684,
+    "sha256": "086abb473925cf0862e42fa1e63cd399de255ad90780162178efb20342e4e6c1",
+    "model_sha256": "8cefce93288b75ee865add20e9d90d73a26abab1f29b287eb88e76a73c119e38",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL13",
+   "name": "峰鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "上が尖った三角の盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J09 peak 三角",
+   "pack": {
+    "file": "WL13-r1.pck",
+    "bytes": 569524,
+    "sha256": "3c24fcde12e22cd56cb1b22665916f89b489b2b052236a6bb19b0fb355981418",
+    "model_sha256": "ef513a945d9cff33e917b590c131ba9b6eaa24174de4d40f128b14c8858dd3b4",
+    "built_from": "SERA v621"
+   }
+  },
+  {
+   "id": "WL14",
+   "name": "冠鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新103で配信",
+   "note": "冠のような頂と、縦に走る刃を持つ盾。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J10 crown 冠",
+   "pack": {
+    "file": "WL14-r1.pck",
+    "bytes": 567332,
+    "sha256": "17af02850f3252984e429fedc33a0d01909d457903129da87d1261274584ec2c",
+    "model_sha256": "add3763d8d8c9764c331275f7f157f3c13560caa38c3dbb4732c9141123ceea4",
+    "built_from": "SERA v621"
+   }
   }
  ]
 }
