@@ -29,7 +29,7 @@
 ## 武装を足す・直す
 1. 本編の main に登録し、Android向けに配信する。
 2. `docs/machines.json` の `weapons` に項目を足す。`id` は型式（`WR08` など）、`kind` は右手が `weapon_r`、左手が `weapon_l`、`release` は配信した更新番号。
-3. 本編の複製の中で `godot --headless --path 複製 -s res://machine_registry/bake_weapon.gd -- 出力先 WR08`。標準機のセラホワイトに持たせ、単体・装備・攻撃（盾はガードと盾殴り）を本編のリグから記録する。単体の向きが逆さや斜めになる時は `LEAN` に角度を足す。
+3. 本編の複製の中で `godot --headless --path 複製 -s res://machine_registry/bake_weapon.gd -- 出力先 WR08`。標準機のセラホワイトに持たせ、単体・装備・攻撃（盾はガードと盾殴り、両手のクローは攻撃とガードと体当たり）を本編のリグから記録する。単体の向きが逆さや斜めになる時は `LEAN` に角度を足す。
 4. `build_pack.py`、`build_site.py`、`build_portal.py` は機体と同じ。画像は本編の装備アイコンを余白だけ切り、`docs/machines/WR08.webp` に置く。
 5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
 6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。

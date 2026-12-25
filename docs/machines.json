@@ -981,6 +981,206 @@
    }
   },
   {
+   "id": "WR18",
+   "name": "晶鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "白い肋骨のような装甲と琥珀色の結晶、三本爪のクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ショウコウ shoukou 結晶 白 琥珀 三本爪 crystal",
+   "pack": {
+    "file": "WR18-r1.pck",
+    "bytes": 670196,
+    "sha256": "49d8a58c15dee617bc7634239730b032bac5dfdf4cc0a4d44b0da9550a35d825",
+    "model_sha256": "20152d767631054818cbd0ecfead4163ca7d723ca9a5157fdda5e2273bdedade",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR19",
+   "name": "鴉鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "紫の羽根の甲と、向かい合う二本の大爪を持つクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw アコウ akou カラス 鴉 紫 羽根 raven",
+   "pack": {
+    "file": "WR19-r1.pck",
+    "bytes": 780020,
+    "sha256": "c17a8907e258c1cbcca2baf6ae59ff5ce2f2a4e49be0b165ccfde16cf58d6686",
+    "model_sha256": "f225b7ea241333003898bb4af4ae6d843577150d6f7cc02f5f825cbcf39f516d",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR20",
+   "name": "瞳鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "球の関節と光る目、細い五本爪のクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ドウコウ doukou 目 瞳 五本爪 eye",
+   "pack": {
+    "file": "WR20-r1.pck",
+    "bytes": 704324,
+    "sha256": "06209fa4cb35526d85cb6a88ae8ac09c3ac938dc63a9cd7766117bf0d0ae279c",
+    "model_sha256": "9cd177c9d2bd0511711911fdcfd33d6b9de2c03cf78744bc1f82afd73456b1ae",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR21",
+   "name": "熊鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "橙の装甲と放熱口、太い四本爪のクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ユウコウ yuukou 熊 橙 オレンジ 四本爪 bear",
+   "pack": {
+    "file": "WR21-r1.pck",
+    "bytes": 729076,
+    "sha256": "bd2d7ed548e266e41f2f5d8a42fb1c53a792a2e3034aef48e5a7cddb11c6634d",
+    "model_sha256": "750213bead2509cc3fbe6d0510575d69f6d852c840f64259a61f96a79da2d488",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR22",
+   "name": "隼鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "長い大爪と二本の副爪を持つクロー。全長がいちばん長い。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw シュンコウ shunkou ハヤブサ 隼 青 大爪 falcon",
+   "pack": {
+    "file": "WR22-r1.pck",
+    "bytes": 678932,
+    "sha256": "3ddd81ef8b9b81e18174b57ea431e74b2ba61da4a3c95aab9cda52699ba86fe6",
+    "model_sha256": "de8db1be6621da0f5e3f45b2f1799416609602bd4472bab9761a473db37ef7d5",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR23",
+   "name": "骸鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "頭蓋骨の甲と、骨の形の五本指を持つクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ガイコウ gaikou 骨 髑髏 五本指 skull bone",
+   "pack": {
+    "file": "WR23-r1.pck",
+    "bytes": 810116,
+    "sha256": "1d85bb6cc8a8209ab0d8f49ccc41051057eeca5b6a5310e00f82728a2fa412aa",
+    "model_sha256": "de2a44fff5beca938df15ab5cda1776a61260efc19ae4c7ef01d016d891e645e",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR24",
+   "name": "鉤鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "赤い甲に、二本爪と親指の爪が付くクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw コウコウ koukou 鉤 赤 二本爪 hook",
+   "pack": {
+    "file": "WR24-r1.pck",
+    "bytes": 749876,
+    "sha256": "27ce0db94a226653506d91b6c42733089ff41cfc6b59adb7799868b8b9eb2dde",
+    "model_sha256": "df7bc0a40f794d0a97db01ceb344723febd15c02bf5759e31e3cb62c93c4bb3e",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR25",
+   "name": "繰鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "骨組みの手首と、節のある五本指を持つクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ソウコウ soukou 操り 人形 五本指 puppet",
+   "pack": {
+    "file": "WR25-r1.pck",
+    "bytes": 800772,
+    "sha256": "a41bf80aeb3d71a2234d58954cfb07ca1901601ecd421b1bf8a4e67d8176458b",
+    "model_sha256": "4fb52ae3007038548436b7e36cd27ae3725f3b0188061ce7107595d390ddff21",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR26",
+   "name": "氷鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "白い甲と、水色に光る五本の刃を持つクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw ヒョウコウ hyoukou 氷 水色 青 五本刃 ice",
+   "pack": {
+    "file": "WR26-r1.pck",
+    "bytes": 705044,
+    "sha256": "8cca37ef4ddd3913b0873100fbba3c93b327db2880a92c47d508d9b2cb8f6f5c",
+    "model_sha256": "03c371d4d09b69101c0df438d5a05f5933610dd2d89e9669e38aded6b87f59f1",
+    "built_from": "SERA v623"
+   }
+  },
+  {
+   "id": "WR27",
+   "name": "鍬鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新109で配信",
+   "note": "角のような外側の二本と、内側の三本の爪を持つクロー。両手に付けて使う。盾は持てない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "クロー 爪 両手 claw シュウコウ shuukou クワガタ 鍬 角 stag beetle",
+   "pack": {
+    "file": "WR27-r1.pck",
+    "bytes": 659620,
+    "sha256": "eb7e78e6d7558a2ee94ffe2c70ac056390dccb26830e74d19a2ff1d68ca42209",
+    "model_sha256": "b67b6dd4d27d8faa5aa429cf84e7684afb5dee17d247e00d6b2148a5d0280b14",
+    "built_from": "SERA v623"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",

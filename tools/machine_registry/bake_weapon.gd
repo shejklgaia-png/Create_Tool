@@ -6,8 +6,9 @@ const BODY := "WHT"
 ## Rig sets whose mesh is not modelled straight up: a half turn, or the lean of the plate, in degrees.
 const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
 const HeavySword = preload("res://scripts/sera_wr05.gd")
+const Claw = preload("res://scripts/sera_claw.gd")
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
-    "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "guard": "ガード", "Bash": "盾殴り"}
+    "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3", "guard": "ガード", "Bash": "盾殴り"}
 
 var now := ""
 
@@ -21,7 +22,8 @@ func _bake(out: String, id: String) -> void:
     for i in 60:
         rig._process(1.0 / 60.0)
     var meshes := _meshes()
-    solo = _solo(meshes, item, kind)
+    var claw := Claw.is_claw(item)
+    solo = _solo_claws(meshes, item) if claw else _solo(meshes, item, kind)
     shown = {}
     # The katana swaps the blade in the sheath for the one in the hand; keep both and record the swap.
     if item == "K":
@@ -36,14 +38,15 @@ func _bake(out: String, id: String) -> void:
         shown[m]["wait"] = [m.is_visible_in_tree()]
     clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
-        var strikes: Array = HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
+        var strikes: Array = Claw.STRIKES if claw else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
         for strike: String in strikes:
             for m: Node in shown:
                 shown[m][strike] = []
             now = strike
             rig.start_strike(strike)
             clips[strike] = _strike(nodes, strike)
-    else:
+    # A pair of claws also guards and pushes, as a shield does.
+    if kind != "weapon_r" or claw:
         rig.start_guard()
         var rows := _run(nodes, 75)
         rig.finish_guard()
@@ -57,7 +60,7 @@ func _bake(out: String, id: String) -> void:
     boxes["solo"] = _solo_box()
     var list := []
     for clip: String in clips:
-        var label: String = NAMES.get(clip, "")
+        var label: String = "体当たり" if claw and clip == "Bash" else NAMES.get(clip, "")
         if label == "":
             label = "斬撃%d" % (HeavySword.CLIPS.find(clip) + 1)
         list.append({"id": clip, "label": label, "loop": clip in ["solo", "wait"], "box": boxes[clip]})
@@ -97,6 +100,19 @@ func _solo(meshes: Array, item: String, kind: String) -> Array:
     # The viewer turns the model half way round (front -1); turn the item back.
     var stand := Basis(Vector3.UP, PI) * Basis(Vector3.BACK, deg_to_rad(LEAN.get(item, 0.0))) * _stand(mine[0], kind)
     return mine.map(func(m: Node3D) -> Array: return [m, Transform3D(stand, Vector3.ZERO) * first.affine_inverse() * m.global_transform])
+
+## Both claws side by side as the game's own item view lays them out, then back on the hands.
+func _solo_claws(meshes: Array, item: String) -> Array:
+    rig.claw_arms.present_pair(Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO))
+    var mine := []
+    for m: Node3D in rig.get_equipment_visible_meshes("weapon_r"):
+        assert(meshes.has(m))
+        mine.append([m, m.global_transform])
+    assert(not mine.is_empty())
+    print("SOLO ", item, " ", mine.size())
+    for i in 60:
+        rig._process(1.0 / 60.0)
+    return mine
 
 func _stand(m: MeshInstance3D, kind: String) -> Basis:
     var box := m.mesh.get_aabb()
