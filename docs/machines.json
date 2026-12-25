@@ -399,6 +399,10 @@
    },
    "game": "登録済み（装備して遊べます）",
    "note": "白と金の騎士型。金の二本角、腰から長く伸びる板、背中の左右二基の推進器。名前は仮。更新111で配信。",
+   "studio": {
+    "machine": "astra",
+    "parts": true
+   },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
     "file": "AST-r1.pck",
@@ -1212,6 +1216,9 @@
    "game": "登録済み（装備して遊べます）",
    "release": "更新111で配信",
    "note": "鱗を巻き上げたような槍。三段の突きで攻める。盾と一緒に持てる。動きは仮。",
+   "studio": {
+    "parts": true
+   },
    "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou",
    "pack": {
     "file": "WR28-r1.pck",
@@ -1467,6 +1474,9 @@
    "game": "登録済み（装備して遊べます）",
    "release": "更新111で配信",
    "note": "十字の金の星と、青く光る芯を持つ丸い盾。",
+   "studio": {
+    "parts": true
+   },
    "search": "盾 shield 円盾 丸盾 round アストラ Astra 星 セイコウ seikou",
    "pack": {
     "file": "WL15-r1.pck",
