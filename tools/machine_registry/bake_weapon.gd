@@ -5,6 +5,8 @@ extends "res://machine_registry/bake_player.gd"
 const BODY := "WHT"
 ## Rig sets whose mesh is not modelled straight up: a half turn, or the lean of the plate, in degrees.
 const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
+## Lances thrust instead of slashing.
+const LANCES := ["LNC"]
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
@@ -61,6 +63,8 @@ func _bake(out: String, id: String) -> void:
     var list := []
     for clip: String in clips:
         var label: String = "体当たり" if claw and clip == "Bash" else NAMES.get(clip, "")
+        if item in LANCES:
+            label = label.replace("斬撃", "突き")
         if label == "":
             label = "斬撃%d" % (HeavySword.CLIPS.find(clip) + 1)
         list.append({"id": clip, "label": label, "loop": clip in ["solo", "wait"], "box": boxes[clip]})
