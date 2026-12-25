@@ -668,20 +668,21 @@
    "id": "DANSEUSE",
    "name": "ダンスーズ",
    "kind": "boss",
-   "state": "work",
-   "game": "未登録",
-   "state_note": "形と動きを調整中",
-   "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは11種類、ゲーム用モデルは19,968三角形。",
+   "state": "ready",
+   "game_name": "ダンスーズ",
+   "game": "本編に登録済み（配信待ち）",
+   "state_note": "配信後にゲートから戦えます",
+   "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは13種類、ゲーム用モデルは19,968三角形。",
    "studio": {
     "machine": "danseuse"
    },
    "search": "Danseuse バレエ ダンサー 舞踏機 白磁",
    "pack": {
-    "file": "DANSEUSE-r3.pck",
-    "bytes": 1068204,
-    "sha256": "d982f1c8b4c562f822820c0e1603df5c756bc17d171324adadd02b6e79900c7d",
-    "model_sha256": "c1f64a87de2f4cb34af6bf274e671c229c036baba69819c083d00fa49dca9658",
-    "built_from": "SERA v626"
+    "file": "DANSEUSE-r4.pck",
+    "bytes": 1091436,
+    "sha256": "595015ba08fd9dcbb684b0399605094e1c3aa53f71de3514b6051b5262b77ce3",
+    "model_sha256": "f0d6d77d0aa15cf483d390f3fa84a9830bd371893216ecc65e797c0cc034c98b",
+    "built_from": "SERA v628"
    }
   },
   {

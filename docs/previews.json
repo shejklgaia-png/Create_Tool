@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-25T17:14:01Z",
+      "updated_at": "2026-12-25T17:43:31Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -35,6 +35,7 @@
             "packs/DANSEUSE-r1.pck": "346ea666c20343159dcf33863f962a6f7292060cc7ddfce946d13f3261b223e0",
             "packs/DANSEUSE-r2.pck": "227d705052349b9a0a36e343522e7492e60ddc7d917fdaaa65f5b6b141f6f2d4",
             "packs/DANSEUSE-r3.pck": "d982f1c8b4c562f822820c0e1603df5c756bc17d171324adadd02b6e79900c7d",
+            "packs/DANSEUSE-r4.pck": "595015ba08fd9dcbb684b0399605094e1c3aa53f71de3514b6051b5262b77ce3",
             "packs/FIN-r1.pck": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
             "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
