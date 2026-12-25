@@ -210,5 +210,23 @@
    "Attack_FanGale": "ファンの送風",
    "Attack_TurboRam": "噴射の体当たり"
   }
+ },
+ "PALADIN": {
+  "model": "res://paladin_gate/PALADIN.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行",
+   "Dash-loop": "突進突き",
+   "Turn-loop": "足踏み（旋回）",
+   "Back-loop": "飛び退き",
+   "Attack_Slash": "二連斬り",
+   "Attack_Sweep": "大薙ぎ",
+   "Attack_HeavySlam": "跳躍叩きつけ",
+   "Attack_WingShot": "翼の光弾",
+   "Attack_WingBurst": "翼の衝撃波",
+   "Intro": "登場",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  }
  }
 }
