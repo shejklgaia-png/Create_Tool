@@ -1229,6 +1229,106 @@
    }
   },
   {
+   "id": "WR29",
+   "name": "流鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新114で配信",
+   "note": "刃が根元で大きく反り、そのままガードの下まで流れる細身の剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade リュウコウ ryukou 流 反り 細い 銀 黒",
+   "pack": {
+    "file": "WR29-r1.pck",
+    "bytes": 637276,
+    "sha256": "992a9bbcc195675eaa63ac24c1dacf1cafc467095af4d21f0d5ac30e90bac43b",
+    "model_sha256": "555e1ce7034f5043b9f724527435f073c4c11f3a3079388413c4c9f380647285",
+    "built_from": "SERA v627"
+   }
+  },
+  {
+   "id": "WR30",
+   "name": "剛鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新114で配信",
+   "note": "幅の広いまっすぐな刀身に、角ばった太いガードを組んだ重い剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade ゴウコウ goukou 剛 直刀 幅広 重い 銀 黒",
+   "pack": {
+    "file": "WR30-r1.pck",
+    "bytes": 640108,
+    "sha256": "0df3a16ed4d1dbfbb1419070c3f42ca6b52ac7f90ae60d5c3fc679430ac0acaf",
+    "model_sha256": "f7f90f121093c1f0536b87b7acd8362c72b4f42be1d33646ebad142946c5bc49",
+    "built_from": "SERA v627"
+   }
+  },
+  {
+   "id": "WR31",
+   "name": "燕鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新114で配信",
+   "note": "針のように尖る先端と、窓の並ぶ骨組みの峰を持つ軽い剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade エンコウ enkou 燕 針 細い 軽い 銀 黒",
+   "pack": {
+    "file": "WR31-r1.pck",
+    "bytes": 635932,
+    "sha256": "1ae6c84752774ab28a328fa6977ff25a50856dcf71c6a3b99fd996b516fb7d4c",
+    "model_sha256": "9b410fd66f3e9d4ffafb2e717e074c58eb94f797e06e12dd0ebdd31dbc6a3275",
+    "built_from": "SERA v627"
+   }
+  },
+  {
+   "id": "WR32",
+   "name": "廻鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新114で配信",
+   "note": "刀身を長い窓が貫き、歯のある大きな円盤で締めた剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade カイコウ kaikou 廻 円盤 窓 銀 黒",
+   "pack": {
+    "file": "WR32-r1.pck",
+    "bytes": 662316,
+    "sha256": "87a9bcb8a7f7ab51dbd430268f157794fc06a314784292f7802c2327c8c95313",
+    "model_sha256": "553ae058303fcd5aad580a0c4f6eea0173cee90f023a70a22675a48d371589fd",
+    "built_from": "SERA v627"
+   }
+  },
+  {
+   "id": "WR33",
+   "name": "月鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新114で配信",
+   "note": "広い銀の刃が、ガードの外を回って柄尻の下まで続く剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade ゲッコウ gekkou 月 銀 黒 幅広",
+   "pack": {
+    "file": "WR33-r1.pck",
+    "bytes": 629932,
+    "sha256": "448ebeed0a8a8fe673d7dbf0e6094344c0640e7d5a6434174daa064a274ded42",
+    "model_sha256": "3994ec46780a965ec5fcfe934d1630c6c3a4bb7a72f9942bd158c4db6846bd9e",
+    "built_from": "SERA v627"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",
