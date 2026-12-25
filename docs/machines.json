@@ -668,10 +668,9 @@
    "id": "DANSEUSE",
    "name": "ダンスーズ",
    "kind": "boss",
-   "state": "ready",
+   "state": "done",
    "game_name": "ダンスーズ",
-   "game": "本編に登録済み（配信待ち）",
-   "state_note": "配信後にゲートから戦えます",
+   "game": "登録済み（ゲートから戦えます）",
    "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは13種類、ゲーム用モデルは19,968三角形。",
    "studio": {
     "machine": "danseuse"
