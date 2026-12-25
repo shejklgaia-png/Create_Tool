@@ -461,11 +461,11 @@
     "machine": "kite"
    },
    "pack": {
-    "file": "KITE-r1.pck",
-    "bytes": 1943484,
-    "sha256": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
-    "model_sha256": "44cf0160ccaa8f342296bccc7489c837b89bf6979baa7d73a6bb457c8672d13a",
-    "built_from": "SERA v617"
+    "file": "KITE-r2.pck",
+    "bytes": 1855516,
+    "sha256": "79ea8d9c6cd88f089501a5ea7292149a6668209244fd2838c026227e3f12c8c7",
+    "model_sha256": "f84c035abd6cc05d2379699de8de50bf5e087072abdd9b106f2135408ea1ed23",
+    "built_from": "SERA v626"
    }
   },
   {
