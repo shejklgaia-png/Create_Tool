@@ -688,9 +688,9 @@
    "id": "PALADIN",
    "name": "パラディン",
    "kind": "boss",
-   "state": "ready",
+   "state": "done",
    "game_name": "パラディン",
-   "game": "本編に登録済み（配信待ち）",
+   "game": "登録済み（ゲートから戦えます）",
    "note": "名前は仮称。大剣と翼を持つ白い騎士型のボス。動きは13種類、ゲーム用モデルは19,744三角形。",
    "studio": {
     "machine": "paladin"
