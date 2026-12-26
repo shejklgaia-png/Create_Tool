@@ -791,17 +791,17 @@
    "state": "done",
    "game_name": "パラディン",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "名前は仮称。大剣と翼を持つ白い騎士型のボス。動きは15種類、ゲーム用モデルは19,744三角形。",
+   "note": "名前は仮称。大剣と翼を持つ、2.6mの白い騎士型のボス。動きは16種類、ゲーム用モデルは19,738三角形。",
    "studio": {
     "machine": "paladin"
    },
    "search": "Paladin 騎士 ナイト 大剣 翼 甲冑",
    "pack": {
-    "file": "PALADIN-r2.pck",
-    "bytes": 4549660,
-    "sha256": "7d1a14a38bc9ae6a2e1b97d583685a766c55c2f53f1080b75830928efd232320",
-    "model_sha256": "19f8b01fa370f89a19c06a759648366d9f2c7e2402bd49d271bc5be7d6a121ef",
-    "built_from": "SERA v642"
+    "file": "PALADIN-r3.pck",
+    "bytes": 4094460,
+    "sha256": "f6357d92d651af14773900e1738bfc22f508bb90b181188a16730c35e8356641",
+    "model_sha256": "2dbe8f6f8dd782a0b75cd4f5c98449843dd460b9267f1d74aa72826c06159b7d",
+    "built_from": "SERA v654"
    }
   },
   {
