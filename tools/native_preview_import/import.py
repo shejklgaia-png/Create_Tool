@@ -7,9 +7,12 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from datetime import datetime, timezone
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import shared_engine
 
 def sha256(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -205,6 +208,8 @@ def main():
     item["updated_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     item["updated_for"]=f'{item["latest"]}:{len(item["versions"])}'
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    # The verified export is in place; now serve the engine from the one shared copy (GitHub Pages allows 1 GB per site).
+    shared_engine.share([dest],portal/"docs")
     print(f"Imported {version} from {source_commit}; {len(files)} SHA256-checked export files. Browser parity not verified.")
 
 def import_series(args, req):

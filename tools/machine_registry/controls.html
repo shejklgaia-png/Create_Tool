@@ -113,7 +113,7 @@ window.machineBoot=(()=>{
    entry=list.find(m=>m.id===ask.get('m')&&m.pack);
    if(!entry){fail('この機体・武装は見つかりません。「← 一覧」から選んでください。');return null}
    describe();
-   config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,'index.wasm':config.fileSizes['index.wasm']};
+   config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,[config.executable+'.wasm']:config.fileSizes[config.executable+'.wasm']};
    return config;
   }catch(e){window.seraBoot.fail(e);return null}
  };

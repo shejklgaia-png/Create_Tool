@@ -3,17 +3,18 @@
 usage: build_site.py PACKS_FOLDER [ID ...]
 Copies PACKS_FOLDER/<ID>.pck (made by build_pack.py) to the shared viewer, records its size and hash in
 docs/machines.json, notes the files and the time in docs/previews.json, and rewrites the page from controls.html. A published pack is never overwritten: a
-machine that changed gets the next file name (S13-r2.pck). The Godot web engine is shared by all machines."""
+machine that changed gets the next file name (S13-r2.pck). The Godot web engine is shared by all machines
+and, through tools/shared_engine.py, by every other viewer: the page loads it from sera-weapons/r3-native, so no index.wasm is copied here."""
 import datetime, hashlib, json, re, shutil, sys
 from pathlib import Path
-here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"
+here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"; sys.path.insert(0, str(here.parent)); import shared_engine
 site = docs/"previews/modeling/machine-viewer/r01"; engine = docs/"previews/modeling/sera-weapons/r3-native"
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 (site/"packs").mkdir(parents=True, exist_ok=True)
 theirs = json.loads((engine/"publication_manifest.json").read_text())["web_files"]
 for name in ("index.js", "index.wasm", "index.audio.worklet.js", "index.audio.position.worklet.js", "index.icon.png", "index.apple-touch-icon.png"):
     assert sha(engine/name) == theirs[name], name
-    if not (site/name).is_file(): shutil.copy2(engine/name, site/name)
+    if name != "index.wasm" and not (site/name).is_file(): shutil.copy2(engine/name, site/name)
 html = (engine/"index.html").read_text(encoding="utf-8")
 def swap(pattern, new):
     global html
@@ -27,7 +28,7 @@ html = html.replace('src="index.png"', 'src="index.icon.png"')
 swap(r'"index\.pck":\d+,', "")
 swap(r"const engine = new Engine\(GODOT_CONFIG\);\n\n\(function \(\) \{", "window.machineBoot(GODOT_CONFIG).then((chosen) => {\n\tif (!chosen) return;\n\tconst engine = new Engine(chosen);")
 swap(r"\}\(\)\);\n\t\t</script>\n\t</body>", "});\n\t\t</script>\n\t</body>")
-(site/"index.html").write_text(html, encoding="utf-8")
+(site/"index.html").write_text(html, encoding="utf-8"); shared_engine.point(site/"index.html", engine.resolve())
 book = docs/"machines.json"; data = json.loads(book.read_text(encoding="utf-8")); by = {m["id"]: m for m in data["machines"]+data["weapons"]}
 packs = Path(sys.argv[1])
 for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):

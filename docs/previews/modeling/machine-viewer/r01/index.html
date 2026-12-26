@@ -224,7 +224,7 @@ window.machineBoot=(()=>{
    entry=list.find(m=>m.id===ask.get('m')&&m.pack);
    if(!entry){fail('この機体・武装は見つかりません。「← 一覧」から選んでください。');return null}
    describe();
-   config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,'index.wasm':config.fileSizes['index.wasm']};
+   config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,[config.executable+'.wasm']:config.fileSizes[config.executable+'.wasm']};
    return config;
   }catch(e){window.seraBoot.fail(e);return null}
  };
@@ -232,7 +232,7 @@ window.machineBoot=(()=>{
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../../sera-weapons/r3-native/index","experimentalVK":false,"fileSizes":{"../../sera-weapons/r3-native/index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck"};
 const GODOT_THREADS_ENABLED = false;
 window.machineBoot(GODOT_CONFIG).then((chosen) => {
 	if (!chosen) return;

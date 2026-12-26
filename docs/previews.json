@@ -16,13 +16,13 @@
           "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618（モーションスタジオで歩行を調整した12機体は、その調整を入れた本編v645の姿。S04・ネオン・ブリキ・S13・レイブン・アストラ機・白刃機は、腰の高さをそろえた後の姿。翠嵐機は本編v671で追加）、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、丸盾WL15はv624の姿、槍WR28は突き2段目を低くしたv644の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、ボス13体は、全部の動きを作り直した本編v642の姿（クアッドは本編にはなく、配信版だけにいる。どちらも更新131で配信）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "310902528ce299c8eebced8173c10b201e6d3aafc1cbd008109a32bb176dcb7e",
+            "index.html": "74ae4b53ea0cee7285129dfb093a59237da83baaee08e9f2b41be4df77db2339",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "packs/ARIA-r1.pck": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
             "packs/AST-r1.pck": "5880cf32145fc4c9e1cd4bbfe37afca13e33ec9ec733b0eeb1f289357e8d240e",
             "packs/AST-r2.pck": "13a9e228c13a634f82d6d48444d731865fcefd3b71aec269301c5e3a44890337",
@@ -221,14 +221,14 @@
           "source_glb_sha256": "637c32b353c1fcae32c43431531d3faaca75a238ba4c1f15853a56602a81a283",
           "viewer_model_sha256": "fc1e4ce16f06243ea8d82ed22f914a8f87b7f0cffb7ef18ec4471cf3e8a2e0ba",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "ea52d7680366a4bab544488a264546d307fb759c60ac906a18775a2d8549802b",
+            "index.html": "2680dbeee8811f53504bd8811b805496f51dba5f80f1ba5bf1508c0167d0c365",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "5111002cc0ec269c3f71712e331dd5560567b5aa38cb5abbae907501fffbf049",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "ad3075b02a40b9861a443d65740d92462a56b0e62ba702de43f8459131535159"
           }
         }
@@ -3236,14 +3236,14 @@
           "source_glb_sha256": "ce8df4094848fd3b6c32d8329c488e2d71243a51683063dcbcb49ac1db56b307",
           "viewer_model_sha256": "d514de6bcec54c06d4fb6d6f471a6360a98116d89804dfe5516ff45507a00b64",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "7525f8ab9a46edc171a4b938319cf189c924fb7193222ece10755286d7bd9484",
+            "index.html": "bbfdcc9d6d7bb6109255a491f4dd5731cb08d116f3326f01052d50b650ca1dfe",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "6254b3b0d1a9d530201035bd662940fb0f3e6e622e79e308471a7b9549b7f3c9",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "ccb18635f989ababc819c8ce754d3f57a54a3a13d34a1dc5afd65b1be179be17"
           }
         },
@@ -3256,14 +3256,14 @@
           "source_glb_sha256": "661bc3eba05978c445c0cc23ed67de2a7a12f03afc1b4f832c059952bbce0862",
           "viewer_model_sha256": "9c61b82ccec3e595b6fcd3fed2ee9cbb2d0d5467640ecdb7d9688c3805973b33",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "c54056b1cb8ee6ce587fa10a1bf3e0c513b753a9d1826433a8d16a9e55426808",
+            "index.html": "776f0f1e4ae3808fb3b9667c52486b821b991fc9d427d4282161b2f92de020ef",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "ee119fb8211a7bf1575ca568467698fead52d626884f0edcd247e3fe22f93e8b",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "f6042250503839d9fb83cdd5d4c22fc007bc580243ce1e7c45fe9ec4b3a6496a"
           }
         },
@@ -3276,14 +3276,14 @@
           "source_glb_sha256": "7e5364e575deefbf86cedbe6621804c37052ed2043511dacbe42140ecd5ba0d0",
           "viewer_model_sha256": "6f8e64f147970c510044536339a8fc8953895449a39b737465f73bc4d5fecfba",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "9d8063634ac5fcae9180a58aed8921ea97e91265b2d3ac3b0f1f12449ae26ac2",
+            "index.html": "3e2d749939e73daad144ef46937020d8366c805dd3f472444f73da3e29420676",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "fa9f96b42ab3f01436a15561c9d63de0a536a09adb0150aca2575b6ed02bfd76",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "119a5195ceb4a5d9fbd31e54fee634c2038fdb7649c1092410266b20f9f9bcdd"
           }
         }
@@ -3306,14 +3306,14 @@
           "source_glb_sha256": "e77142783f7eddf00650e1d25b0c23c94bbf51204fa94c558c5df8a381940159",
           "viewer_model_sha256": "c1cec7122b0db5e777c735d73a0c53168609e02ce1719153554d0d62906f7e68",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "6d0ed6d43b6a52e5c3797bf2eb02e55ef8dc5783ec9679d13ed24130b7f8293a",
+            "index.html": "a413fec523706521cd89e46393b4b7a7ac9903864abc14b21ea43d89eb1bdc1a",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "51c462e1211fe039bee18c87be58ba884b7e2078deb42bb1215f948c5777b2b6",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "3d7624ab7874307ab43f9226762cbdd13380f800395f78225be41ab4c19025fd"
           }
         },
@@ -3326,14 +3326,14 @@
           "source_glb_sha256": "dadd2dd6da5074c6502a09a234aaad7ed974231d6d776f7faf31b165af17a49c",
           "viewer_model_sha256": "28e58011cdd9a4c15c75ba740ebcac844614234290e227f5a8ccc21f45ea8bf0",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "8722dca36597a26b48267df9e88e17993cb0ac371c4da5b2191e0ca6939cf65a",
+            "index.html": "9e90538bb15394df98034c673e42f5122c8af5c865795096dffda872a822596f",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "ee81324c479817295713e87302f2f32b642959a7de58a5c51580d3e4ccf98247",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "7e36dc3f726fbb0fdde03eeba894ae7d8b77cd031b950fccb8b06d49007e9ef5"
           }
         },
@@ -3346,14 +3346,14 @@
           "source_glb_sha256": "4fcd0cbf35041063f81d09f2fae43b2fa63f25e688f9673f1de13880b81ddea0",
           "viewer_model_sha256": "4f2d26503240a099bac1630741106c5237dffd3bd60b0fdf676fe2e7b24ef1e6",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "6796b7d67ca8698bf3859d98337e9e02a05a64a0af2f71cc2ecff6e15f5bc1ff",
+            "index.html": "3b87701b93a6576970d126b104e8b15a22e637ea157686f89272a7a4eff254bb",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "9be2a265db57e4ce0c61c9e17ca822d0d2b5c10f02ba3bcdc9ad9014087db31d",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "972c99324c9a7d52dd458ae420390af319bc0cef85cb792f81e3894434c7a809"
           }
         },
@@ -3366,14 +3366,14 @@
           "source_glb_sha256": "629f908280dc5adb4e37c4b05a13c0340dafc7bdcef17585d203f2744f7d8e8c",
           "viewer_model_sha256": "4f5f29325fa48830cafa9cce17764e152ec31486316785cdedeed046644666b2",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "633aa6564415a2793abf0d008346ddac7a7b06252201037822f21f456750fa7c",
+            "index.html": "a05215ecd34f3cfecca936bd19db9bd6c6d71d83a0003e9c6ba0a5eedda7793b",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "25d96ddfb2a9579e5a2ec7b21021e1275a462c1e6bb192c6d350cf9a85ae0598",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "4cdb6709fdf9cbc8b3e4461751927757672091ed6da947a941e78aada1d78954"
           }
         },
@@ -3386,14 +3386,14 @@
           "source_glb_sha256": "6ae36cc8ea7e85d1bd03d6905abb3803b359eaf569f8f9cf4114f31ed81b6f98",
           "viewer_model_sha256": "00fbdc1efb2955ebc1e9e775f93eb29e1c360ef4e4e63153c66d1c0206891706",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "b0766f86f7ffd7a3f7439fcd111178d16a21e90579aef87aa44bae261d5f3f46",
+            "index.html": "1100ef1d620f66d1c30e3c292b9cd69c6ac59de7a9fe1f78592bf34ea134902c",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "82bd8d6a501fb89e4723054cf427bf3c5cb3fc6e839a4aff7030dfdf89b2f0a9",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "c9910bcbfa9244e7432075bdd2a770f28568afff5c8dbbab07757cfe694e2c4e"
           }
         },
@@ -3406,14 +3406,14 @@
           "source_glb_sha256": "483a13a738738ddb4bdb35a64345dd069b80338c26c233ed10b9f83a67a958f6",
           "viewer_model_sha256": "a929f77e7187601832fae9c82bd2537763d65492916f45a86077c25314cec107",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "b644db477348f189efb9c9176ce0dbe10b305f64fe4f8d50368c0955e97fb52f",
+            "index.html": "3a72fab848f19d8323fba3ab2017b80115c450a33c4ddf5103bfc4a055d2956b",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "eedbdfc705b708415876046019a70f4da4c2cd0ae382ebcdb55183522bc683df",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "57a1ce67ed3c9d5b26a7b13955b60d884ef702f49a2d4c05be2cf9483fbe0f2f"
           }
         },
@@ -3426,14 +3426,14 @@
           "source_glb_sha256": "6a15ea8d08918e8d52f4c828fa9fbc0a82bbe61ddf8c461111640275767debdd",
           "viewer_model_sha256": "30f5e0b0ab214fdac9138bfca49e300d615b06de6c47dadb95514c16f4d3e034",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "eb96de175c688ab4f628e074552bfd961c12a097ac3eae14856cb29d3fb1deba",
+            "index.html": "d0fe1b28ea9949844214eadb485dfdaf259a349ca5680c196d625f65c1d59dee",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "b4fa6763676ef5ebbe51041e2e4fc019a1af0f3e97862249289dd8350dffb906",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "512f98a024f258c0f2a06f615ab5fdbb13b1d2dd9e505d92d5c253a13965bf64"
           }
         },
@@ -3446,14 +3446,14 @@
           "source_glb_sha256": "e1cd3607d4c097c565af9e1bab4f4aeef309b3e76e09204430248180d44be222",
           "viewer_model_sha256": "318bc6403a4aec4ecf1234ab0b47982e4b93279e734aa2cb32236a4589eef688",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "e4ba6b322b7dec42260512da1bbf3beaf7c67b35d88e6dc3831029e034ea2cc4",
+            "index.html": "ec9ac1c67e27463aa3c1ac938ccc62b17a723d728402a3633f0b885de5555b30",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "af349263fb2ed1e72a4367a18a7b35a9e995d5288f78a3b7f6d7b17529872e38",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "a78e302a3f50acaba30177d1b1007468c355a9131f936dff5e584464eb3594cc"
           }
         },
@@ -3466,14 +3466,14 @@
           "source_glb_sha256": "f0e457f47646c9494a7d5158e08b59dee193b493f524735bea2e89fbd48f2d43",
           "viewer_model_sha256": "7b78a648f34f1bb48e66350216006c4d4bea7e9112a6dd4bcb7f610c96bb8ef0",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "c16f53f8be44791b7c87a65897f4b907b1f35a4e869f4f2f64e1b93fd085c129",
+            "index.html": "96cc6a0f7dfb068e0e40befc3d6fce02220c3b2993b42457ef56b389e58345b7",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "4ce82e8885ac7ee5f67344d327f727a9e3b69a0c53d92460b239bbe539862a37",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "f844141f9d93b3ab46e14305a9aa8552f398db416b605851dfa46c7403ec7fa9"
           }
         }
@@ -3496,14 +3496,14 @@
           "source_glb_sha256": "a23e82a830d4d335cb937a83c898a5af8e5d891b122b004d55c813da5bd01d90",
           "viewer_model_sha256": "d2bfecb743736f9a0ac651ae3a4cbe3625ccf7f1ade85c07ce40fe2f1375c643",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "122f18f0acb1917facfd7e397082802c85c78636db6529828b6f9cbb911e6e7b",
+            "index.html": "b8c269b0f76a8d2b5c83cc350993347c068f94ab620546238b307a90b1519255",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "aa024dfa12b0b0414d425f344b561e29e6363d28d341e8e5db00ee23d2e60f66",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "161c1b7ac930ca15d96bf74377809809d247456892d76a906e7e942b49f1b342"
           }
         },
@@ -3516,14 +3516,14 @@
           "source_glb_sha256": "3d54c0fa4c95d340bbedcb46f87b4f7acdf4ca5639120b718219e8d672ea800b",
           "viewer_model_sha256": "d6adbd5c99d94fd53df4a64dcfe39dd3de25696f4071117706f4b056ae00b867",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "299841bed103ef9452d876c315a052601557561d9ce92382b6f2f1f10a26e05a",
+            "index.html": "2b4e9d498d531b91c8d0834e4cd53401c456b8989db532061933e60392d9cc29",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "cd6c1d19742d16a466a9572bfb0612cf3081500e678197f2ab2a4a4d8201450a",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "85cb7509558b15be8bb54609bc5af23207de89b3932063a9121e6e9a51dc0da8"
           }
         },
@@ -3536,14 +3536,14 @@
           "source_glb_sha256": "0456ad539bcf732af30820420ac8306bc5e06309bc3164536e7a8062203b2637",
           "viewer_model_sha256": "c3f4d9eadaa5bf6c00cc329f5d309ec7b79f66f10b18f71214a7344c898f2178",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "07ac95408116abb6b8fd66467cb53f47f5065394826179c1e612e44b222c7b7a",
+            "index.html": "b0a9418331f2c7e8397d44187f507fe4235b581b93ccda8c63b6fe58b2b239cc",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "66926d4cf7ac1aca0089dbc4dccb2a5026fc4f0af05318235a83e3762fe162a9",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "aed9f1696402d802ce8cf2b8d03363689a19de12aad0fb266404203d7c82d793"
           }
         },
@@ -3556,14 +3556,14 @@
           "source_glb_sha256": "7b1d70d8cc628eab7ebb8242c11de314a911fe7bfefdd4eed793014e2506f5ab",
           "viewer_model_sha256": "73b047a404fcc7310b5ee17439c83f10800c3a7081bfee82d85965572d49a3c3",
           "delivery_files_sha256": {
+            "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "47656174f2de9b11d684f1659c8d58a5d051a392326ee054d577afa61aed2024",
+            "index.html": "d2568f707d9f1f2f071acdbce93f8d0b3cc65486ce7d4f753706ab17a4635fc6",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "index.pck": "654ed824b7d1685edc8e684f1d6275952355b4ec5a30f09c7cb41d7b7e0c0bcd",
-            "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "preview_receipt.json": "f026f71c17be81d524f911f544651740e52fc61236e98c8fe3db0de232e7aad5"
           }
         }

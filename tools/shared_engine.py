@@ -47,12 +47,17 @@ def convert(folder, home):
     own.unlink()
     return done
 
+def served(version, docs):
+    """The folder a version in docs/previews.json is served from: x/r01.html redirects to x/r01/, x/r01/index.html is in it."""
+    path = Path(docs)/version["path"]
+    return (path.parent if path.name == "index.html" else path.with_suffix("")).resolve()
+
 def record(changes, home, docs=DOCS):
     """Keep the served-file hashes in docs/previews.json true for the viewers that changed."""
     book = Path(docs)/"previews.json"; data = json.loads(book.read_text(encoding="utf-8")); touched = 0
     for project in data["projects"]:
         for version in project["versions"]:
-            files = version.get("delivery_files_sha256") or {}; folder = (Path(docs)/version["path"]).with_suffix("").resolve()
+            files = version.get("delivery_files_sha256") or {}; folder = served(version, docs)
             if "index.wasm" not in files or folder not in changes: continue
             assert files.pop("index.wasm") == sha(home/"index.wasm"), folder
             for page, (old, new) in changes[folder].items():
@@ -78,6 +83,10 @@ def problems(docs=DOCS):
         if not (page.parent/wasm).is_file(): bad.append(f"{page}: エンジンがない（{wasm}）")
         if c["fileSizes"].get(wasm) != ((page.parent/wasm).stat().st_size if (page.parent/wasm).is_file() else None): bad.append(f"{page}: エンジンの大きさの記録が違う")
         if "machineBoot" not in m.string and not (page.parent/c.get("mainPack", c["executable"]+".pck")).is_file(): bad.append(f"{page}: パックがない")
+    for project in json.loads((Path(docs)/"previews.json").read_text(encoding="utf-8"))["projects"]:
+        for version in project["versions"]:
+            for name in version.get("delivery_files_sha256") or {}:
+                if name.endswith(".wasm") and not (served(version, docs)/name).is_file(): bad.append(f"previews.json {project['id']} {version['version']}: {name} がない")
     return bad
 
 if __name__ == "__main__":

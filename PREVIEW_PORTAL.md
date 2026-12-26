@@ -7,6 +7,7 @@ GitHub Pages の公開ソースを main /docs に設定する。サイトURLは 
 2. 実際に生成した自己完結HTMLを docs/previews/<tool>/<project>/<version>.html に登録する。tool は motion / modeling / texture / parts。複数ファイルが必要な場合は同じ版のディレクトリ内に相対パスで格納し、動作確認前に完成と表記しない。
 3. docs/previews.json の projects に版を追加し latest を更新する。旧版は保持し、同一版の無断上書きはしない。成果物・manifestは同じコミットで更新する。公開用のファイルだけを追加し、ゲーム本体・CIは変更しない。
 4. ファイルのGit blob SHA照合とmanifestのパス確認を行い、Pages公開後はHTTPSの実起動確認を別途行う。未確認は明記。制作プレビューとゲーム採用は別。
+   - **Godotのビューワーは `index.wasm`（39.5MB）を自分のフォルダに置かない。** 置いた後に `python3 tools/shared_engine.py` を実行すると、`docs/previews/modeling/sera-weapons/r3-native/` の1本を使う形に直る。公開前に `python3 tools/shared_engine.py --check` が0件になることを確かめる。
 5. ユーザーへ固定ポータルURLまたは固定最新版URLを案内する。Raw URLをアプリの起動リンクとしない。
 
 初期登録は鳥脚R18のみ。R18にR07〜R17の比較とR06待機が内蔵されている。他の制作ツールの作品は追加登録が必要。GitHub Pagesのブランチ配信もGitHub側のデプロイ処理を伴うが、独自CI・ゲームテストは追加・実行しない。

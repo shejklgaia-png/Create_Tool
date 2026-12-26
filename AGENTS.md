@@ -105,3 +105,9 @@ SERA関連の作業では両リポジトリの最新 AGENTS.md と開発台帳�
 - ポータルでは `docs/machines.json` の `weapons` に登録し、`bake_weapon.gd` で作った3Dデータ（単体・装備した姿・攻撃またはガード）と画像を付ける。配信した更新番号を `release` に書く。
 - 形を直した時は、3Dデータと画像も入れ替える。手順は `tools/machine_registry/README_ja.md`、漏れの検査は `check_registry.py`。
 - 個別の武装でユーザーが「保持」「配信しない」と指示した時は、その指示を優先し、残りとして報告する。公開不可の素材を載せない点は機体と同じ。
+
+## 3Dビューワーのエンジンは1本を共有する（2026-12-26 ユーザー承認）
+- GitHub Pagesの公開サイトは1GBまで。121個のビューワーが同じエンジン（`index.wasm`、39.5MB）を1つずつ持ち、約5.7GBになっていたため、1本の共有に変えた。
+- 共有元は `docs/previews/modeling/sera-weapons/r3-native/`。**このフォルダを消さない・動かさない。** ほぼすべての3DビューワーとNEXUSポーズエディター、走行の確認ページが使っている。
+- Godotのビューワーを足した時は `python3 tools/shared_engine.py` を実行し、公開前に `--check` が0件になることを確かめる。`build_site.py` と `native_preview_import/import.py` は自動で共有にする。
+- Godotの版が違うエンジンは対象にならず、そのまま残る。`preview_receipt.json` は書き出した時の記録なので直さない。
