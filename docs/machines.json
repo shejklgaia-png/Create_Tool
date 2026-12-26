@@ -1136,6 +1136,170 @@
    "search": "GF01 A14"
   },
   {
+   "id": "RNG",
+   "name": "環翼機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "環翼機",
+   "parts": {
+    "head": "H43",
+    "torso": "T41",
+    "arms": "A41",
+    "legs": "L42",
+    "booster": "B29"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "背中に大きな輪が2つ並ぶ、白い装甲と暗い骨組みの機体。細い兜の下で橙の灯りが横に光る。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "kanyoku",
+    "parts": true
+   },
+   "search": "RNG Kanyoku 環翼 かんよく 輪 リング 翼 ring wing 白 橙 二足",
+   "pack": {
+    "file": "RNG-r1.pck",
+    "bytes": 1484668,
+    "sha256": "553143a490b56b32b8d026f98b7c8343158375e3ed6ecef54460b153474c2aff",
+    "model_sha256": "322837fb67122a50db2455c893aed8909d45ecc7666813b000bc0068598193f1",
+    "built_from": "SERA v688"
+   }
+  },
+  {
+   "id": "MNO",
+   "name": "単眼機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "単眼機",
+   "parts": {
+    "head": "H44",
+    "torso": "T42",
+    "arms": "A42",
+    "legs": "L43"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "前へ長く尖った兜の先に赤い目が1つ。胸の前に白い弓形の装甲、丸く大きな肩、太い腿。足先は爪のように分かれている。専用のブースターはない。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "tangan",
+    "parts": true
+   },
+   "search": "MNO Tangan 単眼 たんがん 一つ目 赤い目 mono eye 白 爪 大きな肩",
+   "pack": {
+    "file": "MNO-r1.pck",
+    "bytes": 1372220,
+    "sha256": "8de927e1ed1bc573312014c8d158b6388042a77179f4968b66a73b86bc03fbe4",
+    "model_sha256": "11bf675dbb97b62d8cfb95a57e6fb8896906dadfec20c971c8535f106c041c55",
+    "built_from": "SERA v688"
+   }
+  },
+  {
+   "id": "SPK",
+   "name": "棘冠機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "棘冠機",
+   "parts": {
+    "head": "H45",
+    "torso": "T43",
+    "arms": "A43",
+    "legs": "L44"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "頭と肩から長い棘が後ろへ伸びる、白い機体。棘の冠の下に黄色い灯り。専用のブースターはない。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "kyokukan",
+    "parts": true
+   },
+   "search": "SPK Kyokukan 棘冠 きょくかん とげ 冠 棘 spike crown 白 黄",
+   "pack": {
+    "file": "SPK-r1.pck",
+    "bytes": 1417116,
+    "sha256": "29fb57eacee51fc72ab262ff12791054132e8c7842e07f561c37ebb688abd3b2",
+    "model_sha256": "08c51773fcdaaebf2dcafb4c89cdb583795fad10603e5d30232274f016041b04",
+    "built_from": "SERA v688"
+   }
+  },
+  {
+   "id": "TAL",
+   "name": "尾刃機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "尾刃機",
+   "parts": {
+    "head": "H46",
+    "torso": "T44",
+    "arms": "A44",
+    "legs": "L45",
+    "booster": "B30"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "背中から節のある長い尾が頭の上まで立ち、先が刃になった機体。頭に2本の黒い牙、足は大きな爪。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "bijin",
+    "parts": true
+   },
+   "search": "TAL Bijin 尾刃 びじん 尾 しっぽ サソリ tail blade 爪 白",
+   "pack": {
+    "file": "TAL-r1.pck",
+    "bytes": 1631580,
+    "sha256": "733e3c5b6c28e8d8751d3b50086821bd0fc77efa8e2139dd5ae8033018db8ca8",
+    "model_sha256": "ad88ab709449b1fc314338ab6240716fd2fb47549568a26ceb75e92029bee348",
+    "built_from": "SERA v688"
+   }
+  },
+  {
+   "id": "BLD",
+   "name": "長刃機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "長刃機",
+   "parts": {
+    "head": "H47",
+    "torso": "T45",
+    "arms": "A45",
+    "legs": "L46"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "頭に細長い角が2本。前腕から長い刃が下へ伸びる、細身の白い機体。腿に縦長の窓があり、目は青い。専用のブースターはない。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "chojin",
+    "parts": true
+   },
+   "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 long blade 細身 白 青",
+   "pack": {
+    "file": "BLD-r1.pck",
+    "bytes": 1481388,
+    "sha256": "c6096b1bd95074bdf1c29a1c677e13645aa8e39629c5cf1de89f92a6cc013539",
+    "model_sha256": "1d92443554edbcf01e4ea9474bf173022624c3e9e0954e48d80f673bf776ec52",
+    "built_from": "SERA v688"
+   }
+  },
+  {
+   "id": "WHL",
+   "name": "車輪機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "車輪機",
+   "parts": {
+    "head": "H48",
+    "torso": "T46",
+    "arms": "A46",
+    "legs": "L47"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "なめらかな長い兜の縁に黄色い灯りが走る。足首に車輪が付いた白い機体で、膝と手が金色。専用のブースターはない。武器は付かない。名前は仮。更新212で配信。",
+   "studio": {
+    "machine": "sharin",
+    "parts": true
+   },
+   "search": "WHL Sharin 車輪 しゃりん 車輪 タイヤ wheel 金 白 黄",
+   "pack": {
+    "file": "WHL-r1.pck",
+    "bytes": 1487564,
+    "sha256": "09d194a693aaaaf3609872b588242fea8803aaa3289278004acbc25aaaf7c8e7",
+    "model_sha256": "a4027bbb4d06de0f9b4421d4277a1521963efb31367a2d29f265aac1a8f233e0",
+    "built_from": "SERA v688"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",
