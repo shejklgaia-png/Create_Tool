@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T12:25:37Z",
+      "updated_at": "2026-12-26T12:52:51Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -83,7 +83,9 @@
             "packs/QUAD-r2.pck": "5e953c6542b5b9b98f05a872fe7c84bedf04f3da5fc373ef95e23957e8e355d9",
             "packs/QUAD-r3.pck": "5bf277483cdd71b4fed78899735ca54d68e358e8812bdb34f43026225a3fa462",
             "packs/QUAD-r4.pck": "0d4e97d86e47df263dd0c38d6607390f7c07d47590842f62af2367cb04e98710",
+            "packs/QUAD-r5.pck": "743c8330d2047d7db8aae3ebc5ac893260b03714d5af77763fb97bc04d0e03f1",
             "packs/QUADTYPE2-r1.pck": "878efcc702544a197bcc3439ef4b4f765708edeb303d61938a9a6d95304fc33e",
+            "packs/QUADTYPE2-r2.pck": "92d558e5db4c7e129ee4305d28d57ee88f1d02ca49671fe09e761fc0b336626c",
             "packs/R07-r2.pck": "aec6dd445c7a92f41d43a61276f7a1c95b112e68aa8f8cbe4f4d6f1db9a11e81",
             "packs/R07-r3.pck": "50a277dab88640a65d313606ba5a439fca78eacd5758bfd081c121ac739adb38",
             "packs/RUSTAPE-r1.pck": "be78019453a285242a4e78f7c022f40626853e4a2279c3c25ca5d5d8d165a1c1",

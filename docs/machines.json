@@ -653,30 +653,30 @@
    },
    "search": "Quad 四脚 多脚 戦車 灰",
    "pack": {
-    "file": "QUAD-r4.pck",
-    "bytes": 1730188,
-    "sha256": "0d4e97d86e47df263dd0c38d6607390f7c07d47590842f62af2367cb04e98710",
-    "model_sha256": "4ec217c929aa4197ce1c60adcd963430835f75698717818b97c4da32ccab2c6e",
-    "built_from": "SERA v664"
+    "file": "QUAD-r5.pck",
+    "bytes": 2484860,
+    "sha256": "743c8330d2047d7db8aae3ebc5ac893260b03714d5af77763fb97bc04d0e03f1",
+    "model_sha256": "014efdf65d7edbf4a37fe4108c22c723235b10aa72f58d133b9e4301c100e800",
+    "built_from": "SERA v672"
    }
   },
   {
    "id": "QUADTYPE2",
    "name": "クアッド タイプ2",
    "kind": "boss",
-   "state": "ready",
+   "state": "done",
    "game_name": "クアッド タイプ2",
-   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "quad-type2"
    },
    "search": "Quad Type 2 四脚 多脚 戦車 緑",
    "pack": {
-    "file": "QUADTYPE2-r1.pck",
-    "bytes": 2717996,
-    "sha256": "878efcc702544a197bcc3439ef4b4f765708edeb303d61938a9a6d95304fc33e",
-    "model_sha256": "c8520d0a3152968cc2da006cb3ba29a46a801129ce8e4e7f9ef588b81aed2d3d",
-    "built_from": "SERA v664"
+    "file": "QUADTYPE2-r2.pck",
+    "bytes": 4060588,
+    "sha256": "92d558e5db4c7e129ee4305d28d57ee88f1d02ca49671fe09e761fc0b336626c",
+    "model_sha256": "838534af0ec02ab0c41ae5b5e82fb692bf34663c8d0976290a70e6be57707871",
+    "built_from": "SERA v672"
    }
   },
   {
