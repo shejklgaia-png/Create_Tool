@@ -176,6 +176,12 @@
       "src": "media/bgm/cold-dnb-v01.mp3"
     },
     {
+      "id": "keikai-oniki-v03",
+      "title": "警戒音域",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/keikai-oniki-v03.mp3"
+    },
+    {
       "id": "prism-drive-ambient",
       "title": "Prism Drive（アンビエント版）",
       "category": "制作曲：ボス戦・アンビエント",
