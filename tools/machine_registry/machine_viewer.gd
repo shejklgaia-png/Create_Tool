@@ -31,6 +31,11 @@ var drag := false
 var window: JavaScriptObject
 var callback: JavaScriptObject
 var report := 0.0
+## Where the game carries the machine during this clip: [[second, left, up, ahead (m), left turn (deg)], ...].
+## The machine stays in the middle of the picture and turns; the floor slides under it.
+var travel: Array = []
+var carried := Transform3D.IDENTITY
+var shown_at := 0.0
 
 func _ready() -> void:
     info = JSON.parse_string(FileAccess.get_file_as_string("res://machine.json"))
@@ -47,8 +52,7 @@ func _ready() -> void:
     for node: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
         if node.skin != null and node.get_parent() is Skeleton3D:
             node.skeleton = NodePath("..")
-    if int(info.front) < 0:
-        model.rotation.y = PI
+    model.rotation.y = _front()
     add_child(model)
     for node: Node3D in model.find_children("*", "Node3D", true, false):
         if String(node.name) in ["Sword", "Shield"] and info.weapon:
@@ -62,6 +66,8 @@ func _ready() -> void:
         (solo if node.has_meta("solo") else body).append(node)
     for node in model.find_children("*", "AnimationPlayer", true, false):
         player = node
+        # Moved from _process, so the pose, the turn and the floor change in the same frame.
+        player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     floor_grid = _grid()
     add_child(floor_grid)
     ink = ViewEdges.new()
@@ -78,6 +84,9 @@ func _ready() -> void:
         window.machineReady(JSON.stringify(info))
 
 func _process(delta: float) -> void:
+    if player != null and player.is_playing():
+        player.advance(delta)
+        _carry()
     report += delta
     if window == null or report < 0.1:
         return
@@ -89,6 +98,8 @@ func _process(delta: float) -> void:
 
 func _play(wanted: String) -> void:
     clip = wanted
+    model.transform = Transform3D(Basis(Vector3.UP, _front()), Vector3.ZERO)
+    travel = []
     if not solo.is_empty():
         for node in solo:
             node.visible = clip == "solo"
@@ -97,6 +108,7 @@ func _play(wanted: String) -> void:
         floor_grid.visible = floor_on and clip != "solo"
     for entry: Dictionary in info.clips:
         if entry.id == wanted:
+            travel = entry.get("travel", [])
             var b: Array = entry.box
             box = model.transform * AABB(Vector3(b[0], b[1], b[2]), Vector3(b[3] - b[0], b[4] - b[1], b[5] - b[2]))
     if player != null and wanted != "":
@@ -105,9 +117,39 @@ func _play(wanted: String) -> void:
         player.seek(0.0, true)
         if not playing:
             player.pause()
+    _carry(true)
     if part != "":
         _show_part(part)
     _view()
+
+func _front() -> float:
+    return PI if int(info.front) < 0 else 0.0
+
+func _carry(restart := false) -> void:
+    var at := Transform3D.IDENTITY
+    if not travel.is_empty() and player != null and player.current_animation != "":
+        var now := player.current_animation_position
+        if restart:
+            carried = Transform3D.IDENTITY
+        elif now < shown_at:
+            carried *= _place(INF)
+        shown_at = now
+        at = carried * _place(now)
+    elif not restart:
+        return
+    model.position.y = at.origin.y
+    model.rotation.y = _front() + at.basis.get_euler().y
+    var floor_at := Basis(Vector3.UP, _front()) * at.origin
+    (floor_grid.material_override as ShaderMaterial).set_shader_parameter("shift", Vector2(fposmod(floor_at.x, 0.5), fposmod(floor_at.z, 0.5)))
+
+func _place(time: float) -> Transform3D:
+    var k := 1
+    while k < travel.size() - 1 and time > travel[k][0]:
+        k += 1
+    var a: Array = travel[k - 1]
+    var b: Array = travel[k]
+    var u := clampf((time - a[0]) / maxf(b[0] - a[0], 0.0001), 0.0, 1.0)
+    return Transform3D(Basis(Vector3.UP, deg_to_rad(lerpf(a[4], b[4], u))), Vector3(lerpf(a[1], b[1], u), lerpf(a[2], b[2], u), lerpf(a[3], b[3], u)))
 
 func _command(args: Array) -> void:
     if args.is_empty():
@@ -122,7 +164,10 @@ func _command(args: Array) -> void:
             playing = bool(value)
             if player != null and clip != "":
                 if playing:
+                    var again := player.current_animation == ""
                     player.play(clip)
+                    if again:
+                        _carry(true)
                 else:
                     player.pause()
         "speed":
@@ -135,6 +180,7 @@ func _command(args: Array) -> void:
                 player.pause()
                 var length := player.get_animation(clip).length
                 player.seek(minf(clampf(float(value), 0.0, 1.0) * length, length - 0.0001), true)
+                _carry(true)
         "part":
             if str(value) != "" and str(value) != part:
                 playing = false
@@ -209,10 +255,11 @@ func _grid() -> MeshInstance3D:
     shader.code = """shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 uniform float reach = 1.5;
+uniform vec2 shift = vec2(0.0);
 varying vec2 at;
 void vertex() { at = VERTEX.xz; }
 void fragment() {
-    vec2 cell = at / 0.5;
+    vec2 cell = (at + shift) / 0.5;
     vec2 edge = abs(fract(cell - 0.5) - 0.5) / max(fwidth(cell), vec2(1e-4));
     float line = 1.0 - min(min(edge.x, edge.y), 1.0);
     ALBEDO = vec3(0.10, 0.17, 0.22);
@@ -250,6 +297,7 @@ func _still(asked: PackedStringArray) -> void:
             _play(info.clips[int(word[0])].id)
             if player != null and clip != "":
                 player.seek(minf(float(word[1]), 0.9999) * player.get_animation(clip).length, true)
+                _carry(true)
         yaw = float(word[word.size() - 1])
         for wait in 5:
             await get_tree().process_frame

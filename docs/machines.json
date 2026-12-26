@@ -464,17 +464,18 @@
    "name": "ビットタラン",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ビットタラン",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "bittaran"
    },
    "pack": {
-    "file": "BITTARAN-r1.pck",
-    "bytes": 5421816,
-    "sha256": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
-    "model_sha256": "acd10996b4201637edb252402a378abb64484ec85d5f8abb05a3367b7045af4f",
-    "built_from": "SERA v617"
+    "file": "BITTARAN-r2.pck",
+    "bytes": 6960424,
+    "sha256": "df202e6c1ccbece02e4e5fa95a2276391100200da7f47845fd8798f0e37aa4b2",
+    "model_sha256": "9dac46a6184d5bb7eabc466dcbe11097b519484137c96501b6082ffabeed850e",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -482,17 +483,18 @@
    "name": "カイト",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "カイト",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "kite"
    },
    "pack": {
-    "file": "KITE-r2.pck",
-    "bytes": 1855516,
-    "sha256": "79ea8d9c6cd88f089501a5ea7292149a6668209244fd2838c026227e3f12c8c7",
-    "model_sha256": "f84c035abd6cc05d2379699de8de50bf5e087072abdd9b106f2135408ea1ed23",
-    "built_from": "SERA v626"
+    "file": "KITE-r3.pck",
+    "bytes": 2034716,
+    "sha256": "0e61c5ac3f4ae1dcc325ff2c1c5fc356bb7846fdcb79384599d9cfa129fd99e3",
+    "model_sha256": "3efe702cd057792e6077ce55998d61a3364b7fb8f894d9589d03c7120c2f29c3",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -500,6 +502,7 @@
    "name": "バイシクルスター",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "バイクマン",
    "game": "登録済み（待機の動きだけ）",
    "studio": {
@@ -507,11 +510,11 @@
    },
    "search": "Bikeman",
    "pack": {
-    "file": "BIKEMAN-r1.pck",
-    "bytes": 7147212,
-    "sha256": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
-    "model_sha256": "5b73c17f0933f7a41acd14f2da3a072c9b3e8875f482adb16f01bb78b8a4c75d",
-    "built_from": "SERA v617"
+    "file": "BIKEMAN-r2.pck",
+    "bytes": 7216396,
+    "sha256": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
+    "model_sha256": "69d9142fb283e1eeabc586ec0dad52befb69df5bdf545dcf712c434db8926abc",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -519,17 +522,18 @@
    "name": "キラービー",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ガトリングヘリ",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "killer-bee"
    },
    "pack": {
-    "file": "GHELI-r1.pck",
-    "bytes": 1188924,
-    "sha256": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
-    "model_sha256": "6c056d15c2bf756eb571b4d7db9bd5f0fa143238a815eda6793cd3d87d538df4",
-    "built_from": "SERA v617"
+    "file": "GHELI-r2.pck",
+    "bytes": 2222204,
+    "sha256": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
+    "model_sha256": "ccbb4760efae7bc6ad5a23045cb0226fb57227623da6fdd8e63dc7d6adaa3411",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -537,17 +541,18 @@
    "name": "トラッキー",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "六輪牙獣 TUSKER",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "tusker"
    },
    "pack": {
-    "file": "TUSKER-r1.pck",
-    "bytes": 879148,
-    "sha256": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
-    "model_sha256": "6a9dbb649e42527d182982dd4d82a811bad6379fe1b86d48617db57118941d6a",
-    "built_from": "SERA v617"
+    "file": "TUSKER-r2.pck",
+    "bytes": 1713900,
+    "sha256": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",
+    "model_sha256": "5a8b6b57dbe8e5966b7b5c42248316c5e3baa76c1bcbe9a46517c3f6f46c81a0",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -555,6 +560,7 @@
    "name": "ベール",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "オーブランス",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -562,11 +568,11 @@
    },
    "search": "ORBLANCE Veil",
    "pack": {
-    "file": "ORBLANCE-r1.pck",
-    "bytes": 931980,
-    "sha256": "f55e271d701f8a3808e0ce9a4bafa26215af80e4a17702d233e66d78621245d3",
-    "model_sha256": "eb3b6a8865ebd16d10af22d3a9926e7da547c0194efebac058d7574fe2e07af6",
-    "built_from": "SERA v617"
+    "file": "ORBLANCE-r2.pck",
+    "bytes": 2009820,
+    "sha256": "c1811e6307305383e90e7b240be8ba7e87fd03ab19dd30ae9bffdd31e6a248f2",
+    "model_sha256": "48d292f7f7ffde15640285f1f13c4f569e62a4baf98eb99f68cd1ce319939e8f",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -574,6 +580,7 @@
    "name": "クアッド",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "クアッド",
    "game": "登録済み（配信版だけに入っています）",
    "studio": {
@@ -581,10 +588,10 @@
    },
    "search": "Quad",
    "pack": {
-    "file": "QUAD-r1.pck",
-    "bytes": 723828,
-    "sha256": "ec7f00cc6593ace648d4a8f340d3b187cf8952b7fb8bf40aaa1c155f5dde34dc",
-    "model_sha256": "06d1a353910e8788c43715d6b9838975b4b6dff2a8e87847109d081d63f6330c",
+    "file": "QUAD-r2.pck",
+    "bytes": 1595428,
+    "sha256": "5e953c6542b5b9b98f05a872fe7c84bedf04f3da5fc373ef95e23957e8e355d9",
+    "model_sha256": "f35ad912d3b85cb27e7d2f5c24ea16d81f7f2e3701e61f864713bc31be864d24",
     "built_from": "SERA v584"
    }
   },
@@ -593,6 +600,7 @@
    "name": "ボスH 浮遊砲",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスH 浮遊砲",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -600,11 +608,11 @@
    },
    "search": "BOSS H 白 角 ドローン",
    "pack": {
-    "file": "BOSSH-r1.pck",
-    "bytes": 749596,
-    "sha256": "f6f9feedd4f737721ab22de8af87881def8ca5d902236390d477d3448934a87b",
-    "model_sha256": "6a3acdd4ddfcfe40a0e34d419c6e10347808688abea18d682af6c20c37004601",
-    "built_from": "SERA v622"
+    "file": "BOSSH-r2.pck",
+    "bytes": 1314796,
+    "sha256": "78371318811099e8385c439f2061d6bc73aee6b8f34e46440da03babf0a161b0",
+    "model_sha256": "bf3ae1a1779878d77e2b7afc4ee91c799853b9caac19a3a52e46d4dd44fe9856",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -612,6 +620,7 @@
    "name": "ボスB 双刃",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスB 双刃",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -619,11 +628,11 @@
    },
    "search": "BOSS B 白 剣 刃 ブレード",
    "pack": {
-    "file": "BOSSB-r1.pck",
-    "bytes": 636156,
-    "sha256": "f616d9c8fbe190be6feaade5d2ffa89a09591a1452689d3312b4a3d50c52601c",
-    "model_sha256": "2b403e8adcc2dcdcb9634007c95bcb9583f440557daca182815052367353e47d",
-    "built_from": "SERA v622"
+    "file": "BOSSB-r2.pck",
+    "bytes": 1030668,
+    "sha256": "b3732c85e8c938f85e0bcc4650dbc8af8416871056e680cfaf751c3a799ff5e0",
+    "model_sha256": "dc94e791b1bd548a2898dc54278577cfef82f82dbbafeb44a76ec86436d729e8",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -631,6 +640,7 @@
    "name": "ボスG 双砲",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスG 双砲",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -638,11 +648,11 @@
    },
    "search": "BOSS G 白 大砲 キャノン",
    "pack": {
-    "file": "BOSSG-r1.pck",
-    "bytes": 680940,
-    "sha256": "5d2906937769de9fc539b147db1db8b64ebba495b6a80e535109921d203976aa",
-    "model_sha256": "fffe5761833c6a08c2e7f77a9270bc180c87119e5a8c91d6a581ec7b7df6c50f",
-    "built_from": "SERA v622"
+    "file": "BOSSG-r2.pck",
+    "bytes": 1159292,
+    "sha256": "04e9112a836bbb1e577862c8e9f62def1df5e67b478a75df5fe54dd633a7835c",
+    "model_sha256": "8480bb3bd1d55a8ca8cd29446fb5bd31c4b2e19fdd6a7042a80cb49fa5e5dc6b",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -650,6 +660,7 @@
    "name": "ボスI 送風",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスI 送風",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -657,11 +668,11 @@
    },
    "search": "BOSS I 白 ファン ホイール",
    "pack": {
-    "file": "BOSSI-r1.pck",
-    "bytes": 665996,
-    "sha256": "c90d7382c4fa717075535a88ecb2bb0d072a807e85beae3a912539da6aa998ce",
-    "model_sha256": "9434d1fe4f964d9c2532063ab23028a2bdb5f49294002d20901a83dd7c3508f4",
-    "built_from": "SERA v622"
+    "file": "BOSSI-r2.pck",
+    "bytes": 1064812,
+    "sha256": "79145705347c7e76f5a5f91310bcbfdde384454c399d0daa9c7fae64bc2ee2f1",
+    "model_sha256": "96930a5c7295c766bf6b14adc7d735b2511f9e0ab885b98ae59f9c1deb687935",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -696,19 +707,20 @@
    "name": "ダンスーズ",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "ダンスーズ",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは13種類、ゲーム用モデルは19,968三角形。",
+   "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは16種類、ゲーム用モデルは19,968三角形。",
    "studio": {
     "machine": "danseuse"
    },
    "search": "Danseuse バレエ ダンサー 舞踏機 白磁",
    "pack": {
-    "file": "DANSEUSE-r4.pck",
-    "bytes": 1091436,
-    "sha256": "595015ba08fd9dcbb684b0399605094e1c3aa53f71de3514b6051b5262b77ce3",
-    "model_sha256": "f0d6d77d0aa15cf483d390f3fa84a9830bd371893216ecc65e797c0cc034c98b",
-    "built_from": "SERA v628"
+    "file": "DANSEUSE-r5.pck",
+    "bytes": 2774524,
+    "sha256": "9566b334e7e0bf007959dd5382b1d250e5cf41c85e6400f5c60cafd1f3b7c169",
+    "model_sha256": "15fc9afdf253f129d516791a7f81406985e33e16686398df1042cf27c6b5fdbb",
+    "built_from": "SERA v642"
    }
   },
   {
@@ -716,19 +728,20 @@
    "name": "パラディン",
    "kind": "boss",
    "state": "done",
+   "state_note": "新しい動きは配信の準備中",
    "game_name": "パラディン",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "名前は仮称。大剣と翼を持つ白い騎士型のボス。動きは13種類、ゲーム用モデルは19,744三角形。",
+   "note": "名前は仮称。大剣と翼を持つ白い騎士型のボス。動きは15種類、ゲーム用モデルは19,744三角形。",
    "studio": {
     "machine": "paladin"
    },
    "search": "Paladin 騎士 ナイト 大剣 翼 甲冑",
    "pack": {
-    "file": "PALADIN-r1.pck",
-    "bytes": 3297868,
-    "sha256": "bb241dc54d6faad60ee0f7d50aa4765140582eb7ba538e0dac7d432f2967836b",
-    "model_sha256": "c96c22f5b4778855eca8511c113adee79f56f5989ed4d25ed07d547804527e62",
-    "built_from": "SERA v631"
+    "file": "PALADIN-r2.pck",
+    "bytes": 4549660,
+    "sha256": "7d1a14a38bc9ae6a2e1b97d583685a766c55c2f53f1080b75830928efd232320",
+    "model_sha256": "19f8b01fa370f89a19c06a759648366d9f2c7e2402bd49d271bc5be7d6a121ef",
+    "built_from": "SERA v642"
    }
   },
   {

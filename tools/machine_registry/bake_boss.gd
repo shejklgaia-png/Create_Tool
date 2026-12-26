@@ -7,6 +7,8 @@ const Cel = preload("res://scripts/sera_fullbody_material_preview.gd")
 const Scaffold = preload("res://scripts/sera_target_scaffold.gd")
 const TargetParts = preload("res://scripts/target_parts.gd")
 var needs := {}
+## Clip name -> [[second, left, up, ahead (m), left turn (deg)], ...]: where the game carries the machine during it.
+var travel := {}
 
 func _initialize() -> void:
     await process_frame
@@ -22,6 +24,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     var top := Node3D.new()
     top.name = "Machine"
     root.add_child(top)
+    travel = {}
     var player: AnimationPlayer
     if spec.has("training_target"):
         _training_target(top)
@@ -39,6 +42,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             model.add_child(player)
             player.root_node = NodePath("..")
             player.add_animation_library("", load(spec.bank))
+            _bank_travel(load(spec.bank).get_meta("clips", {}))
         for pattern: String in spec.get("hide", []):
             for node in model.find_children(pattern, "Node3D", true, false):
                 node.visible = false
@@ -52,6 +56,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
         meshes.append(mesh)
         for s in mesh.mesh.get_surface_count():
             _need(mesh.get_active_material(s))
+    travel.merge(spec.get("travel", {}), true)
     var clips := []
     var labels: Dictionary = spec.get("clips", {})
     if player != null:
@@ -66,6 +71,12 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             var key := "c%02d" % clips.size()
             library.add_animation(key, motion)
             clips.append({"id": key, "source": wanted, "label": labels[wanted], "loop": loop, "length": motion.length})
+            if travel.has(wanted):
+                clips[-1]["travel"] = travel[wanted]
+            elif spec.get("round", {}).has(wanted):
+                # What one round of a loop travels: [left, up, ahead (m), left turn (deg)].
+                clips[-1]["travel"] = [[0, 0, 0, 0, 0], [motion.length] + spec.round[wanted]]
+        _complete(library, player.get_node(player.root_node))
         for name in player.get_animation_library_list():
             player.remove_animation_library(name)
         player.add_animation_library("", library)
@@ -78,7 +89,11 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             var box := AABB()
             player.play(clip.id)
             for k in 17:
-                player.seek(minf(clip.length * k / 16.0, clip.length - 0.0001), true)
+                var time := minf(clip.length * k / 16.0, clip.length - 0.0001)
+                player.seek(time, true)
+                var at := _carried(clip.get("travel", []), time)
+                top.position.y = at.x
+                top.rotation.y = at.y
                 for mesh in meshes:
                     if mesh.skin != null:
                         (mesh.get_node(mesh.skeleton) as Skeleton3D).force_update_all_bone_transforms()
@@ -86,6 +101,11 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
                 var now := _bounds(points)
                 var one := AABB(Vector3(now[0], now[1], now[2]), Vector3(now[3] - now[0], now[4] - now[1], now[5] - now[2]))
                 box = one if k == 0 else box.merge(one)
+            top.transform = Transform3D.IDENTITY
+            if clip.loop and absf(_carried(clip.get("travel", []), clip.length).y) > 0.01:
+                # The loop keeps turning, so leave room for every side.
+                var wide := maxf(maxf(-box.position.x, box.end.x), maxf(-box.position.z, box.end.z))
+                box = AABB(Vector3(-wide, box.position.y, -wide), Vector3(wide * 2.0, box.size.y, wide * 2.0))
             clip["box"] = [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z]
         player.stop(true)
     var whole := AABB()
@@ -109,6 +129,54 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     top.queue_free()
     await process_frame
 
+## How far up (m) and how far turned (rad) the machine is at that second.
+func _carried(rows: Array, time: float) -> Vector2:
+    for i in range(1, rows.size()):
+        if time <= rows[i][0] or i == rows.size() - 1:
+            var u := clampf((time - rows[i - 1][0]) / (rows[i][0] - rows[i - 1][0]), 0.0, 1.0)
+            return Vector2(lerpf(rows[i - 1][2], rows[i][2], u), deg_to_rad(lerpf(rows[i - 1][4], rows[i][4], u)))
+    return Vector2.ZERO
+
+## KITE's bank keeps the way as 60 points a second: "ride" (left, up, ahead in m) and "turn" (rad).
+func _bank_travel(infos: Dictionary) -> void:
+    for name: String in infos:
+        if not infos[name].has("ride"):
+            continue
+        var ride: PackedVector3Array = infos[name].ride
+        var rows := []
+        for i in ride.size():
+            if i % 2 == 0 or i == ride.size() - 1:
+                rows.append([snappedf(i / 60.0, 0.0001), snappedf(ride[i].x, 0.001), snappedf(ride[i].y, 0.001), snappedf(ride[i].z, 0.001), snappedf(rad_to_deg(infos[name].turn[i]), 0.01)])
+        travel[name] = rows
+
+## Godot leaves out a track that equals the rest pose, so when the viewer changes clips that joint
+## would stay where the clip before left it. Give every clip every joint.
+func _complete(library: AnimationLibrary, base: Node) -> void:
+    var every := {}
+    for name in library.get_animation_list():
+        var motion := library.get_animation(name)
+        for i in motion.get_track_count():
+            if motion.track_get_type(i) in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+                every[[motion.track_get_path(i), motion.track_get_type(i)]] = true
+    for name in library.get_animation_list():
+        var motion := library.get_animation(name)
+        for entry: Array in every:
+            if motion.find_track(entry[0], entry[1]) >= 0:
+                continue
+            var node := base.get_node(NodePath(entry[0].get_concatenated_names())) as Node3D
+            var rest := node.transform
+            if node is Skeleton3D and entry[0].get_subname_count() > 0:
+                rest = (node as Skeleton3D).get_bone_rest((node as Skeleton3D).find_bone(entry[0].get_subname(0)))
+            var track := motion.add_track(entry[1])
+            motion.track_set_path(track, entry[0])
+            match entry[1]:
+                Animation.TYPE_POSITION_3D:
+                    motion.position_track_insert_key(track, 0.0, rest.origin)
+                Animation.TYPE_ROTATION_3D:
+                    motion.rotation_track_insert_key(track, 0.0, rest.basis.get_rotation_quaternion())
+                Animation.TYPE_SCALE_3D:
+                    motion.scale_track_insert_key(track, 0.0, rest.basis.get_scale())
+
 ## The game draws the outline only inside get_aabb(), which is the bind pose of a skinned mesh and
 ## ignores custom_aabb. Without this, hands and feet that reach out of the bind pose lose their outline.
 func _widen(mesh: ArrayMesh, reach: AABB) -> void:
@@ -125,7 +193,11 @@ func _load(path: String) -> Node3D:
         var state := GLTFState.new()
         state.handle_binary_image = GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
         if parser.append_from_file(path, state) == OK:
-            return parser.generate_scene(state, 30, false, false) as Node3D
+            for entry: Dictionary in state.json.get("animations", []):
+                var rows: Array = entry.get("extras", {}).get("travel", [])
+                if rows.size() > 1:
+                    travel[entry.name] = rows
+            return parser.generate_scene(state, 60, false, false) as Node3D
     return (load(path) as PackedScene).instantiate() as Node3D
 
 ## The same red core and five modules as main.gd's training target, at rest.

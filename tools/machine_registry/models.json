@@ -10,14 +10,14 @@
    "Idle": "待機",
    "Wait": "静止",
    "Approach": "前進",
-   "Turn": "左旋回",
-   "Turn_R": "右旋回",
-   "なぎ払い": "なぎ払い 左",
-   "なぎ払い_R": "なぎ払い 右",
-   "弾き": "弾き 左",
-   "弾き_R": "弾き 右",
+   "Turn_R": "左旋回",
+   "Turn": "右旋回",
    "踏みつけ_L": "踏みつけ 左",
    "踏みつけ_R": "踏みつけ 右",
+   "弾き": "弾き 左",
+   "弾き_R": "弾き 右",
+   "なぎ払い": "なぎ払い 左",
+   "なぎ払い_R": "なぎ払い 右",
    "後足踏みつけ_L": "後足踏みつけ 左",
    "後足踏みつけ_R": "後足踏みつけ 右",
    "後足なぎ払い_L": "後足なぎ払い 左",
@@ -26,19 +26,44 @@
    "前脚ダウン_L": "前脚ダウン 左",
    "前脚ダウン_R": "前脚ダウン 右",
    "後足ダウン_L": "後足ダウン 左",
-   "後足ダウン_R": "後足ダウン 右"
+   "後足ダウン_R": "後足ダウン 右",
+   "機能停止": "機能停止"
+  },
+  "round": {
+   "Approach": [
+    0,
+    0,
+    1.5,
+    0
+   ],
+   "Turn_R": [
+    0,
+    0,
+    0,
+    36
+   ],
+   "Turn": [
+    0,
+    0,
+    0,
+    -36
+   ]
   }
  },
  "KITE": {
   "model": "res://kite_gate/KITE.glb",
   "bank": "res://kite_gate/kite_motion_bank.res",
   "loops": [
+   "浮遊待機",
    "Idle",
-   "Walk"
+   "Walk",
+   "Turn"
   ],
   "clips": {
-   "Idle": "待機",
-   "Walk": "歩行",
+   "浮遊待機": "待機（浮遊）",
+   "Idle": "待機（片翼で立っている時）",
+   "Walk": "歩行（片翼の時）",
+   "Turn": "踏み替え（向き直り）",
    "浮遊・斜閃": "浮遊・斜閃",
    "浮遊・銀弧": "浮遊・銀弧",
    "浮遊・交差双閃": "浮遊・交差双閃",
@@ -55,8 +80,23 @@
    "天鉤・反転落とし": "天鉤・反転落とし",
    "天鉤・空振り": "天鉤・空振り",
    "Transform_Back": "変形解除",
-   "Hit": "被弾",
+   "Hit": "被弾（浮遊中）",
+   "Hit_Ground": "被弾（片翼で立っている時）",
    "Down": "撃破"
+  },
+  "round": {
+   "Walk": [
+    0.0,
+    0.0,
+    2.86,
+    0.0
+   ],
+   "Turn": [
+    0.0,
+    0.0,
+    0.0,
+    60.0
+   ]
   }
  },
  "BIKEMAN": {
@@ -70,8 +110,10 @@
   "clips": {
    "Hover-loop": "滞空",
    "Gatling_Sweep": "掃射",
-   "Gear_Up": "脚を上げる",
-   "Gear_Down": "脚を下ろす",
+   "Gear_Up": "車輪の格納",
+   "Gear_Down": "車輪の展開",
+   "Arrive": "登場",
+   "Hit": "被弾",
    "Down": "撃破"
   }
  },
@@ -79,8 +121,12 @@
   "model": "res://tusker_gate/TUSKER.glb",
   "clips": {
    "Idle-loop": "待機",
+   "TurnL-loop": "足踏み（左旋回）",
+   "TurnR-loop": "足踏み（右旋回）",
+   "Creep-loop": "這い進み",
    "Claw": "爪の薙ぎ払い",
-   "ClawGrab": "爪の突き",
+   "ClawGrab": "爪掴み",
+   "ClawGrab_Miss": "爪掴み（空振り）",
    "Tusk": "牙の突き上げ",
    "Cannon": "砲撃",
    "ChargeReady": "突進の構え",
@@ -92,25 +138,46 @@
    "SteerL-loop": "左旋回",
    "SteerR-loop": "右旋回",
    "TruckOut": "変形解除",
-   "Roar": "咆哮",
+   "Roar": "咆哮・登場",
    "Hit": "被弾",
    "Down": "撃破"
+  },
+  "round": {
+   "TurnL-loop": [
+    0,
+    0,
+    0,
+    69
+   ],
+   "TurnR-loop": [
+    0,
+    0,
+    0,
+    -69
+   ]
   }
  },
  "QUAD": {
-  "model": "res://models/bosses/sera_quad/SERA_Quad_20k.glb",
-  "hide": [
-   "Flash_*",
-   "Shockwave",
-   "Muzzle_Heat"
-  ],
+  "model": "res://quad_gate/QUAD.glb",
   "loops": [
    "WeightShift_360"
   ],
   "clips": {
    "WeightShift_360": "重心移動",
+   "Back": "後退",
    "MainCannon_Fire": "主砲",
-   "Vulcan_Fire": "バルカン"
+   "Vulcan_Fire": "バルカン",
+   "Vulcan_Sweep_L": "掃射 左から",
+   "Vulcan_Sweep_R": "掃射 右から",
+   "DoubleSpin_L": "二連旋回 左",
+   "DoubleSpin_R": "二連旋回 右",
+   "Hit": "被弾",
+   "Down_FL": "左前脚の破壊",
+   "Down_FR": "右前脚の破壊",
+   "Down_RL": "左後脚の破壊",
+   "Down_RR": "右後脚の破壊",
+   "Intro": "登場",
+   "Defeat": "撃破"
   }
  },
  "ORBLANCE": {
@@ -118,14 +185,45 @@
   "clips": {
    "Idle-loop": "待機",
    "Walk-loop": "歩行",
-   "Turn-loop": "旋回",
-   "Dash-loop": "突進",
+   "Turn-loop": "左旋回",
+   "Turn_R-loop": "右旋回",
+   "Back": "飛び退き",
    "Attack_OrbCannon": "オーブ砲",
-   "Attack_BeamLance": "ビームランス",
-   "Attack_JumpSlam": "跳躍叩きつけ",
+   "Attack_BeamLance": "ビーム薙ぎ",
+   "Attack_JumpSlam": "跳躍攻撃",
+   "Dash_Ready": "突進の構え",
+   "Dash-loop": "突進",
+   "Dash_End": "突進の終わり（左足前）",
+   "Dash_End_R": "突進の終わり（右足前）",
    "Intro_Boot": "起動",
    "Hit": "被弾",
    "Defeat": "撃破"
+  },
+  "round": {
+   "Walk-loop": [
+    0,
+    0,
+    4.6,
+    0
+   ],
+   "Turn-loop": [
+    0,
+    0,
+    0,
+    60
+   ],
+   "Turn_R-loop": [
+    0,
+    0,
+    0,
+    -60
+   ],
+   "Dash-loop": [
+    0,
+    0,
+    10.9,
+    0
+   ]
   }
  },
  "TARGET": {
@@ -150,17 +248,46 @@
   "clips": {
    "Idle-loop": "待機",
    "Walk-loop": "歩行",
-   "Dash-loop": "滑走突進",
-   "Turn-loop": "足踏み（旋回）",
-   "Back-loop": "後方滑走",
+   "Turn-loop": "足踏み（左旋回）",
+   "TurnR-loop": "足踏み（右旋回）",
+   "Back": "飛び退き",
    "Attack_Pirouette": "回転蹴り",
-   "Attack_GrandJete": "跳躍つま先突き",
    "Attack_AxeHeel": "踵落とし",
-   "Attack_RibbonSweep": "リボン薙ぎ",
    "Attack_HandLance": "貫手",
+   "Attack_RibbonSweep": "リボン薙ぎ",
+   "Attack_GrandJete": "跳躍つま先突き",
+   "Dash_Ready": "滑走突進の構え",
+   "Dash-loop": "滑走突進",
+   "Dash_End": "滑走突進の終わり",
    "Intro": "登場",
    "Hit": "被弾",
    "Defeat": "撃破"
+  },
+  "round": {
+   "Walk-loop": [
+    0,
+    0,
+    3.6,
+    0
+   ],
+   "Turn-loop": [
+    0,
+    0,
+    0,
+    75
+   ],
+   "TurnR-loop": [
+    0,
+    0,
+    0,
+    -75
+   ],
+   "Dash-loop": [
+    0,
+    0,
+    13.6,
+    0
+   ]
   }
  },
  "BOSSH": {
@@ -168,11 +295,20 @@
   "clips": {
    "Idle-loop": "待機",
    "Move-loop": "移動",
-   "Hit": "被弾",
-   "Intro_Boot": "起動",
-   "Defeat": "撃破",
+   "Back": "後退",
    "Attack_Drones": "浮遊砲の斉射",
-   "Attack_HornShot": "大角の射出"
+   "Attack_HornShot": "大角の射出",
+   "Intro_Boot": "起動",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  },
+  "round": {
+   "Move-loop": [
+    0,
+    0,
+    8.4,
+    0
+   ]
   }
  },
  "BOSSB": {
@@ -180,11 +316,20 @@
   "clips": {
    "Idle-loop": "待機",
    "Move-loop": "移動",
-   "Hit": "被弾",
-   "Intro_Boot": "起動",
-   "Defeat": "撃破",
+   "Back": "後退",
    "Attack_BladeRush": "双刃の突進",
-   "Attack_BladeSweep": "双刃のなぎ払い"
+   "Attack_BladeSweep": "双刃のなぎ払い",
+   "Intro_Boot": "起動",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  },
+  "round": {
+   "Move-loop": [
+    0,
+    0,
+    9.6,
+    0
+   ]
   }
  },
  "BOSSG": {
@@ -192,11 +337,20 @@
   "clips": {
    "Idle-loop": "待機",
    "Move-loop": "移動",
-   "Hit": "被弾",
-   "Intro_Boot": "起動",
-   "Defeat": "撃破",
+   "Back": "後退",
    "Attack_TwinCannon": "双砲の同時砲撃",
-   "Attack_Barrage": "左右の連射"
+   "Attack_Barrage": "左右の連射",
+   "Intro_Boot": "起動",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  },
+  "round": {
+   "Move-loop": [
+    0,
+    0,
+    7.5,
+    0
+   ]
   }
  },
  "BOSSI": {
@@ -204,11 +358,20 @@
   "clips": {
    "Idle-loop": "待機",
    "Move-loop": "移動",
-   "Hit": "被弾",
-   "Intro_Boot": "起動",
-   "Defeat": "撃破",
+   "Back": "後退",
    "Attack_FanGale": "ファンの送風",
-   "Attack_TurboRam": "噴射の体当たり"
+   "Attack_TurboRam": "噴射の体当たり",
+   "Intro_Boot": "起動",
+   "Hit": "被弾",
+   "Defeat": "撃破"
+  },
+  "round": {
+   "Move-loop": [
+    0,
+    0,
+    8.5,
+    0
+   ]
   }
  },
  "PALADIN": {
@@ -216,17 +379,39 @@
   "clips": {
    "Idle-loop": "待機",
    "Walk-loop": "歩行",
-   "Dash-loop": "突進突き",
-   "Turn-loop": "足踏み（旋回）",
-   "Back-loop": "飛び退き",
+   "Turn-loop": "足踏み（左旋回）",
+   "Back": "飛び退き",
    "Attack_Slash": "二連斬り",
-   "Attack_Sweep": "大薙ぎ",
+   "Attack_Sweep": "居合薙ぎ",
    "Attack_HeavySlam": "跳躍叩きつけ",
+   "Thrust_Ready": "突進突きの構え",
+   "Dash-loop": "突進突き",
+   "Thrust_End": "突進突きの残心",
    "Attack_WingShot": "翼の光弾",
-   "Attack_WingBurst": "翼の衝撃波",
+   "Attack_WingBurst": "翼刃の開放",
    "Intro": "登場",
    "Hit": "被弾",
    "Defeat": "撃破"
+  },
+  "round": {
+   "Walk-loop": [
+    0,
+    0,
+    5.2,
+    0
+   ],
+   "Turn-loop": [
+    0,
+    0,
+    0,
+    60
+   ],
+   "Dash-loop": [
+    0,
+    0,
+    12.0,
+    0
+   ]
   }
  }
 }
