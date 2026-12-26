@@ -217,11 +217,11 @@
     "machine": "neon"
    },
    "pack": {
-    "file": "NEON-r2.pck",
-    "bytes": 838812,
-    "sha256": "d231e6ef1969dc1225af6a648697f438c6934cc4220eeaefb494b2f47dec753f",
-    "model_sha256": "3df34871e7000f549aafe6cd9683c8e931417a567aae8c0c589949c97035d8dd",
-    "built_from": "SERA v656"
+    "file": "NEON-r3.pck",
+    "bytes": 846140,
+    "sha256": "bc4ec09d26a240a93420d055dc95757cbefac9c9aed4f8e64146f9853f2dfbd1",
+    "model_sha256": "b424584b0e25f876492971eaa64a98a8e2ce283f524e69df2ff13dfeed3775d7",
+    "built_from": "SERA v662"
    }
   },
   {
