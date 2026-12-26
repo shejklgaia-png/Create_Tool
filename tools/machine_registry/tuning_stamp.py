@@ -8,7 +8,7 @@ from pathlib import Path
 DATA = "parts_src/src/assets/sera_part_tuning_data.gd"      # in the Motion Studio repository
 CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
-TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC"); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
+HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 NO_SHIELD = (*TWO_HANDS, "K"); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
@@ -24,7 +24,7 @@ def calc(code, patch):
 def calc_now(studio): return calc((Path(studio)/CODE).read_bytes(), (Path(studio)/PATCH).read_bytes())
 def entries(path): return [json.loads(line) for line in re.findall(r"^\s*(\{.*\}),?\s*$", Path(path).read_text(encoding="utf-8"), re.M)]
 def version(path): return int(re.search(r"const VERSION := (\d+)", Path(path).read_text(encoding="utf-8"))[1])
-def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Claw_0", "Vespa"))
+def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Hammer_0", "Claw_0", "Vespa"))
 def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
@@ -34,7 +34,7 @@ def total(rows, slot, body, weapon, move, shield="AMB"):
         scope, held = e.get("motion", "*"), e.get("weapon", "*")
         if e["slot"] != slot or e["part"] not in ("*", body) or e.get("torso", "*") not in ("*", body): continue
         if not (scope in (move, "*") or scope == "carry" and move in CARRY or scope == "strike" and strike(move)): continue
-        if scope == "*" and arms and both and not (move in CARRY or move.startswith("Heavy_")): continue
+        if scope == "*" and arms and both and not (move in CARRY or move.startswith(("Heavy_", "Hammer_"))): continue
         if arms and weapon in LANCES and move not in ("guard", "Bash") and held == "*": continue
         if held not in ("CLAW" if arms and claw(weapon) else "*", weapon) or e.get("shield", "*") not in ("*", carried): continue
         for k, v in e["v"].items(): out[k] = out.get(k, 0)+v
@@ -52,5 +52,6 @@ def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
 def weapon_clips(kind, item):
     if kind == "weapon_l": return ["wait", "guard", "Bash"]
     if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
+    if item in HAMMERS: return ["wait", "Hammer_01", "Hammer_02", "Hammer_03"]
     if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03"]
     return ["wait", "Melee_katana", "Melee_katana2"] if item == "K" else ["wait", "melee1", "Melee2", "Melee3"]

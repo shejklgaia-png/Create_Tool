@@ -12,8 +12,10 @@ const RAPIERS := ["RPA", "RPB"]
 const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め突き"}
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")
+const Hammer = preload("res://scripts/sera_hammer.gd")
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
-    "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3", "guard": "ガード", "Bash": "盾殴り"}
+    "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3",
+    "Hammer_01": "振り下ろし", "Hammer_02": "かち上げ", "Hammer_03": "叩きつけ", "guard": "ガード", "Bash": "盾殴り"}
 
 var now := ""
 
@@ -43,7 +45,7 @@ func _bake(out: String, id: String) -> void:
         shown[m]["wait"] = [m.is_visible_in_tree()]
     clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
-        var strikes: Array = Claw.STRIKES if claw else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
+        var strikes: Array = Claw.STRIKES if claw else Hammer.STRIKES if Hammer.is_hammer(item) else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
         for strike: String in strikes:
             for m: Node in shown:
                 shown[m][strike] = []
@@ -92,7 +94,11 @@ func _run(nodes: Array, count: int) -> Array:
 func _strike(nodes: Array, clip: String) -> Array:
     var rows := _run(nodes, roundi(float(rig.animations[clip]["length"]) * 60.0))
     rig.finish_attack(false, false, true)
-    rows.append_array(_run(nodes, 40))
+    # A hammer swing ends in the air; record the whole way down.
+    var back := 40
+    if clip in Hammer.STRIKES:
+        back = roundi(float(rig.animations[Hammer.BACKS[Hammer.STRIKES.find(clip)]]["length"]) * 60.0) + 12
+    rows.append_array(_run(nodes, back))
     _settle()
     return [rows, rows.size() / 60.0]
 

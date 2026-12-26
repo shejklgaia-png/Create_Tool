@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "3910a1016f47",
+ "tuning_calc": "a3818d8cfc4b",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -1917,6 +1917,31 @@
      "Heavy_01": "9bbec6256ce8",
      "Heavy_02": "7f393ab19805",
      "Heavy_03": "494d2cdf19c5"
+    }
+   }
+  },
+  {
+   "id": "WR44",
+   "name": "轟鋼",
+   "kind": "weapon_r",
+   "state": "ready",
+   "game": "本編に登録済み（次の更新で、装備して遊べるようになります）",
+   "note": "両手で振る大きな槌。頭の上の噴射口を吹かし、空中で振り下ろし・かち上げ・叩きつけの三段。盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "両手槌 両手武器 ハンマー 槌 hammer maul heavy ゴウコウ goukou 轟 噴射 ジェット 白 紺 大型",
+   "pack": {
+    "file": "WR44-r2.pck",
+    "bytes": 1631204,
+    "sha256": "14dbc7fc712c78d723da77672a1eb49349cb464fd3ac3301f79cf3ace6a885ab",
+    "model_sha256": "e74913589e32997ffafd850f3a1b7c90eead79cc024a600075714fc982d72634",
+    "built_from": "SERA v673",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Hammer_01": "0587aa559789",
+     "Hammer_02": "75e59bc755bd",
+     "Hammer_03": "338079c8f62e"
     }
    }
   },
