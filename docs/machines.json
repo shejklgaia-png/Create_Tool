@@ -1576,16 +1576,6 @@
    }
   },
   {
-   "id": "POPE",
-   "name": "教皇シルベスタイン",
-   "kind": "boss",
-   "state": "work",
-   "game": "未登録",
-   "state_note": "翼の付け根などを修正中",
-   "note": "画像は修正前の姿。3D表示は修正が終わってから登録します。",
-   "search": "POPE Silvestein"
-  },
-  {
    "id": "DANSEUSE",
    "name": "ダンスーズ",
    "kind": "boss",
@@ -1616,7 +1606,7 @@
    "studio": {
     "machine": "paladin"
    },
-   "search": "Paladin 騎士 ナイト 大剣 翼 甲冑",
+   "search": "Paladin 騎士 ナイト 大剣 翼 甲冑 教皇 シルベスタイン POPE Silvestein",
    "pack": {
     "file": "PALADIN-r5.pck",
     "bytes": 3764316,
