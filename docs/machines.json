@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "52024a6f52f2",
+ "tuning_calc": "c5db782c6861",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -731,6 +731,169 @@
     "sha256": "ada3e8ebc9163a4750d4abeeaa69e6ce4f67fe47f47779485f26bd21d7aec7fb",
     "model_sha256": "b9c3ed8b884f9bea9e03d1e537903bcf70e5ff9f657ce009372f38c65f55aeea",
     "built_from": "SERA v680"
+   }
+  },
+  {
+   "id": "GAI",
+   "name": "碍子機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "碍子機",
+   "parts": {
+    "head": "H30",
+    "torso": "T28",
+    "arms": "A28",
+    "legs": "L29",
+    "booster": "B22"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "背中の白い碍子と太い電線の、錆びた機体。溶接面のような顔、銅のコイルが見える箱形の胴、右手は大きなはさみ。武器は付かない。名前は仮。更新206で配信。",
+   "studio": {
+    "machine": "gai",
+    "parts": true
+   },
+   "search": "GAI Gaishi 碍子 がいし 錆 サビ 廃材 変電 コイル 白い碍子 はさみ",
+   "pack": {
+    "file": "GAI-r1.pck",
+    "bytes": 1694420,
+    "sha256": "fc653ee593ae808d31489a2344c8177a30f3ecbe9e001765ef495606f81c04ef",
+    "model_sha256": "9fb847126ccf9d88363426293484f9d0e221e1bd7a778f79031b227ecec87036",
+    "built_from": "SERA v682",
+    "tuning": {
+     "run_front": "f97deebb98b4",
+     "run_back": "f97deebb98b4",
+     "run_right": "f97deebb98b4",
+     "run_left": "f97deebb98b4"
+    }
+   }
+  },
+  {
+   "id": "KAM",
+   "name": "釜胴機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "釜胴機",
+   "parts": {
+    "head": "H31",
+    "torso": "T29",
+    "arms": "A29",
+    "legs": "L30",
+    "booster": "B23"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "丸い釜の胴に焚き口の扉が付いた、脚の短い重量機。黄色い一つ目、右手は槌、左手は大きなペンチ、背中に煙突。武器は付かない。名前は仮。更新206で配信。",
+   "studio": {
+    "machine": "kam",
+    "parts": true
+   },
+   "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ",
+   "pack": {
+    "file": "KAM-r1.pck",
+    "bytes": 1762228,
+    "sha256": "ecbca5e651450222a8df4495492de78b43269e3ca7e66f08b8de0f96268b9a63",
+    "model_sha256": "13859e1151bfab68babeb5b60a7035711aadaecdd7224a1cb4b16ec1ce759f10",
+    "built_from": "SERA v682",
+    "tuning": {
+     "run_front": "9ad2b5f5f884",
+     "run_back": "9ad2b5f5f884",
+     "run_right": "9ad2b5f5f884",
+     "run_left": "9ad2b5f5f884"
+    }
+   }
+  },
+  {
+   "id": "BEN",
+   "name": "紅甲機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "紅甲機",
+   "parts": {
+    "head": "H32",
+    "torso": "T30",
+    "arms": "A30",
+    "legs": "L31",
+    "booster": "B24"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "赤い兜に細い目の、エンジンを胸に積んだ機体。左右に開いた二つの気筒、長い排気管、赤い肩とすねの装甲。武器は付かない。名前は仮。更新206で配信。",
+   "studio": {
+    "machine": "ben",
+    "parts": true
+   },
+   "search": "BEN Benikabuto 紅甲 べにかぶと 紅 赤 錆 サビ 廃材 エンジン 排気管 兜",
+   "pack": {
+    "file": "BEN-r1.pck",
+    "bytes": 1706164,
+    "sha256": "013ec146bf6f7ed0f4947fea868c3d5826816814fd623c006f8b70c495b15b73",
+    "model_sha256": "435ba8f1e8192fdda92a2c77d94d1261d1be6b749d884db39d9d1ba865d1b3f6",
+    "built_from": "SERA v682"
+   }
+  },
+  {
+   "id": "BAN",
+   "name": "板バネ機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "板バネ機",
+   "parts": {
+    "head": "H33",
+    "torso": "T31",
+    "arms": "A31",
+    "legs": "L32"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "板ばねのひさしの下に二つの丸い目が並ぶ、細長い機体。車の前面のような胴、ばねと真ちゅうの筒の脚。背部は無い。武器は付かない。名前は仮。更新206で配信。",
+   "studio": {
+    "machine": "ban",
+    "parts": true
+   },
+   "search": "BAN 板バネ いたばね 板ばね バネ 錆 サビ 廃材 細身 双眼 真ちゅう",
+   "pack": {
+    "file": "BAN-r1.pck",
+    "bytes": 1772788,
+    "sha256": "39b153a14040f1017231736d047be821483ece5e538bebb5a1ed2e875c5cf22e",
+    "model_sha256": "158e4973f24a9acbd61c0c00428d286d01d09db9540b3fbc3e494050881aa1e6",
+    "built_from": "SERA v682",
+    "tuning": {
+     "run_front": "f97deebb98b4",
+     "run_back": "f97deebb98b4",
+     "run_right": "f97deebb98b4",
+     "run_left": "f97deebb98b4"
+    }
+   }
+  },
+  {
+   "id": "MAK",
+   "name": "巻上機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "巻上機",
+   "parts": {
+    "head": "H34",
+    "torso": "T32",
+    "arms": "A32",
+    "legs": "L33",
+    "booster": "B25"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "潜水兜の頭と、胸の縄巻きの重量機。右手は鉤、左手ははさみ、重なった肩の板、背中に滑車の腕。武器は付かない。名前は仮。更新206で配信。",
+   "studio": {
+    "machine": "mak",
+    "parts": true
+   },
+   "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン",
+   "pack": {
+    "file": "MAK-r1.pck",
+    "bytes": 1780324,
+    "sha256": "08fd8046c4b0e3ed09773af69bfafad1d8a8a83ea0d1017f0725d5b47310541c",
+    "model_sha256": "b7f1c8a125ce9baec5c64d45c3e07f15662ec31171769974fb3530d997bdeeb0",
+    "built_from": "SERA v682",
+    "tuning": {
+     "run_front": "f97deebb98b4",
+     "run_back": "f97deebb98b4",
+     "run_right": "f97deebb98b4",
+     "run_left": "f97deebb98b4"
+    }
    }
   },
   {
