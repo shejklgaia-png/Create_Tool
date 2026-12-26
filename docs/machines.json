@@ -1043,10 +1043,10 @@
    },
    "search": "Marion マリオネット 人形使い 操り人形 糸 ボス 白 磁器",
    "pack": {
-    "file": "MARION-r2.pck",
-    "bytes": 6260748,
-    "sha256": "739d8ef30e29ff58bb3891412bb5bd52edcb7a6d8af7ab0358b0aa3e34dbed65",
-    "model_sha256": "fac92ba2d7237dafe7d0a13573ce37e956a4635c6c0f1c7a2064bc1e7a24bc5e",
+    "file": "MARION-r3.pck",
+    "bytes": 6355964,
+    "sha256": "c5decf1fd46b4d7996f2aa991293a7663f8abc6210b0bb9684e1046aaf14f681",
+    "model_sha256": "f1f967b7a4566fbc79193e17fd1c743fc3f437df02c31b5dd25c5254e38aff93",
     "built_from": "SERA v654"
    }
   },

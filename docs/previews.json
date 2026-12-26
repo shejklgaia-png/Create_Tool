@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T15:10:28Z",
+      "updated_at": "2026-12-26T15:24:52Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -72,6 +72,7 @@
             "packs/LONGBOW-r1.pck": "f97846cc55be54de45220775a86c203b39584161b0b18ef73d987198e9dc279b",
             "packs/MARION-r1.pck": "7809ee8f48ad36189e77c4e04136e4cc08ca155378321c69867694382c4fdf5d",
             "packs/MARION-r2.pck": "739d8ef30e29ff58bb3891412bb5bd52edcb7a6d8af7ab0358b0aa3e34dbed65",
+            "packs/MARION-r3.pck": "c5decf1fd46b4d7996f2aa991293a7663f8abc6210b0bb9684e1046aaf14f681",
             "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
             "packs/NEON-r2.pck": "d231e6ef1969dc1225af6a648697f438c6934cc4220eeaefb494b2f47dec753f",
             "packs/NEON-r3.pck": "bc4ec09d26a240a93420d055dc95757cbefac9c9aed4f8e64146f9853f2dfbd1",
@@ -109,7 +110,6 @@
             "packs/S13-r2.pck": "d29db380d6bfe11c029800fb5ef6f08b2c5ffca663e8ef283cbdd421e89937b6",
             "packs/S13-r3.pck": "5a798b9e274c7a19b7a7d6501aa99254aad8fb246b16045d59a85d900b181757",
             "packs/S13-r4.pck": "7f0f92ee55582730d010ce2af12b81500b532c214b37455533ca1083998a4461",
-            "packs/S13-r5.pck": "2b63dfaf1e72fd7802aded754f9f6f67ec4e0a5b2ed37fe98de6290ed6e5f80b",
             "packs/SUI-r1.pck": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
             "packs/TARGET-r1.pck": "df969697b9d36a19889cab8e89201507c92bc39ffe1019efbff20538b88206a2",
             "packs/TIN-r1.pck": "e31ea8349bb523c65242137b6597d91b498bbc6f671138c597f4fb6b73696fdc",
