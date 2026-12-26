@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T22:45:30Z",
+      "updated_at": "2026-12-26T22:51:52Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -39,6 +39,7 @@
             "packs/BOSSI-r2.pck": "79145705347c7e76f5a5f91310bcbfdde384454c399d0daa9c7fae64bc2ee2f1",
             "packs/D02-r1.pck": "9a4665ce4d89d5a6f7c2bbf60a1bb1cce9f0df52288d2e2fbcab4df490fac3ee",
             "packs/DANSEUSE-r5.pck": "9566b334e7e0bf007959dd5382b1d250e5cf41c85e6400f5c60cafd1f3b7c169",
+            "packs/DME-r1.pck": "9180b82d2d99367d21dff028a78b8afc26b76efd26f6546f25c6a9457b217feb",
             "packs/DOM-r1.pck": "7bd212c4f33568ab2ad6c69dd79ce8a732473ad07e70446bdb4c07c27b510be8",
             "packs/FIN-r2.pck": "d06e0bc6d45aba213afd4148b40b9e0d74cc2199c3b0beebb133dfa79f7314c1",
             "packs/GAI-r1.pck": "fc653ee593ae808d31489a2344c8177a30f3ecbe9e001765ef495606f81c04ef",
@@ -81,6 +82,7 @@
             "packs/S04-r4.pck": "6131cf956d6698e8d0a7565907e0bf3a0b86aaf0ff38f92ddb1ca399657fb5b4",
             "packs/S13-r5.pck": "2b63dfaf1e72fd7802aded754f9f6f67ec4e0a5b2ed37fe98de6290ed6e5f80b",
             "packs/SND-r1.pck": "9acfbfb85e295ac66150a06bba6fe9ac34c5842ae54bffe8aafc9bfefe3d3a1c",
+            "packs/SOH-r1.pck": "80e65755e23e13dbdc6a450f12db68cba6c20be15f013e67c618533c1627dfc3",
             "packs/SPK-r1.pck": "29fb57eacee51fc72ab262ff12791054132e8c7842e07f561c37ebb688abd3b2",
             "packs/SUI-r1.pck": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
             "packs/SWF-r1.pck": "9ac7384ce9e6f9a44846accec7ec517620111b6b4689f05c59fd62260a887f71",

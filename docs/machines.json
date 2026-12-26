@@ -1300,6 +1300,61 @@
    }
   },
   {
+   "id": "DME",
+   "name": "ドーム機",
+   "kind": "player",
+   "state": "ready",
+   "game_name": "ドーム機",
+   "parts": {
+    "head": "H49",
+    "torso": "T47",
+    "arms": "A47",
+    "legs": "L48"
+   },
+   "game": "本編に登録済み（次の更新で、装備して遊べるようになります）",
+   "note": "宇宙服のような丸い兜と黒いバイザー、卵形の大きなすねの重い体つき。耳・胸・腕・すねに水色の灯り。専用の背部はない。武器は付かない。名前は仮。",
+   "studio": {
+    "machine": "dome",
+    "parts": true
+   },
+   "search": "DME Dome ドーム 宇宙服 宇宙飛行士 アストロノート 丸い 兜 卵 重量 白",
+   "pack": {
+    "file": "DME-r1.pck",
+    "bytes": 2410428,
+    "sha256": "9180b82d2d99367d21dff028a78b8afc26b76efd26f6546f25c6a9457b217feb",
+    "model_sha256": "7de2e67e7f003b292896edebfdd17d9dc82e7034057d50076590702b0d7a9ed0",
+    "built_from": "SERA v691"
+   }
+  },
+  {
+   "id": "SOH",
+   "name": "双砲機",
+   "kind": "player",
+   "state": "ready",
+   "game_name": "双砲機",
+   "parts": {
+    "head": "H50",
+    "torso": "T48",
+    "arms": "A48",
+    "legs": "L49",
+    "booster": "B31"
+   },
+   "game": "本編に登録済み（次の更新で、装備して遊べるようになります）",
+   "note": "二本の角と、背中の二連の砲。白い装甲に紺の差し色。砲は飾りで、撃てない。武器は付かない。名前は仮。",
+   "studio": {
+    "machine": "soho",
+    "parts": true
+   },
+   "search": "SOH 双砲 そうほう 二連砲 キャノン 大砲 砲 角 白 紺",
+   "pack": {
+    "file": "SOH-r1.pck",
+    "bytes": 2501452,
+    "sha256": "80e65755e23e13dbdc6a450f12db68cba6c20be15f013e67c618533c1627dfc3",
+    "model_sha256": "23615f8388de328ae56bc03d4263cc035c3a75ba1cf9a8d8a2516f6e6f2c823c",
+    "built_from": "SERA v691"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",
