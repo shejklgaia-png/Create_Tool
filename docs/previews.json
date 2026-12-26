@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T12:01:23Z",
+      "updated_at": "2026-12-26T12:05:47Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -33,6 +33,7 @@
             "packs/BIKEMAN-r2.pck": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
             "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
             "packs/BITTARAN-r2.pck": "df202e6c1ccbece02e4e5fa95a2276391100200da7f47845fd8798f0e37aa4b2",
+            "packs/BLADERABBIT-r1.pck": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
             "packs/BOSSB-r1.pck": "f616d9c8fbe190be6feaade5d2ffa89a09591a1452689d3312b4a3d50c52601c",
             "packs/BOSSB-r2.pck": "b3732c85e8c938f85e0bcc4650dbc8af8416871056e680cfaf751c3a799ff5e0",
             "packs/BOSSG-r1.pck": "5d2906937769de9fc539b147db1db8b64ebba495b6a80e535109921d203976aa",
@@ -52,6 +53,7 @@
             "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
             "packs/GHELI-r2.pck": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
             "packs/GRINDER-r1.pck": "ed41a7c5a59eccada8e20a891171fbd12ede8fec820e3f16fbfb92832cac57e2",
+            "packs/HALORABBIT-r1.pck": "a2de050ec93d432cd3d13f7e27426ddea040515980514f0717fdc90d37fc188a",
             "packs/IVR-r1.pck": "e6b35ed7ae216498e6d5aab6a4b85a525592ec8c1a8e119fd88076ae3d562a05",
             "packs/IVR-r2.pck": "7e06d89dcb54d0ee66e60beab387901d11ddb719b6a81ea235bf4b1119647cca",
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",

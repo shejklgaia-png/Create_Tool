@@ -863,6 +863,46 @@
    }
   },
   {
+   "id": "HALORABBIT",
+   "name": "光輪の兎",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "光輪の兎",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "背中に光る輪を背負った四足の兎型のボス。前足の踏みつけ、光輪の突進、光輪投げで狙う。動きは11種類、ゲーム用モデルは19,738三角形。",
+   "studio": {
+    "machine": "halo-rabbit"
+   },
+   "search": "Halo Rabbit うさぎ ウサギ 四足 光輪 リング 黒 金",
+   "pack": {
+    "file": "HALORABBIT-r1.pck",
+    "bytes": 1942860,
+    "sha256": "a2de050ec93d432cd3d13f7e27426ddea040515980514f0717fdc90d37fc188a",
+    "model_sha256": "42c0bc7c71d26ca66a9afdf022b86e9595a3fe2f8d0aa1a2c416ae53b43054f8",
+    "built_from": "SERA v665"
+   }
+  },
+  {
+   "id": "BLADERABBIT",
+   "name": "菱刃の兎",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "菱刃の兎",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "両腕に菱形の刃を持つ二足の兎型のボス。三連斬り、跳び蹴り、噴射の突進で狙う。動きは11種類、ゲーム用モデルは19,035三角形。",
+   "studio": {
+    "machine": "blade-rabbit"
+   },
+   "search": "Blade Rabbit うさぎ ウサギ 二足 菱形 刃 紫",
+   "pack": {
+    "file": "BLADERABBIT-r1.pck",
+    "bytes": 1766924,
+    "sha256": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
+    "model_sha256": "da756e4d0bd4a3d40dd3fc90371e2038f1d50c22fa32acc1d9d5cc364a23fe4b",
+    "built_from": "SERA v665"
+   }
+  },
+  {
    "id": "MARION",
    "name": "マリオン（仮）",
    "kind": "boss",

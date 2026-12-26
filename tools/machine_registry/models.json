@@ -526,5 +526,37 @@
    "Hit": "のけぞり",
    "Defeat": "撃破"
   }
+ },
+ "HALORABBIT": {
+  "model": "res://rabbit_gate/HALO_RABBIT.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "走り",
+   "Back": "跳び退き",
+   "Turn-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Attack_LeapPress": "前足の踏みつけ",
+   "Attack_HaloDash": "光輪の突進",
+   "Attack_HaloThrow": "光輪投げ",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "BLADERABBIT": {
+  "model": "res://rabbit_gate/BLADE_RABBIT.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Move-loop": "走り",
+   "Back": "跳び退き",
+   "Turn-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Attack_BladeCross": "菱刃の三連斬り",
+   "Attack_JumpKick": "跳び蹴り",
+   "Attack_JetRush": "噴射の突進",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
  }
 }
