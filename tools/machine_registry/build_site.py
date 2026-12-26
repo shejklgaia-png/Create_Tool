@@ -3,7 +3,8 @@
 usage: build_site.py PACKS_FOLDER [ID ...]
 Copies PACKS_FOLDER/<ID>.pck (made by build_pack.py) to the shared viewer, records its size and hash in
 docs/machines.json, notes the files and the time in docs/previews.json, and rewrites the page from controls.html. A published pack is never overwritten: a
-machine that changed gets the next file name (S13-r2.pck). The Godot web engine is shared by all machines
+machine that changed gets the next file name (S13-r2.pck), and the pack it replaces is removed from the site, which may be 1 GB at most
+(user rule, 2026-12-26). Old packs stay in the git history: git show COMMIT:docs/previews/modeling/machine-viewer/r01/packs/S13-r1.pck > S13-r1.pck The Godot web engine is shared by all machines
 and, through tools/shared_engine.py, by every other viewer: the page loads it from sera-weapons/r3-native, so no index.wasm is copied here."""
 import datetime, hashlib, json, re, shutil, sys
 from pathlib import Path
@@ -40,9 +41,16 @@ for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
     shutil.copy2(src, target)
     by[name]["pack"] = dict(file=target.name, bytes=made["bytes"], sha256=made["pack_sha256"], model_sha256=made["model_sha256"], built_from=made["game_version"], **({"tuning": made["tuning"]} if made.get("tuning") else {}))
 book.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
+# Only packs that a newer pack of the same machine has replaced. A file the book does not know is somebody's work: leave it.
+number = lambda f: re.fullmatch(r"(\w+)-r(\d+)\.pck", f); replaced = []
+for f in sorted((site/"packs").glob("*.pck")):
+    m = number(f.name); used = m and by.get(m[1], {}).get("pack")
+    if used and (site/"packs"/used["file"]).is_file() and int(m[2]) < int(number(used["file"])[2]): replaced.append(f.name); f.unlink()
 book = docs/"previews.json"; data = json.loads(book.read_text(encoding="utf-8")); mine = next(p for p in data["projects"] if p["id"] == "machine-viewer")
-files = mine["versions"][0]["delivery_files_sha256"]; now = {**files, "index.html": sha(site/"index.html"), **{"packs/"+f.name: sha(f) for f in (site/"packs").glob("*.pck")}}
+files = mine["versions"][0]["delivery_files_sha256"]; now = {**{k: v for k, v in files.items() if (site/k).is_file()}, "index.html": sha(site/"index.html"), **{"packs/"+f.name: sha(f) for f in (site/"packs").glob("*.pck")}}
 if now != files:
     mine["versions"][0]["delivery_files_sha256"] = dict(sorted(now.items())); mine["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     book.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-print("page", len(html), "packs", sum(1 for m in by.values() if m.get("pack")))
+size = sum(f.stat().st_size for f in docs.rglob("*") if f.is_file())
+print("page", len(html), "packs", sum(1 for m in by.values() if m.get("pack")), "removed", len(replaced), *replaced)
+print(f"site {size/1e9:.3f} GB of 1 GB"+("  上限が近い。新しく足す前に減らす" if size > .9e9 else ""))

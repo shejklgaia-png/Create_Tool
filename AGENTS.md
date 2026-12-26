@@ -110,4 +110,5 @@ SERA関連の作業では両リポジトリの最新 AGENTS.md と開発台帳�
 - GitHub Pagesの公開サイトは1GBまで。121個のビューワーが同じエンジン（`index.wasm`、39.5MB）を1つずつ持ち、約5.7GBになっていたため、1本の共有に変えた。
 - 共有元は `docs/previews/modeling/sera-weapons/r3-native/`。**このフォルダを消さない・動かさない。** ほぼすべての3DビューワーとNEXUSポーズエディター、走行の確認ページが使っている。
 - Godotのビューワーを足した時は `python3 tools/shared_engine.py` を実行し、公開前に `--check` が0件になることを確かめる。`build_site.py` と `native_preview_import/import.py` は自動で共有にする。
+- 機体・武装を作り直した時は、共通ビューワーの古いパック（`ID-r1.pck` など）を残さない。`build_site.py` が自動で外す（2026-12-26 ユーザー承認）。「旧版は保持」の決まりは、`docs/previews.json` に版として登録したものが対象で、このパックには当てはめない。
 - Godotの版が違うエンジンは対象にならず、そのまま残る。`preview_receipt.json` は書き出した時の記録なので直さない。
