@@ -863,6 +863,26 @@
    }
   },
   {
+   "id": "MARION",
+   "name": "マリオン（仮）",
+   "kind": "boss",
+   "state": "ready",
+   "game": "未登録",
+   "state_note": "本編へ入れる承認待ち",
+   "note": "名前は仮。糸で吊った大きい腕と、胸元の小さい腕を持つ人形使い。13動作、19,978三角形。",
+   "studio": {
+    "machine": "marion"
+   },
+   "search": "Marion マリオネット 人形使い 操り人形 糸 ボス 白 磁器",
+   "pack": {
+    "file": "MARION-r1.pck",
+    "bytes": 3015276,
+    "sha256": "7809ee8f48ad36189e77c4e04136e4cc08ca155378321c69867694382c4fdf5d",
+    "model_sha256": "f1b84e2f40165208b277b4d180d12ff0ead04cf0bf25c3ce5bcf1a1a9a9c136a",
+    "built_from": "SERA v654"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",

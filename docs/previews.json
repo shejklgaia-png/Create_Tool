@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T11:36:31Z",
+      "updated_at": "2026-12-26T12:01:23Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -62,6 +62,7 @@
             "packs/KRG-r2.pck": "8bf6f4cced92e5eb81092e0611096e1e2b385f1c527fb063c8109c48649bb2ae",
             "packs/KRG-r3.pck": "33d07609899d68d490f27ebdf1b180930b8da0a0433e72a77e54b707834d50c4",
             "packs/KRG-r4.pck": "bfeb7259a8d4942a5b63066a64a7b3a52f8e501247c212b341d51c12e0fe28ec",
+            "packs/MARION-r1.pck": "7809ee8f48ad36189e77c4e04136e4cc08ca155378321c69867694382c4fdf5d",
             "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
             "packs/NEON-r2.pck": "d231e6ef1969dc1225af6a648697f438c6934cc4220eeaefb494b2f47dec753f",
             "packs/NEON-r3.pck": "bc4ec09d26a240a93420d055dc95757cbefac9c9aed4f8e64146f9853f2dfbd1",

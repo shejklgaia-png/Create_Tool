@@ -266,6 +266,44 @@
    "Down": "撃破"
   }
  },
+ "MARION": {
+  "model": "local://MARION.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行",
+   "Turn-loop": "足踏み（左旋回）",
+   "TurnR-loop": "足踏み（右旋回）",
+   "Back": "飛び退き",
+   "Attack_Drop": "吊り上げ拳の打ち下ろし",
+   "Attack_Reap": "長い袖の薙ぎ払い",
+   "Attack_Clap": "両手の挟み込み",
+   "Attack_Heel": "ヒールの突き蹴り",
+   "Attack_Cast": "糸で飛ばす手",
+   "Hit": "被弾",
+   "Intro": "登場",
+   "Defeat": "撃破"
+  },
+  "round": {
+   "Walk-loop": [
+    0.0,
+    0.0,
+    3.4932,
+    0.0
+   ],
+   "Turn-loop": [
+    0.0,
+    0.0,
+    0.0,
+    70.0
+   ],
+   "TurnR-loop": [
+    0.0,
+    0.0,
+    0.0,
+    -70.0
+   ]
+  }
+ },
  "DANSEUSE": {
   "model": "res://danseuse_gate/DANSEUSE.glb",
   "clips": {
