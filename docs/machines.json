@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "a3818d8cfc4b",
+ "tuning_calc": "d7659b393634",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -27,16 +27,16 @@
    },
    "search": "SERA13 重装型 重装13",
    "pack": {
-    "file": "S13-r4.pck",
-    "bytes": 3318364,
-    "sha256": "7f0f92ee55582730d010ce2af12b81500b532c214b37455533ca1083998a4461",
-    "model_sha256": "d2b6ce8a384ed6248121ca0e99862686dbf7ffce8516cac7f27737567ef4f2f6",
-    "built_from": "SERA v672",
+    "file": "S13-r5.pck",
+    "bytes": 3355452,
+    "sha256": "2b63dfaf1e72fd7802aded754f9f6f67ec4e0a5b2ed37fe98de6290ed6e5f80b",
+    "model_sha256": "39bde44f7c9c9912172bad49e26258ab1af909e56ba03e1667991465fa2df15d",
+    "built_from": "SERA v676",
     "tuning": {
-     "run_front": "49935bfd8de9",
-     "run_back": "49935bfd8de9",
-     "run_right": "49935bfd8de9",
-     "run_left": "49935bfd8de9"
+     "run_front": "784d94d89cc9",
+     "run_back": "784d94d89cc9",
+     "run_right": "784d94d89cc9",
+     "run_left": "784d94d89cc9"
     }
    }
   },
