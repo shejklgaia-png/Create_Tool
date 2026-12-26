@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T05:48:34Z",
+      "updated_at": "2026-12-26T05:51:05Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、丸盾WL15はv624の姿、アストラ機と槍WR28は突きとブーストの肩を直したv640の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、ボス13体は、全部の動きを作り直した本編v642の姿（クアッドは本編にはなく、次の配信に入れる版）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、丸盾WL15はv624の姿、アストラ機はブーストの肩を直したv640の姿、槍WR28は突き2段目を低くしたv644の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、ボス13体は、全部の動きを作り直した本編v642の姿（クアッドは本編にはなく、次の配信に入れる版）。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -119,6 +119,7 @@
             "packs/WR27-r1.pck": "eb7e78e6d7558a2ee94ffe2c70ac056390dccb26830e74d19a2ff1d68ca42209",
             "packs/WR28-r1.pck": "308c3be09c81fd8b2e3d616343217ad1b9644d6bf0d350edeacf75d6d448e2c7",
             "packs/WR28-r2.pck": "3a6a68fa1e9f470d143a2513e388c0aecf9f5de800a3fb65c197e4699ab42ace",
+            "packs/WR28-r3.pck": "50d7114b527d6c702984e56e3bd67ef6df7489f41770966021dd53aa00ace06e",
             "packs/WR29-r1.pck": "992a9bbcc195675eaa63ac24c1dacf1cafc467095af4d21f0d5ac30e90bac43b",
             "packs/WR30-r1.pck": "0df3a16ed4d1dbfbb1419070c3f42ca6b52ac7f90ae60d5c3fc679430ac0acaf",
             "packs/WR31-r1.pck": "1ae6c84752774ab28a328fa6977ff25a50856dcf71c6a3b99fd996b516fb7d4c",

@@ -1277,11 +1277,11 @@
    },
    "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou",
    "pack": {
-    "file": "WR28-r2.pck",
-    "bytes": 1559940,
-    "sha256": "3a6a68fa1e9f470d143a2513e388c0aecf9f5de800a3fb65c197e4699ab42ace",
-    "model_sha256": "224eeffac50267e7851499fb070641a8c1645b6f9eb4c70bbcdf086556880381",
-    "built_from": "SERA v640"
+    "file": "WR28-r3.pck",
+    "bytes": 1561620,
+    "sha256": "50d7114b527d6c702984e56e3bd67ef6df7489f41770966021dd53aa00ace06e",
+    "model_sha256": "2d0b8e79d2bcce6fedcc47baffd21ba0a8c7532af0b93f3b86a9b66ef3751070",
+    "built_from": "SERA v644"
    }
   },
   {
