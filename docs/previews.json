@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T12:16:29Z",
+      "updated_at": "2026-12-26T12:25:37Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -78,6 +78,7 @@
             "packs/PALADIN-r2.pck": "7d1a14a38bc9ae6a2e1b97d583685a766c55c2f53f1080b75830928efd232320",
             "packs/PALADIN-r3.pck": "f6357d92d651af14773900e1738bfc22f508bb90b181188a16730c35e8356641",
             "packs/PALADIN-r4.pck": "f8b63932e2dffbe481a7958f3e78f090a33ef5b16ab7249cf52671fdceb3342b",
+            "packs/PALADIN-r5.pck": "61e0866e7fc45ee13e7bf1994980f3e62ecfb36235440b9c180ca1cddcf61f2a",
             "packs/QUAD-r1.pck": "ec7f00cc6593ace648d4a8f340d3b187cf8952b7fb8bf40aaa1c155f5dde34dc",
             "packs/QUAD-r2.pck": "5e953c6542b5b9b98f05a872fe7c84bedf04f3da5fc373ef95e23957e8e355d9",
             "packs/QUAD-r3.pck": "5bf277483cdd71b4fed78899735ca54d68e358e8812bdb34f43026225a3fa462",

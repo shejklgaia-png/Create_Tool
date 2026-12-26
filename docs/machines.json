@@ -815,11 +815,11 @@
    },
    "search": "Paladin 騎士 ナイト 大剣 翼 甲冑",
    "pack": {
-    "file": "PALADIN-r4.pck",
-    "bytes": 3850396,
-    "sha256": "f8b63932e2dffbe481a7958f3e78f090a33ef5b16ab7249cf52671fdceb3342b",
-    "model_sha256": "ad03c5accb2583ad0a6fd2b2572615961f4b931e613fb4326cd5c4689a8382ce",
-    "built_from": "SERA v660"
+    "file": "PALADIN-r5.pck",
+    "bytes": 3764316,
+    "sha256": "61e0866e7fc45ee13e7bf1994980f3e62ecfb36235440b9c180ca1cddcf61f2a",
+    "model_sha256": "c330afb5e7e333ec63d75e024facc5f2628663ee7d521cf4aaeeb72c590fba61",
+    "built_from": "SERA v668"
    }
   },
   {

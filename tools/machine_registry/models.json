@@ -439,10 +439,10 @@
   "model": "res://paladin_gate/PALADIN.glb",
   "clips": {
    "Idle-loop": "待機",
-   "Walk-loop": "前進（滑り）",
-   "Side-loop": "左への滑り",
-   "SideR-loop": "右への滑り",
-   "Back": "後退",
+   "Walk-loop": "前進",
+   "Side-loop": "左への横歩き",
+   "SideR-loop": "右への横歩き",
+   "Back": "飛び退き",
    "Attack_Slash": "二連斬り",
    "Attack_Sweep": "薙ぎ払い",
    "Attack_HeavySlam": "飛翔叩きつけ",
@@ -459,17 +459,17 @@
    "Walk-loop": [
     0,
     0,
-    5.52,
+    2.15,
     0
    ],
    "Side-loop": [
-    2.4,
+    1.25,
     0,
     0,
     0
    ],
    "SideR-loop": [
-    -2.4,
+    -1.25,
     0,
     0,
     0
