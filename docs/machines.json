@@ -647,17 +647,17 @@
    "kind": "boss",
    "state": "done",
    "game_name": "クアッド",
-   "game": "登録済み（配信版だけに入っています）",
+   "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "quad"
    },
    "search": "Quad",
    "pack": {
-    "file": "QUAD-r2.pck",
-    "bytes": 1595428,
-    "sha256": "5e953c6542b5b9b98f05a872fe7c84bedf04f3da5fc373ef95e23957e8e355d9",
-    "model_sha256": "f35ad912d3b85cb27e7d2f5c24ea16d81f7f2e3701e61f864713bc31be864d24",
-    "built_from": "SERA v584"
+    "file": "QUAD-r3.pck",
+    "bytes": 2714796,
+    "sha256": "5bf277483cdd71b4fed78899735ca54d68e358e8812bdb34f43026225a3fa462",
+    "model_sha256": "d7709f791ffdc3ce11aeef1172c34ad746be627977658423a97b982d7b774a63",
+    "built_from": "SERA v663"
    }
   },
   {
