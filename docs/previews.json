@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T21:08:24Z",
+      "updated_at": "2026-12-26T21:24:43Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -44,7 +44,7 @@
             "packs/GHELI-r2.pck": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
             "packs/GRINDER-r1.pck": "ed41a7c5a59eccada8e20a891171fbd12ede8fec820e3f16fbfb92832cac57e2",
             "packs/HALORABBIT-r1.pck": "a2de050ec93d432cd3d13f7e27426ddea040515980514f0717fdc90d37fc188a",
-            "packs/HKG-r1.pck": "f50a09b1d7056ba207c87fe9a8bc4eb6c4fa8c834fb84bf0f75e7a40fdb3dc37",
+            "packs/HKG-r2.pck": "77d7f8b99973e15b5425cf02264c37fffe28cfebaa65178c02b550d70e70edbf",
             "packs/HWK-r1.pck": "ec05c1512ca6aa8ef563b1ee6621852ace6eeda79de5fb6552eaec0ebf8363cf",
             "packs/IVR-r3.pck": "2c9921c492787dc4683a3bbdd9e1a27e2a5c13adf90fcfc2b4ab8beaefafe260",
             "packs/KAM-r1.pck": "ecbca5e651450222a8df4495492de78b43269e3ca7e66f08b8de0f96268b9a63",
