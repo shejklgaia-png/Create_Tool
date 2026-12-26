@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "ac703a9b9f18",
+ "tuning_calc": "780890084673",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -27,11 +27,11 @@
    },
    "search": "SERA13 重装型 重装13",
    "pack": {
-    "file": "S13-r2.pck",
-    "bytes": 3314828,
-    "sha256": "d29db380d6bfe11c029800fb5ef6f08b2c5ffca663e8ef283cbdd421e89937b6",
-    "model_sha256": "a467256de9fb0b626e61df2dfb962422d933f47585d62c7fefa95481800e0fb6",
-    "built_from": "SERA v645",
+    "file": "S13-r3.pck",
+    "bytes": 3316812,
+    "sha256": "5a798b9e274c7a19b7a7d6501aa99254aad8fb246b16045d59a85d900b181757",
+    "model_sha256": "4821790ee8d86322bf08d59fdb8f4d889e570ef1c02184a6023d8aeba849f092",
+    "built_from": "SERA v656",
     "tuning": {
      "run_front": "49935bfd8de9",
      "run_back": "49935bfd8de9",
@@ -153,11 +153,11 @@
    "assembly": "VSP",
    "search": "Vespa",
    "pack": {
-    "file": "VSP-r2.pck",
-    "bytes": 1500140,
-    "sha256": "b5bb7861faef7eae78d331e520cf988874b7698209d8ddd50385af685885d7a4",
-    "model_sha256": "97a6bceacb2bc5afaedae882fc20846f027c271d8a1774069e02b957cb29c739",
-    "built_from": "SERA v645",
+    "file": "VSP-r3.pck",
+    "bytes": 1497868,
+    "sha256": "34e3b94ad560b5902d666674e95e690d97839963d61e5d68c39f0e33db913414",
+    "model_sha256": "c706c0cbc20fe58443cf8ca21256184de404c953551d3a6d0fb919323dc5036a",
+    "built_from": "SERA v656",
     "tuning": {
      "run_front": "92ecad5ecf33",
      "run_back": "92ecad5ecf33",
@@ -186,11 +186,11 @@
    "assembly": "S04",
    "search": "旧式重装備04",
    "pack": {
-    "file": "S04-r2.pck",
-    "bytes": 2688852,
-    "sha256": "0b83e65f3def9f3fac93dd123ba6c296c689210fd622852eb133a6a3d7883b1d",
-    "model_sha256": "983737e9ee332e58decde4b5ec9f07bcfa21c564a2a8ef41ba0d0fd44f01d0d9",
-    "built_from": "SERA v645",
+    "file": "S04-r3.pck",
+    "bytes": 2692788,
+    "sha256": "358846b82be8cafe27c980cdfbe762f6720cf8ac28015f373c552a0a51aaa007",
+    "model_sha256": "cee1025a1ef86b3545ec84422654fba163ef0686c5c852ac303d0607dc066d22",
+    "built_from": "SERA v656",
     "tuning": {
      "run_front": "0853636c2d46",
      "run_back": "0853636c2d46",
@@ -465,11 +465,11 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
-    "file": "AST-r4.pck",
-    "bytes": 3615516,
-    "sha256": "f021ec2472de80790d069d8c83d8f98a2492fdfb7b65be7443bb2b9776f49a05",
-    "model_sha256": "dbc644582390c8375da14a4210461adaaea845ed590b738e7133f44c50304ea9",
-    "built_from": "SERA v653",
+    "file": "AST-r5.pck",
+    "bytes": 3615500,
+    "sha256": "f289f04d94ed10a0d6e73e838243a948290c89db615fd304d2958e5f529fbe6c",
+    "model_sha256": "99d24ed4857de1a185213cd1f12b6254c78d3cac456bafe28457943b96e0a2ea",
+    "built_from": "SERA v656",
     "tuning": {
      "run_front": "6ef484c6419c",
      "run_back": "6ef484c6419c",
