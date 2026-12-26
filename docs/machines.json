@@ -924,6 +924,198 @@
    }
   },
   {
+   "id": "HWK",
+   "name": "蒼鷹機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "蒼鷹機",
+   "parts": {
+    "head": "H36",
+    "torso": "T34",
+    "arms": "A34",
+    "legs": "L35"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "羽根を重ねた紺色の兜と、横へ突き出す銀の針の細身の機体。銀のV字の胸と、腹を囲む二本の輪、手首から後ろへ伸びる刃。背部は無い。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "souyou",
+    "parts": true
+   },
+   "search": "HWK Souyou 蒼鷹 そうよう 鷹 紺 青 銀 羽根 針 細身",
+   "pack": {
+    "file": "HWK-r1.pck",
+    "bytes": 2131508,
+    "sha256": "ec05c1512ca6aa8ef563b1ee6621852ace6eeda79de5fb6552eaec0ebf8363cf",
+    "model_sha256": "44d1617ea40ba9eb7ce6097d97c17bf5f8ed13a1160c13ab0b005d8135c0eb14",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "DOM",
+   "name": "白陶機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "白陶機",
+   "parts": {
+    "head": "H37",
+    "torso": "T35",
+    "arms": "A35",
+    "legs": "L36"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "丸く厚い白い装甲に橙の縁取りの、重装の機体。大きな耳の円筒、釣鐘形の肩、割れたつま先の重い靴。背部は無い。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "hakutou",
+    "parts": true
+   },
+   "search": "DOM Hakutou 白陶 はくとう 白 橙 丸い 重装 ヘルメット",
+   "pack": {
+    "file": "DOM-r1.pck",
+    "bytes": 1954660,
+    "sha256": "7bd212c4f33568ab2ad6c69dd79ce8a732473ad07e70446bdb4c07c27b510be8",
+    "model_sha256": "097b2801298bf849b95a215ecdc8bff0c49e75cc584892f201223c6ab5bcd05e",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "RIN",
+   "name": "双輪機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "双輪機",
+   "parts": {
+    "head": "H38",
+    "torso": "T36",
+    "arms": "A36",
+    "legs": "L37",
+    "booster": "B26"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "丸い兜と丸い装甲に、金の帯の機体。肩の後ろに大きなファンが二つ並ぶ。緑の目、金のかかと。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "sourin",
+    "parts": true
+   },
+   "search": "RIN Sourin 双輪 そうりん 白 金 黄 ファン 丸い 緑の目",
+   "pack": {
+    "file": "RIN-r1.pck",
+    "bytes": 1851076,
+    "sha256": "395ee39d9b22e6d9d98d0334ca77317dd3947e1a657c5753558b3e09b70c976f",
+    "model_sha256": "0fc13843b71a801e3049ed6f51191f7ab42d32e0928a41054178cdf870bbeb54",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "VAL",
+   "name": "白翼機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "白翼機",
+   "parts": {
+    "head": "H39",
+    "torso": "T37",
+    "arms": "A37",
+    "legs": "L38"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "羽根の兜と中央の金の角、腰から下がる長い裾の、騎士のような細身の機体。背部は無い。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "hakuyoku",
+    "parts": true
+   },
+   "search": "VAL Hakuyoku 白翼 はくよく 白 金 羽根 騎士 裾 角",
+   "pack": {
+    "file": "VAL-r1.pck",
+    "bytes": 1979748,
+    "sha256": "6f90b2cafd5f02e82ffef8b0f802a6b64dfc3f372e35a5ff0398964c76334fc9",
+    "model_sha256": "31bed9734478adce6cf0eaf2292b586a3bf71104d02aa60f512d0d9cb567e2c8",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "OBS",
+   "name": "紫晶機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "紫晶機",
+   "parts": {
+    "head": "H40",
+    "torso": "T38",
+    "arms": "A38",
+    "legs": "L39"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "水晶のような面を組んだ紫の機体。細長い左右の角、横へ大きく張る肩、前腕の長い刃、赤い目。背部は無い。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "shishou",
+    "parts": true
+   },
+   "search": "OBS Shishou 紫晶 ししょう 紫 水晶 結晶 角 赤い目",
+   "pack": {
+    "file": "OBS-r1.pck",
+    "bytes": 2058468,
+    "sha256": "ddcac5e17d039f4eead3b9fa7b1798433ac53e0ac9a29a4ce89315217119c4d3",
+    "model_sha256": "78b35db3cea3510327f27f3004e628de372a424b0b3d2aad5269c8c9bc00a992",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "SND",
+   "name": "蒼響機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "蒼響機",
+   "parts": {
+    "head": "H41",
+    "torso": "T39",
+    "arms": "A39",
+    "legs": "L40",
+    "booster": "B27"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "頭の上をまたぐ銀の帯と大きな耳当ての、青と白の機体。背中に円いファンが四つ並ぶ。水色に光る目。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "soukyou",
+    "parts": true
+   },
+   "search": "SND Soukyou 蒼響 そうきょう 青 白 ヘッドホン ファン 音",
+   "pack": {
+    "file": "SND-r1.pck",
+    "bytes": 1989604,
+    "sha256": "9acfbfb85e295ac66150a06bba6fe9ac34c5842ae54bffe8aafc9bfefe3d3a1c",
+    "model_sha256": "8c9e43edbac42cd65b6fc17c93ea7d9dfec7e0c7c9d466f61c45e72ee2523361",
+    "built_from": "SERA v686"
+   }
+  },
+  {
+   "id": "SWF",
+   "name": "橙翼機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "橙翼機",
+   "parts": {
+    "head": "H42",
+    "torso": "T40",
+    "arms": "A40",
+    "legs": "L41",
+    "booster": "B28"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "二股の長い角と、左右へ大きく開く長い翼の、白と橙の細身の機体。薄紫の目、橙の細いかかと。名前は仮。更新210で配信。",
+   "studio": {
+    "machine": "touyoku",
+    "parts": true
+   },
+   "search": "SWF Touyoku 橙翼 とうよく 白 橙 オレンジ 翼 角 細身",
+   "pack": {
+    "file": "SWF-r1.pck",
+    "bytes": 1898164,
+    "sha256": "9ac7384ce9e6f9a44846accec7ec517620111b6b4689f05c59fd62260a887f71",
+    "model_sha256": "2c6d78bff01ce973dcdab19e8d5682847dc93d6809162af6368cc809c5692bca",
+    "built_from": "SERA v686"
+   }
+  },
+  {
    "id": "TYPES",
    "name": "TYPE-S",
    "kind": "player",
