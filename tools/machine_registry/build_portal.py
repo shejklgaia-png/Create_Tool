@@ -50,7 +50,15 @@ for slot, title in RACKS.items():
         made.append(card("card part", m["state"], words, f'{VIEWER}{m["id"]}&part={slot}', f'{name} {code} {STATES[m["state"]]}', f'machines/{m["id"]}-{slot}.webp', code, name, m["state"] != "done"))
     for one in old.get(slot, []):
         code = re.search(r'data-search="(\S+)', one)[1]
-        if code not in codes and code not in GONE: made.append(one if "data-state=" in one else one.replace('class="card"', 'class="card" data-state="done"'))
+        if code in codes or code in GONE: continue
+        if "data-state=" not in one: one = one.replace('class="card"', 'class="card" data-state="done"')
+        m = next((m for m in machines if m.get("parts", {}).get(slot) == code and m.get("pack")), None)
+        if m:   # An older card of a listed machine: keep the picture, take the name from machines.json and open the common viewer.
+            name = f'{m["name"]} {SLOTS[slot]}'; words = " ".join([code, m["id"], name, m.get("game_name", ""), m.get("search", ""), slot, STATES[m["state"]]])
+            for key, value in (("data-search", words), ("href", f'{VIEWER}{m["id"]}&part={slot}'), ("aria-label", f'{name} {code} {STATES[m["state"]]}')):
+                one, n = re.subn(rf' {key}="[^"]*"', lambda _: f' {key}="{esc(value)}"', one, count=1); assert n == 1, (code, key)
+            one, n = re.subn(r"<b>[^<]*</b>", lambda _: f"<b>{esc(name)}</b>", one); assert n == 1, code
+        made.append(one)
     racks[slot] = (title, made)
 old_state = [k for k, (_, c) in racks.items() if not c]; assert not old_state, old_state
 new = '<div id="racks">'+"\n".join(f'<section class="rack" data-kind="{k}"><h3 class="mhead">{t}<span>{len(c)}</span></h3><div class="cards">{"".join(c)}</div></section>' for k, (t, c) in racks.items())+"\n</div>\n"

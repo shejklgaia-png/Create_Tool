@@ -9,10 +9,10 @@
  "machines": [
   {
    "id": "S13",
-   "name": "セラ13",
+   "name": "モノリス",
    "kind": "player",
    "state": "done",
-   "game_name": "セラ13",
+   "game_name": "モノリス",
    "parts": {
     "head": "H13",
     "torso": "T11",
@@ -25,7 +25,7 @@
    "studio": {
     "machine": "sera-13-heavy"
    },
-   "search": "SERA13 重装型 重装13",
+   "search": "SERA13 重装型 重装13 セラ13",
    "pack": {
     "file": "S13-r5.pck",
     "bytes": 3355452,
@@ -76,10 +76,10 @@
   },
   {
    "id": "ARIA",
-   "name": "ARIA",
+   "name": "アリア",
    "kind": "player",
    "state": "done",
-   "game_name": "ARIA",
+   "game_name": "アリア",
    "parts": {
     "head": "H07",
     "torso": "T05",
@@ -93,7 +93,7 @@
     "machine": "aria"
    },
    "assembly": "ARIA",
-   "search": "アリア",
+   "search": "アリア ARIA",
    "pack": {
     "file": "ARIA-r1.pck",
     "bytes": 4565964,
@@ -104,10 +104,10 @@
   },
   {
    "id": "D02",
-   "name": "破損D02",
+   "name": "破損シタホワイト外装",
    "kind": "player",
    "state": "done",
-   "game_name": "破損",
+   "game_name": "破損シタホワイト外装",
    "parts": {
     "head": "H08",
     "torso": "T06",
@@ -122,7 +122,7 @@
     "machine": "d02"
    },
    "assembly": "D02",
-   "search": "はそん",
+   "search": "はそん 破損D02 破損",
    "pack": {
     "file": "D02-r1.pck",
     "bytes": 11910012,
@@ -168,10 +168,10 @@
   },
   {
    "id": "S04",
-   "name": "旧式重装機04",
+   "name": "ベテラン",
    "kind": "player",
    "state": "done",
-   "game_name": "旧式重装機04",
+   "game_name": "ベテラン",
    "parts": {
     "head": "H11",
     "torso": "T09",
@@ -184,7 +184,7 @@
     "machine": "s04"
    },
    "assembly": "S04",
-   "search": "旧式重装備04",
+   "search": "旧式重装備04 旧式重装機04",
    "pack": {
     "file": "S04-r4.pck",
     "bytes": 2695892,
@@ -226,10 +226,10 @@
   },
   {
    "id": "S01",
-   "name": "セラ01",
+   "name": "セラワン",
    "kind": "player",
    "state": "done",
-   "game_name": "セラ01",
+   "game_name": "セラワン",
    "parts": {
     "head": "H14",
     "torso": "T12",
@@ -242,7 +242,7 @@
     "parts": true,
     "machine": "sera-01"
    },
-   "search": "SERA01",
+   "search": "SERA01 セラ01",
    "pack": {
     "file": "S01-r1.pck",
     "bytes": 565476,
@@ -253,10 +253,10 @@
   },
   {
    "id": "FIN",
-   "name": "重装セラ",
+   "name": "ミリタリー",
    "kind": "player",
    "state": "done",
-   "game_name": "フィン",
+   "game_name": "ミリタリー",
    "parts": {
     "head": "H15",
     "torso": "T13",
@@ -269,7 +269,7 @@
     "parts": true,
     "machine": "heavy-sera"
    },
-   "search": "Finmech フィンメック フィン機",
+   "search": "Finmech フィンメック フィン機 重装セラ",
    "pack": {
     "file": "FIN-r2.pck",
     "bytes": 2137844,
@@ -289,7 +289,7 @@
    "name": "クラシック",
    "kind": "player",
    "state": "done",
-   "game_name": "ブリキ",
+   "game_name": "クラシック",
    "parts": {
     "head": "H16",
     "torso": "T14",
@@ -312,14 +312,15 @@
      "run_right": "b7596072857b",
      "run_left": "b7596072857b"
     }
-   }
+   },
+   "search": "ブリキ"
   },
   {
    "id": "PAK",
    "name": "スカベンジャー",
    "kind": "player",
    "state": "done",
-   "game_name": "バックパック機",
+   "game_name": "スカベンジャー",
    "parts": {
     "head": "H17",
     "torso": "T15",
@@ -331,7 +332,7 @@
    "studio": {
     "machine": "scavenger"
    },
-   "search": "Backpack",
+   "search": "Backpack バックパック機",
    "pack": {
     "file": "PAK-r2.pck",
     "bytes": 2387652,
@@ -351,7 +352,7 @@
    "name": "オレンジ",
    "kind": "player",
    "state": "done",
-   "game_name": "オレンジ機",
+   "game_name": "オレンジ",
    "parts": {
     "head": "H18",
     "torso": "T16",
@@ -363,7 +364,7 @@
    "studio": {
     "machine": "orange"
    },
-   "search": "Orange",
+   "search": "Orange オレンジ機",
    "pack": {
     "file": "ORG-r2.pck",
     "bytes": 1033268,
@@ -380,10 +381,10 @@
   },
   {
    "id": "R07",
-   "name": "重装ホワイト",
+   "name": "ヘヴィ",
    "kind": "player",
    "state": "done",
-   "game_name": "R07 Fit",
+   "game_name": "ヘヴィ",
    "parts": {
     "head": "H10",
     "torso": "T08",
@@ -397,7 +398,7 @@
     "machine": "heavy-white",
     "parts": true
    },
-   "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit",
+   "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit 重装ホワイト",
    "pack": {
     "file": "R07-r3.pck",
     "bytes": 2881380,
@@ -417,7 +418,7 @@
    "name": "レイブン",
    "kind": "player",
    "state": "done",
-   "game_name": "黒鋼機",
+   "game_name": "レイブン",
    "parts": {
     "head": "H19",
     "torso": "T17",
@@ -426,7 +427,7 @@
     "booster": "B14"
    },
    "game": "登録済み（装備して遊べます）",
-   "search": "Raven kurogane",
+   "search": "Raven kurogane 黒鋼機",
    "pack": {
     "file": "KRG-r5.pck",
     "bytes": 3103516,
@@ -446,10 +447,10 @@
   },
   {
    "id": "AST",
-   "name": "アストラ機",
+   "name": "アストラ",
    "kind": "player",
    "state": "done",
-   "game_name": "アストラ機",
+   "game_name": "アストラ",
    "parts": {
     "head": "H20",
     "torso": "T18",
@@ -463,7 +464,7 @@
     "machine": "astra",
     "parts": true
    },
-   "search": "Astra アストラ 星 騎士 角 白 金",
+   "search": "Astra アストラ 星 騎士 角 白 金 アストラ機",
    "pack": {
     "file": "AST-r6.pck",
     "bytes": 3617820,
@@ -480,10 +481,10 @@
   },
   {
    "id": "IVR",
-   "name": "白刃機",
+   "name": "アイボリー",
    "kind": "player",
    "state": "done",
-   "game_name": "白刃機",
+   "game_name": "アイボリー",
    "parts": {
     "head": "H21",
     "torso": "T19",
@@ -496,7 +497,7 @@
     "machine": "ivr",
     "parts": true
    },
-   "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚",
+   "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚 白刃機",
    "pack": {
     "file": "IVR-r3.pck",
     "bytes": 618524,
@@ -513,10 +514,10 @@
   },
   {
    "id": "SUI",
-   "name": "翠嵐機",
+   "name": "エメラルド",
    "kind": "player",
    "state": "done",
-   "game_name": "翠嵐機",
+   "game_name": "エメラルド",
    "parts": {
     "head": "H22",
     "torso": "T20",
@@ -530,7 +531,7 @@
     "machine": "suiran",
     "parts": true
    },
-   "search": "SUI Suiran 翠嵐 すいらん 青緑 緑 軽量 細身 ツインアイ バイザー",
+   "search": "SUI Suiran 翠嵐 すいらん 青緑 緑 軽量 細身 ツインアイ バイザー 翠嵐機",
    "pack": {
     "file": "SUI-r1.pck",
     "bytes": 656020,
@@ -541,10 +542,10 @@
   },
   {
    "id": "RBA",
-   "name": "砲兎機",
+   "name": "ルナバニー",
    "kind": "player",
    "state": "done",
-   "game_name": "砲兎機",
+   "game_name": "ルナバニー",
    "parts": {
     "head": "H23",
     "torso": "T21",
@@ -558,7 +559,7 @@
     "machine": "houto",
     "parts": true
    },
-   "search": "RBA Houto 砲兎 ほうと うさぎ 兎 rabbit 白 薄紫 紫 耳 細身",
+   "search": "RBA Houto 砲兎 ほうと うさぎ 兎 rabbit 白 薄紫 紫 耳 細身 砲兎機",
    "pack": {
     "file": "RBA-r1.pck",
     "bytes": 3099716,
@@ -569,10 +570,10 @@
   },
   {
    "id": "RBC",
-   "name": "駆兎機",
+   "name": "ローラーバニー",
    "kind": "player",
    "state": "done",
-   "game_name": "駆兎機",
+   "game_name": "ローラーバニー",
    "parts": {
     "head": "H24",
     "torso": "T22",
@@ -586,7 +587,7 @@
     "machine": "kuto",
     "parts": true
    },
-   "search": "RBC Kuto 駆兎 くと うさぎ 兎 rabbit 白 青緑 緑 車輪 ローラー 耳",
+   "search": "RBC Kuto 駆兎 くと うさぎ 兎 rabbit 白 青緑 緑 車輪 ローラー 耳 駆兎機",
    "pack": {
     "file": "RBC-r1.pck",
     "bytes": 2902356,
@@ -597,10 +598,10 @@
   },
   {
    "id": "RBD",
-   "name": "拳兎機",
+   "name": "ボクサーバニー",
    "kind": "player",
    "state": "done",
-   "game_name": "拳兎機",
+   "game_name": "ボクサーバニー",
    "parts": {
     "head": "H25",
     "torso": "T23",
@@ -614,7 +615,7 @@
     "machine": "kento",
     "parts": true
    },
-   "search": "RBD Kento 拳兎 けんと うさぎ 兎 rabbit 橙 オレンジ 拳 格闘 格闘腕 パンチ 重量 耳",
+   "search": "RBD Kento 拳兎 けんと うさぎ 兎 rabbit 橙 オレンジ 拳 格闘 格闘腕 パンチ 重量 耳 拳兎機",
    "pack": {
     "file": "RBD-r2.pck",
     "bytes": 3121780,
@@ -625,10 +626,10 @@
   },
   {
    "id": "RBG",
-   "name": "盾兎機",
+   "name": "シールドバニー",
    "kind": "player",
    "state": "done",
-   "game_name": "盾兎機",
+   "game_name": "シールドバニー",
    "parts": {
     "head": "H26",
     "torso": "T24",
@@ -642,7 +643,7 @@
     "machine": "junto",
     "parts": true
    },
-   "search": "RBG Junto 盾兎 じゅんと たてと うさぎ 兎 rabbit 白 臙脂 赤 重量 大盾 耳",
+   "search": "RBG Junto 盾兎 じゅんと たてと うさぎ 兎 rabbit 白 臙脂 赤 重量 大盾 耳 盾兎機",
    "pack": {
     "file": "RBG-r1.pck",
     "bytes": 3129316,
@@ -653,10 +654,10 @@
   },
   {
    "id": "RBH",
-   "name": "翔兎機",
+   "name": "ウイングバニー",
    "kind": "player",
    "state": "done",
-   "game_name": "翔兎機",
+   "game_name": "ウイングバニー",
    "parts": {
     "head": "H27",
     "torso": "T25",
@@ -670,7 +671,7 @@
     "machine": "shouto",
     "parts": true
    },
-   "search": "RBH Shouto 翔兎 しょうと うさぎ 兎 rabbit 紫 白 浮遊 ホバー 翼 耳",
+   "search": "RBH Shouto 翔兎 しょうと うさぎ 兎 rabbit 紫 白 浮遊 ホバー 翼 耳 翔兎機",
    "pack": {
     "file": "RBH-r1.pck",
     "bytes": 2986548,
@@ -681,10 +682,10 @@
   },
   {
    "id": "MAR",
-   "name": "丸装甲機",
+   "name": "タービン",
    "kind": "player",
    "state": "done",
-   "game_name": "丸装甲機",
+   "game_name": "タービン",
    "parts": {
     "head": "H28",
     "torso": "T26",
@@ -697,7 +698,7 @@
     "machine": "marusou",
     "parts": true
    },
-   "search": "MAR Marusou 丸装甲 まるそうこう 丸い 白 黒 単眼 一つ目 タービン 襟",
+   "search": "MAR Marusou 丸装甲 まるそうこう 丸い 白 黒 単眼 一つ目 タービン 襟 丸装甲機",
    "pack": {
     "file": "MAR-r1.pck",
     "bytes": 611052,
@@ -708,10 +709,10 @@
   },
   {
    "id": "TWN",
-   "name": "双剣機",
+   "name": "スラッシャー",
    "kind": "player",
    "state": "done",
-   "game_name": "双剣機",
+   "game_name": "スラッシャー",
    "parts": {
     "head": "H29",
     "torso": "T27",
@@ -724,7 +725,7 @@
     "machine": "souken",
     "parts": true
    },
-   "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子",
+   "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子 双剣機",
    "pack": {
     "file": "TWN-r1.pck",
     "bytes": 582540,
@@ -735,10 +736,10 @@
   },
   {
    "id": "GAI",
-   "name": "碍子機",
+   "name": "ボルト",
    "kind": "player",
    "state": "done",
-   "game_name": "碍子機",
+   "game_name": "ボルト",
    "parts": {
     "head": "H30",
     "torso": "T28",
@@ -752,7 +753,7 @@
     "machine": "gai",
     "parts": true
    },
-   "search": "GAI Gaishi 碍子 がいし 錆 サビ 廃材 変電 コイル 白い碍子 はさみ",
+   "search": "GAI Gaishi 碍子 がいし 錆 サビ 廃材 変電 コイル 白い碍子 はさみ 碍子機",
    "pack": {
     "file": "GAI-r1.pck",
     "bytes": 1694420,
@@ -769,10 +770,10 @@
   },
   {
    "id": "KAM",
-   "name": "釜胴機",
+   "name": "ボイラー",
    "kind": "player",
    "state": "done",
-   "game_name": "釜胴機",
+   "game_name": "ボイラー",
    "parts": {
     "head": "H31",
     "torso": "T29",
@@ -786,7 +787,7 @@
     "machine": "kam",
     "parts": true
    },
-   "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ",
+   "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ 釜胴機",
    "pack": {
     "file": "KAM-r1.pck",
     "bytes": 1762228,
@@ -803,10 +804,10 @@
   },
   {
    "id": "BEN",
-   "name": "紅甲機",
+   "name": "ピストン",
    "kind": "player",
    "state": "done",
-   "game_name": "紅甲機",
+   "game_name": "ピストン",
    "parts": {
     "head": "H32",
     "torso": "T30",
@@ -820,7 +821,7 @@
     "machine": "ben",
     "parts": true
    },
-   "search": "BEN Benikabuto 紅甲 べにかぶと 紅 赤 錆 サビ 廃材 エンジン 排気管 兜",
+   "search": "BEN Benikabuto 紅甲 べにかぶと 紅 赤 錆 サビ 廃材 エンジン 排気管 兜 紅甲機",
    "pack": {
     "file": "BEN-r1.pck",
     "bytes": 1706164,
@@ -831,10 +832,10 @@
   },
   {
    "id": "BAN",
-   "name": "板バネ機",
+   "name": "スプリング",
    "kind": "player",
    "state": "done",
-   "game_name": "板バネ機",
+   "game_name": "スプリング",
    "parts": {
     "head": "H33",
     "torso": "T31",
@@ -847,7 +848,7 @@
     "machine": "ban",
     "parts": true
    },
-   "search": "BAN 板バネ いたばね 板ばね バネ 錆 サビ 廃材 細身 双眼 真ちゅう",
+   "search": "BAN 板バネ いたばね 板ばね バネ 錆 サビ 廃材 細身 双眼 真ちゅう 板バネ機",
    "pack": {
     "file": "BAN-r1.pck",
     "bytes": 1772788,
@@ -864,10 +865,10 @@
   },
   {
    "id": "MAK",
-   "name": "巻上機",
+   "name": "ウインチ",
    "kind": "player",
    "state": "done",
-   "game_name": "巻上機",
+   "game_name": "ウインチ",
    "parts": {
     "head": "H34",
     "torso": "T32",
@@ -881,7 +882,7 @@
     "machine": "mak",
     "parts": true
    },
-   "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン",
+   "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン 巻上機",
    "pack": {
     "file": "MAK-r1.pck",
     "bytes": 1780324,
@@ -898,10 +899,10 @@
   },
   {
    "id": "HKG",
-   "name": "白牙機",
+   "name": "ファング",
    "kind": "player",
    "state": "done",
-   "game_name": "白牙機",
+   "game_name": "ファング",
    "parts": {
     "head": "H35",
     "torso": "T33",
@@ -914,7 +915,7 @@
     "machine": "hakuga",
     "parts": true
    },
-   "search": "HKG Hakuga 白牙 はくが 白 黒 重装 角張った 装甲 青い目",
+   "search": "HKG Hakuga 白牙 はくが 白 黒 重装 角張った 装甲 青い目 白牙機",
    "pack": {
     "file": "HKG-r2.pck",
     "bytes": 1456580,
@@ -925,10 +926,10 @@
   },
   {
    "id": "HWK",
-   "name": "蒼鷹機",
+   "name": "Lホーク",
    "kind": "player",
    "state": "done",
-   "game_name": "蒼鷹機",
+   "game_name": "Lホーク",
    "parts": {
     "head": "H36",
     "torso": "T34",
@@ -941,7 +942,7 @@
     "machine": "souyou",
     "parts": true
    },
-   "search": "HWK Souyou 蒼鷹 そうよう 鷹 紺 青 銀 羽根 針 細身",
+   "search": "HWK Souyou 蒼鷹 そうよう 鷹 紺 青 銀 羽根 針 細身 蒼鷹機",
    "pack": {
     "file": "HWK-r1.pck",
     "bytes": 2131508,
@@ -952,10 +953,10 @@
   },
   {
    "id": "DOM",
-   "name": "白陶機",
+   "name": "Lゴーレム",
    "kind": "player",
    "state": "done",
-   "game_name": "白陶機",
+   "game_name": "Lゴーレム",
    "parts": {
     "head": "H37",
     "torso": "T35",
@@ -968,7 +969,7 @@
     "machine": "hakutou",
     "parts": true
    },
-   "search": "DOM Hakutou 白陶 はくとう 白 橙 丸い 重装 ヘルメット",
+   "search": "DOM Hakutou 白陶 はくとう 白 橙 丸い 重装 ヘルメット 白陶機",
    "pack": {
     "file": "DOM-r1.pck",
     "bytes": 1954660,
@@ -979,10 +980,10 @@
   },
   {
    "id": "RIN",
-   "name": "双輪機",
+   "name": "Lサイクロン",
    "kind": "player",
    "state": "done",
-   "game_name": "双輪機",
+   "game_name": "Lサイクロン",
    "parts": {
     "head": "H38",
     "torso": "T36",
@@ -996,7 +997,7 @@
     "machine": "sourin",
     "parts": true
    },
-   "search": "RIN Sourin 双輪 そうりん 白 金 黄 ファン 丸い 緑の目",
+   "search": "RIN Sourin 双輪 そうりん 白 金 黄 ファン 丸い 緑の目 双輪機",
    "pack": {
     "file": "RIN-r1.pck",
     "bytes": 1851076,
@@ -1007,10 +1008,10 @@
   },
   {
    "id": "VAL",
-   "name": "白翼機",
+   "name": "Lバルキリー",
    "kind": "player",
    "state": "done",
-   "game_name": "白翼機",
+   "game_name": "Lバルキリー",
    "parts": {
     "head": "H39",
     "torso": "T37",
@@ -1023,7 +1024,7 @@
     "machine": "hakuyoku",
     "parts": true
    },
-   "search": "VAL Hakuyoku 白翼 はくよく 白 金 羽根 騎士 裾 角",
+   "search": "VAL Hakuyoku 白翼 はくよく 白 金 羽根 騎士 裾 角 白翼機",
    "pack": {
     "file": "VAL-r1.pck",
     "bytes": 1979748,
@@ -1034,10 +1035,10 @@
   },
   {
    "id": "OBS",
-   "name": "紫晶機",
+   "name": "Lアメジスト",
    "kind": "player",
    "state": "done",
-   "game_name": "紫晶機",
+   "game_name": "Lアメジスト",
    "parts": {
     "head": "H40",
     "torso": "T38",
@@ -1050,7 +1051,7 @@
     "machine": "shishou",
     "parts": true
    },
-   "search": "OBS Shishou 紫晶 ししょう 紫 水晶 結晶 角 赤い目",
+   "search": "OBS Shishou 紫晶 ししょう 紫 水晶 結晶 角 赤い目 紫晶機",
    "pack": {
     "file": "OBS-r1.pck",
     "bytes": 2058468,
@@ -1061,10 +1062,10 @@
   },
   {
    "id": "SND",
-   "name": "蒼響機",
+   "name": "Lステレオ",
    "kind": "player",
    "state": "done",
-   "game_name": "蒼響機",
+   "game_name": "Lステレオ",
    "parts": {
     "head": "H41",
     "torso": "T39",
@@ -1078,7 +1079,7 @@
     "machine": "soukyou",
     "parts": true
    },
-   "search": "SND Soukyou 蒼響 そうきょう 青 白 ヘッドホン ファン 音",
+   "search": "SND Soukyou 蒼響 そうきょう 青 白 ヘッドホン ファン 音 蒼響機",
    "pack": {
     "file": "SND-r1.pck",
     "bytes": 1989604,
@@ -1089,10 +1090,10 @@
   },
   {
    "id": "SWF",
-   "name": "橙翼機",
+   "name": "Lフェニックス",
    "kind": "player",
    "state": "done",
-   "game_name": "橙翼機",
+   "game_name": "Lフェニックス",
    "parts": {
     "head": "H42",
     "torso": "T40",
@@ -1106,7 +1107,7 @@
     "machine": "touyoku",
     "parts": true
    },
-   "search": "SWF Touyoku 橙翼 とうよく 白 橙 オレンジ 翼 角 細身",
+   "search": "SWF Touyoku 橙翼 とうよく 白 橙 オレンジ 翼 角 細身 橙翼機",
    "pack": {
     "file": "SWF-r1.pck",
     "bytes": 1898164,
@@ -1117,10 +1118,10 @@
   },
   {
    "id": "RNG",
-   "name": "環翼機",
+   "name": "オービット",
    "kind": "player",
    "state": "done",
-   "game_name": "環翼機",
+   "game_name": "オービット",
    "parts": {
     "head": "H43",
     "torso": "T41",
@@ -1134,7 +1135,7 @@
     "machine": "kanyoku",
     "parts": true
    },
-   "search": "RNG Kanyoku 環翼 かんよく 輪 リング 翼 ring wing 白 橙 二足",
+   "search": "RNG Kanyoku 環翼 かんよく 輪 リング 翼 ring wing 白 橙 二足 環翼機",
    "pack": {
     "file": "RNG-r1.pck",
     "bytes": 1484668,
@@ -1145,10 +1146,10 @@
   },
   {
    "id": "MNO",
-   "name": "単眼機",
+   "name": "サイクロプス",
    "kind": "player",
    "state": "done",
-   "game_name": "単眼機",
+   "game_name": "サイクロプス",
    "parts": {
     "head": "H44",
     "torso": "T42",
@@ -1161,7 +1162,7 @@
     "machine": "tangan",
     "parts": true
    },
-   "search": "MNO Tangan 単眼 たんがん 一つ目 赤い目 mono eye 白 爪 大きな肩",
+   "search": "MNO Tangan 単眼 たんがん 一つ目 赤い目 mono eye 白 爪 大きな肩 単眼機",
    "pack": {
     "file": "MNO-r1.pck",
     "bytes": 1372220,
@@ -1172,10 +1173,10 @@
   },
   {
    "id": "SPK",
-   "name": "棘冠機",
+   "name": "ソーン",
    "kind": "player",
    "state": "done",
-   "game_name": "棘冠機",
+   "game_name": "ソーン",
    "parts": {
     "head": "H45",
     "torso": "T43",
@@ -1188,7 +1189,7 @@
     "machine": "kyokukan",
     "parts": true
    },
-   "search": "SPK Kyokukan 棘冠 きょくかん とげ 冠 棘 spike crown 白 黄",
+   "search": "SPK Kyokukan 棘冠 きょくかん とげ 冠 棘 spike crown 白 黄 棘冠機",
    "pack": {
     "file": "SPK-r1.pck",
     "bytes": 1417116,
@@ -1199,10 +1200,10 @@
   },
   {
    "id": "TAL",
-   "name": "尾刃機",
+   "name": "スコーピオン",
    "kind": "player",
    "state": "done",
-   "game_name": "尾刃機",
+   "game_name": "スコーピオン",
    "parts": {
     "head": "H46",
     "torso": "T44",
@@ -1216,7 +1217,7 @@
     "machine": "bijin",
     "parts": true
    },
-   "search": "TAL Bijin 尾刃 びじん 尾 しっぽ サソリ tail blade 爪 白",
+   "search": "TAL Bijin 尾刃 びじん 尾 しっぽ サソリ tail blade 爪 白 尾刃機",
    "pack": {
     "file": "TAL-r1.pck",
     "bytes": 1631580,
@@ -1227,10 +1228,10 @@
   },
   {
    "id": "BLD",
-   "name": "長刃機",
+   "name": "サーベル",
    "kind": "player",
    "state": "done",
-   "game_name": "長刃機",
+   "game_name": "サーベル",
    "parts": {
     "head": "H47",
     "torso": "T45",
@@ -1243,7 +1244,7 @@
     "machine": "chojin",
     "parts": true
    },
-   "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 long blade 細身 白 青",
+   "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 long blade 細身 白 青 長刃機",
    "pack": {
     "file": "BLD-r1.pck",
     "bytes": 1481388,
@@ -1254,10 +1255,10 @@
   },
   {
    "id": "WHL",
-   "name": "車輪機",
+   "name": "ホイール",
    "kind": "player",
    "state": "done",
-   "game_name": "車輪機",
+   "game_name": "ホイール",
    "parts": {
     "head": "H48",
     "torso": "T46",
@@ -1270,7 +1271,7 @@
     "machine": "sharin",
     "parts": true
    },
-   "search": "WHL Sharin 車輪 しゃりん 車輪 タイヤ wheel 金 白 黄",
+   "search": "WHL Sharin 車輪 しゃりん 車輪 タイヤ wheel 金 白 黄 車輪機",
    "pack": {
     "file": "WHL-r1.pck",
     "bytes": 1487564,
@@ -1281,10 +1282,10 @@
   },
   {
    "id": "DME",
-   "name": "ドーム機",
+   "name": "アポロ",
    "kind": "player",
    "state": "done",
-   "game_name": "ドーム機",
+   "game_name": "アポロ",
    "parts": {
     "head": "H49",
     "torso": "T47",
@@ -1297,7 +1298,7 @@
     "machine": "dome",
     "parts": true
    },
-   "search": "DME Dome ドーム 宇宙服 宇宙飛行士 アストロノート 丸い 兜 卵 重量 白",
+   "search": "DME Dome ドーム 宇宙服 宇宙飛行士 アストロノート 丸い 兜 卵 重量 白 ドーム機",
    "pack": {
     "file": "DME-r1.pck",
     "bytes": 2410428,
@@ -1308,10 +1309,10 @@
   },
   {
    "id": "SOH",
-   "name": "双砲機",
+   "name": "バイソン",
    "kind": "player",
    "state": "done",
-   "game_name": "双砲機",
+   "game_name": "バイソン",
    "parts": {
     "head": "H50",
     "torso": "T48",
@@ -1325,7 +1326,7 @@
     "machine": "soho",
     "parts": true
    },
-   "search": "SOH 双砲 そうほう 二連砲 キャノン 大砲 砲 角 白 紺",
+   "search": "SOH 双砲 そうほう 二連砲 キャノン 大砲 砲 角 白 紺 双砲機",
    "pack": {
     "file": "SOH-r1.pck",
     "bytes": 2501452,
@@ -1375,12 +1376,12 @@
    "name": "バイシクルスター",
    "kind": "boss",
    "state": "done",
-   "game_name": "バイクマン",
+   "game_name": "バイシクルスター",
    "game": "登録済み（待機の動きだけ）",
    "studio": {
     "machine": "sera-boss"
    },
-   "search": "Bikeman",
+   "search": "Bikeman バイクマン",
    "pack": {
     "file": "BIKEMAN-r2.pck",
     "bytes": 7216396,
@@ -1394,7 +1395,7 @@
    "name": "キラービー",
    "kind": "boss",
    "state": "done",
-   "game_name": "ガトリングヘリ",
+   "game_name": "キラービー",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "killer-bee"
@@ -1405,14 +1406,15 @@
     "sha256": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
     "model_sha256": "ccbb4760efae7bc6ad5a23045cb0226fb57227623da6fdd8e63dc7d6adaa3411",
     "built_from": "SERA v642"
-   }
+   },
+   "search": "ガトリングヘリ"
   },
   {
    "id": "TUSKER",
    "name": "トラッキー",
    "kind": "boss",
    "state": "done",
-   "game_name": "六輪牙獣 TUSKER",
+   "game_name": "トラッキー",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "tusker"
@@ -1423,11 +1425,12 @@
     "sha256": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",
     "model_sha256": "5a8b6b57dbe8e5966b7b5c42248316c5e3baa76c1bcbe9a46517c3f6f46c81a0",
     "built_from": "SERA v642"
-   }
+   },
+   "search": "六輪牙獣 TUSKER"
   },
   {
    "id": "ORBLANCE",
-   "name": "ベール",
+   "name": "オーブランス",
    "kind": "boss",
    "state": "done",
    "game_name": "オーブランス",
@@ -1435,7 +1438,7 @@
    "studio": {
     "machine": "orblance"
    },
-   "search": "ORBLANCE Veil",
+   "search": "ORBLANCE Veil ベール",
    "pack": {
     "file": "ORBLANCE-r2.pck",
     "bytes": 2009820,
@@ -1465,15 +1468,15 @@
   },
   {
    "id": "QUADTYPE2",
-   "name": "クアッド タイプ2",
+   "name": "クアッド type_2",
    "kind": "boss",
    "state": "done",
-   "game_name": "クアッド タイプ2",
+   "game_name": "クアッド type_2",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "quad-type2"
    },
-   "search": "Quad Type 2 四脚 多脚 戦車 緑",
+   "search": "Quad Type 2 四脚 多脚 戦車 緑 クアッド タイプ2",
    "pack": {
     "file": "QUADTYPE2-r2.pck",
     "bytes": 4060588,
@@ -1484,15 +1487,15 @@
   },
   {
    "id": "BOSSH",
-   "name": "ボスH 浮遊砲",
+   "name": "サテライト",
    "kind": "boss",
    "state": "done",
-   "game_name": "ボスH 浮遊砲",
+   "game_name": "サテライト",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "sera-boss-h"
    },
-   "search": "BOSS H 白 角 ドローン",
+   "search": "BOSS H 白 角 ドローン ボスH 浮遊砲",
    "pack": {
     "file": "BOSSH-r2.pck",
     "bytes": 1314796,
@@ -1503,15 +1506,15 @@
   },
   {
    "id": "BOSSB",
-   "name": "ボスB 双刃",
+   "name": "ツインエッジ",
    "kind": "boss",
    "state": "done",
-   "game_name": "ボスB 双刃",
+   "game_name": "ツインエッジ",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "sera-boss-b"
    },
-   "search": "BOSS B 白 剣 刃 ブレード",
+   "search": "BOSS B 白 剣 刃 ブレード ボスB 双刃",
    "pack": {
     "file": "BOSSB-r2.pck",
     "bytes": 1030668,
@@ -1522,15 +1525,15 @@
   },
   {
    "id": "BOSSG",
-   "name": "ボスG 双砲",
+   "name": "ツインキャノン",
    "kind": "boss",
    "state": "done",
-   "game_name": "ボスG 双砲",
+   "game_name": "ツインキャノン",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "sera-boss-g"
    },
-   "search": "BOSS G 白 大砲 キャノン",
+   "search": "BOSS G 白 大砲 キャノン ボスG 双砲",
    "pack": {
     "file": "BOSSG-r2.pck",
     "bytes": 1159292,
@@ -1541,15 +1544,15 @@
   },
   {
    "id": "BOSSI",
-   "name": "ボスI 送風",
+   "name": "ブロワー",
    "kind": "boss",
    "state": "done",
-   "game_name": "ボスI 送風",
+   "game_name": "ブロワー",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
     "machine": "sera-boss-i"
    },
-   "search": "BOSS I 白 ファン ホイール",
+   "search": "BOSS I 白 ファン ホイール ボスI 送風",
    "pack": {
     "file": "BOSSI-r2.pck",
     "bytes": 1064812,
@@ -1600,16 +1603,16 @@
   },
   {
    "id": "PALADIN",
-   "name": "パラディン",
+   "name": "教皇シルベスタイン",
    "kind": "boss",
    "state": "done",
-   "game_name": "パラディン",
+   "game_name": "教皇シルベスタイン",
    "game": "登録済み（ゲートから戦えます）",
    "note": "名前は仮称。大剣と翼を持つ、2.6mの白い騎士型のボス。動きは16種類、ゲーム用モデルは19,738三角形。",
    "studio": {
     "machine": "paladin"
    },
-   "search": "Paladin 騎士 ナイト 大剣 翼 甲冑 教皇 シルベスタイン POPE Silvestein",
+   "search": "Paladin 騎士 ナイト 大剣 翼 甲冑 教皇 シルベスタイン POPE Silvestein パラディン",
    "pack": {
     "file": "PALADIN-r5.pck",
     "bytes": 3764316,
@@ -1660,16 +1663,16 @@
   },
   {
    "id": "HALORABBIT",
-   "name": "光輪の兎",
+   "name": "ヘイローラビット",
    "kind": "boss",
    "state": "done",
-   "game_name": "光輪の兎",
+   "game_name": "ヘイローラビット",
    "game": "登録済み（ゲートから戦えます）",
    "note": "背中に光る輪を背負った四足の兎型のボス。前足の踏みつけ、光輪の突進、光輪投げで狙う。動きは11種類、ゲーム用モデルは19,738三角形。",
    "studio": {
     "machine": "halo-rabbit"
    },
-   "search": "Halo Rabbit うさぎ ウサギ 四足 光輪 リング 黒 金",
+   "search": "Halo Rabbit うさぎ ウサギ 四足 光輪 リング 黒 金 光輪の兎",
    "pack": {
     "file": "HALORABBIT-r1.pck",
     "bytes": 1942860,
@@ -1680,16 +1683,16 @@
   },
   {
    "id": "BLADERABBIT",
-   "name": "菱刃の兎",
+   "name": "リッパーラビット",
    "kind": "boss",
    "state": "done",
-   "game_name": "菱刃の兎",
+   "game_name": "リッパーラビット",
    "game": "登録済み（ゲートから戦えます）",
    "note": "両腕に菱形の刃を持つ二足の兎型のボス。三連斬り、跳び蹴り、噴射の突進で狙う。動きは11種類、ゲーム用モデルは19,035三角形。",
    "studio": {
     "machine": "blade-rabbit"
    },
-   "search": "Blade Rabbit うさぎ ウサギ 二足 菱形 刃 紫",
+   "search": "Blade Rabbit うさぎ ウサギ 二足 菱形 刃 紫 菱刃の兎",
    "pack": {
     "file": "BLADERABBIT-r1.pck",
     "bytes": 1766924,
@@ -1860,15 +1863,15 @@
   },
   {
    "id": "TARGET",
-   "name": "訓練用ターゲット",
+   "name": "ターゲット",
    "kind": "npc",
    "state": "done",
-   "game_name": "訓練用ターゲット",
+   "game_name": "ターゲット",
    "game": "登録済み（訓練で出ます）",
    "studio": {
     "machine": "target"
    },
-   "search": "target 標的 的",
+   "search": "target 標的 的 訓練用ターゲット",
    "pack": {
     "file": "TARGET-r1.pck",
     "bytes": 163436,
@@ -3339,7 +3342,7 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新202で配信",
-   "note": "白い装甲を鱗のように重ねた、縦に長い大盾。盾兎機の盾で、盾を持てる機体ならどれでも使える。名前は仮。",
+   "note": "白い装甲を鱗のように重ねた、縦に長い大盾。シールドバニーの盾で、盾を持てる機体ならどれでも使える。名前は仮。",
    "studio": {
     "parts": true
    },
