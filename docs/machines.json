@@ -897,6 +897,33 @@
    }
   },
   {
+   "id": "HKG",
+   "name": "白牙機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "白牙機",
+   "parts": {
+    "head": "H35",
+    "torso": "T33",
+    "arms": "A33",
+    "legs": "L34"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白い角張った装甲と黒いフレームの重装の機体。青く光る細い目、肩と前腕の黒いとがった板、足首の左右に黒い機械部。背部は無い。名前は仮。更新208で配信。",
+   "studio": {
+    "machine": "hakuga",
+    "parts": true
+   },
+   "search": "HKG Hakuga 白牙 はくが 白 黒 重装 角張った 装甲 青い目",
+   "pack": {
+    "file": "HKG-r1.pck",
+    "bytes": 1446148,
+    "sha256": "f50a09b1d7056ba207c87fe9a8bc4eb6c4fa8c834fb84bf0f75e7a40fdb3dc37",
+    "model_sha256": "818812646aee54e3a68903a00ce6e1dd4ef16fd292398e8b33fdaf95069aef57",
+    "built_from": "SERA v684"
+   }
+  },
+  {
    "id": "TYPES",
    "name": "TYPE-S",
    "kind": "player",
