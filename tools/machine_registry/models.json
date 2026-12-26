@@ -180,6 +180,29 @@
    "Defeat": "撃破"
   }
  },
+ "QUADTYPE2": {
+  "model": "res://quad_gate/QUAD_TYPE2.glb",
+  "loops": [
+   "WeightShift_360"
+  ],
+  "clips": {
+   "WeightShift_360": "重心移動",
+   "Back": "後退",
+   "MainCannon_Fire": "主砲",
+   "Vulcan_Fire": "バルカン",
+   "Vulcan_Sweep_L": "掃射 左から",
+   "Vulcan_Sweep_R": "掃射 右から",
+   "DoubleSpin_L": "二連旋回 左",
+   "DoubleSpin_R": "二連旋回 右",
+   "Hit": "被弾",
+   "Down_FL": "左前脚の破壊",
+   "Down_FR": "右前脚の破壊",
+   "Down_RL": "左後脚の破壊",
+   "Down_RR": "右後脚の破壊",
+   "Intro": "登場",
+   "Defeat": "撃破"
+  }
+ },
  "ORBLANCE": {
   "model": "res://orblance_gate/ORBLANCE.glb",
   "clips": {

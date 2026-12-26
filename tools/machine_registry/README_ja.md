@@ -23,7 +23,7 @@
 6. モーションスタジオに出す `model.glb` を作り、`sera-motion/machines/<id>/` に置く。設定と顔写真は同リポジトリの `CLAUDE.md`。
    - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）
    - プレイヤー機体：複製の中で `studio_player.gd -- 出力先 ID`、続けて `make_studio_glb.py data 出力先/ID model.glb Waist`（ひじ・膝・腹の中間関節を親にして、1か所ずつ動かせる形に直す）
-   - クアッド：本編の `quad_gate/QUAD.glb` から、上と同じ `make_studio_glb.py game`
+   - クアッド：本編の `quad_gate/QUAD.glb`（灰色）と `QUAD_TYPE2.glb`（タイプ2、緑）から、上と同じ `make_studio_glb.py game`
    - 訓練用ターゲット：`studio_model.gd -- 出力先 TARGET`、続けて同じく `data`
    - 設定の `kind`（`player`・`boss`・`npc`）で一覧のタブが決まる。`travel` は、ゲームがその動作に付けている移動。動作の中身はその場の動きなので、これがないとスタジオで進まない。本編v642からのボスは、GLBの `extras.travel` に同じ値が入っているので、それを設定へ写す（スタジオの `tools/boss_kit`）。GLBに入っていない機体だけ、複製の中で `record_travel.gd -- 出力先`（本編の技表を動かして記録）、続けてスタジオのフォルダで `travel_config.py 出力先/travel_raw.json` を使い、両方の表に足す。本編に移動の数値がない動作には書かない。
    - 機体を足したら、スタジオの `app/make_web.py` を実行する（タブ分けの表が画面の中に入っているため）。
