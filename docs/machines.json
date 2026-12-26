@@ -2304,6 +2304,306 @@
    }
   },
   {
+   "id": "WR45",
+   "name": "直鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "切っ先を斜めに落とした、反りのない直刃を両腕の甲に載せた双剣。ラッシュとクイックの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ツインブレード 双剣 二刀 twin blades チョッコウ chokkou 両手武器 コンボセット 直刃 straight",
+   "pack": {
+    "file": "WR45-r1.pck",
+    "bytes": 941068,
+    "sha256": "cd7f2ad5bb92824b7f4857dadc5c9faf491087e6fcff8bc0d72446d57c0e5f0d",
+    "model_sha256": "87580968317d50bbf2d08fe95c64b68725d311c5c46ec1f5cc1d3bf637ab54e1",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR46",
+   "name": "振鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "背に四つの駆動部を並べ、刃を細かく振動させて切る双剣。ラッシュとクイックの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ツインブレード 双剣 二刀 twin blades シンコウ shinkou 両手武器 コンボセット 振動刃 vibro 水色",
+   "pack": {
+    "file": "WR46-r1.pck",
+    "bytes": 957708,
+    "sha256": "5f409d80ca77a92312629f557445cab4fff291a0d14b9cd36afc77cbb8db5df8",
+    "model_sha256": "b3eeeaccfc72f80e3d3d8c43a19e98481ac80d8e20e9d62be4296cad4f3a6829",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR47",
+   "name": "鉈鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "刃先をねじ止めにした、先の重い野戦用の鉈の双剣。ラッシュとクイックの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ツインブレード 双剣 二刀 twin blades ナタコウ natakou 両手武器 コンボセット 鉈 マチェット machete オリーブ",
+   "pack": {
+    "file": "WR47-r1.pck",
+    "bytes": 967004,
+    "sha256": "6ae8ed1208dcf646d092aa14ac6d5c6879389f3c9700ffbbb4d7816413b31ee5",
+    "model_sha256": "433fdd1b60ded7d84fc59e37387a53deee4bb00d72f949a87f5d2f4a9a848e11",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR48",
+   "name": "塹鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "中央の溝に二本の光を通した、細長い両刃の双剣。ラッシュとクイックの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ツインブレード 双剣 二刀 twin blades ザンコウ zankou 両手武器 コンボセット 両刃 短剣 trench 砂色",
+   "pack": {
+    "file": "WR48-r1.pck",
+    "bytes": 916012,
+    "sha256": "9c0b07343df908b146ce635d64286f5ea1310e0593d531e0e2fd31da8fe95b84",
+    "model_sha256": "b3f4b7fba5b0909c4dfec19886952c228b1601c95909a22c3eecd51f8f239094",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR49",
+   "name": "折鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "橙の固定レバーを持つ、前腕の台座へたためる双剣。ラッシュとクイックの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ツインブレード 双剣 二刀 twin blades セッコウ sekkou 両手武器 コンボセット 折りたたみ folding 橙",
+   "pack": {
+    "file": "WR49-r1.pck",
+    "bytes": 961228,
+    "sha256": "309c25ea3f6c77ebce7eb9a9fca6619123a33fddf86d49b6be8d17a342a003d2",
+    "model_sha256": "add4c16be32dbd1c6f8134b4e07b0ae541246facb554af6c5052415d55818cf6",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR50",
+   "name": "圧鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "二本の緩衝器が、溝を彫った厚い打撃板を支える拳。コンボはストライク。入力ごとに打撃を選ぶ。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ナックル 拳 格闘 knuckle fist アッコウ akkou 両手武器 コンボセット 緩衝器 ピストン piston",
+   "pack": {
+    "file": "WR50-r1.pck",
+    "bytes": 704716,
+    "sha256": "b3ee16621b27de1077c36c95e9a52e1c81692b29e417dd8d0a022e032e632175",
+    "model_sha256": "eaa8ab7621f45f395d9167b40feeba0c8a14cb444970572473690b637b9141b0",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR51",
+   "name": "鈑鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "面を折った装甲板を、前腕から拳へ三枚重ねた拳。コンボはストライク。入力ごとに打撃を選ぶ。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ナックル 拳 格闘 knuckle fist バンコウ bankou 両手武器 コンボセット 装甲板 plate オリーブ",
+   "pack": {
+    "file": "WR51-r1.pck",
+    "bytes": 706268,
+    "sha256": "ea5cc85c041dafec7f79bf7c99511ff408fb912181448171cfb721f3b83c7efc",
+    "model_sha256": "e3ca452ef623497f2b87377949de17978156d7745c9397a39171855d0f16c2f8",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR52",
+   "name": "破鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "くさび形の歯を三本並べ、上に測距器を載せた拳。コンボはストライク。入力ごとに打撃を選ぶ。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ナックル 拳 格闘 knuckle fist ハコウ hakou 両手武器 コンボセット くさび 歯 breacher",
+   "pack": {
+    "file": "WR52-r1.pck",
+    "bytes": 698732,
+    "sha256": "4ddaa87ba6afa33544b9611d55abb028cc572252184d70134c374b9f94ab61ff",
+    "model_sha256": "dc0e137834c0d7c368d0e82c7041825289db04a5418acf40cdfbacc808e9d62c",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR53",
+   "name": "電鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "絶縁した前面に二本の電極を立て、甲に蓄電器を積んだ拳。コンボはストライク。入力ごとに打撃を選ぶ。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ナックル 拳 格闘 knuckle fist デンコウ denkou 両手武器 コンボセット 電極 スタン stun 砂色",
+   "pack": {
+    "file": "WR53-r1.pck",
+    "bytes": 674348,
+    "sha256": "48919442202d82d80d00358e796e9e0a0b499747788f013d51625541745b1517",
+    "model_sha256": "0cd8620399e76735a4bf74753fb839a7462fe8ac1548a04a78bf7f6ca6e112d3",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR54",
+   "name": "枠鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "骨組みの枠だけで組んだ、軽い拳。コンボはストライク。入力ごとに打撃を選ぶ。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ナックル 拳 格闘 knuckle fist ワッコウ wakkou 両手武器 コンボセット フレーム frame 軽量",
+   "pack": {
+    "file": "WR54-r1.pck",
+    "bytes": 665036,
+    "sha256": "f07f6f9724153fe831b830e240d6016749659ece1720c347502326f7221ba0f7",
+    "model_sha256": "3e1c3a6570c500a4c7040348b7fea34e16bd6c3e47be04f297237b9bd63d0d41",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR55",
+   "name": "衝鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "穂先の下に推進器を収め、後ろ向きの噴射口を二つ持つ突撃槍。旋武とスラストの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ポール 長柄 polearm pole ショウコウ shoukou 両手武器 コンボセット 槍 推進器 thruster lance",
+   "pack": {
+    "file": "WR55-r1.pck",
+    "bytes": 1051468,
+    "sha256": "42b28b1682cb76fb96de143d94e48966f968ac8e92a66331796eef31a6b869bc",
+    "model_sha256": "9ab041b8ffb9c52889ca151a67fcf65d2b85dfadafbc630406bdea02b53bb97f",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR56",
+   "name": "薙鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "斜めに落とした切っ先と、柄尻の重りを持つ長刀。旋武とスラストの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ポール 長柄 polearm pole チコウ chikou 両手武器 コンボセット 薙刀 なぎなた glaive naginata",
+   "pack": {
+    "file": "WR56-r1.pck",
+    "bytes": 1043820,
+    "sha256": "fdf6de9023374edde57a857e3caee4d59ea9828a957b4e270bea3df9e099fe8f",
+    "model_sha256": "6e2bc72d9a7022f0f75ddaafceb175ff9c0c19d5cb264f9e8b3e66e013e0e880",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR57",
+   "name": "杖鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "両端に六角の重りを付けた、刃のない警杖。旋武とスラストの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ポール 長柄 polearm pole ジョウコウ joukou 両手武器 コンボセット 杖 棒 警杖 staff baton",
+   "pack": {
+    "file": "WR57-r1.pck",
+    "bytes": 1040492,
+    "sha256": "8c2d3908fbe6a110fde77f525686181ec66ec97b2fe668da401faed7aa55949a",
+    "model_sha256": "f6b78c6fd3d10e770435ed9b4152f15673a6bc86d819b716823a83768ead9a77",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR58",
+   "name": "突鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "くさびとピックの頭と、二股の石突きを持つ長柄の突入工具。旋武とスラストの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ポール 長柄 polearm pole トッコウ tokkou 両手武器 コンボセット ピック くさび 突入工具 breaching",
+   "pack": {
+    "file": "WR58-r1.pck",
+    "bytes": 1049836,
+    "sha256": "038ddcdb08dde87d337ce8867bf71b8bda385b25edb6e881c0c578dcc13ca4ba",
+    "model_sha256": "b4f1589c8586f36e0ecbb45a4e258f8d1566c3caee8b28aeb6c14b7f2d34fc64",
+    "built_from": "SERA v685"
+   }
+  },
+  {
+   "id": "WR59",
+   "name": "連鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新209で配信",
+   "note": "三つに分かれる柄の両端へ、短い刃を付けた長柄。旋武とスラストの二つのコンボから選べる。両手装備で、盾は持たない。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ポール 長柄 polearm pole レンコウ renkou 両手武器 コンボセット 両刃 連結 double blade",
+   "pack": {
+    "file": "WR59-r1.pck",
+    "bytes": 1056092,
+    "sha256": "7a840f373cee78ac3328f65e3b7ca75dc4883560bcd6f1ab0dab87442fe739f8",
+    "model_sha256": "f81385a957d59b42844cf5c7d833f41e596de86a4aad24c94900f0072f7f6f09",
+    "built_from": "SERA v685"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",

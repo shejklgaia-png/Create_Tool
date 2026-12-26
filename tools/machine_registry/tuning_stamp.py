@@ -28,10 +28,15 @@ def entries(path): return [json.loads(line) for line in re.findall(r"^\s*(\{.*\}
 def version(path): return int(re.search(r"const VERSION := (\d+)", Path(path).read_text(encoding="utf-8"))[1])
 def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Hammer_0", "Claw_0", "Vespa"))
 def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
+# twin blades, knuckles and poles (WR45-WR59): both arms come from the combo set as they are, without arm values. The clips are those of bake_weapon.gd
+COMBOS = {"TB": ["RUSH_1", "RUSH_2", *(f"QUICK_{k}" for k in range(1, 6))], "NK": ["JAB_R", "STRAIGHT_R", "HOOK_R", "UPPER_R"],
+    "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))]}
+def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]", item))
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
+    if slot == "arms" and combo(weapon): return {}
     out = {}; arms = slot == "arms"; both = weapon in TWO_HANDS; fist = weapon in FISTS.values()
-    carried = "" if weapon in NO_SHIELD or claw(weapon) or fist or body in NO_LEFT_HAND else shield
+    carried = "" if weapon in NO_SHIELD or claw(weapon) or combo(weapon) or fist or body in NO_LEFT_HAND else shield
     for e in rows:
         scope, held = e.get("motion", "*"), e.get("weapon", "*")
         if e["slot"] != slot or e["part"] not in ("*", body) or e.get("torso", "*") not in ("*", body): continue
@@ -54,6 +59,7 @@ def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
 
 def weapon_clips(kind, item):
     if kind == "weapon_l": return ["wait", "guard", "Bash"]
+    if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), "guard", "Bash"]
     if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
     if item in HAMMERS: return ["wait", "Hammer_01", "Hammer_02", "Hammer_03"]
     if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03"]

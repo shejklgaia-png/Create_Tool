@@ -13,11 +13,20 @@ const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")
 const Hammer = preload("res://scripts/sera_hammer.gd")
+## Pairs of blades, pairs of knuckles and poles (WR45-WR59) strike with the combo sets the player picks in the game:
+## {class: {set: [[clip, label], ...]}}. Every set of the class is recorded.
+const COMBOS := {
+    "TWIN": {"RUSH": [["RUSH_1", "ラッシュ1"], ["RUSH_2", "ラッシュ2"]],
+        "QUICK": [["QUICK_1", "クイック1"], ["QUICK_2", "クイック2"], ["QUICK_3", "クイック3"], ["QUICK_4", "クイック4"], ["QUICK_5", "クイック5"]]},
+    "FIST": {"STRIKE": [["JAB_R", "ジャブ"], ["STRAIGHT_R", "ストレート"], ["HOOK_R", "フック"], ["UPPER_R", "アッパー"]]},
+    "POLE": {"SENBU": [["SENBU_1", "旋武1"], ["SENBU_2", "旋武2"], ["SENBU_3", "旋武3"]],
+        "THRUST": [["THRUST_1", "スラスト1"], ["THRUST_2", "スラスト2"], ["THRUST_3", "スラスト3"], ["THRUST_4", "スラスト4"]]}}
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
     "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3",
     "Hammer_01": "振り下ろし", "Hammer_02": "かち上げ", "Hammer_03": "叩きつけ", "guard": "ガード", "Bash": "盾殴り"}
 
 var now := ""
+var combo_of := {}
 
 func _bake(out: String, id: String) -> void:
     var spec: Dictionary = Catalog.spec(id)
@@ -46,7 +55,17 @@ func _bake(out: String, id: String) -> void:
     clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
         var strikes: Array = Claw.STRIKES if claw else Hammer.STRIKES if Hammer.is_hammer(item) else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
+        var group := String(gear.HandRules.ARMS.get(item, ""))
+        if group != "":
+            strikes = []
+            for set_id: String in COMBOS[group]:
+                for one: Array in COMBOS[group][set_id]:
+                    strikes.append("Claw_0_" + one[0])
+                    combo_of["Claw_0_" + one[0]] = [set_id, one[1]]
         for strike: String in strikes:
+            if combo_of.has(strike) and gear.HandRules.combo_choice(group) != combo_of[strike][0]:
+                gear.HandRules.combo_slots[group] = combo_of[strike][0]
+                _settle()
             for m: Node in shown:
                 shown[m][strike] = []
             now = strike
@@ -67,7 +86,7 @@ func _bake(out: String, id: String) -> void:
     boxes["solo"] = _solo_box()
     var list := []
     for clip: String in clips:
-        var label: String = "体当たり" if claw and clip == "Bash" else NAMES.get(clip, "")
+        var label: String = combo_of[clip][1] if combo_of.has(clip) else "体当たり" if claw and clip == "Bash" else NAMES.get(clip, "")
         if item in LANCES:
             label = label.replace("斬撃", "突き")
         if item in RAPIERS:
@@ -98,6 +117,8 @@ func _strike(nodes: Array, clip: String) -> Array:
     var back := 40
     if clip in Hammer.STRIKES:
         back = roundi(float(rig.animations[Hammer.BACKS[Hammer.STRIKES.find(clip)]]["length"]) * 60.0) + 12
+    elif combo_of.has(clip): # so does every strike of a combo set
+        back = roundi(float(rig.animations[clip.replace("Claw_0_", "Claw_Return_")]["length"]) * 60.0) + 12
     rows.append_array(_run(nodes, back))
     _settle()
     return [rows, rows.size() / 60.0]
