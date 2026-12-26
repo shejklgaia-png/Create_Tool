@@ -200,7 +200,29 @@ func _row(nodes: Array) -> Array:
     return nodes.map(func(n: Node3D) -> Transform3D:
         return (rig.transform * n.transform) if n.get_parent() == rig else n.transform)
 
+## MOVES_ONLY=1: only the pose of each clip (every third frame, metres and quaternions), to compare two versions of the calculation.
+func _save_moves(path: String, nodes: Array, clips: Dictionary) -> void:
+    var moves := {}
+    for clip: String in clips:
+        var rows: Array = clips[clip][0]
+        var lines := []
+        for f in range(0, rows.size(), 3):
+            var line := []
+            for one: Transform3D in rows[f]:
+                var turn := one.basis.get_rotation_quaternion()
+                for value: float in [one.origin.x, one.origin.y, one.origin.z, turn.x, turn.y, turn.z, turn.w]:
+                    line.append(snappedf(value, 0.00001))
+            lines.append(line)
+        moves[clip] = {"length": clips[clip][1], "rows": lines}
+        boxes[clip] = []
+    var file := FileAccess.open(path.get_base_dir() + "/moves.json", FileAccess.WRITE)
+    file.store_string(JSON.stringify({"nodes": nodes.map(func(n: Node) -> String: return String(n.name)), "clips": moves}))
+    file.close()
+
 func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictionary) -> void:
+    if OS.get_environment("MOVES_ONLY") == "1":
+        _save_moves(path, nodes, clips)
+        return
     var top := Node3D.new()
     top.name = "Machine"
     var copy := {rig: top}

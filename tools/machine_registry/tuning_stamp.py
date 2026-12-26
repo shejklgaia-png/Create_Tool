@@ -7,6 +7,7 @@ import hashlib, json, re
 from pathlib import Path
 DATA = "parts_src/src/assets/sera_part_tuning_data.gd"      # in the Motion Studio repository
 CODE = "parts_src/src/scripts/sera_part_tuning.gd"
+PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC"); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
@@ -16,6 +17,10 @@ PLAYER = [*MOVES, "melee1", "Melee2", "Melee3"]
 STUDIO = {"待機-loop": "wait", "前進-loop": "run_front", "後退-loop": "run_back", "左移動-loop": "run_left", "右移動-loop": "run_right", "ブースト-loop": "boost",
     **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))}}
 
+def calc(code, patch):
+    """How the values become a pose. The stamps only see the values, so docs/machines.json keeps this next to them ("tuning_calc")."""
+    return hashlib.sha256(bytes(code)+b"\0"+bytes(patch)).hexdigest()[:12]
+def calc_now(studio): return calc((Path(studio)/CODE).read_bytes(), (Path(studio)/PATCH).read_bytes())
 def entries(path): return [json.loads(line) for line in re.findall(r"^\s*(\{.*\}),?\s*$", Path(path).read_text(encoding="utf-8"), re.M)]
 def version(path): return int(re.search(r"const VERSION := (\d+)", Path(path).read_text(encoding="utf-8"))[1])
 def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Claw_0", "Vespa"))

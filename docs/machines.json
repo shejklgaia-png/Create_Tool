@@ -1,5 +1,6 @@
 {
  "schema": "sera.machines.v1",
+ "tuning_calc": "ac703a9b9f18",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -465,11 +466,11 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
-    "file": "AST-r3.pck",
-    "bytes": 3587452,
-    "sha256": "2c3a5206aca61f78dfafe1754286f90899159aed3470559c5ead3c57d891c0db",
-    "model_sha256": "2fad195fff9e857d76d5b43792118de573814e3ae40a0610614ca0fd4f317001",
-    "built_from": "SERA v645",
+    "file": "AST-r4.pck",
+    "bytes": 3615516,
+    "sha256": "f021ec2472de80790d069d8c83d8f98a2492fdfb7b65be7443bb2b9776f49a05",
+    "model_sha256": "dbc644582390c8375da14a4210461adaaea845ed590b738e7133f44c50304ea9",
+    "built_from": "SERA v653",
     "tuning": {
      "run_front": "6ef484c6419c",
      "run_back": "6ef484c6419c",

@@ -72,6 +72,7 @@ bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-
 in_studio, in_portal, _ = refresh_tuned.stale(studio)
 for where, rows in (("モーションスタジオの機体一覧", in_studio), ("ポータルの機体一覧", in_portal), ("ポータルの武装", refresh_tuned.stale_weapons(studio, game))):
     for x, clips in rows.items(): bad.append(f"{x} の{where}に、送られた調整が入っていない: {' '.join(clips)}(refresh_tuned.py を実行)")
+if refresh_tuned.calc_changed(studio): bad.append("動きの計算(sera_part_tuning.gd・patch.py)が、機体一覧を記録した時と違う(refresh_tuned.py を ID なしで実行)")
 a, b = tuning_stamp.version(studio/tuning_stamp.DATA), tuning_stamp.version(game/"assets/sera_part_tuning_data.gd")
 if a != b: print(f"参考: 調整の版はモーションスタジオ {a}、ゲーム本体 {b}。ゲーム本体へ入れるのは、ユーザーが許した時だけ")
 print(len(machines), "機体と", len(weapons), "武装を確認"); [print("要対応:", x) for x in bad]

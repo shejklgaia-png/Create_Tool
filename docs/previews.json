@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T08:05:26Z",
+      "updated_at": "2026-12-26T08:44:35Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -27,6 +27,7 @@
             "packs/AST-r1.pck": "5880cf32145fc4c9e1cd4bbfe37afca13e33ec9ec733b0eeb1f289357e8d240e",
             "packs/AST-r2.pck": "13a9e228c13a634f82d6d48444d731865fcefd3b71aec269301c5e3a44890337",
             "packs/AST-r3.pck": "2c3a5206aca61f78dfafe1754286f90899159aed3470559c5ead3c57d891c0db",
+            "packs/AST-r4.pck": "f021ec2472de80790d069d8c83d8f98a2492fdfb7b65be7443bb2b9776f49a05",
             "packs/BIKEMAN-r1.pck": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
             "packs/BIKEMAN-r2.pck": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
             "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",

@@ -2,12 +2,15 @@
 """Bring the recordings of the machine lists up to the tuning that arrived in Motion Studio (user rule, 2026-12-26).
 usage: refresh_tuned.py GAME_ROOT STUDIO_ROOT GODOT WORK [ID ...]     no ID: every machine and weapon that is out of date
        refresh_tuned.py --check STUDIO_ROOT                          only list what is out of date; exit 1 if anything is
+A recording is out of date when its values changed, or when the calculation behind them did (sera_part_tuning.gd, patch.py).
+In that second case every machine is played with the old and the new calculation, and only the clips that move differently
+are recorded again. The old one comes from the history of STUDIO_ROOT.
 Rewrites in place, nothing is committed:
   Motion Studio  machines/<id>/model.glb   only the stale clips; model, joints, other clips and the user's own motions stay
                  machines/<id>/config.json the distance those clips travel
   portal         packs/<ID>-rN.pck, docs/machines.json, docs/index.html
 WORK must not exist. The game folder is only read: the recording runs in a copy that carries the studio's values."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -42,6 +45,27 @@ def stale_weapons(studio, game):
         item = re.search(rf'"{m["id"]}": \{{.*?"rig_set": "(\w+)"', catalog, re.S)
         if item and m.get("pack"): out[m["id"]] = differs(T.stamps(rows, "WHT", T.weapon_clips(m["kind"], item[1]), item[1] if m["kind"] == "weapon_r" else "AMB"), m["pack"].get("tuning", {}))
     return {k: v for k, v in out.items() if v}
+
+def calc_changed(studio): return json.loads((docs/"machines.json").read_text(encoding="utf-8")).get("tuning_calc") != T.calc_now(studio)
+
+def calc_before(studio):
+    """The calculation the recordings were made with -> [sera_part_tuning.gd, patch.py]"""
+    want = json.loads((docs/"machines.json").read_text(encoding="utf-8")).get("tuning_calc"); git = lambda *a: subprocess.run(["git", "-C", str(studio), *a], stdout=subprocess.PIPE, check=True).stdout
+    for commit in git("log", "--format=%H", "HEAD", "--", T.CODE, T.PATCH).decode().split()+git("rev-list", "--max-parents=0", "HEAD").decode().split():
+        found = [git("show", f"{commit}:{p}") for p in (T.CODE, T.PATCH)]
+        if T.calc(*found) == want: return found
+    sys.exit(f"記録した時の計算({want})がモーションスタジオの履歴にない。git fetch --unshallow をしてから、やり直す")
+
+def moved_clips(before, after):
+    """Clips that visibly move differently: 1 mm or half a degree anywhere. The same calculation never repeats a WAIT loop to the last digit,
+    and may cut it at another period, so a standing loop is compared over the frames both have."""
+    (a, b), out = (json.loads(p.read_text()) for p in (before, after)), []
+    if a["nodes"] != b["nodes"] or a["clips"].keys() != b["clips"].keys(): return sorted(b["clips"])
+    for name, x in a["clips"].items():
+        y = b["clips"][name]; p, q = (np.array(c["rows"], float) for c in (x, y)); n = min(len(p), len(q)); p, q = (r[:n].reshape(n, -1, 7) for r in (p, q))
+        far = np.linalg.norm(p[..., :3]-q[..., :3], axis=-1).max(); turn = 2*np.minimum(np.linalg.norm(p[..., 3:]-q[..., 3:], axis=-1), np.linalg.norm(p[..., 3:]+q[..., 3:], axis=-1)).max()
+        if far > .001 or np.degrees(turn) > .5 or (name not in ("wait", "nexus") and abs(x["length"]-y["length"]) > .02): out.append(name)
+    return sorted(out)
 
 def differs(want, have): return sorted(k for k in {*want, *have} if want.get(k, "") != have.get(k, ""))
 
@@ -127,18 +151,38 @@ def travel(path, raw, clips):
     json.loads(t); path.write_text(t, encoding="utf-8")
 
 def main(game, studio, godot, work, only):
-    old, packs, folders = stale(studio); arms = stale_weapons(studio, game); packs.update(arms); chosen = [i for i in {**old, **packs} if not only or i in only]
-    if not chosen: print("記録はどれも最新"); return
-    work.mkdir(parents=True); copy = work/"game"; copy.mkdir(); log = work/"log"; log.mkdir(); (work/"packs").mkdir()
-    subprocess.run(["bash", "-c", 'set -o pipefail; git -C "$1" archive HEAD | tar -x -C "$2"', "_", str(game), str(copy)], check=True)
-    for a, b in ((T.DATA, "assets/sera_part_tuning_data.gd"), (T.CODE, "scripts/sera_part_tuning.gd")): (copy/b).write_bytes((studio/a).read_bytes())
-    (copy/"machine_registry").mkdir()
-    for f in here.glob("*.gd"): (copy/"machine_registry"/f.name).write_bytes(f.read_bytes())
-    def run(name, *args):
-        with open(log/f"{name}.log", "w") as f: done = subprocess.run([str(a) for a in args], stdout=f, stderr=subprocess.STDOUT)
+    old, packs, folders = stale(studio); arms = stale_weapons(studio, game); packs.update(arms); moved = calc_changed(studio)
+    if moved and only: sys.exit("動きの計算が変わっている。ID を付けずに、全部を比べる")
+    if not moved and not [i for i in {**old, **packs} if not only or i in only]: print("記録はどれも最新"); return
+    work.mkdir(parents=True); copy = work/"game"; log = work/"log"; log.mkdir(); (work/"packs").mkdir()
+    def run(name, *args, **env):
+        with open(log/f"{name}.log", "w") as f: done = subprocess.run([str(a) for a in args], stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **env})
         text = (log/f"{name}.log").read_text(errors="replace"); assert done.returncode == 0 and not re.search(r"SCRIPT ERROR|Parse Error", text), f"{log/name}.log"
         return text
-    run("import", godot, "--headless", "--editor", "--path", copy, "--import", "--quit"); print("本編の複製を用意。記録するのは", " ".join(chosen))
+    def prepare(to, code, patch):
+        to.mkdir(); subprocess.run(["bash", "-c", 'set -o pipefail; git -C "$1" archive HEAD | tar -x -C "$2"', "_", str(game), str(to)], check=True)
+        (to/"assets/sera_part_tuning_data.gd").write_bytes((studio/T.DATA).read_bytes()); (to/"scripts/sera_part_tuning.gd").write_bytes(code)
+        (work/f"patch-{to.name}.py").write_bytes(patch); run(f"patch-{to.name}", sys.executable, work/f"patch-{to.name}.py", to); (to/"machine_registry").mkdir()
+        for f in here.glob("*.gd"): (to/"machine_registry"/f.name).write_bytes(f.read_bytes())
+        load_all = [godot, "--headless", "--editor", "--path", to, "--import", "--quit"]
+        try: run(f"import-{to.name}", *load_all)
+        except AssertionError: run(f"import-{to.name}", *load_all)      # the editor sometimes fails while closing, after everything is imported
+    ready = [(copy, (studio/T.CODE).read_bytes(), (studio/T.PATCH).read_bytes())]+([(work/"before", *calc_before(studio))] if moved else [])
+    with ThreadPoolExecutor(2) as pool: list(pool.map(lambda job: prepare(*job), ready))
+    if moved:
+        book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); weapons = [m["id"] for m in book["weapons"] if m.get("pack", {}).get("tuning")]
+        def play(job): i, to = job; run(f"moves-{to.name}-{i}", godot, "--headless", "--path", to, "-s", f"res://machine_registry/bake_{'weapon' if i in weapons else 'player'}.gd", "--", work/f"moves-{to.name}", i, MOVES_ONLY="1")
+        ids = [m["id"] for m in book["machines"] if m["kind"] == "player" and m["state"] == "done" and m.get("pack")]+weapons; print("動きの計算が変わったので、前と後を比べる", len(ids), "件")
+        with ThreadPoolExecutor(4) as pool: list(pool.map(play, [(i, to) for i in ids for to in (work/"before", copy)]))
+        for i in ids:
+            clips = moved_clips(work/"moves-before"/i/"moves.json", work/"moves-game"/i/"moves.json")
+            if clips: print(" ", i, *clips); packs[i] = sorted({*packs.get(i, []), *clips})
+            if clips and i in weapons: arms[i] = packs[i]
+            if clips and i in folders:
+                have = {n["name"] for n in load(studio/"machines"/folders[i]/"model.glb")[0]["animations"]}
+                old[i] = sorted({*old.get(i, []), *(n for n, c in T.STUDIO.items() if c in clips and n in have)})
+        old = {k: v for k, v in old.items() if v}
+    chosen = [i for i in {**old, **packs} if not only or i in only]; print("記録するのは", *(chosen or ["なし"]))
     def one(i):
         if i in old: run(f"studio-{i}", godot, "--headless", "--path", copy, "-s", "res://machine_registry/studio_player.gd", "--", work/"raw", i, ",".join(hands(studio, folders[i])))
         if i in packs:
@@ -154,13 +198,17 @@ def main(game, studio, godot, work, only):
         if fixed: print("  一覧の一枚(thumbs)の秒を見直す:", *fixed)
     made = [i for i in chosen if i in packs]
     if made: print(run("site", sys.executable, here/"build_site.py", work/"packs", *made).strip()); print(run("portal", sys.executable, here/"build_portal.py").strip())
-    old, packs, _ = stale(studio); print("残り", old, packs, stale_weapons(studio, game))
+    if moved:
+        book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); book = {"schema": book["schema"], "tuning_calc": T.calc_now(studio), **{k: v for k, v in book.items() if k not in ("schema", "tuning_calc")}}
+        (docs/"machines.json").write_text(json.dumps(book, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
+    old, packs, _ = stale(studio); print("残り", old, packs, stale_weapons(studio, game), "計算" if calc_changed(studio) else "")
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--check"] and len(sys.argv) == 3:
         a, b, _ = stale(Path(sys.argv[2]))
         for i, c in a.items(): print("モーションスタジオの記録が古い:", i, *c)
         for i, c in b.items(): print("ポータルの記録が古い:", i, *c)
-        sys.exit(bool(a or b))
+        if calc_changed(Path(sys.argv[2])): print("動きの計算が、記録した時と違う(ID を付けずに実行すると、動きが変わった機体だけを録り直す)")
+        sys.exit(bool(a or b or calc_changed(Path(sys.argv[2]))))
     if len(sys.argv) < 5: sys.exit(__doc__)
     main(*[Path(a).resolve() for a in sys.argv[1:5]], sys.argv[5:])
