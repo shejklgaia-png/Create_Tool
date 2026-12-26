@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T13:37:00Z",
+      "updated_at": "2026-12-26T13:43:15Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -71,6 +71,7 @@
             "packs/KRG-r5.pck": "abc0d8fd1ffcd59bfd65087761c76a59acb384a9e969825fd04e629ae8079058",
             "packs/LONGBOW-r1.pck": "f97846cc55be54de45220775a86c203b39584161b0b18ef73d987198e9dc279b",
             "packs/MARION-r1.pck": "7809ee8f48ad36189e77c4e04136e4cc08ca155378321c69867694382c4fdf5d",
+            "packs/MARION-r2.pck": "739d8ef30e29ff58bb3891412bb5bd52edcb7a6d8af7ab0358b0aa3e34dbed65",
             "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
             "packs/NEON-r2.pck": "d231e6ef1969dc1225af6a648697f438c6934cc4220eeaefb494b2f47dec753f",
             "packs/NEON-r3.pck": "bc4ec09d26a240a93420d055dc95757cbefac9c9aed4f8e64146f9853f2dfbd1",
