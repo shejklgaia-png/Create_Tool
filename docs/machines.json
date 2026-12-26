@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "780890084673",
+ "tuning_calc": "3ddc845b88f7",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",

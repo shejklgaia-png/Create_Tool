@@ -74,7 +74,7 @@ func _bake(out: String, id: String) -> void:
             label = "斬撃%d" % (HeavySword.CLIPS.find(clip) + 1)
         list.append({"id": clip, "label": label, "loop": clip in ["solo", "wait"], "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
-    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": [], "weapon": false, "body": BODY, "hand": item if kind == "weapon_r" else hands[0], "clips": list}))
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": [], "weapon": false, "body": BODY, "hand": item if kind == "weapon_r" else hands[0], "shield": item if kind == "weapon_l" else hands[1], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))

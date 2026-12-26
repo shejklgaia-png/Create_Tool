@@ -34,7 +34,7 @@ for args in (["--headless", "--editor", "--path", stage, "--import", "--quit"], 
     assert done.returncode == 0 and not bad, (done.returncode, bad[:5])
 told = json.loads((baked/"machine.json").read_text(encoding="utf-8")); tuned = {}
 if "body" in told:   # a player machine, or a weapon in its hands: note the Motion Studio tuning it was recorded with
-    tuned = tuning_stamp.stamps(tuning_stamp.entries(root/"assets/sera_part_tuning_data.gd"), told["body"], [c["id"] for c in told["clips"]], told["hand"])
+    tuned = tuning_stamp.stamps(tuning_stamp.entries(root/"assets/sera_part_tuning_data.gd"), told["body"], [c["id"] for c in told["clips"]], told["hand"], told.get("shield", "AMB"))
 print(json.dumps({"id": baked.name, "bytes": out.stat().st_size, "pack_sha256": sha(out), "model_sha256": sha(baked/"model.scn"),
     "game_version": re.search(r'config/name="([^"]+)"', (root/"project.godot").read_text(encoding="utf-8"))[1],
     "viewer_sha256": sha(here/"machine_viewer.gd"), "game_sources": len(seen), "tuning": tuned}))

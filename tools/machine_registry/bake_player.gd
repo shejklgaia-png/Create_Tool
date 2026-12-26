@@ -89,7 +89,7 @@ func _bake(out: String, id: String) -> void:
     for clip: String in clips:
         list.append({"id": clip, "label": LABELS[clip], "loop": not clip.to_lower().begins_with("melee"), "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
-    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP", "body": id, "hand": hands[0], "clips": list}))
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP", "body": id, "hand": hands[0], "shield": hands[1], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))

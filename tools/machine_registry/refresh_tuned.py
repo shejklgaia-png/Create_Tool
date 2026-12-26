@@ -34,16 +34,16 @@ def stale(studio):
         packs[m["id"]] = differs(T.stamps(rows, m["id"], T.PLAYER), m.get("pack", {}).get("tuning", {}))
         folder = (m.get("studio") or {}).get("machine")
         if not folder or not (studio/"machines"/folder/"model.glb").is_file(): continue
-        folders[m["id"]] = folder; hand = hands(studio, folder)[0]
+        folders[m["id"]] = folder; hand = hands(studio, folder)
         have = {a["name"]: a.get("extras", {}).get("tuning", "") for a in load(studio/"machines"/folder/"model.glb")[0]["animations"] if a["name"] in T.STUDIO}
-        old[m["id"]] = differs({n: T.stamp(rows, m["id"], T.STUDIO[n], hand) for n in have}, have)
+        old[m["id"]] = differs({n: T.stamp(rows, m["id"], T.STUDIO[n], *hand) for n in have}, have)
     return {k: v for k, v in old.items() if v}, {k: v for k, v in packs.items() if v}, folders
 
 def stale_weapons(studio, game):
     rows = T.entries(studio/T.DATA); catalog = (game/"scripts/sera_prototype_catalog.gd").read_text(encoding="utf-8"); out = {}
     for m in json.loads((docs/"machines.json").read_text(encoding="utf-8"))["weapons"]:
         item = re.search(rf'"{m["id"]}": \{{.*?"rig_set": "(\w+)"', catalog, re.S)
-        if item and m.get("pack"): out[m["id"]] = differs(T.stamps(rows, "WHT", T.weapon_clips(m["kind"], item[1]), item[1] if m["kind"] == "weapon_r" else "AMB"), m["pack"].get("tuning", {}))
+        if item and m.get("pack"): out[m["id"]] = differs(T.stamps(rows, "WHT", T.weapon_clips(m["kind"], item[1]), *((item[1], "AMB") if m["kind"] == "weapon_r" else ("AMB", item[1]))), m["pack"].get("tuning", {}))
     return {k: v for k, v in out.items() if v}
 
 def calc_changed(studio): return json.loads((docs/"machines.json").read_text(encoding="utf-8")).get("tuning_calc") != T.calc_now(studio)
@@ -192,8 +192,8 @@ def main(game, studio, godot, work, only):
     rows = T.entries(copy/"assets/sera_part_tuning_data.gd")
     for i in chosen:
         if i not in old: continue
-        folder = studio/"machines"/folders[i]; raw = json.loads((work/"raw"/i/"raw.json").read_text()); hand = hands(studio, folders[i])[0]; print("モーションスタジオ", folders[i])
-        splice(folder/"model.glb", raw, old[i], {n: T.stamp(rows, i, T.STUDIO[n], hand) for n in old[i]}, i+"_"); travel(folder/"config.json", raw, old[i])
+        folder = studio/"machines"/folders[i]; raw = json.loads((work/"raw"/i/"raw.json").read_text()); hand = hands(studio, folders[i]); print("モーションスタジオ", folders[i])
+        splice(folder/"model.glb", raw, old[i], {n: T.stamp(rows, i, T.STUDIO[n], *hand) for n in old[i]}, i+"_"); travel(folder/"config.json", raw, old[i])
         fixed = [n for n in old[i] if n in json.loads((folder/"config.json").read_text(encoding="utf-8")).get("thumbs", {})]
         if fixed: print("  一覧の一枚(thumbs)の秒を見直す:", *fixed)
     made = [i for i in chosen if i in packs]
