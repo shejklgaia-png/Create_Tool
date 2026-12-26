@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T18:44:16Z",
+      "updated_at": "2026-12-26T18:48:11Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -177,6 +177,7 @@
             "packs/WR28-r1.pck": "308c3be09c81fd8b2e3d616343217ad1b9644d6bf0d350edeacf75d6d448e2c7",
             "packs/WR28-r2.pck": "3a6a68fa1e9f470d143a2513e388c0aecf9f5de800a3fb65c197e4699ab42ace",
             "packs/WR28-r3.pck": "50d7114b527d6c702984e56e3bd67ef6df7489f41770966021dd53aa00ace06e",
+            "packs/WR28-r4.pck": "671bda5d23925c77c09b493c5a40f2bf7f38d506a1d96c1fb678d063f2565f63",
             "packs/WR29-r1.pck": "992a9bbcc195675eaa63ac24c1dacf1cafc467095af4d21f0d5ac30e90bac43b",
             "packs/WR30-r1.pck": "0df3a16ed4d1dbfbb1419070c3f42ca6b52ac7f90ae60d5c3fc679430ac0acaf",
             "packs/WR31-r1.pck": "1ae6c84752774ab28a328fa6977ff25a50856dcf71c6a3b99fd996b516fb7d4c",
