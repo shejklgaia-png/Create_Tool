@@ -931,6 +931,106 @@
    }
   },
   {
+   "id": "BARRAGE",
+   "name": "バラージ",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "バラージ",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "ガトリング砲4基を抱えた、二足の重装ボス。床をかいてからの突進、踏みつけ、砲の横殴り、機首の叩きつけ、後ろ蹴りと、ガトリングの掃射で狙う。高さ4m、動きは14種類、ゲーム用モデルは19,884三角形。名前は仮。",
+   "studio": {
+    "machine": "barrage"
+   },
+   "search": "Barrage ガトリング 二足 鳥脚 重装 突進 緑 オリーブ",
+   "pack": {
+    "file": "BARRAGE-r1.pck",
+    "bytes": 1504860,
+    "sha256": "e6191dc64cb2a53ee3107a1c69174e50334e0b819ad384c9d9c0a2694698a697",
+    "model_sha256": "1ba32bca477178847c04a9c3780e874fbbab028df9b9f1a4d7c38b534e4427fd",
+    "built_from": "SERA v674"
+   }
+  },
+  {
+   "id": "GALE",
+   "name": "ゲイル",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ゲイル",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "両肩の扇で跳ぶ、二足の軽量ボス。急降下、爪蹴り、連続踏み、砲身の突き、扇の体当たりと、レールガンの連射で狙う。高さ4m、動きは14種類、ゲーム用モデルは19,912三角形。名前は仮。",
+   "studio": {
+    "machine": "gale"
+   },
+   "search": "Gale 扇 ファン レールガン 二足 鳥脚 軽量 急降下 白 青",
+   "pack": {
+    "file": "GALE-r1.pck",
+    "bytes": 1385996,
+    "sha256": "7dac370c1d09473222df6163b9c80a095a9e8f0d38989c2e0706ace8a3c89f3c",
+    "model_sha256": "9ddfa381c5739ece6cac14079a2924ca2ceb1566b5a9c4f42934e55503e43a93",
+    "built_from": "SERA v674"
+   }
+  },
+  {
+   "id": "RAMPART",
+   "name": "ランパート",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ランパート",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "大砲4門を背負う、二足の砦のようなボス。肩当て、踏みつけ、砲身の打ち下ろし、後部の振り回し、押し込みと、四門の斉射で狙う。高さ4m、動きは14種類、ゲーム用モデルは16,748三角形。名前は仮。",
+   "studio": {
+    "machine": "rampart"
+   },
+   "search": "Rampart 大砲 キャノン 二足 鳥脚 重装 砦 ベージュ",
+   "pack": {
+    "file": "RAMPART-r1.pck",
+    "bytes": 1408764,
+    "sha256": "f89c778b6fa7df124282b446b2b67adcd8290d1d6c96297d29c1010b77d0901c",
+    "model_sha256": "718af0b57847d8a1b85f18678f1ecb3800cf89b8b1111d3d3fb5dd880df9fb84",
+    "built_from": "SERA v674"
+   }
+  },
+  {
+   "id": "NOX",
+   "name": "ノクス",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ノクス",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "翼の縁が刃になった、暗い色の二足のボス。翼の斬撃と返しの翼、爪の二連、機首の刺突、飛びかかりと、伏せてからの射撃で狙う。高さ4m、動きは14種類、ゲーム用モデルは10,708三角形。名前は仮。",
+   "studio": {
+    "machine": "nox"
+   },
+   "search": "Nox 翼 刃 二足 鳥脚 レールガン 黒 紺 夜",
+   "pack": {
+    "file": "NOX-r1.pck",
+    "bytes": 1476780,
+    "sha256": "dd8a2494964ff3d56e5f393570ceeb9d28e32eb5ac8535a8bf6a3c34be10b8fe",
+    "model_sha256": "4ad5b016fd71e0662903ea07102fc871ad1e55aa233f932afc750708330f6099",
+    "built_from": "SERA v674"
+   }
+  },
+  {
+   "id": "LONGBOW",
+   "name": "ロングボウ",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ロングボウ",
+   "game": "本編に登録済み（次の更新で、独立したボスとしてゲートに並びます）",
+   "note": "右腕の長砲で遠くから狙う、二足のボス。長距離射撃とミサイルのほか、砲身の薙ぎ・突き・打ち下ろし、皿の殴り、前蹴りで近くも守る。高さ4m、動きは15種類、ゲーム用モデルは19,788三角形。名前は仮。",
+   "studio": {
+    "machine": "longbow"
+   },
+   "search": "Longbow 狙撃 長砲 ミサイル レーダー 皿 二足 鳥脚 白",
+   "pack": {
+    "file": "LONGBOW-r1.pck",
+    "bytes": 1669340,
+    "sha256": "f97846cc55be54de45220775a86c203b39584161b0b18ef73d987198e9dc279b",
+    "model_sha256": "d99f6d8d6db4113173106907e733d77b8f4e2b3ad690d758399f30b81cded557",
+    "built_from": "SERA v674"
+   }
+  },
+  {
    "id": "MARION",
    "name": "マリオン（仮）",
    "kind": "boss",

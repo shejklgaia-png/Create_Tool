@@ -574,5 +574,101 @@
    "Hit": "よろけ",
    "Defeat": "撃破"
   }
+ },
+ "BARRAGE": {
+  "model": "res://walker_gate/BARRAGE.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行 前進",
+   "Back-loop": "歩行 後退",
+   "TurnL-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Gatling_Sweep": "ガトリング掃射",
+   "Ram_Charge": "突進",
+   "Stomp": "踏みつけ",
+   "Gun_Hook": "砲の横殴り",
+   "Nose_Hammer": "機首の叩きつけ",
+   "Back_Kick": "後ろ蹴り",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "GALE": {
+  "model": "res://walker_gate/GALE.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行 前進",
+   "Back-loop": "歩行 後退",
+   "TurnL-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Rail_Burst": "レール連射",
+   "Fan_Drop": "急降下",
+   "Talon_Kick": "爪蹴り",
+   "Snake_Stomp": "連続踏み",
+   "Heron_Stab": "砲身の突き",
+   "Fan_Check": "扇の体当たり",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "RAMPART": {
+  "model": "res://walker_gate/RAMPART.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行 前進",
+   "Back-loop": "歩行 後退",
+   "TurnL-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Cannon_Salvo": "四門斉射",
+   "Shoulder_Slam": "肩当て",
+   "Stomp": "踏みつけ",
+   "Cannon_Hammer": "砲身の打ち下ろし",
+   "Rear_Swing": "後部の振り回し",
+   "Bulldoze": "押し込み",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "NOX": {
+  "model": "res://walker_gate/NOX.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行 前進",
+   "Back-loop": "歩行 後退",
+   "TurnL-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Wing_Slash": "翼の斬撃",
+   "Talon_Slash": "爪の二連",
+   "Rail_Snipe": "伏せ撃ち",
+   "Lunge_Stab": "機首の刺突",
+   "Wing_Return": "返しの翼",
+   "Pounce": "飛びかかり",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "LONGBOW": {
+  "model": "res://walker_gate/LONGBOW.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩行 前進",
+   "Back-loop": "歩行 後退",
+   "TurnL-loop": "足踏み 左旋回",
+   "TurnR-loop": "足踏み 右旋回",
+   "Longshot": "長距離射撃",
+   "Missile_Salvo": "ミサイル三連",
+   "Barrel_Sweep": "砲身の薙ぎ",
+   "Barrel_Thrust": "長砲の突き",
+   "Barrel_Chop": "長砲の打ち下ろし",
+   "Dish_Bash": "皿の殴り",
+   "Push_Kick": "前蹴り",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
  }
 }
