@@ -1,5 +1,5 @@
 extends "res://machine_registry/bake_player.gd"
-## The same recording as bake_player.gd, written for Motion Studio. args: output folder, comma separated rig sets
+## The same recording as bake_player.gd, written for Motion Studio. args: output folder, comma separated rig sets [, right and left weapon sets]
 ## The game hangs its elbow, knee and abdomen links beside the limb they drive. Motion Studio turns one joint at a
 ## time, so the links become the parents (Thigh > Knee > LowerLeg); every recorded frame keeps its world pose.
 const Dump = preload("res://machine_registry/studio_dump.gd")

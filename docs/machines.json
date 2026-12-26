@@ -26,11 +26,17 @@
    },
    "search": "SERA13 重装型 重装13",
    "pack": {
-    "file": "S13-r1.pck",
-    "bytes": 3320572,
-    "sha256": "a567a08f17ee08ca7e51a25997a3cb3a43ef2317b4a93dd3a2a977812ef7f5ed",
-    "model_sha256": "45c69f16f64f573c6eebf5bb2421f0ba85fae63b41eca30dd35fcb20a66dc242",
-    "built_from": "SERA v618"
+    "file": "S13-r2.pck",
+    "bytes": 3314828,
+    "sha256": "d29db380d6bfe11c029800fb5ef6f08b2c5ffca663e8ef283cbdd421e89937b6",
+    "model_sha256": "a467256de9fb0b626e61df2dfb962422d933f47585d62c7fefa95481800e0fb6",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "49935bfd8de9",
+     "run_back": "49935bfd8de9",
+     "run_right": "49935bfd8de9",
+     "run_left": "49935bfd8de9"
+    }
    }
   },
   {
@@ -54,11 +60,17 @@
    "assembly": "WHT",
    "search": "Sera white",
    "pack": {
-    "file": "WHT-r1.pck",
-    "bytes": 594052,
-    "sha256": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac",
-    "model_sha256": "9e939097e464849a8e963fd8d1c5f03c72f4cc3d40f45ccd735c1761a1424c44",
-    "built_from": "SERA v617"
+    "file": "WHT-r2.pck",
+    "bytes": 657924,
+    "sha256": "5548fcca1eba00998178f7c82aa74e34ee32bde2753f6eb56ab254fd96efead8",
+    "model_sha256": "5d2bd317437bfd3f1a77d6e6e5289913a77b0aea2a118b0ce7b44a97f39553e1",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "748c4f858ce3",
+     "run_back": "748c4f858ce3",
+     "run_right": "748c4f858ce3",
+     "run_left": "748c4f858ce3"
+    }
    }
   },
   {
@@ -140,11 +152,17 @@
    "assembly": "VSP",
    "search": "Vespa",
    "pack": {
-    "file": "VSP-r1.pck",
-    "bytes": 1485020,
-    "sha256": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
-    "model_sha256": "5fefe148024fc5770e342c5bbb3d8e28ba6a3288429112460d9c2ca674c89331",
-    "built_from": "SERA v617"
+    "file": "VSP-r2.pck",
+    "bytes": 1500140,
+    "sha256": "b5bb7861faef7eae78d331e520cf988874b7698209d8ddd50385af685885d7a4",
+    "model_sha256": "97a6bceacb2bc5afaedae882fc20846f027c271d8a1774069e02b957cb29c739",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "92ecad5ecf33",
+     "run_back": "92ecad5ecf33",
+     "run_right": "92ecad5ecf33",
+     "run_left": "92ecad5ecf33"
+    }
    }
   },
   {
@@ -167,11 +185,17 @@
    "assembly": "S04",
    "search": "旧式重装備04",
    "pack": {
-    "file": "S04-r1.pck",
-    "bytes": 2654148,
-    "sha256": "0d3f71b5419b71324550520c0f50af0204e3c10172469b3625a73a70f765e0a9",
-    "model_sha256": "72429b6011f460466131177bacc9e0c88927b0cb2fab4234ce2202e281fc6d75",
-    "built_from": "SERA v617"
+    "file": "S04-r2.pck",
+    "bytes": 2688852,
+    "sha256": "0b83e65f3def9f3fac93dd123ba6c296c689210fd622852eb133a6a3d7883b1d",
+    "model_sha256": "983737e9ee332e58decde4b5ec9f07bcfa21c564a2a8ef41ba0d0fd44f01d0d9",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "0853636c2d46",
+     "run_back": "0853636c2d46",
+     "run_right": "0853636c2d46",
+     "run_left": "0853636c2d46"
+    }
    }
   },
   {
@@ -247,11 +271,17 @@
    },
    "search": "Finmech フィンメック フィン機",
    "pack": {
-    "file": "FIN-r1.pck",
-    "bytes": 2086724,
-    "sha256": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
-    "model_sha256": "0a7536fa4da28b7dc47d6e97a71169a982ba1a65b519ec4b2f6283f3c51494a3",
-    "built_from": "SERA v617"
+    "file": "FIN-r2.pck",
+    "bytes": 2137844,
+    "sha256": "d06e0bc6d45aba213afd4148b40b9e0d74cc2199c3b0beebb133dfa79f7314c1",
+    "model_sha256": "fb43520113c63586dd8ca40f9f2a0388632f73ff1870b804734e480c4ee9d469",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "ae7b9507be52",
+     "run_back": "ae7b9507be52",
+     "run_right": "ae7b9507be52",
+     "run_left": "ae7b9507be52"
+    }
    }
   },
   {
@@ -271,11 +301,17 @@
     "machine": "classic"
    },
    "pack": {
-    "file": "TIN-r1.pck",
-    "bytes": 1859292,
-    "sha256": "e31ea8349bb523c65242137b6597d91b498bbc6f671138c597f4fb6b73696fdc",
-    "model_sha256": "5aa909c29c2a505bf44a23fc8507e2b42d2d352f7896a285f9a88a795a47d3a6",
-    "built_from": "SERA v617"
+    "file": "TIN-r2.pck",
+    "bytes": 1840812,
+    "sha256": "bee71021604c2c059d93fe5a4db3d1108c178ad992ce75db92ee99fd6df014ec",
+    "model_sha256": "00da85e2dd90682092b0516a931176685e6cfab292bb8d07cc3b49a8458b6819",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "b7596072857b",
+     "run_back": "b7596072857b",
+     "run_right": "b7596072857b",
+     "run_left": "b7596072857b"
+    }
    }
   },
   {
@@ -297,11 +333,17 @@
    },
    "search": "Backpack",
    "pack": {
-    "file": "PAK-r1.pck",
-    "bytes": 2405460,
-    "sha256": "1084dcec343bd3578c5b366f6a6e8763d8826af4ff0c6cb1274ead1113f97f01",
-    "model_sha256": "5382bcf020beb5487747eb0c8c733d3783abade03290580367024eccd52d4580",
-    "built_from": "SERA v617"
+    "file": "PAK-r2.pck",
+    "bytes": 2387652,
+    "sha256": "42fa3411d8b1dbae82deb7a43e8882f5943e3eef2ba6f617da166d53404754f4",
+    "model_sha256": "57de2e33f5a45178355afd9f350fb70c0dac128e258db0b247d76ad9cfe1bc7c",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "ae7b9507be52",
+     "run_back": "ae7b9507be52",
+     "run_right": "ae7b9507be52",
+     "run_left": "ae7b9507be52"
+    }
    }
   },
   {
@@ -323,11 +365,17 @@
    },
    "search": "Orange",
    "pack": {
-    "file": "ORG-r1.pck",
-    "bytes": 1005540,
-    "sha256": "7c891bc5597e971956d6ab14b97c64dbf087a7d50a8c9e8e698171c4a3e41839",
-    "model_sha256": "7f48cf0998e49652792006260ea14b11c9cc975c4f9a8fdc2c69870a6f2e0c11",
-    "built_from": "SERA v617"
+    "file": "ORG-r2.pck",
+    "bytes": 1033268,
+    "sha256": "34bdb21a3b308812e93fdae3a9392b91310b31ad177c3cdcd82000db2c4993ef",
+    "model_sha256": "ac2c88aea74cb28f73577c15cd0a7e1cc28def76981ebd6dffabccd694f143be",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "11477e3b551d",
+     "run_back": "11477e3b551d",
+     "run_right": "11477e3b551d",
+     "run_left": "11477e3b551d"
+    }
    }
   },
   {
@@ -351,11 +399,17 @@
    },
    "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit",
    "pack": {
-    "file": "R07-r2.pck",
-    "bytes": 2846484,
-    "sha256": "aec6dd445c7a92f41d43a61276f7a1c95b112e68aa8f8cbe4f4d6f1db9a11e81",
-    "model_sha256": "29ed9ecc3f76b42c77956ba24985cebef5420b3ff48904f9cd1c5298cdf6143c",
-    "built_from": "SERA v621"
+    "file": "R07-r3.pck",
+    "bytes": 2881380,
+    "sha256": "50a277dab88640a65d313606ba5a439fca78eacd5758bfd081c121ac739adb38",
+    "model_sha256": "6c30e67197347f655e53954229c0bfe11b23b9469a0e4db0466c903f11cf2f9a",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "517ba786a024",
+     "run_back": "517ba786a024",
+     "run_right": "517ba786a024",
+     "run_left": "517ba786a024"
+    }
    }
   },
   {
@@ -374,11 +428,17 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane",
    "pack": {
-    "file": "KRG-r3.pck",
-    "bytes": 3136652,
-    "sha256": "33d07609899d68d490f27ebdf1b180930b8da0a0433e72a77e54b707834d50c4",
-    "model_sha256": "3eb7aefd62099697b6cf94b31240b7e602375a21a03d7fba4d893300c852d185",
-    "built_from": "SERA v633"
+    "file": "KRG-r4.pck",
+    "bytes": 3098828,
+    "sha256": "bfeb7259a8d4942a5b63066a64a7b3a52f8e501247c212b341d51c12e0fe28ec",
+    "model_sha256": "10408553dc97d19e2ce3c452315b56e8b261a4d10d495ac842e4f508f9f728ed",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "d427327cda67",
+     "run_back": "d427327cda67",
+     "run_right": "d427327cda67",
+     "run_left": "d427327cda67"
+    }
    },
    "studio": {
     "machine": "krg"
@@ -405,11 +465,17 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
-    "file": "AST-r2.pck",
-    "bytes": 3448140,
-    "sha256": "13a9e228c13a634f82d6d48444d731865fcefd3b71aec269301c5e3a44890337",
-    "model_sha256": "58be57ef2c12a460a2ec6c872a8e6fc251f3ac1806310f6d3a4da5e303c7cc80",
-    "built_from": "SERA v640"
+    "file": "AST-r3.pck",
+    "bytes": 3587452,
+    "sha256": "2c3a5206aca61f78dfafe1754286f90899159aed3470559c5ead3c57d891c0db",
+    "model_sha256": "2fad195fff9e857d76d5b43792118de573814e3ae40a0610614ca0fd4f317001",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "6ef484c6419c",
+     "run_back": "6ef484c6419c",
+     "run_right": "6ef484c6419c",
+     "run_left": "6ef484c6419c"
+    }
    }
   },
   {
@@ -432,11 +498,17 @@
    },
    "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚",
    "pack": {
-    "file": "IVR-r1.pck",
-    "bytes": 612652,
-    "sha256": "e6b35ed7ae216498e6d5aab6a4b85a525592ec8c1a8e119fd88076ae3d562a05",
-    "model_sha256": "b0e725892636bed3135de1a764447750e397f3ff79c7201354da4d57b2489a9b",
-    "built_from": "SERA v634"
+    "file": "IVR-r2.pck",
+    "bytes": 617596,
+    "sha256": "7e06d89dcb54d0ee66e60beab387901d11ddb719b6a81ea235bf4b1119647cca",
+    "model_sha256": "d9af77bfda7d93cf9cf16398851c4589e6c46c75043b502206d166433650033e",
+    "built_from": "SERA v645",
+    "tuning": {
+     "run_front": "66cebef2c3a3",
+     "run_back": "66cebef2c3a3",
+     "run_right": "66cebef2c3a3",
+     "run_left": "66cebef2c3a3"
+    }
    }
   },
   {
@@ -821,7 +893,13 @@
     "bytes": 648564,
     "sha256": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
     "model_sha256": "e31483910159565653babd531917df271b6232aeac9ff910173375f111171b1b",
-    "built_from": "SERA v620"
+    "built_from": "SERA v620",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Heavy_01": "9bbec6256ce8",
+     "Heavy_02": "7f393ab19805",
+     "Heavy_03": "494d2cdf19c5"
+    }
    }
   },
   {
@@ -1021,7 +1099,13 @@
     "bytes": 618412,
     "sha256": "00e178a532910ac3b323eaf77ea5793a44fad041aedc5cda1e24119651dcd3d8",
     "model_sha256": "a52aff2da48f2d24d6444f73e78cdfeda42aaccaec3e34c054dff23554a0eab7",
-    "built_from": "SERA v622"
+    "built_from": "SERA v622",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Heavy_01": "9bbec6256ce8",
+     "Heavy_02": "7f393ab19805",
+     "Heavy_03": "494d2cdf19c5"
+    }
    }
   },
   {
@@ -1541,7 +1625,13 @@
     "bytes": 699316,
     "sha256": "f509e011d3fcebbd6c69a735b1c9226c815b3f9a86f18334b55ddf94822cfce0",
     "model_sha256": "44ab0f78ac6b64c7808539e19d47a4a6bd86f4dad38676b30f15f61d5b7d5cd6",
-    "built_from": "SERA v637"
+    "built_from": "SERA v637",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Heavy_01": "9bbec6256ce8",
+     "Heavy_02": "7f393ab19805",
+     "Heavy_03": "494d2cdf19c5"
+    }
    }
   },
   {
@@ -1561,7 +1651,13 @@
     "bytes": 770868,
     "sha256": "5af4af1121a939c564d91227724f436514a589accbde44398fcd670866e4b8d0",
     "model_sha256": "3ca0de11865485e64a3e6de0f962f015d9f194398d721e8559c6ad091bddfadc",
-    "built_from": "SERA v637"
+    "built_from": "SERA v637",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Heavy_01": "9bbec6256ce8",
+     "Heavy_02": "7f393ab19805",
+     "Heavy_03": "494d2cdf19c5"
+    }
    }
   },
   {
@@ -1581,7 +1677,13 @@
     "bytes": 697444,
     "sha256": "b87560a037f161eeb989517399db04c5c94b710b3ff8d287bf0fc0cae2a5f942",
     "model_sha256": "d50dadeeeed23c3f270fffdde8f642f4b4888779f291423129b6c6f9f5f7dee2",
-    "built_from": "SERA v637"
+    "built_from": "SERA v637",
+    "tuning": {
+     "wait": "3e69c5d71081",
+     "Heavy_01": "9bbec6256ce8",
+     "Heavy_02": "7f393ab19805",
+     "Heavy_03": "494d2cdf19c5"
+    }
    }
   },
   {

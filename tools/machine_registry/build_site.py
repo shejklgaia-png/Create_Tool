@@ -2,9 +2,9 @@
 """Put viewer packs and the shared page into the portal.
 usage: build_site.py PACKS_FOLDER [ID ...]
 Copies PACKS_FOLDER/<ID>.pck (made by build_pack.py) to the shared viewer, records its size and hash in
-docs/machines.json, and rewrites the page from controls.html. A published pack is never overwritten: a
+docs/machines.json, notes the files and the time in docs/previews.json, and rewrites the page from controls.html. A published pack is never overwritten: a
 machine that changed gets the next file name (S13-r2.pck). The Godot web engine is shared by all machines."""
-import hashlib, json, re, shutil, sys
+import datetime, hashlib, json, re, shutil, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"
 site = docs/"previews/modeling/machine-viewer/r01"; engine = docs/"previews/modeling/sera-weapons/r3-native"
@@ -37,6 +37,11 @@ for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
     k = 1+int(re.search(r"-r(\d+)\.pck$", old["file"])[1]) if old else 1
     target = site/"packs"/f"{name}-r{k}.pck"; assert not target.exists(), target
     shutil.copy2(src, target)
-    by[name]["pack"] = dict(file=target.name, bytes=made["bytes"], sha256=made["pack_sha256"], model_sha256=made["model_sha256"], built_from=made["game_version"])
+    by[name]["pack"] = dict(file=target.name, bytes=made["bytes"], sha256=made["pack_sha256"], model_sha256=made["model_sha256"], built_from=made["game_version"], **({"tuning": made["tuning"]} if made.get("tuning") else {}))
 book.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
+book = docs/"previews.json"; data = json.loads(book.read_text(encoding="utf-8")); mine = next(p for p in data["projects"] if p["id"] == "machine-viewer")
+files = mine["versions"][0]["delivery_files_sha256"]; now = {**files, "index.html": sha(site/"index.html"), **{"packs/"+f.name: sha(f) for f in (site/"packs").glob("*.pck")}}
+if now != files:
+    mine["versions"][0]["delivery_files_sha256"] = dict(sorted(now.items())); mine["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    book.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 print("page", len(html), "packs", sum(1 for m in by.values() if m.get("pack")))

@@ -2,7 +2,7 @@ extends SceneTree
 ## Runs inside a copy of the game project (res://machine_registry/bake_player.gd).
 ## Records what the live SeraRig really shows for each full player set: the NEXUS stand,
 ## idle, four running directions, boost and the slashes. One folder per machine.
-## args: output folder, comma separated rig sets
+## args: output folder, comma separated rig sets [, right and left weapon sets such as LNC,AST]
 const Rig = preload("res://scripts/sera_rig.gd")
 const NexusPose = preload("res://scripts/sera_nexus_exhibit_pose.gd")
 const VespaPose = preload("res://scripts/sera_vespa_pose.gd")
@@ -15,6 +15,8 @@ const LABELS := {"nexus": "ネクサス", "wait": "待機", "run_front": "前進
 var player: CharacterBody3D
 var rig: Node3D
 var gear: RefCounted
+## What it carries: the plain sword and shield unless the third argument names others.
+var hands := ["AMB", "AMB"]
 var needs := {}
 var slot_of := {}
 var unowned := {}
@@ -27,6 +29,8 @@ var shown := {}
 func _initialize() -> void:
     await process_frame
     var args := OS.get_cmdline_user_args()
+    if args.size() > 2:
+        hands = Array(args[2].split(","))
     for id: String in args[1].split(","):
         needs = {}
         boxes = {}
@@ -85,7 +89,7 @@ func _bake(out: String, id: String) -> void:
     for clip: String in clips:
         list.append({"id": clip, "label": LABELS[clip], "loop": not clip.to_lower().begins_with("melee"), "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
-    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP", "clips": list}))
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP", "body": id, "hand": hands[0], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))
@@ -107,8 +111,8 @@ func _new_rig(ids: Array) -> void:
     gear = rig.equipment_handler
     for k in SLOTS.size():
         gear.select_part(SLOTS[k], ids[k], false)
-    gear.select_part("weapon_r", "AMB", false)
-    gear.select_part("weapon_l", "AMB", false)
+    gear.select_part("weapon_r", hands[0], false)
+    gear.select_part("weapon_l", hands[1], false)
     for i in 30:
         rig._process(1.0 / 60.0)
     unowned = {}

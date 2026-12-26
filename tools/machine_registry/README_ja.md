@@ -11,7 +11,7 @@
 
 ## 機体を足す・直す
 1. `docs/machines.json` に項目を足す。`id` は変えない。`name` は制作チャットの名前、`game_name` はゲーム内の名前。
-2. 本編の複製（読み込み済みのもの）の中で3Dデータを書き出す。
+2. 本編の複製（読み込み済みのもの）の中で3Dデータを書き出す。プレイヤー機体と武装は、複製の `assets/sera_part_tuning_data.gd` を先にモーションスタジオの最新（`parts_src/src/assets/`）に替える。
    - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）
    - ボス・NPC・本編に未登録のモデル：`models.json` に出典・正面の向き・動きの日本語名を書き、`bake_boss.gd -- models.json 出力先 ID [手元モデルのフォルダ]`
      - `models.json` は絶対パスで渡す（Godotは `--path` の場所を基準に読むため、相対パスでは止まる）。ボスの動きは毎秒60コマで記録する。
@@ -37,6 +37,17 @@
 4. `build_pack.py`、`build_site.py`、`build_portal.py` は機体と同じ。画像は本編の装備アイコンを余白だけ切り、`docs/machines/WR08.webp` に置く。
 5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
 6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。
+
+## モーションスタジオの調整が届いた時（必須。2026-12-26 ユーザー指示）
+アプリの「調整を送る」で届いた値は、モーションスタジオの機体一覧（`model.glb`）と、このポータルの共通ビューワーの両方へ反映する。どちらも本編のリグの記録なので、記録し直すまで古い動きのまま残る。
+1. `python3 refresh_tuned.py --check モーションスタジオ` で、古い記録を調べる（読むだけ）。
+2. `python3 refresh_tuned.py 本編 モーションスタジオ godot 作業場所 [ID ...]`（12機体で約2分半）。本編の複製に最新の調整を入れて記録し、古い動作だけを差し替える。
+   - モーションスタジオ：`model.glb` の古い動作と、`config.json` の `travel`（1周で進む距離）。形・関節・ほかの動作・ユーザーが作ったモーションは変えない。持つ武器は `config.json` の `parts` に合わせる（アストラ機は槍と丸盾）。
+   - ポータル：その機体と、両手武器の握りなどが変わった武装のパックを次の番号で作り、`machines.json`・`previews.json`・一覧ページを直す。
+   - 関節が変わっていて差し替えられない時は止まる。上の「機体を足す・直す」の手順でモデルごと作り直す。
+3. 前後の動きを画像で見る（モーションスタジオの `tools/preview.js`、公開ページ）。`check_registry.py` の「要対応」が0件になったら、両方のリポジトリの main に push する。
+
+記録には、使った調整の印が付く（モーションスタジオは動作の `extras.tuning`、ポータルは `machines.json` の `pack.tuning`）。印は、その機体のその動きに効く値だけから作る（`tuning_stamp.py`。本編の `sera_part_tuning.gd` の `total()` と同じ決まりなので、本編の決まりを変えたら一緒に直す）。印は手で書かない。発進・停止・旋回・ガードなど、一覧に無い動きの調整は、記録し直しの対象にならない。
 
 ## 本編から消した装備
 本編の `sera_prototype_catalog.gd` の `RETIRED_BLUEPRINTS` に入った型式は、ポータルとモーションスタジオにも残さない。2026-12-24のユーザー指示で、標準ブレード（WR01）、重装ブレード（WR02）、標準シールド（WL01）、強化シールド（WL02）、鳥脚（L03）、重装D脚部（L04）を外した。頼まれない限り戻さない。台帳・3Dデータ・画像を消し、`build_portal.py` と旧「組み換え」画面の `GONE` に型式を書く。残りは `check_registry.py` が見つける。

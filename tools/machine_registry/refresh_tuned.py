@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Bring the recordings of the machine lists up to the tuning that arrived in Motion Studio (user rule, 2026-12-26).
+usage: refresh_tuned.py GAME_ROOT STUDIO_ROOT GODOT WORK [ID ...]     no ID: every machine and weapon that is out of date
+       refresh_tuned.py --check STUDIO_ROOT                          only list what is out of date; exit 1 if anything is
+Rewrites in place, nothing is committed:
+  Motion Studio  machines/<id>/model.glb   only the stale clips; model, joints, other clips and the user's own motions stay
+                 machines/<id>/config.json the distance those clips travel
+  portal         packs/<ID>-rN.pck, docs/machines.json, docs/index.html
+WORK must not exist. The game folder is only read: the recording runs in a copy that carries the studio's values."""
+import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import numpy as np
+import tuning_stamp as T
+from make_studio_glb import rot, write
+here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"
+SPEED = {"run_front": (4.0625, 0), "run_back": (-4.0625, 0), "run_left": (0, 4.0625), "run_right": (0, -4.0625), "boost": (6.09375, 0)}   # m/s ahead, left
+
+def load(path):
+    b = Path(path).read_bytes(); n = int.from_bytes(b[12:16], "little"); return json.loads(b[20:20+n]), bytearray(b[28+n:])
+
+def hands(studio, folder):
+    worn = json.loads((studio/"machines"/folder/"config.json").read_text(encoding="utf-8")).get("parts", {})
+    return worn.get("weapon_r", "AMB"), worn.get("weapon_l", "AMB")
+
+def stale(studio):
+    """-> ({ID: [studio clips]}, {ID: [portal clips]}), {ID: studio folder}"""
+    rows = T.entries(studio/T.DATA); book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); old, packs, folders = {}, {}, {}
+    for m in book["machines"]:
+        if m["kind"] != "player" or m["state"] != "done": continue
+        packs[m["id"]] = differs(T.stamps(rows, m["id"], T.PLAYER), m.get("pack", {}).get("tuning", {}))
+        folder = (m.get("studio") or {}).get("machine")
+        if not folder or not (studio/"machines"/folder/"model.glb").is_file(): continue
+        folders[m["id"]] = folder; hand = hands(studio, folder)[0]
+        have = {a["name"]: a.get("extras", {}).get("tuning", "") for a in load(studio/"machines"/folder/"model.glb")[0]["animations"] if a["name"] in T.STUDIO}
+        old[m["id"]] = differs({n: T.stamp(rows, m["id"], T.STUDIO[n], hand) for n in have}, have)
+    return {k: v for k, v in old.items() if v}, {k: v for k, v in packs.items() if v}, folders
+
+def stale_weapons(studio, game):
+    rows = T.entries(studio/T.DATA); catalog = (game/"scripts/sera_prototype_catalog.gd").read_text(encoding="utf-8"); out = {}
+    for m in json.loads((docs/"machines.json").read_text(encoding="utf-8"))["weapons"]:
+        item = re.search(rf'"{m["id"]}": \{{.*?"rig_set": "(\w+)"', catalog, re.S)
+        if item and m.get("pack"): out[m["id"]] = differs(T.stamps(rows, "WHT", T.weapon_clips(m["kind"], item[1]), item[1] if m["kind"] == "weapon_r" else "AMB"), m["pack"].get("tuning", {}))
+    return {k: v for k, v in out.items() if v}
+
+def differs(want, have): return sorted(k for k in {*want, *have} if want.get(k, "") != have.get(k, ""))
+
+def mats(rows):
+    m = np.zeros(rows.shape[:-1]+(4, 4)); m[..., 3, 3] = 1; m[..., :3, :3] = rot(rows[..., 3:]); m[..., :3, 3] = rows[..., :3]; return m
+def world(local, parents):
+    out = []
+    for k, p in enumerate(parents): out.append(local[:, k] if p < 0 else out[p]@local[:, k])
+    return np.stack(out, 1)
+
+def splice(path, raw, clips, stamps, prefix):
+    """Replace the named clips. The joints of the studio model were moved onto their real hinges when it was made;
+    the still NEXUS stand, which no tuning touches, tells by how much."""
+    j, d = load(path); N = j["nodes"]; joints = raw["joints"]; parents = [x["parent"] for x in joints]
+    index = {n["name"]: i for i, n in enumerate(N) if n.get("name")}; above = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
+    at = [index.get(x["name"], index.get(prefix+x["name"])) for x in joints]
+    assert None not in at and len(at) == len(index), f"{path}: the joints changed, make the whole model again"
+    assert all(above.get(i) == (at[p] if p >= 0 else None) for i, p in zip(at, parents)), f"{path}: the joint tree changed"
+    def read(k):
+        a = j["accessors"][k]; v = j["bufferViews"][a["bufferView"]]; w = {"SCALAR": 1, "VEC3": 3, "VEC4": 4}[a["type"]]
+        return np.frombuffer(bytes(d), "<f4", a["count"]*w, v.get("byteOffset", 0)+a.get("byteOffset", 0)).reshape(-1, w).astype(float)
+    def now(name):
+        a = next(x for x in j["animations"] if x["name"] == name); got = {(c["target"]["node"], c["target"]["path"]): read(a["samplers"][c["sampler"]]["output"]) for c in a["channels"]}
+        n = max(len(v) for v in got.values()); full = lambda v: v if len(v) == n else np.tile(v[:1], (n, 1))
+        return np.stack([np.concatenate([full(got.get((i, "translation"), np.array([N[i].get("translation", [0, 0, 0])], float))), full(got.get((i, "rotation"), np.array([N[i].get("rotation", [0, 0, 0, 1])], float)))], 1) for i in at], 1)
+    game = lambda name: np.array(raw["clips"][name]["rows"], float)
+    a, b = world(mats(now("ネクサス")[:1]), parents)[0], world(mats(game("ネクサス")[:1]), parents)[0]
+    turned = np.degrees(np.arccos(np.clip((np.einsum("kij,kij->k", a[:, :3, :3], b[:, :3, :3])-1)/2, -1, 1))).max()
+    assert turned < 0.1, f"{path}: the still stand differs by {turned:.2f} degrees, make the whole model again"
+    shift = np.einsum("kji,kj->ki", b[:, :3, :3], a[:, :3, 3]-b[:, :3, 3]); shift[np.linalg.norm(shift, axis=1) < 5e-4] = 0
+    slides = {c["target"]["node"] for x in j["animations"] if x["name"] in T.STUDIO for c in x["channels"] if c["target"]["path"] == "translation"}
+    def put(v):
+        v = np.asarray(v, "<f4")
+        while len(d) % 4: d.append(0)
+        j["bufferViews"].append(dict(buffer=0, byteOffset=len(d), byteLength=v.nbytes)); d.extend(v.tobytes())
+        acc = dict(bufferView=len(j["bufferViews"])-1, componentType=5126, count=len(v), type="SCALAR" if v.ndim == 1 else f"VEC{v.shape[1]}")
+        if v.ndim == 1 or v.shape[1] == 3: acc.update(min=np.atleast_1d(v.min(0)).tolist(), max=np.atleast_1d(v.max(0)).tolist())
+        j["accessors"].append(acc); return len(j["accessors"])-1
+    for name in clips:
+        rows = game(name.replace("突き", "斬撃")).copy(); length = raw["clips"][name.replace("突き", "斬撃")]["length"]
+        rows[..., :3] += np.einsum("fkij,kj->fki", rot(rows[..., 3:]), shift)
+        for k, p in enumerate(parents):
+            if p >= 0: rows[:, k, :3] -= shift[p]
+        ts = put(np.linspace(0, length, len(rows))); old = next(x for x in j["animations"] if x["name"] == name); channels, samplers = [], []
+        def track(i, path_, v): samplers.append(dict(input=ts, output=put(v), interpolation="LINEAR")); channels.append(dict(sampler=len(samplers)-1, target=dict(node=i, path=path_)))
+        for k, i in enumerate(at):
+            q = rows[:, k, 3:].copy()
+            for f in range(1, len(q)):
+                if q[f]@q[f-1] < 0: q[f] *= -1
+            if np.abs(q-np.array(N[i].get("rotation", [0, 0, 0, 1]))).max() > 1e-5: track(i, "rotation", q)
+            if i in slides or np.linalg.norm(rows[:, k, :3]-np.array(N[i].get("translation", [0, 0, 0])), axis=1).max() > 5e-4: track(i, "translation", rows[:, k, :3])
+        extras = {k: v for k, v in old.get("extras", {}).items() if k != "tuning"}
+        if stamps.get(name): extras["tuning"] = stamps[name]
+        old.update(samplers=samplers, channels=channels, extras=extras)
+        if not extras: del old["extras"]
+        print(f"  {name} {length:.3f}s")
+    write(path, *pack(j, d))
+
+def pack(j, d):
+    """Drop the numbers no clip or mesh uses any more, so the file does not grow with every refresh."""
+    spots = [(p["attributes"], k) for m in j.get("meshes", []) for p in m["primitives"] for k in p["attributes"]]+[(p, "indices") for m in j.get("meshes", []) for p in m["primitives"] if "indices" in p]
+    assert not any("targets" in p for m in j.get("meshes", []) for p in m["primitives"]), "morph targets are not handled"
+    spots += [(s, k) for a in j["animations"] for s in a["samplers"] for k in ("input", "output")]+[(s, "inverseBindMatrices") for s in j.get("skins", []) if "inverseBindMatrices" in s]
+    kept = sorted({o[k] for o, k in spots}); new = {a: i for i, a in enumerate(kept)}
+    for o, k in spots: o[k] = new[o[k]]
+    j["accessors"] = [j["accessors"][a] for a in kept]; spots = [(a, "bufferView") for a in j["accessors"]]+[(i, "bufferView") for i in j.get("images", []) if "bufferView" in i]
+    kept = sorted({o[k] for o, k in spots}); new = {v: i for i, v in enumerate(kept)}; out = bytearray(); views = []
+    for o, k in spots: o[k] = new[o[k]]
+    for v in kept:
+        one = dict(j["bufferViews"][v]); a = one.get("byteOffset", 0)
+        while len(out) % 4: out.append(0)
+        one["byteOffset"] = len(out); out += d[a:a+one["byteLength"]]; views.append(one)
+    j["bufferViews"] = views; return j, out
+
+def travel(path, raw, clips):
+    t = path.read_text(encoding="utf-8"); start = t.index('"travel"')
+    for name in clips:
+        if T.STUDIO[name] not in SPEED: continue
+        s = raw["clips"][name]["length"]; ahead, left = SPEED[T.STUDIO[name]]; num = r"-?[\d.]+"; row = r"\[\s*"+r"\s*,\s*".join([num]*5)+r"\s*\]"
+        found = re.compile(rf'"{re.escape(name)}"\s*:\s*\[\s*{row}\s*,\s*({row})\s*\]').search(t, start); assert found, f"{path}: travel of {name}"
+        values = iter([f"{round(s, 4):g}", str(round(left*s, 3)), "0", str(round(ahead*s, 3)), "0"])
+        t = t[:found.start(1)]+re.sub(num, lambda _: next(values), found[1])+t[found.end(1):]
+    json.loads(t); path.write_text(t, encoding="utf-8")
+
+def main(game, studio, godot, work, only):
+    old, packs, folders = stale(studio); arms = stale_weapons(studio, game); packs.update(arms); chosen = [i for i in {**old, **packs} if not only or i in only]
+    if not chosen: print("記録はどれも最新"); return
+    work.mkdir(parents=True); copy = work/"game"; copy.mkdir(); log = work/"log"; log.mkdir(); (work/"packs").mkdir()
+    subprocess.run(["bash", "-c", 'set -o pipefail; git -C "$1" archive HEAD | tar -x -C "$2"', "_", str(game), str(copy)], check=True)
+    for a, b in ((T.DATA, "assets/sera_part_tuning_data.gd"), (T.CODE, "scripts/sera_part_tuning.gd")): (copy/b).write_bytes((studio/a).read_bytes())
+    (copy/"machine_registry").mkdir()
+    for f in here.glob("*.gd"): (copy/"machine_registry"/f.name).write_bytes(f.read_bytes())
+    def run(name, *args):
+        with open(log/f"{name}.log", "w") as f: done = subprocess.run([str(a) for a in args], stdout=f, stderr=subprocess.STDOUT)
+        text = (log/f"{name}.log").read_text(errors="replace"); assert done.returncode == 0 and not re.search(r"SCRIPT ERROR|Parse Error", text), f"{log/name}.log"
+        return text
+    run("import", godot, "--headless", "--editor", "--path", copy, "--import", "--quit"); print("本編の複製を用意。記録するのは", " ".join(chosen))
+    def one(i):
+        if i in old: run(f"studio-{i}", godot, "--headless", "--path", copy, "-s", "res://machine_registry/studio_player.gd", "--", work/"raw", i, ",".join(hands(studio, folders[i])))
+        if i in packs:
+            run(f"portal-{i}", godot, "--headless", "--path", copy, "-s", f"res://machine_registry/bake_{'weapon' if i in arms else 'player'}.gd", "--", work/"baked", i)
+            (work/"packs"/f"{i}.json").write_text(run(f"pack-{i}", sys.executable, here/"build_pack.py", copy, work/"baked"/i, work/"stage"/i, godot, work/"packs"/f"{i}.pck").splitlines()[-1])
+    with ThreadPoolExecutor(4) as pool: list(pool.map(one, chosen))
+    rows = T.entries(copy/"assets/sera_part_tuning_data.gd")
+    for i in chosen:
+        if i not in old: continue
+        folder = studio/"machines"/folders[i]; raw = json.loads((work/"raw"/i/"raw.json").read_text()); hand = hands(studio, folders[i])[0]; print("モーションスタジオ", folders[i])
+        splice(folder/"model.glb", raw, old[i], {n: T.stamp(rows, i, T.STUDIO[n], hand) for n in old[i]}, i+"_"); travel(folder/"config.json", raw, old[i])
+        fixed = [n for n in old[i] if n in json.loads((folder/"config.json").read_text(encoding="utf-8")).get("thumbs", {})]
+        if fixed: print("  一覧の一枚(thumbs)の秒を見直す:", *fixed)
+    made = [i for i in chosen if i in packs]
+    if made: print(run("site", sys.executable, here/"build_site.py", work/"packs", *made).strip()); print(run("portal", sys.executable, here/"build_portal.py").strip())
+    old, packs, _ = stale(studio); print("残り", old, packs, stale_weapons(studio, game))
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--check"] and len(sys.argv) == 3:
+        a, b, _ = stale(Path(sys.argv[2]))
+        for i, c in a.items(): print("モーションスタジオの記録が古い:", i, *c)
+        for i, c in b.items(): print("ポータルの記録が古い:", i, *c)
+        sys.exit(bool(a or b))
+    if len(sys.argv) < 5: sys.exit(__doc__)
+    main(*[Path(a).resolve() for a in sys.argv[1:5]], sys.argv[5:])

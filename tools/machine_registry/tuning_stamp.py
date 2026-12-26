@@ -1,0 +1,49 @@
+"""Which tuning from Motion Studio a recorded clip was made with.
+The user tunes the moves part by part in Motion Studio (sera_part_tuning_data.gd). The machine lists of Motion Studio and
+of the portal play recordings, so a recording goes stale when the values change. Each recording keeps a short stamp of the
+values that shaped it; the same rules as total() in the game's sera_part_tuning.gd decide which values those are.
+A clip without any value has the stamp "" and never needs a new recording."""
+import hashlib, json, re
+from pathlib import Path
+DATA = "parts_src/src/assets/sera_part_tuning_data.gd"      # in the Motion Studio repository
+CODE = "parts_src/src/scripts/sera_part_tuning.gd"
+TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC"); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
+TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
+CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
+# clip -> the moves seen in it. A strike or a guard ends back in the idle stand.
+MOVES = {"wait": ["idle"], "run_front": ["run"], "run_back": ["run"], "run_left": ["run"], "run_right": ["run"], "boost": ["boost"]}
+PLAYER = [*MOVES, "melee1", "Melee2", "Melee3"]
+STUDIO = {"待機-loop": "wait", "前進-loop": "run_front", "後退-loop": "run_back", "左移動-loop": "run_left", "右移動-loop": "run_right", "ブースト-loop": "boost",
+    **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))}}
+
+def entries(path): return [json.loads(line) for line in re.findall(r"^\s*(\{.*\}),?\s*$", Path(path).read_text(encoding="utf-8"), re.M)]
+def version(path): return int(re.search(r"const VERSION := (\d+)", Path(path).read_text(encoding="utf-8"))[1])
+def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Claw_0", "Vespa"))
+def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
+
+def total(rows, slot, body, weapon, move):
+    out = {}; arms = slot == "arms"; both = weapon in TWO_HANDS
+    for e in rows:
+        scope, held = e.get("motion", "*"), e.get("weapon", "*")
+        if e["slot"] != slot or e["part"] not in ("*", body) or e.get("torso", "*") not in ("*", body): continue
+        if not (scope in (move, "*") or scope == "carry" and move in CARRY or scope == "strike" and strike(move)): continue
+        if scope == "*" and arms and both and not (move in CARRY or move.startswith("Heavy_")): continue
+        if arms and weapon in LANCES and move not in ("guard", "Bash") and held == "*": continue
+        if held not in ("CLAW" if arms and claw(weapon) else "*", weapon): continue
+        for k, v in e["v"].items(): out[k] = out.get(k, 0)+v
+    if arms: out = {k: v for k, v in out.items() if (k in CLAW_KEYS if claw(weapon) else (k in TWO_HAND_KEYS) == both)}
+    return {k: round(float(v), 4) for k, v in sorted(out.items()) if v}
+
+def stamp(rows, body, clip, weapon="AMB"):
+    if clip in ("nexus", "solo"): return ""
+    seen = {f"{move} {slot}": t for move in MOVES.get(clip, [clip, "idle"]) for slot in ("head", "torso", "arms", "legs") if (t := total(rows, slot, body, weapon, move))}
+    return hashlib.sha256(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:12] if seen else ""
+
+def stamps(rows, body, clips, weapon="AMB"):
+    return {c: s for c in clips if (s := stamp(rows, body, c, weapon))}
+
+def weapon_clips(kind, item):
+    if kind == "weapon_l": return ["wait", "guard", "Bash"]
+    if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
+    if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03"]
+    return ["wait", "Melee_katana", "Melee_katana2"] if item == "K" else ["wait", "melee1", "Melee2", "Melee3"]

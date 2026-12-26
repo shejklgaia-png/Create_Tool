@@ -5,6 +5,7 @@ GAME_ROOT is the same game copy the machine was baked in. STAGE must not exist.
 Prints a JSON receipt line with the hashes of the model and of every game source used."""
 import hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
+import tuning_stamp
 root, baked, stage, godot, out = [Path(a).resolve() for a in sys.argv[1:6]]
 here = Path(__file__).resolve().parent
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -31,6 +32,9 @@ for args in (["--headless", "--editor", "--path", stage, "--import", "--quit"], 
     done = subprocess.run([godot, *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     bad = [line for line in done.stdout.splitlines() if re.search(r"SCRIPT ERROR|Parse Error|SHADER ERROR|Failed", line)]
     assert done.returncode == 0 and not bad, (done.returncode, bad[:5])
+told = json.loads((baked/"machine.json").read_text(encoding="utf-8")); tuned = {}
+if "body" in told:   # a player machine, or a weapon in its hands: note the Motion Studio tuning it was recorded with
+    tuned = tuning_stamp.stamps(tuning_stamp.entries(root/"assets/sera_part_tuning_data.gd"), told["body"], [c["id"] for c in told["clips"]], told["hand"])
 print(json.dumps({"id": baked.name, "bytes": out.stat().st_size, "pack_sha256": sha(out), "model_sha256": sha(baked/"model.scn"),
     "game_version": re.search(r'config/name="([^"]+)"', (root/"project.godot").read_text(encoding="utf-8"))[1],
-    "viewer_sha256": sha(here/"machine_viewer.gd"), "game_sources": len(seen)}))
+    "viewer_sha256": sha(here/"machine_viewer.gd"), "game_sources": len(seen), "tuning": tuned}))

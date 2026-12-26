@@ -2,9 +2,11 @@
 """Find machines and weapons that are missing from the game, the portal or Motion Studio.
 usage: check_registry.py GAME_ROOT STUDIO_ROOT
 Every machine must be playable in the game, viewable in the portal and editable in Motion Studio
-(user rule, 2026-12-24). Exit 1 means something is missing. Reads only."""
+(user rule, 2026-12-24). The recordings in both machine lists must also carry the latest tuning sent from Motion Studio
+(user rule, 2026-12-26). Exit 1 means something is missing or out of date. Reads only."""
 import hashlib, json, re, sys
 from pathlib import Path
+import refresh_tuned, tuning_stamp
 game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents[2]/"docs"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 data = json.loads((docs/"machines.json").read_text(encoding="utf-8")); machines = data["machines"]; by = {m["id"]: m for m in machines}
@@ -66,5 +68,11 @@ for x in sorted(folders):
     for m in machines:
         if (m.get("studio") or {}).get("machine") == x and m["kind"] != kind: bad.append(f"スタジオの {x} の kind がポータルの {m['kind']} と違う")
 bad += [f"スタジオの {x} がポータルにない" for x in sorted(folders-used)]
+# Tuning sent from Motion Studio -> both machine lists (user rule, 2026-12-26)
+in_studio, in_portal, _ = refresh_tuned.stale(studio)
+for where, rows in (("モーションスタジオの機体一覧", in_studio), ("ポータルの機体一覧", in_portal), ("ポータルの武装", refresh_tuned.stale_weapons(studio, game))):
+    for x, clips in rows.items(): bad.append(f"{x} の{where}に、送られた調整が入っていない: {' '.join(clips)}(refresh_tuned.py を実行)")
+a, b = tuning_stamp.version(studio/tuning_stamp.DATA), tuning_stamp.version(game/"assets/sera_part_tuning_data.gd")
+if a != b: print(f"参考: 調整の版はモーションスタジオ {a}、ゲーム本体 {b}。ゲーム本体へ入れるのは、ユーザーが許した時だけ")
 print(len(machines), "機体と", len(weapons), "武装を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))
