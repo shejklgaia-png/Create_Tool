@@ -8,7 +8,7 @@ const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
 ## Lances thrust instead of slashing.
 const LANCES := ["LNC"]
 ## Rapiers thrust, sweep, then thrust from a deep coil.
-const RAPIERS := ["RPA", "RPB"]
+const RAPIERS := ["RPA", "RPB", "RPC"]
 const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め突き"}
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")

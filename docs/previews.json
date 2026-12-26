@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T21:39:32Z",
+      "updated_at": "2026-12-26T22:45:30Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -27,6 +27,7 @@
             "packs/AST-r6.pck": "72492a9738ac89a85051d35da7eecc6332baff7264b13f3985924b95b6ff89bf",
             "packs/BAN-r1.pck": "39b153a14040f1017231736d047be821483ece5e538bebb5a1ed2e875c5cf22e",
             "packs/BARRAGE-r1.pck": "e6191dc64cb2a53ee3107a1c69174e50334e0b819ad384c9d9c0a2694698a697",
+            "packs/BASILISK-r1.pck": "0e56a7d33af9cb6f0af8ea77d75a95c727f3c020adc40cb203d5855e28b3e5e6",
             "packs/BEN-r1.pck": "013ec146bf6f7ed0f4947fea868c3d5826816814fd623c006f8b70c495b15b73",
             "packs/BIKEMAN-r2.pck": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
             "packs/BITTARAN-r2.pck": "df202e6c1ccbece02e4e5fa95a2276391100200da7f47845fd8798f0e37aa4b2",
@@ -106,6 +107,7 @@
             "packs/WL14-r2.pck": "6c15e8615f43d2ee354b096ed67e497bc142f4ca78e53da5020d57be1f9be96e",
             "packs/WL15-r1.pck": "c22aae3bec7c247580b07aa205b34d2d03800b1f714a699c3e5be78265e33d9b",
             "packs/WL16-r1.pck": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
+            "packs/WL17-r1.pck": "80d518e61bfd140137b3af4badb3b8b6e1a9182e824a2472d0bb819e5109dd49",
             "packs/WR03-r1.pck": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
             "packs/WR04-r1.pck": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
             "packs/WR05-r1.pck": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",
@@ -162,7 +164,8 @@
             "packs/WR56-r1.pck": "fdf6de9023374edde57a857e3caee4d59ea9828a957b4e270bea3df9e099fe8f",
             "packs/WR57-r1.pck": "8c2d3908fbe6a110fde77f525686181ec66ec97b2fe668da401faed7aa55949a",
             "packs/WR58-r1.pck": "038ddcdb08dde87d337ce8867bf71b8bda385b25edb6e881c0c578dcc13ca4ba",
-            "packs/WR59-r1.pck": "7a840f373cee78ac3328f65e3b7ca75dc4883560bcd6f1ab0dab87442fe739f8"
+            "packs/WR59-r1.pck": "7a840f373cee78ac3328f65e3b7ca75dc4883560bcd6f1ab0dab87442fe739f8",
+            "packs/WR60-r1.pck": "c43030d04183732dd25c9b6e6e8573dac1350f1d88ade04b518940a147c380d0"
           }
         }
       ]

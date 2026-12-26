@@ -1791,6 +1791,26 @@
    }
   },
   {
+   "id": "BASILISK",
+   "name": "バジリスク",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "バジリスク",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "角のある人型の上半身と、肋骨の並ぶ蛇の体を持つ機械のナーガ。右手のレイピアと左手の円盾、長い尾で戦う。14動作、19,646三角形。名前は仮。",
+   "studio": {
+    "machine": "basilisk"
+   },
+   "search": "Basilisk ナーガ naga 蛇 へび ラミア 角 レイピア 円盾 尾 肋骨 ボス 紫 黒鉄",
+   "pack": {
+    "file": "BASILISK-r1.pck",
+    "bytes": 2762908,
+    "sha256": "0e56a7d33af9cb6f0af8ea77d75a95c727f3c020adc40cb203d5855e28b3e5e6",
+    "model_sha256": "f6d4306fe7d60debe44f499dd180175553860d90879854fa4a2cdc8de594e596",
+    "built_from": "SERA v690"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",
@@ -2987,6 +3007,26 @@
    }
   },
   {
+   "id": "WR60",
+   "name": "蛇鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新214で配信",
+   "note": "返しの付いた鉤と湾曲した護拳が手を囲む、紫と黒鉄のレイピア。ボス「バジリスク」の剣と同じ形。突き、払い、溜めた突きの三段。盾と一緒に持てる。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "レイピア 細剣 突き 剣 rapier sword ジャコウ jakou 蛇 へび 護拳 バジリスク 紫",
+   "pack": {
+    "file": "WR60-r1.pck",
+    "bytes": 644932,
+    "sha256": "c43030d04183732dd25c9b6e6e8573dac1350f1d88ade04b518940a147c380d0",
+    "model_sha256": "d7626c0213370aed6b213469021fd42bb83f416ef418cccfedadbade27ce8a19",
+    "built_from": "SERA v690"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",
@@ -3262,6 +3302,26 @@
     "sha256": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
     "model_sha256": "2bcb0ed2bea4487fa8882bd794b273b18bc4e3495898e8177f0e72aca7318ccb",
     "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "WL17",
+   "name": "蛇鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新214で配信",
+   "note": "紫の十字の骨が四枚の黒鉄の板を留める円盾。ボス「バジリスク」の盾と同じ形。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield 円盾 丸盾 十字 蛇 へび ジャコウ jakou バジリスク 紫",
+   "pack": {
+    "file": "WL17-r1.pck",
+    "bytes": 555156,
+    "sha256": "80d518e61bfd140137b3af4badb3b8b6e1a9182e824a2472d0bb819e5109dd49",
+    "model_sha256": "4fdbcd58f0e4318831cc0bd0d7fb4bd87d5727558179e39ca18b1c8d3fe28481",
+    "built_from": "SERA v690"
    }
   }
  ]

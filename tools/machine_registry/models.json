@@ -670,5 +670,24 @@
    "Hit": "よろけ",
    "Defeat": "撃破"
   }
+ },
+ "BASILISK": {
+  "model": "res://basilisk_gate/BASILISK.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "這い進む",
+   "Back-loop": "這い退く",
+   "TurnL-loop": "左へ向き直る",
+   "TurnR-loop": "右へ向き直る",
+   "Fang_Thrust": "牙突き",
+   "Triple_Thrust": "三連突き",
+   "Shield_Bash": "盾打ち",
+   "Tail_Reap": "尾の薙ぎ",
+   "Hood_Drop": "鎌首落とし",
+   "Serpent_Rush": "蛇行突進",
+   "Intro_Boot": "起動",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
  }
 }
