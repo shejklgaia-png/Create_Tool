@@ -188,6 +188,12 @@
       "src": "media/bgm/rinkai-oniki-v01.mp3"
     },
     {
+      "id": "assai-kikou-v01",
+      "title": "圧砕機構",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/assai-kikou-v01.mp3"
+    },
+    {
       "id": "prism-drive-ambient",
       "title": "Prism Drive（アンビエント版）",
       "category": "制作曲：ボス戦・アンビエント",
