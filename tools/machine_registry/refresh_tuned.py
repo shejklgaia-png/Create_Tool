@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Bring the recordings of the machine lists up to the tuning that arrived in Motion Studio (user rule, 2026-12-26).
 usage: refresh_tuned.py GAME_ROOT STUDIO_ROOT GODOT WORK [ID ...]     no ID: every machine and weapon that is out of date
+       refresh_tuned.py --since GAME_COMMIT GAME_ROOT STUDIO_ROOT GODOT WORK
+                                                                     the game's own scripts changed the moves: compare with the game at that commit
        refresh_tuned.py --check STUDIO_ROOT                          only list what is out of date; exit 1 if anything is
 A recording is out of date when its values changed, or when the calculation behind them did (sera_part_tuning.gd, patch.py).
 In that second case every machine is played with the old and the new calculation, and only the clips that move differently
@@ -150,8 +152,8 @@ def travel(path, raw, clips):
         t = t[:found.start(1)]+re.sub(num, lambda _: next(values), found[1])+t[found.end(1):]
     json.loads(t); path.write_text(t, encoding="utf-8")
 
-def main(game, studio, godot, work, only):
-    old, packs, folders = stale(studio); arms = stale_weapons(studio, game); packs.update(arms); moved = calc_changed(studio)
+def main(game, studio, godot, work, only, since=None):
+    old, packs, folders = stale(studio); arms = stale_weapons(studio, game); packs.update(arms); moved = bool(since) or calc_changed(studio)
     if moved and only: sys.exit("動きの計算が変わっている。ID を付けずに、全部を比べる")
     if not moved and not [i for i in {**old, **packs} if not only or i in only]: print("記録はどれも最新"); return
     work.mkdir(parents=True); copy = work/"game"; log = work/"log"; log.mkdir(); (work/"packs").mkdir()
@@ -159,15 +161,15 @@ def main(game, studio, godot, work, only):
         with open(log/f"{name}.log", "w") as f: done = subprocess.run([str(a) for a in args], stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **env})
         text = (log/f"{name}.log").read_text(errors="replace"); assert done.returncode == 0 and not re.search(r"SCRIPT ERROR|Parse Error", text), f"{log/name}.log"
         return text
-    def prepare(to, code, patch):
-        to.mkdir(); subprocess.run(["bash", "-c", 'set -o pipefail; git -C "$1" archive HEAD | tar -x -C "$2"', "_", str(game), str(to)], check=True)
+    def prepare(to, code, patch, commit="HEAD"):
+        to.mkdir(); subprocess.run(["bash", "-c", 'set -o pipefail; git -C "$1" archive "$3" | tar -x -C "$2"', "_", str(game), str(to), commit], check=True)
         (to/"assets/sera_part_tuning_data.gd").write_bytes((studio/T.DATA).read_bytes()); (to/"scripts/sera_part_tuning.gd").write_bytes(code)
         (work/f"patch-{to.name}.py").write_bytes(patch); run(f"patch-{to.name}", sys.executable, work/f"patch-{to.name}.py", to); (to/"machine_registry").mkdir()
         for f in here.glob("*.gd"): (to/"machine_registry"/f.name).write_bytes(f.read_bytes())
         load_all = [godot, "--headless", "--editor", "--path", to, "--import", "--quit"]
         try: run(f"import-{to.name}", *load_all)
         except AssertionError: run(f"import-{to.name}", *load_all)      # the editor sometimes fails while closing, after everything is imported
-    ready = [(copy, (studio/T.CODE).read_bytes(), (studio/T.PATCH).read_bytes())]+([(work/"before", *calc_before(studio))] if moved else [])
+    ready = [(copy, (studio/T.CODE).read_bytes(), (studio/T.PATCH).read_bytes())]+([(work/"before", *calc_before(studio), since or "HEAD")] if moved else [])
     with ThreadPoolExecutor(2) as pool: list(pool.map(lambda job: prepare(*job), ready))
     if moved:
         book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); weapons = [m["id"] for m in book["weapons"] if m.get("pack", {}).get("tuning")]
@@ -210,5 +212,6 @@ if __name__ == "__main__":
         for i, c in b.items(): print("ポータルの記録が古い:", i, *c)
         if calc_changed(Path(sys.argv[2])): print("動きの計算が、記録した時と違う(ID を付けずに実行すると、動きが変わった機体だけを録り直す)")
         sys.exit(bool(a or b or calc_changed(Path(sys.argv[2]))))
-    if len(sys.argv) < 5: sys.exit(__doc__)
-    main(*[Path(a).resolve() for a in sys.argv[1:5]], sys.argv[5:])
+    args = sys.argv[1:]; since = args[1] if args[:1] == ["--since"] else None; args = args[2:] if since else args
+    if len(args) < 4: sys.exit(__doc__)
+    main(*[Path(a).resolve() for a in args[:4]], args[4:], since)

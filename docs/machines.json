@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "3ddc845b88f7",
+ "tuning_calc": "3910a1016f47",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -27,11 +27,11 @@
    },
    "search": "SERA13 重装型 重装13",
    "pack": {
-    "file": "S13-r3.pck",
-    "bytes": 3316812,
-    "sha256": "5a798b9e274c7a19b7a7d6501aa99254aad8fb246b16045d59a85d900b181757",
-    "model_sha256": "4821790ee8d86322bf08d59fdb8f4d889e570ef1c02184a6023d8aeba849f092",
-    "built_from": "SERA v656",
+    "file": "S13-r4.pck",
+    "bytes": 3318364,
+    "sha256": "7f0f92ee55582730d010ce2af12b81500b532c214b37455533ca1083998a4461",
+    "model_sha256": "d2b6ce8a384ed6248121ca0e99862686dbf7ffce8516cac7f27737567ef4f2f6",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "49935bfd8de9",
      "run_back": "49935bfd8de9",
@@ -186,11 +186,11 @@
    "assembly": "S04",
    "search": "旧式重装備04",
    "pack": {
-    "file": "S04-r3.pck",
-    "bytes": 2692788,
-    "sha256": "358846b82be8cafe27c980cdfbe762f6720cf8ac28015f373c552a0a51aaa007",
-    "model_sha256": "cee1025a1ef86b3545ec84422654fba163ef0686c5c852ac303d0607dc066d22",
-    "built_from": "SERA v656",
+    "file": "S04-r4.pck",
+    "bytes": 2695892,
+    "sha256": "6131cf956d6698e8d0a7565907e0bf3a0b86aaf0ff38f92ddb1ca399657fb5b4",
+    "model_sha256": "83681a0bd68c9ba1f478238eb3ffd2d2a4d353f0349fad46c5bd5eea37d9b303",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "0853636c2d46",
      "run_back": "0853636c2d46",
@@ -217,11 +217,11 @@
     "machine": "neon"
    },
    "pack": {
-    "file": "NEON-r3.pck",
-    "bytes": 846140,
-    "sha256": "bc4ec09d26a240a93420d055dc95757cbefac9c9aed4f8e64146f9853f2dfbd1",
-    "model_sha256": "b424584b0e25f876492971eaa64a98a8e2ce283f524e69df2ff13dfeed3775d7",
-    "built_from": "SERA v662"
+    "file": "NEON-r4.pck",
+    "bytes": 846764,
+    "sha256": "1ed3dfcdc3ed231100cbd18122bf5a1b8e03e3b9955b66c9b53d2ee25c198e30",
+    "model_sha256": "9b31715b68b866a49efe1f2b7058273e63187fa9ead1e332b37a387e3a366074",
+    "built_from": "SERA v672"
    }
   },
   {
@@ -301,11 +301,11 @@
     "machine": "classic"
    },
    "pack": {
-    "file": "TIN-r2.pck",
-    "bytes": 1840812,
-    "sha256": "bee71021604c2c059d93fe5a4db3d1108c178ad992ce75db92ee99fd6df014ec",
-    "model_sha256": "00da85e2dd90682092b0516a931176685e6cfab292bb8d07cc3b49a8458b6819",
-    "built_from": "SERA v645",
+    "file": "TIN-r3.pck",
+    "bytes": 1849164,
+    "sha256": "1cea74faa3b8e33eaa826dd97bb24b6337b61d2c0c7a9ce9404c4c872e5ac181",
+    "model_sha256": "b0e11fee446bb53eff9d861a24f8ac1cc99b758ae0db93c2883634a039fe555f",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "b7596072857b",
      "run_back": "b7596072857b",
@@ -428,11 +428,11 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane",
    "pack": {
-    "file": "KRG-r4.pck",
-    "bytes": 3098828,
-    "sha256": "bfeb7259a8d4942a5b63066a64a7b3a52f8e501247c212b341d51c12e0fe28ec",
-    "model_sha256": "10408553dc97d19e2ce3c452315b56e8b261a4d10d495ac842e4f508f9f728ed",
-    "built_from": "SERA v645",
+    "file": "KRG-r5.pck",
+    "bytes": 3103516,
+    "sha256": "abc0d8fd1ffcd59bfd65087761c76a59acb384a9e969825fd04e629ae8079058",
+    "model_sha256": "c2b6fe7f1a5ac21e54806c131c5f4326366540b5a01c1e71f73702dea30aaacc",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "d427327cda67",
      "run_back": "d427327cda67",
@@ -465,11 +465,11 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
-    "file": "AST-r5.pck",
-    "bytes": 3615500,
-    "sha256": "f289f04d94ed10a0d6e73e838243a948290c89db615fd304d2958e5f529fbe6c",
-    "model_sha256": "99d24ed4857de1a185213cd1f12b6254c78d3cac456bafe28457943b96e0a2ea",
-    "built_from": "SERA v656",
+    "file": "AST-r6.pck",
+    "bytes": 3617820,
+    "sha256": "72492a9738ac89a85051d35da7eecc6332baff7264b13f3985924b95b6ff89bf",
+    "model_sha256": "7fd8c20ceac15223d5be807ef3201a068de5f1d8cd1393df331fa28689fe6444",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "6ef484c6419c",
      "run_back": "6ef484c6419c",
@@ -498,17 +498,45 @@
    },
    "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚",
    "pack": {
-    "file": "IVR-r2.pck",
-    "bytes": 617596,
-    "sha256": "7e06d89dcb54d0ee66e60beab387901d11ddb719b6a81ea235bf4b1119647cca",
-    "model_sha256": "d9af77bfda7d93cf9cf16398851c4589e6c46c75043b502206d166433650033e",
-    "built_from": "SERA v645",
+    "file": "IVR-r3.pck",
+    "bytes": 618524,
+    "sha256": "2c9921c492787dc4683a3bbdd9e1a27e2a5c13adf90fcfc2b4ab8beaefafe260",
+    "model_sha256": "6ff0a85edd7ea7bcda75bd588d9676fbe7dfef371a5dd258d37aadee648fac8d",
+    "built_from": "SERA v672",
     "tuning": {
      "run_front": "66cebef2c3a3",
      "run_back": "66cebef2c3a3",
      "run_right": "66cebef2c3a3",
      "run_left": "66cebef2c3a3"
     }
+   }
+  },
+  {
+   "id": "SUI",
+   "name": "翠嵐機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "翠嵐機",
+   "parts": {
+    "head": "H22",
+    "torso": "T20",
+    "arms": "A20",
+    "legs": "L21",
+    "booster": "B16"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "青緑の装甲と紺の脚の、細身の軽量機。二つの目は黒いバイザーの奥で光る。肩から水平に伸びる槍、釣鐘形の前腕、背中に斜めの四枚の刃。武器は付かない。名前は仮。更新144で配信。",
+   "studio": {
+    "machine": "suiran",
+    "parts": true
+   },
+   "search": "SUI Suiran 翠嵐 すいらん 青緑 緑 軽量 細身 ツインアイ バイザー",
+   "pack": {
+    "file": "SUI-r1.pck",
+    "bytes": 656020,
+    "sha256": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
+    "model_sha256": "fe7a4ceea43e6edb02be6b3a62f45162d3f308adc0de8f9e9171a93f6e21dc0b",
+    "built_from": "SERA v672"
    }
   },
   {
