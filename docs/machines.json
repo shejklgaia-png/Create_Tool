@@ -216,13 +216,12 @@
     "parts": true,
     "machine": "neon"
    },
-   "assembly": "NEON",
    "pack": {
-    "file": "NEON-r1.pck",
-    "bytes": 819436,
-    "sha256": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
-    "model_sha256": "c5b4b4217c11c2b392c03611d037e459cdba59b513106b4243f6bc52808049c3",
-    "built_from": "SERA v617"
+    "file": "NEON-r2.pck",
+    "bytes": 838812,
+    "sha256": "d231e6ef1969dc1225af6a648697f438c6934cc4220eeaefb494b2f47dec753f",
+    "model_sha256": "3df34871e7000f549aafe6cd9683c8e931417a567aae8c0c589949c97035d8dd",
+    "built_from": "SERA v656"
    }
   },
   {

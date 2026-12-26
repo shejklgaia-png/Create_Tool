@@ -98,6 +98,8 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
     var parts := []
     var floor_at := INF
     for m: MeshInstance3D in meshes:
+        if m.layers == 0:
+            continue # NEON's hidden original: its layers are drawn instead.
         var word: String = called.find_key(carrier[m.get_parent()])
         var at: Transform3D = fixed[m.get_parent()] * m.transform
         var materials := []
