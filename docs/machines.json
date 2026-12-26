@@ -413,6 +413,33 @@
    }
   },
   {
+   "id": "IVR",
+   "name": "白刃機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "白刃機",
+   "parts": {
+    "head": "H21",
+    "torso": "T19",
+    "arms": "A19",
+    "legs": "L20"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白い流線形の装甲と濃紺の筋肉のような芯の、細身で脚の長い機体。くちばし形の兜、外へ巻く肩の角、二つに割れた足先。背中のブースターと武器は付かない。名前は仮。更新121で配信。",
+   "studio": {
+    "machine": "ivr",
+    "parts": true
+   },
+   "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚",
+   "pack": {
+    "file": "IVR-r1.pck",
+    "bytes": 612652,
+    "sha256": "e6b35ed7ae216498e6d5aab6a4b85a525592ec8c1a8e119fd88076ae3d562a05",
+    "model_sha256": "b0e725892636bed3135de1a764447750e397f3ff79c7201354da4d57b2489a9b",
+    "built_from": "SERA v634"
+   }
+  },
+  {
    "id": "TYPES",
    "name": "TYPE-S",
    "kind": "player",
