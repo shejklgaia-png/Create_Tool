@@ -1562,17 +1562,20 @@
    "id": "KNUCKLE",
    "name": "スマッシャーV",
    "kind": "boss",
-   "state": "ready",
-   "game": "未登録",
-   "game_name": "ナックル（仮）",
-   "state_note": "本編へ入れる承認待ち",
-   "search": "Knuckle smasher",
+   "state": "done",
+   "game_name": "スマッシャーV",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "大きな両腕と、前腕の中で伸び縮みする杭で殴る重装のボス。正拳、連打、叩きつけ、なぎ払い、突き上げ、踏みつけ、裏拳、跳び込み、突進で戦う。20動作、18,771三角形。",
+   "studio": {
+    "machine": "smasher-v"
+   },
+   "search": "Knuckle smasher SMASHER V ナックル 重腕 拳 パンチ 殴る 重機 オレンジ ボス",
    "pack": {
-    "file": "KNUCKLE-r1.pck",
-    "bytes": 2435160,
-    "sha256": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
-    "model_sha256": "58955b32910b6127d160c0947ea32df532d5c175ed93b9b4959807021447bf48",
-    "built_from": "SERA v617"
+    "file": "KNUCKLE-r2.pck",
+    "bytes": 3385592,
+    "sha256": "bd9ef84fcd09615574a1b3584df3c8cc9ccff9484a31e8d2f680747062e14580",
+    "model_sha256": "5b8f4de43c1d3381d5d02a16f3557bccee018b2898de9e4d0003689f2dd345c2",
+    "built_from": "SERA v694"
    }
   },
   {

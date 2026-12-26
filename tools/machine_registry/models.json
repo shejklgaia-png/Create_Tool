@@ -269,17 +269,28 @@
   "training_target": true
  },
  "KNUCKLE": {
-  "model": "local://KNUCKLE.glb",
+  "model": "res://smasher_gate/SMASHER.glb",
   "clips": {
    "Idle-loop": "待機",
    "Walk-loop": "歩行",
-   "Punch": "殴り",
-   "Slam": "叩きつけ",
-   "Sweep": "なぎ払い",
-   "Roar": "咆哮",
-   "Hit": "被弾",
-   "ArmBreak_R": "右腕の破壊",
-   "Down": "撃破"
+   "Back-loop": "後退",
+   "Turn-loop": "左へ向き直る",
+   "TurnR-loop": "右へ向き直る",
+   "Straight": "杭打ち正拳",
+   "OneTwo": "左右の連打",
+   "Slam": "両拳の叩きつけ",
+   "Sweep": "低いなぎ払い",
+   "Upper": "突き上げ",
+   "Stamp": "踏みつけ",
+   "BackfistR": "右の裏拳",
+   "BackfistL": "左の裏拳",
+   "Leap": "跳び込み打ち",
+   "ChargeReady": "突進（構え）",
+   "Charge-loop": "突進（走り）",
+   "ChargeEnd": "突進（終わり）",
+   "Intro": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
   }
  },
  "MARION": {

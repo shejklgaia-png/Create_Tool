@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T23:35:42Z",
+      "updated_at": "2026-12-26T23:45:30Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -53,7 +53,7 @@
             "packs/IVR-r3.pck": "2c9921c492787dc4683a3bbdd9e1a27e2a5c13adf90fcfc2b4ab8beaefafe260",
             "packs/KAM-r1.pck": "ecbca5e651450222a8df4495492de78b43269e3ca7e66f08b8de0f96268b9a63",
             "packs/KITE-r3.pck": "0e61c5ac3f4ae1dcc325ff2c1c5fc356bb7846fdcb79384599d9cfa129fd99e3",
-            "packs/KNUCKLE-r1.pck": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
+            "packs/KNUCKLE-r2.pck": "bd9ef84fcd09615574a1b3584df3c8cc9ccff9484a31e8d2f680747062e14580",
             "packs/KRG-r5.pck": "abc0d8fd1ffcd59bfd65087761c76a59acb384a9e969825fd04e629ae8079058",
             "packs/LONGBOW-r1.pck": "f97846cc55be54de45220775a86c203b39584161b0b18ef73d987198e9dc279b",
             "packs/MAK-r1.pck": "08fd8046c4b0e3ed09773af69bfafad1d8a8a83ea0d1017f0725d5b47310541c",
