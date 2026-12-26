@@ -378,16 +378,16 @@
   "model": "res://paladin_gate/PALADIN.glb",
   "clips": {
    "Idle-loop": "待機",
-   "Walk-loop": "歩行",
-   "Side-loop": "横歩き",
-   "Turn-loop": "足踏み（左旋回）",
-   "Back": "飛び退き",
+   "Walk-loop": "前進（滑り）",
+   "Side-loop": "左への滑り",
+   "SideR-loop": "右への滑り",
+   "Back": "後退",
    "Attack_Slash": "二連斬り",
-   "Attack_Sweep": "居合薙ぎ",
-   "Attack_HeavySlam": "跳躍叩きつけ",
+   "Attack_Sweep": "薙ぎ払い",
+   "Attack_HeavySlam": "飛翔叩きつけ",
    "Thrust_Ready": "突進突きの構え",
    "Dash-loop": "突進突き",
-   "Thrust_End": "突進突きの残心",
+   "Thrust_End": "突進突きの制動",
    "Attack_WingShot": "翼の光弾",
    "Attack_WingBurst": "翼刃の開放",
    "Intro": "登場",
@@ -398,20 +398,20 @@
    "Walk-loop": [
     0,
     0,
-    1.95,
+    5.52,
     0
    ],
    "Side-loop": [
-    0.6,
+    2.4,
     0,
     0,
     0
    ],
-   "Turn-loop": [
+   "SideR-loop": [
+    -2.4,
     0,
     0,
-    0,
-    80
+    0
    ],
    "Dash-loop": [
     0,
