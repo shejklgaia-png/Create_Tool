@@ -10,7 +10,7 @@ CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 NO_SHIELD = (*TWO_HANDS, "K"); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
-FISTS = {"RBD": "RBF"}      # fighting arms -> the built-in "weapon": nothing is carried, the clips are those of the claws
+FISTS = {"RBD": "RBF", "TWN": "TWB"}      # arms with a built-in "weapon" (fists, twin blades): nothing is carried, the clips are those of the claws
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
 # clip -> the moves seen in it. A strike or a guard ends back in the idle stand.
@@ -18,7 +18,7 @@ MOVES = {"wait": ["idle"], "run_front": ["run"], "run_back": ["run"], "run_left"
 def player(body): return [*MOVES, *(("Claw_01", "Claw_02", "Claw_03") if body in FISTS else ("melee1", "Melee2", "Melee3"))]
 STUDIO = {"待機-loop": "wait", "前進-loop": "run_front", "後退-loop": "run_back", "左移動-loop": "run_left", "右移動-loop": "run_right", "ブースト-loop": "boost",
     **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))},
-    **{f"拳撃{k+1}": clip for k, clip in enumerate(("Claw_01", "Claw_02", "Claw_03"))}}
+    **{f"{word}{k+1}": clip for word in ("拳撃", "双剣") for k, clip in enumerate(("Claw_01", "Claw_02", "Claw_03"))}}
 
 def calc(code, patch):
     """How the values become a pose. The stamps only see the values, so docs/machines.json keeps this next to them ("tuning_calc")."""

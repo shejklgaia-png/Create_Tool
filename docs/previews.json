@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T17:45:03Z",
+      "updated_at": "2026-12-26T18:44:16Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -70,6 +70,7 @@
             "packs/KRG-r4.pck": "bfeb7259a8d4942a5b63066a64a7b3a52f8e501247c212b341d51c12e0fe28ec",
             "packs/KRG-r5.pck": "abc0d8fd1ffcd59bfd65087761c76a59acb384a9e969825fd04e629ae8079058",
             "packs/LONGBOW-r1.pck": "f97846cc55be54de45220775a86c203b39584161b0b18ef73d987198e9dc279b",
+            "packs/MAR-r1.pck": "9f1d8991bd1b0d007a179eaa3833c162a28f3f928af07d44393e5f62429e673e",
             "packs/MARION-r1.pck": "7809ee8f48ad36189e77c4e04136e4cc08ca155378321c69867694382c4fdf5d",
             "packs/MARION-r2.pck": "739d8ef30e29ff58bb3891412bb5bd52edcb7a6d8af7ab0358b0aa3e34dbed65",
             "packs/MARION-r3.pck": "c5decf1fd46b4d7996f2aa991293a7663f8abc6210b0bb9684e1046aaf14f681",
@@ -123,6 +124,7 @@
             "packs/TIN-r3.pck": "1cea74faa3b8e33eaa826dd97bb24b6337b61d2c0c7a9ce9404c4c872e5ac181",
             "packs/TUSKER-r1.pck": "fde70829e3f65992a58cc1952d6a7447a1f194d268ed5d2ab6cdfa0dc772cc15",
             "packs/TUSKER-r2.pck": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",
+            "packs/TWN-r1.pck": "ada3e8ebc9163a4750d4abeeaa69e6ce4f67fe47f47779485f26bd21d7aec7fb",
             "packs/VSP-r1.pck": "840477db537b704725c7fd32127bb0e6bb90492af9fe3670c029b1df42d080ac",
             "packs/VSP-r2.pck": "b5bb7861faef7eae78d331e520cf988874b7698209d8ddd50385af685885d7a4",
             "packs/VSP-r3.pck": "34e3b94ad560b5902d666674e95e690d97839963d61e5d68c39f0e33db913414",

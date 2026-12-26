@@ -12,7 +12,7 @@
 ## 機体を足す・直す
 1. `docs/machines.json` に項目を足す。`id` は変えない。`name` は制作チャットの名前、`game_name` はゲーム内の名前。
 2. 本編の複製（読み込み済みのもの）の中で3Dデータを書き出す。プレイヤー機体と武装は、複製の `assets/sera_part_tuning_data.gd` を先にモーションスタジオの最新（`parts_src/src/assets/`）に替える。
-   - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）。拳兎機（`RBD`）の「格闘腕」は武器と盾を持たず、斬撃の代わりに拳撃1〜3を記録する。同じ種類の腕を足した時は `tuning_stamp.py` の `FISTS` に書く
+   - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）。拳兎機（`RBD`）の「格闘腕」は武器と盾を持たず、斬撃の代わりに拳撃1〜3を記録する。双剣機（`TWN`）の「ツインブレード腕」も同じで、名前は双剣1〜3（`bake_player.gd` の `BLADES`）。同じ種類の腕を足した時は `tuning_stamp.py` の `FISTS` に書く
    - ボス・NPC・本編に未登録のモデル：`models.json` に出典・正面の向き・動きの日本語名を書き、`bake_boss.gd -- models.json 出力先 ID [手元モデルのフォルダ]`
      - `models.json` は絶対パスで渡す（Godotは `--path` の場所を基準に読むため、相対パスでは止まる）。ボスの動きは毎秒60コマで記録する。
      - 動作に付く移動は、GLBの各動作の `extras.travel`（`[[秒, 左, 上, 前, 左回り(度)], …]`）から自動で入る。カイトは `bank`（動作データの場所）から読む。どちらにもない時だけ `travel` に表を、1周で進む量は `round` に `[左, 上, 前, 左回り]` を書く。

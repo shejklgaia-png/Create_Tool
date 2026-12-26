@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "fae9660bd12b",
+ "tuning_calc": "52024a6f52f2",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -677,6 +677,60 @@
     "sha256": "e9fc8902830e96c3ce3912cfc58bfaad75fe5ca15e9959888683a0bfb805f053",
     "model_sha256": "e3465768c20947ea46a96a2742eb45102d02300cf6b8cb7fe637849ff96ced22",
     "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "MAR",
+   "name": "丸装甲機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "丸装甲機",
+   "parts": {
+    "head": "H28",
+    "torso": "T26",
+    "arms": "A26",
+    "legs": "L27"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と黒の、丸い装甲の機体。黒いバイザーに輪の形の目が一つ光り、襟が耳のように立つ。胸に二つの吸気タービン。専用のブースターはない。名前は仮。更新205で配信。",
+   "studio": {
+    "machine": "marusou",
+    "parts": true
+   },
+   "search": "MAR Marusou 丸装甲 まるそうこう 丸い 白 黒 単眼 一つ目 タービン 襟",
+   "pack": {
+    "file": "MAR-r1.pck",
+    "bytes": 611052,
+    "sha256": "9f1d8991bd1b0d007a179eaa3833c162a28f3f928af07d44393e5f62429e673e",
+    "model_sha256": "1412c4eaca71f646b9aca28abc55cd509067f8791be57a07580472e8a13424a2",
+    "built_from": "SERA v680"
+   }
+  },
+  {
+   "id": "TWN",
+   "name": "双剣機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "双剣機",
+   "parts": {
+    "head": "H29",
+    "torso": "T27",
+    "arms": "A27",
+    "legs": "L28"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と灰色の角ばった機体。両腕の先が長い剣の「ツインブレード腕」で、手がなく、武器と盾は持てない。攻撃は両手クローの動きを使う。専用のブースターはない。名前は仮。更新205で配信。",
+   "studio": {
+    "machine": "souken",
+    "parts": true
+   },
+   "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子",
+   "pack": {
+    "file": "TWN-r1.pck",
+    "bytes": 582540,
+    "sha256": "ada3e8ebc9163a4750d4abeeaa69e6ce4f67fe47f47779485f26bd21d7aec7fb",
+    "model_sha256": "b9c3ed8b884f9bea9e03d1e537903bcf70e5ff9f657ce009372f38c65f55aeea",
+    "built_from": "SERA v680"
    }
   },
   {
