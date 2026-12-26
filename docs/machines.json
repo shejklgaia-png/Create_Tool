@@ -824,6 +824,26 @@
    }
   },
   {
+   "id": "RUSTAPE",
+   "name": "ラストエイプ",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ラストエイプ",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "錆びた黄塗装の重機ゴリラ型のボス。全高約6m。こぶしで床を突いて歩き、左右の叩きつぶしと正拳で狙う。動きは17種類、ゲーム用モデルは19,850三角形。",
+   "studio": {
+    "machine": "rust-ape"
+   },
+   "search": "Rust Ape ゴリラ 重機 錆 さび こぶし",
+   "pack": {
+    "file": "RUSTAPE-r1.pck",
+    "bytes": 6972940,
+    "sha256": "be78019453a285242a4e78f7c022f40626853e4a2279c3c25ca5d5d8d165a1c1",
+    "model_sha256": "f0444fddcf7014debc99e112ebc0e27523a528e9cf090c8382463fa5521a3e42",
+    "built_from": "SERA v661"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",
