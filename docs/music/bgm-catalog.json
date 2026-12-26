@@ -200,6 +200,24 @@
       "src": "media/bgm/crimson-overdrive-ambient-hard-v01.mp3"
     },
     {
+      "id": "hai-no-koe-v01",
+      "title": "灰の声",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/hai-no-koe-v01.mp3"
+    },
+    {
+      "id": "rinkai-souretsu-v01",
+      "title": "臨界葬列",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/rinkai-souretsu-v01.mp3"
+    },
+    {
+      "id": "daremo-inai-inori-v02",
+      "title": "誰もいない祈り",
+      "category": "制作曲：戦闘・アクション",
+      "src": "media/bgm/daremo-inai-inori-v02.mp3"
+    },
+    {
       "id": "prism-drive-ambient",
       "title": "Prism Drive（アンビエント版）",
       "category": "制作曲：ボス戦・アンビエント",
