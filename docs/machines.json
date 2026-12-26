@@ -405,11 +405,11 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金",
    "pack": {
-    "file": "AST-r1.pck",
+    "file": "AST-r2.pck",
     "bytes": 3448140,
-    "sha256": "5880cf32145fc4c9e1cd4bbfe37afca13e33ec9ec733b0eeb1f289357e8d240e",
-    "model_sha256": "ea73f836c389458bed0d5cd9729a24d636e6751da8535afc4ed76e87139d1ba1",
-    "built_from": "SERA v624"
+    "sha256": "13a9e228c13a634f82d6d48444d731865fcefd3b71aec269301c5e3a44890337",
+    "model_sha256": "58be57ef2c12a460a2ec6c872a8e6fc251f3ac1806310f6d3a4da5e303c7cc80",
+    "built_from": "SERA v640"
    }
   },
   {
@@ -1257,18 +1257,18 @@
    "kind": "weapon_r",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
-   "release": "更新111で配信",
+   "release": "更新111で配信（突きの動きは更新125で修正）",
    "note": "鱗を巻き上げたような槍。三段の突きで攻める。盾と一緒に持てる。動きは仮。",
    "studio": {
     "parts": true
    },
    "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou",
    "pack": {
-    "file": "WR28-r1.pck",
-    "bytes": 1559076,
-    "sha256": "308c3be09c81fd8b2e3d616343217ad1b9644d6bf0d350edeacf75d6d448e2c7",
-    "model_sha256": "b684a9ddceb1b5b5d33d210e7b333217a1d312f1d003ad4fdc5993df62e9fe33",
-    "built_from": "SERA v624"
+    "file": "WR28-r2.pck",
+    "bytes": 1559940,
+    "sha256": "3a6a68fa1e9f470d143a2513e388c0aecf9f5de800a3fb65c197e4699ab42ace",
+    "model_sha256": "224eeffac50267e7851499fb070641a8c1645b6f9eb4c70bbcdf086556880381",
+    "built_from": "SERA v640"
    }
   },
   {

@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T04:48:17Z",
+      "updated_at": "2026-12-26T05:00:21Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、アストラ機と槍WR28と丸盾WL15はv624の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、丸盾WL15はv624の姿、アストラ機と槍WR28は突きとブーストの肩を直したv640の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -25,6 +25,7 @@
             "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
             "packs/ARIA-r1.pck": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
             "packs/AST-r1.pck": "5880cf32145fc4c9e1cd4bbfe37afca13e33ec9ec733b0eeb1f289357e8d240e",
+            "packs/AST-r2.pck": "13a9e228c13a634f82d6d48444d731865fcefd3b71aec269301c5e3a44890337",
             "packs/BIKEMAN-r1.pck": "ec5ca2b3ab88d451dbc32c7ed823f5fd8fa4f448e3c69dec9e22644633f06ff8",
             "packs/BITTARAN-r1.pck": "e91ca98ef775bde1a565882d52b2e7679025158a35137e2b56517cdebde52ea6",
             "packs/BOSSB-r1.pck": "f616d9c8fbe190be6feaade5d2ffa89a09591a1452689d3312b4a3d50c52601c",
@@ -104,6 +105,7 @@
             "packs/WR26-r1.pck": "8cca37ef4ddd3913b0873100fbba3c93b327db2880a92c47d508d9b2cb8f6f5c",
             "packs/WR27-r1.pck": "eb7e78e6d7558a2ee94ffe2c70ac056390dccb26830e74d19a2ff1d68ca42209",
             "packs/WR28-r1.pck": "308c3be09c81fd8b2e3d616343217ad1b9644d6bf0d350edeacf75d6d448e2c7",
+            "packs/WR28-r2.pck": "3a6a68fa1e9f470d143a2513e388c0aecf9f5de800a3fb65c197e4699ab42ace",
             "packs/WR29-r1.pck": "992a9bbcc195675eaa63ac24c1dacf1cafc467095af4d21f0d5ac30e90bac43b",
             "packs/WR30-r1.pck": "0df3a16ed4d1dbfbb1419070c3f42ca6b52ac7f90ae60d5c3fc679430ac0acaf",
             "packs/WR31-r1.pck": "1ae6c84752774ab28a328fa6977ff25a50856dcf71c6a3b99fd996b516fb7d4c",
