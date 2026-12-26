@@ -1372,6 +1372,206 @@
    }
   },
   {
+   "id": "WR34",
+   "name": "閃鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "椀形のつばと紫の宝石を備えた、細身のレイピア。突き、払い、溜めた突きの三段。盾と一緒に持てる。",
+   "studio": {
+    "parts": true
+   },
+   "search": "レイピア 細剣 突き 剣 rapier sword センコウ senkou 閃 銀 紫 椀",
+   "pack": {
+    "file": "WR34-r1.pck",
+    "bytes": 686372,
+    "sha256": "ac4ee3f2da05bc9ef402323a9cf3499bad5010c927f63cd3b7bd5c589bff6366",
+    "model_sha256": "0033f26f7bbe29821adb39ab0125fb773fea8cdca42cd42fac66e8edc7136cef",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR35",
+   "name": "天鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "天球儀を模した輪のつばに、青紫の核を抱く細身のレイピア。突き、払い、溜めた突きの三段。盾と一緒に持てる。",
+   "studio": {
+    "parts": true
+   },
+   "search": "レイピア 細剣 突き 剣 rapier sword テンコウ tenkou 天 天球儀 輪 青紫 金",
+   "pack": {
+    "file": "WR35-r1.pck",
+    "bytes": 660068,
+    "sha256": "0e8d51b46c9a8fa65233fe7d291f846af969920b5c4fda00ead45fa5e94988bf",
+    "model_sha256": "4aa9ed7d2eca3181901755d651c771438cde7f5950b03b4b1cc5a15b6eaea134",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR36",
+   "name": "獅鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "つばの左右に獅子が吠える、幅広の片手剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade シコウ shikou 獅子 ライオン lion 金 緑",
+   "pack": {
+    "file": "WR36-r1.pck",
+    "bytes": 680644,
+    "sha256": "9914bdf83e7c0b13cd30f5a7914d387b71859df0bb792a7518d0cd2a031b8d68",
+    "model_sha256": "f7472b91ad8ba92aa2bc1f14e08646141b3f0ebde0f3a2713e67bf540146af1b",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR37",
+   "name": "竜鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "二頭の竜がつばで渦を巻き、刃が炎のように波打つ片手剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade リュウコウ ryukou 竜 龍 ドラゴン dragon 波 フランベルジュ 赤",
+   "pack": {
+    "file": "WR37-r1.pck",
+    "bytes": 800980,
+    "sha256": "403139a9db26490135d33a83a0dbb0ffdccdcff96b6bdd29df6e4f947947d28f",
+    "model_sha256": "d9eef2c456285f3955b4210cff2a516f432bbf4b703ddb471c9b8de020adaa48",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR38",
+   "name": "塔鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "尖塔と飾り窓を刃元に組んだ、大聖堂の片手剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade トウコウ toukou 塔 大聖堂 cathedral 窓 青",
+   "pack": {
+    "file": "WR38-r1.pck",
+    "bytes": 730516,
+    "sha256": "b94487590ea46dac678c22b690fd17f6d2685196a666f2d16a70cbc809e29ca1",
+    "model_sha256": "ec4dc41bade0b38cc6a24d3ab83fec75bc258fa7b8f3a1f199134244274279c8",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR39",
+   "name": "鷲鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "柄頭に鷲を据え、枝の護拳で手を包む曲刀。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 曲刀 サーベル sabre sword blade シュウコウ shuukou 鷲 eagle 枝 反り",
+   "pack": {
+    "file": "WR39-r1.pck",
+    "bytes": 748596,
+    "sha256": "9d81fe0d2399d750dfb80c4cd70be96b4c10d96159ec0bdc060e8be8371ccd6b",
+    "model_sha256": "a54a3681571cb0527f871ffbfe6066ec8dd29d5692dff7fcca814e195c19dcc3",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR40",
+   "name": "豹鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "籠形のつばで手を包み、柄頭から豹が睨む片手剣。",
+   "studio": {
+    "parts": true
+   },
+   "search": "片手剣 ブレード 剣 sword blade ヒョウコウ hyoukou 豹 leopard 籠 緑",
+   "pack": {
+    "file": "WR40-r1.pck",
+    "bytes": 751780,
+    "sha256": "d5f9942440bc467a096de0cf9e6c15574bc079eb0ec62541a09de362035c8bca",
+    "model_sha256": "59cdf866650849b5e9eedd262fb5ba62fb8ce51f1b2e6b6245565f807474cdf8",
+    "built_from": "SERA v640"
+   }
+  },
+  {
+   "id": "WR41",
+   "name": "鵬鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "両手で使う大剣。翼と舵輪をつばに組んだ機械仕掛け。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ホウコウ houkou 鵬 翼 舵輪 機械 大型",
+   "pack": {
+    "file": "WR41-r1.pck",
+    "bytes": 699316,
+    "sha256": "f509e011d3fcebbd6c69a735b1c9226c815b3f9a86f18334b55ddf94822cfce0",
+    "model_sha256": "44ab0f78ac6b64c7808539e19d47a4a6bd86f4dad38676b30f15f61d5b7d5cd6",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR42",
+   "name": "炉鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "両手で使う大剣。四角く重い刃の中に、炉の火を抱える。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ロコウ rokou 炉 火 四角 大型",
+   "pack": {
+    "file": "WR42-r1.pck",
+    "bytes": 770868,
+    "sha256": "5af4af1121a939c564d91227724f436514a589accbde44398fcd670866e4b8d0",
+    "model_sha256": "3ca0de11865485e64a3e6de0f962f015d9f194398d721e8559c6ad091bddfadc",
+    "built_from": "SERA v637"
+   }
+  },
+  {
+   "id": "WR43",
+   "name": "曙鋼",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新124で配信",
+   "note": "両手で使う大剣。銀の装甲の合わせ目を、金の光の筋が走る。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ショコウ shokou 曙 光 銀 金 装甲 大型",
+   "pack": {
+    "file": "WR43-r1.pck",
+    "bytes": 697444,
+    "sha256": "b87560a037f161eeb989517399db04c5c94b710b3ff8d287bf0fc0cae2a5f942",
+    "model_sha256": "d50dadeeeed23c3f270fffdde8f642f4b4888779f291423129b6c6f9f5f7dee2",
+    "built_from": "SERA v637"
+   }
+  },
+  {
    "id": "WL03",
    "name": "メカニカルシールド",
    "kind": "weapon_l",

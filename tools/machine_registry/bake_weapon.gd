@@ -7,6 +7,9 @@ const BODY := "WHT"
 const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
 ## Lances thrust instead of slashing.
 const LANCES := ["LNC"]
+## Rapiers thrust, sweep, then thrust from a deep coil.
+const RAPIERS := ["RPA", "RPB"]
+const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め突き"}
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
@@ -65,6 +68,8 @@ func _bake(out: String, id: String) -> void:
         var label: String = "体当たり" if claw and clip == "Bash" else NAMES.get(clip, "")
         if item in LANCES:
             label = label.replace("斬撃", "突き")
+        if item in RAPIERS:
+            label = RAPIER_NAMES.get(clip, label)
         if label == "":
             label = "斬撃%d" % (HeavySword.CLIPS.find(clip) + 1)
         list.append({"id": clip, "label": label, "loop": clip in ["solo", "wait"], "box": boxes[clip]})

@@ -6,14 +6,14 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-25T22:48:29Z",
+      "updated_at": "2026-12-26T04:48:17Z",
       "updated_for": "R01:1",
       "versions": [
         {
           "version": "R01",
           "path": "previews/modeling/machine-viewer/r01.html",
           "status": "Godotネイティブ描画 / PCのブラウザで確認 / 実Android未確認",
-          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、アストラ機と槍WR28と丸盾WL15はv624の姿、片手剣WR29〜WR33はv627の姿）のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
+          "description": "プレイヤー機体、ボス、訓練用ターゲット、武装を1つのページで表示。プレイヤー機体は本編v618、武装は本編v620（盾WL05〜WL14と斧WR08〜WR17はv621。WL08・WL13・WL14は大型化した後の姿、WR15は両手武器にしたv622の姿、両手のクローWR18〜WR27はv623の姿、アストラ機と槍WR28と丸盾WL15はv624の姿、片手剣WR29〜WR33はv627の姿、レイピアWR34・WR35と片手剣WR36〜WR40と両手剣WR41〜WR43はv637の姿（WR40は柄頭の向きを直したv640の姿））のリグに装備させて記録した姿勢と動き、クアッドは配信版（更新96）のモデル。ボスH・B・G・Iは本編v622のモデル。URLの m で機体か武装の型式、part で部位を選ぶ。台帳は machines.json。",
           "git_blob_sha": "dc2932a966d2c39a2d6443de69d13d709c3cdf34",
           "delivery_files_sha256": {
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
@@ -38,15 +38,18 @@
             "packs/DANSEUSE-r4.pck": "595015ba08fd9dcbb684b0399605094e1c3aa53f71de3514b6051b5262b77ce3",
             "packs/FIN-r1.pck": "fc8d4e536fcf0f541c9f2fadf2e130f9a3d3cde95d61f35fb078828b42137a42",
             "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
+            "packs/IVR-r1.pck": "e6b35ed7ae216498e6d5aab6a4b85a525592ec8c1a8e119fd88076ae3d562a05",
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",
             "packs/KITE-r2.pck": "79ea8d9c6cd88f089501a5ea7292149a6668209244fd2838c026227e3f12c8c7",
             "packs/KNUCKLE-r1.pck": "82c14079ca8612bf010d77282a3799f3f9d21286d26a12867d29c202133db22d",
             "packs/KRG-r1.pck": "8554e13cf09c19ee1ea46ac9d96c01fe5e93ba1df2e1ba951661f511a2b965be",
             "packs/KRG-r2.pck": "8bf6f4cced92e5eb81092e0611096e1e2b385f1c527fb063c8109c48649bb2ae",
+            "packs/KRG-r3.pck": "33d07609899d68d490f27ebdf1b180930b8da0a0433e72a77e54b707834d50c4",
             "packs/NEON-r1.pck": "6bff9440781eb0dc9896d1c7c8cd521156231e0b9a6d57d066bcf2f265116b8b",
             "packs/ORBLANCE-r1.pck": "f55e271d701f8a3808e0ce9a4bafa26215af80e4a17702d233e66d78621245d3",
             "packs/ORG-r1.pck": "7c891bc5597e971956d6ab14b97c64dbf087a7d50a8c9e8e698171c4a3e41839",
             "packs/PAK-r1.pck": "1084dcec343bd3578c5b366f6a6e8763d8826af4ff0c6cb1274ead1113f97f01",
+            "packs/PALADIN-r1.pck": "bb241dc54d6faad60ee0f7d50aa4765140582eb7ba538e0dac7d432f2967836b",
             "packs/QUAD-r1.pck": "ec7f00cc6593ace648d4a8f340d3b187cf8952b7fb8bf40aaa1c155f5dde34dc",
             "packs/R07-r2.pck": "aec6dd445c7a92f41d43a61276f7a1c95b112e68aa8f8cbe4f4d6f1db9a11e81",
             "packs/S01-r1.pck": "9cd40dc2117e199f56ebb80cebb909cd1b2db56a703394234402c1e340e3c32e",
@@ -59,6 +62,7 @@
             "packs/WHT-r1.pck": "64b3ef956af12a0add8adb210d6f0cdb131e007424cee001a9d6dfcfb3d476ac",
             "packs/WL03-r1.pck": "3d8f8c09aa74a215d9a0f02c28837f7cb353029f37f4a722fc3fc698d9ac7f61",
             "packs/WL04-r1.pck": "95803e659cac18df674b6cb8fdf19ec3c99740c7e7aeef06babe330cd4a65f66",
+            "packs/WL04-r2.pck": "633ba7b2c34e11ce20c9b45fb6b0e43695c28cfce73e54a18f390e8ca2e07815",
             "packs/WL05-r1.pck": "c41b7ed3be16ea06eeb70b930b12cba6af9f95a1e3094e07b112fad81ff4f3a9",
             "packs/WL06-r1.pck": "e649e057beb402294058306073e2421146b68e966914c84844d86dd5a5b793f1",
             "packs/WL07-r1.pck": "aa4ade2020fecbc5a1a897cea503c02732fe535c639ea4232eacb8df5b780bc2",
@@ -104,7 +108,17 @@
             "packs/WR30-r1.pck": "0df3a16ed4d1dbfbb1419070c3f42ca6b52ac7f90ae60d5c3fc679430ac0acaf",
             "packs/WR31-r1.pck": "1ae6c84752774ab28a328fa6977ff25a50856dcf71c6a3b99fd996b516fb7d4c",
             "packs/WR32-r1.pck": "87a9bcb8a7f7ab51dbd430268f157794fc06a314784292f7802c2327c8c95313",
-            "packs/WR33-r1.pck": "448ebeed0a8a8fe673d7dbf0e6094344c0640e7d5a6434174daa064a274ded42"
+            "packs/WR33-r1.pck": "448ebeed0a8a8fe673d7dbf0e6094344c0640e7d5a6434174daa064a274ded42",
+            "packs/WR34-r1.pck": "ac4ee3f2da05bc9ef402323a9cf3499bad5010c927f63cd3b7bd5c589bff6366",
+            "packs/WR35-r1.pck": "0e8d51b46c9a8fa65233fe7d291f846af969920b5c4fda00ead45fa5e94988bf",
+            "packs/WR36-r1.pck": "9914bdf83e7c0b13cd30f5a7914d387b71859df0bb792a7518d0cd2a031b8d68",
+            "packs/WR37-r1.pck": "403139a9db26490135d33a83a0dbb0ffdccdcff96b6bdd29df6e4f947947d28f",
+            "packs/WR38-r1.pck": "b94487590ea46dac678c22b690fd17f6d2685196a666f2d16a70cbc809e29ca1",
+            "packs/WR39-r1.pck": "9d81fe0d2399d750dfb80c4cd70be96b4c10d96159ec0bdc060e8be8371ccd6b",
+            "packs/WR40-r1.pck": "d5f9942440bc467a096de0cf9e6c15574bc079eb0ec62541a09de362035c8bca",
+            "packs/WR41-r1.pck": "f509e011d3fcebbd6c69a735b1c9226c815b3f9a86f18334b55ddf94822cfce0",
+            "packs/WR42-r1.pck": "5af4af1121a939c564d91227724f436514a589accbde44398fcd670866e4b8d0",
+            "packs/WR43-r1.pck": "b87560a037f161eeb989517399db04c5c94b710b3ff8d287bf0fc0cae2a5f942"
           }
         }
       ]
