@@ -374,11 +374,11 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane",
    "pack": {
-    "file": "KRG-r2.pck",
-    "bytes": 629932,
-    "sha256": "8bf6f4cced92e5eb81092e0611096e1e2b385f1c527fb063c8109c48649bb2ae",
-    "model_sha256": "4d2a080b7b45adb8618a2a5b3cd642f9bfd2a1de5409a701b541af45e8e6e61e",
-    "built_from": "SERA v620"
+    "file": "KRG-r3.pck",
+    "bytes": 3136652,
+    "sha256": "33d07609899d68d490f27ebdf1b180930b8da0a0433e72a77e54b707834d50c4",
+    "model_sha256": "3eb7aefd62099697b6cf94b31240b7e602375a21a03d7fba4d893300c852d185",
+    "built_from": "SERA v633"
    },
    "studio": {
     "machine": "krg"
@@ -1375,11 +1375,11 @@
    },
    "search": "盾 KRG クロガネ",
    "pack": {
-    "file": "WL04-r1.pck",
-    "bytes": 438548,
-    "sha256": "95803e659cac18df674b6cb8fdf19ec3c99740c7e7aeef06babe330cd4a65f66",
-    "model_sha256": "fe7ba16e3f56ba652502b2efdf5342a156e64f5670f25a5e0cb7d7a1b8f6d1b8",
-    "built_from": "SERA v620"
+    "file": "WL04-r2.pck",
+    "bytes": 1076804,
+    "sha256": "633ba7b2c34e11ce20c9b45fb6b0e43695c28cfce73e54a18f390e8ca2e07815",
+    "model_sha256": "8b1f236f9678e75183c941eb8e4b8731268b45f2d630bf0f9c7cdf7021ea66f5",
+    "built_from": "SERA v633"
    }
   },
   {
