@@ -413,5 +413,28 @@
     0
    ]
   }
+ },
+ "GRINDER": {
+  "model": "res://grinder_gate/GRINDER.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Drive-loop": "走行 前進",
+   "Back-loop": "走行 後退",
+   "SteerL-loop": "走行 左へ曲がる",
+   "SteerR-loop": "走行 右へ曲がる",
+   "TurnL-loop": "その場旋回 左",
+   "TurnR-loop": "その場旋回 右",
+   "SawSweep": "鋸 なぎ払い",
+   "SawSlam": "鋸 振り下ろし",
+   "DriftCut": "ドリフト斬り",
+   "TwinCannon": "双砲 3連射",
+   "CannonSweep": "双砲 掃射",
+   "RamReady": "突進 構え",
+   "Ram-loop": "突進 走行",
+   "RamEnd": "突進 終わり",
+   "Intro": "登場",
+   "Hit": "のけぞり",
+   "Down": "停止"
+  }
  }
 }

@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T06:46:53Z",
+      "updated_at": "2026-12-26T08:05:26Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -49,6 +49,7 @@
             "packs/FIN-r2.pck": "d06e0bc6d45aba213afd4148b40b9e0d74cc2199c3b0beebb133dfa79f7314c1",
             "packs/GHELI-r1.pck": "5d19842766381df0f538df2017a8ef49b7e17a7630b1e85d005323edfa2fee8f",
             "packs/GHELI-r2.pck": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
+            "packs/GRINDER-r1.pck": "ed41a7c5a59eccada8e20a891171fbd12ede8fec820e3f16fbfb92832cac57e2",
             "packs/IVR-r1.pck": "e6b35ed7ae216498e6d5aab6a4b85a525592ec8c1a8e119fd88076ae3d562a05",
             "packs/IVR-r2.pck": "7e06d89dcb54d0ee66e60beab387901d11ddb719b6a81ea235bf4b1119647cca",
             "packs/KITE-r1.pck": "33d047adb3bf4ff1d78ebf747bfcecc7cdd91d1634d7bbd9f65a4e8b958c65ee",

@@ -804,6 +804,27 @@
    }
   },
   {
+   "id": "GRINDER",
+   "name": "グラインダー",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "グラインダー",
+   "game": "本編に登録済み（v650）。Androidへの配信はこれから",
+   "state_note": "Androidへの配信待ち",
+   "note": "四輪の車体に、左腕の丸鋸と右腕の双砲を持つボス。赤い目が胸のレールの上を走る。動きは18種類、ゲーム用モデルは19,920三角形。",
+   "studio": {
+    "machine": "grinder"
+   },
+   "search": "Grinder 四輪 丸鋸 のこぎり 双砲 モノアイ",
+   "pack": {
+    "file": "GRINDER-r1.pck",
+    "bytes": 4421020,
+    "sha256": "ed41a7c5a59eccada8e20a891171fbd12ede8fec820e3f16fbfb92832cac57e2",
+    "model_sha256": "9d484215d0167278bd97566b0dc09e78e0a8d8020c151945118ff5f9b1cbe70a",
+    "built_from": "SERA v650"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",
