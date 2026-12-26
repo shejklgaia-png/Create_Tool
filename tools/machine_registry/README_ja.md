@@ -12,13 +12,13 @@
 ## 機体を足す・直す
 1. `docs/machines.json` に項目を足す。`id` は変えない。`name` は制作チャットの名前、`game_name` はゲーム内の名前。
 2. 本編の複製（読み込み済みのもの）の中で3Dデータを書き出す。プレイヤー機体と武装は、複製の `assets/sera_part_tuning_data.gd` を先にモーションスタジオの最新（`parts_src/src/assets/`）に替える。
-   - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）
+   - プレイヤー機体：`godot --headless --path 複製 -s res://machine_registry/bake_player.gd -- 出力先 ID`（部位と動きは本編のリグに装備させて記録）。拳兎機（`RBD`）の「格闘腕」は武器と盾を持たず、斬撃の代わりに拳撃1〜3を記録する。同じ種類の腕を足した時は `tuning_stamp.py` の `FISTS` に書く
    - ボス・NPC・本編に未登録のモデル：`models.json` に出典・正面の向き・動きの日本語名を書き、`bake_boss.gd -- models.json 出力先 ID [手元モデルのフォルダ]`
      - `models.json` は絶対パスで渡す（Godotは `--path` の場所を基準に読むため、相対パスでは止まる）。ボスの動きは毎秒60コマで記録する。
      - 動作に付く移動は、GLBの各動作の `extras.travel`（`[[秒, 左, 上, 前, 左回り(度)], …]`）から自動で入る。カイトは `bank`（動作データの場所）から読む。どちらにもない時だけ `travel` に表を、1周で進む量は `round` に `[左, 上, 前, 左回り]` を書く。
      - ビューワーでは機体が画面の中央に残り、床が後ろへ流れる。左下の停止とつまみで、どのコマでも見られる。
 3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。
-4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。
+4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。背景は透けないので、作業場所の写しの `sera_part_preview_lighting.gd` で背景を黒と白に替えて2回撮り、差から透明度を出す。
 5. `build_site.py パック置き場 [ID ...]`、続けて `build_portal.py`。公開済みのパックは上書きせず `ID-r2.pck` になる。
 6. モーションスタジオに出す `model.glb` を作り、`sera-motion/machines/<id>/` に置く。設定と顔写真は同リポジトリの `CLAUDE.md`。
    - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）

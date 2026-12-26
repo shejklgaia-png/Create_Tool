@@ -11,7 +11,8 @@ const SLOTS := ["head", "torso", "arms", "legs", "booster"]
 ## What the outline pass and the coated NEON shells read from a mesh.
 const KEPT_META := [&"sera_skip_common_id_outline", &"FX_NO_OUTLINE", &"sera_neon_optical_native_tint"]
 const LABELS := {"nexus": "ネクサス", "wait": "待機", "run_front": "前進", "run_back": "後退",
-    "run_left": "左移動", "run_right": "右移動", "boost": "ブースト", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3"}
+    "run_left": "左移動", "run_right": "右移動", "boost": "ブースト", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
+    "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3"}
 var player: CharacterBody3D
 var rig: Node3D
 var gear: RefCounted
@@ -65,9 +66,11 @@ func _bake(out: String, id: String) -> void:
         _settle()
     clips["boost"] = _cycle(nodes, 0.0, true, 60, 130, 20)
     _settle()
+    # The fighting arms (RBD) carry nothing: they strike with their own fists, through the clips of the claws.
+    var fists: bool = gear.claw_equipped()
     # The game gives the Vespa arms no weapon and no attack.
     if id != "VSP":
-        for strike in ["melee1", "Melee2", "Melee3"]:
+        for strike in ["Claw_01", "Claw_02", "Claw_03"] if fists else ["melee1", "Melee2", "Melee3"]:
             var rows := []
             rig.start_strike(strike)
             for i in roundi(float(rig.animations[strike]["length"]) * 60.0):
@@ -87,9 +90,9 @@ func _bake(out: String, id: String) -> void:
     _save(out + "/model.scn", meshes, nodes, rest, clips)
     var list := []
     for clip: String in clips:
-        list.append({"id": clip, "label": LABELS[clip], "loop": not clip.to_lower().begins_with("melee"), "box": boxes[clip]})
+        list.append({"id": clip, "label": LABELS[clip], "loop": not _strikes(clip), "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
-    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP", "body": id, "hand": hands[0], "shield": hands[1], "clips": list}))
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP" and not fists, "body": id, "hand": gear.current_for("weapon_r") if fists else hands[0], "shield": hands[1], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))
@@ -138,12 +141,17 @@ func _nexus(legs: String) -> void:
             bone.quaternion = VespaPose.EXHIBIT[joint]
         elif NexusPose.UPPER.has(joint):
             bone.quaternion = NexusPose.UPPER[joint]
+    if gear.claw_equipped():
+        rig.present_heavy_exhibit() # the fists have a stand of their own
     gear.refresh_r24_motion(false)
     var lift: float = gear.neck_seat_y(gear.current_for("head"), gear.current_for("torso"))
     if not is_zero_approx(lift):
         gear.attachment_runtime.translate_local(rig.get_node("Waist/Torso/Chest/Neck"), Vector3.UP * lift)
     var soles: Dictionary = gear.get_active_foot_heights()
     rig.position.y = -minf(float(soles["L"]), float(soles["R"]))
+
+func _strikes(clip: String) -> bool:
+    return clip.to_lower().begins_with("melee") or clip.begins_with("Claw_0")
 
 func _settle() -> void:
     for i in 90:
@@ -295,7 +303,7 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                 for f in seen.size():
                     if f == 0 or seen[f] != seen[f - 1]:
                         motion.track_insert_key(track, minf(f * motion.length / maxf(seen.size() - 1, 1), motion.length), seen[f])
-            motion.loop_mode = Animation.LOOP_NONE if clip.to_lower().begins_with("melee") else Animation.LOOP_LINEAR
+            motion.loop_mode = Animation.LOOP_NONE if _strikes(clip) else Animation.LOOP_LINEAR
             library.add_animation(clip, motion)
             boxes[clip] = _box(meshes, nodes, rows)
         var animator := AnimationPlayer.new()

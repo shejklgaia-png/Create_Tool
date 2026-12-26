@@ -33,7 +33,7 @@ def stale(studio):
     rows = T.entries(studio/T.DATA); book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); old, packs, folders = {}, {}, {}
     for m in book["machines"]:
         if m["kind"] != "player" or m["state"] != "done": continue
-        packs[m["id"]] = differs(T.stamps(rows, m["id"], T.PLAYER), m.get("pack", {}).get("tuning", {}))
+        packs[m["id"]] = differs(T.stamps(rows, m["id"], T.player(m["id"])), m.get("pack", {}).get("tuning", {}))
         folder = (m.get("studio") or {}).get("machine")
         if not folder or not (studio/"machines"/folder/"model.glb").is_file(): continue
         folders[m["id"]] = folder; hand = hands(studio, folder)

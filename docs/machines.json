@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "d7659b393634",
+ "tuning_calc": "fae9660bd12b",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -537,6 +537,146 @@
     "sha256": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
     "model_sha256": "fe7a4ceea43e6edb02be6b3a62f45162d3f308adc0de8f9e9171a93f6e21dc0b",
     "built_from": "SERA v672"
+   }
+  },
+  {
+   "id": "RBA",
+   "name": "砲兎機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "砲兎機",
+   "parts": {
+    "head": "H23",
+    "torso": "T21",
+    "arms": "A21",
+    "legs": "L22",
+    "booster": "B17"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と薄紫の細身の機体。長い耳、黒いバイザーに赤紫の目、大きな腿、背中に卵形の推進器を背負う。名前は仮。更新202で配信。",
+   "studio": {
+    "machine": "houto",
+    "parts": true
+   },
+   "search": "RBA Houto 砲兎 ほうと うさぎ 兎 rabbit 白 薄紫 紫 耳 細身",
+   "pack": {
+    "file": "RBA-r1.pck",
+    "bytes": 3099716,
+    "sha256": "f4ff14ffb749c24ed26ff6f93dbfd76c5fba4e7cc8a3eea593fed4c218f52f93",
+    "model_sha256": "6d67091ba50c8ed2b0b7ed6e77ac30b2fe45ca4582c54a76d3e304546cd51461",
+    "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "RBC",
+   "name": "駆兎機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "駆兎機",
+   "parts": {
+    "head": "H24",
+    "torso": "T22",
+    "arms": "A22",
+    "legs": "L23",
+    "booster": "B18"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と青緑の細身の機体。後ろへ流れる長い耳、青緑のバイザー、足とかかとの車輪、背中に丸い推進器を背負う。名前は仮。更新202で配信。",
+   "studio": {
+    "machine": "kuto",
+    "parts": true
+   },
+   "search": "RBC Kuto 駆兎 くと うさぎ 兎 rabbit 白 青緑 緑 車輪 ローラー 耳",
+   "pack": {
+    "file": "RBC-r1.pck",
+    "bytes": 2902356,
+    "sha256": "b783c9f64d2f0435dd6d48c9d20270a678d98aa7edadc5bb681b9d30d954fda1",
+    "model_sha256": "0481c3aee0a90b66728453157e5773f4cd1e7422e49b80239574725f901c36a1",
+    "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "RBD",
+   "name": "拳兎機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "拳兎機",
+   "parts": {
+    "head": "H25",
+    "torso": "T23",
+    "arms": "A23",
+    "legs": "L24",
+    "booster": "B19"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "橙色の、前かがみの重い機体。両腕が大きな拳の「格闘腕」で、武器と盾は持たず、拳の三段と体当たりで戦う。名前は仮。更新202で配信。",
+   "studio": {
+    "machine": "kento",
+    "parts": true
+   },
+   "search": "RBD Kento 拳兎 けんと うさぎ 兎 rabbit 橙 オレンジ 拳 格闘 格闘腕 パンチ 重量 耳",
+   "pack": {
+    "file": "RBD-r1.pck",
+    "bytes": 3118148,
+    "sha256": "47ebf8be3faf64f46019986714c082b0510604e128189b67e22d538bed315c0e",
+    "model_sha256": "5265e0d7eac4afeaa58bc2c84df2a4643d7205765068df8ecc8c6ae330e913d6",
+    "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "RBG",
+   "name": "盾兎機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "盾兎機",
+   "parts": {
+    "head": "H26",
+    "torso": "T24",
+    "arms": "A24",
+    "legs": "L25",
+    "booster": "B20"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と臙脂の重い機体。大きな肩の装甲と太い腿、背中に丸い推進器を背負う。大盾は「鱗鋼シールド」として、ほかの機体も持てる。名前は仮。更新202で配信。",
+   "studio": {
+    "machine": "junto",
+    "parts": true
+   },
+   "search": "RBG Junto 盾兎 じゅんと たてと うさぎ 兎 rabbit 白 臙脂 赤 重量 大盾 耳",
+   "pack": {
+    "file": "RBG-r1.pck",
+    "bytes": 3129316,
+    "sha256": "024554b01a37f5e6b30204c8b51af4dc9c96a96d09e55fdb5d782fd36998a79f",
+    "model_sha256": "b71329d3b1acc6cfb1e002d26ef3c9ad16d4a296e0c990de15de76540ea5a9c1",
+    "built_from": "SERA v678"
+   }
+  },
+  {
+   "id": "RBH",
+   "name": "翔兎機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "翔兎機",
+   "parts": {
+    "head": "H27",
+    "torso": "T25",
+    "arms": "A25",
+    "legs": "L26",
+    "booster": "B21"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "紫と白の細身の機体。長い耳、針のようにとがった足、背中に四枚の推進翼を広げる。名前は仮。更新202で配信。",
+   "studio": {
+    "machine": "shouto",
+    "parts": true
+   },
+   "search": "RBH Shouto 翔兎 しょうと うさぎ 兎 rabbit 紫 白 浮遊 ホバー 翼 耳",
+   "pack": {
+    "file": "RBH-r1.pck",
+    "bytes": 2986548,
+    "sha256": "e9fc8902830e96c3ce3912cfc58bfaad75fe5ca15e9959888683a0bfb805f053",
+    "model_sha256": "e3465768c20947ea46a96a2742eb45102d02300cf6b8cb7fe637849ff96ced22",
+    "built_from": "SERA v678"
    }
   },
   {
@@ -2202,6 +2342,26 @@
     "sha256": "c22aae3bec7c247580b07aa205b34d2d03800b1f714a699c3e5be78265e33d9b",
     "model_sha256": "0afa88279ec126de8983e5f75a16ea0e6cbe79514a9578ad5de0d4cb4101559e",
     "built_from": "SERA v624"
+   }
+  },
+  {
+   "id": "WL16",
+   "name": "鱗鋼シールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新202で配信",
+   "note": "白い装甲を鱗のように重ねた、縦に長い大盾。盾兎機の盾で、盾を持てる機体ならどれでも使える。名前は仮。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield 大盾 縦長 鱗 盾兎 うさぎ リンコウ rinkou",
+   "pack": {
+    "file": "WL16-r1.pck",
+    "bytes": 1064076,
+    "sha256": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
+    "model_sha256": "2bcb0ed2bea4487fa8882bd794b273b18bc4e3495898e8177f0e72aca7318ccb",
+    "built_from": "SERA v678"
    }
   }
  ]

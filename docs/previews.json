@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T15:24:52Z",
+      "updated_at": "2026-12-26T17:45:03Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -99,6 +99,11 @@
             "packs/R07-r2.pck": "aec6dd445c7a92f41d43a61276f7a1c95b112e68aa8f8cbe4f4d6f1db9a11e81",
             "packs/R07-r3.pck": "50a277dab88640a65d313606ba5a439fca78eacd5758bfd081c121ac739adb38",
             "packs/RAMPART-r1.pck": "f89c778b6fa7df124282b446b2b67adcd8290d1d6c96297d29c1010b77d0901c",
+            "packs/RBA-r1.pck": "f4ff14ffb749c24ed26ff6f93dbfd76c5fba4e7cc8a3eea593fed4c218f52f93",
+            "packs/RBC-r1.pck": "b783c9f64d2f0435dd6d48c9d20270a678d98aa7edadc5bb681b9d30d954fda1",
+            "packs/RBD-r1.pck": "47ebf8be3faf64f46019986714c082b0510604e128189b67e22d538bed315c0e",
+            "packs/RBG-r1.pck": "024554b01a37f5e6b30204c8b51af4dc9c96a96d09e55fdb5d782fd36998a79f",
+            "packs/RBH-r1.pck": "e9fc8902830e96c3ce3912cfc58bfaad75fe5ca15e9959888683a0bfb805f053",
             "packs/RUSTAPE-r1.pck": "be78019453a285242a4e78f7c022f40626853e4a2279c3c25ca5d5d8d165a1c1",
             "packs/RUSTAPE-r2.pck": "164243f8a466678023fb7a249f832ac63509549d8f3d8d704fb48af0a76d8c7a",
             "packs/S01-r1.pck": "9cd40dc2117e199f56ebb80cebb909cd1b2db56a703394234402c1e340e3c32e",
@@ -140,6 +145,7 @@
             "packs/WL14-r1.pck": "17af02850f3252984e429fedc33a0d01909d457903129da87d1261274584ec2c",
             "packs/WL14-r2.pck": "6c15e8615f43d2ee354b096ed67e497bc142f4ca78e53da5020d57be1f9be96e",
             "packs/WL15-r1.pck": "c22aae3bec7c247580b07aa205b34d2d03800b1f714a699c3e5be78265e33d9b",
+            "packs/WL16-r1.pck": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
             "packs/WR03-r1.pck": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
             "packs/WR04-r1.pck": "047f8ed2a46a83f2786273987fe4676a859edc58503c6a65be2ebc130b5246ec",
             "packs/WR05-r1.pck": "c7be419440a9d9145bc7cb8323372718b05e47e08f0be55d62b6658984481851",

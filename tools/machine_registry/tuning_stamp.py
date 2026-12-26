@@ -10,13 +10,15 @@ CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 NO_SHIELD = (*TWO_HANDS, "K"); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
+FISTS = {"RBD": "RBF"}      # fighting arms -> the built-in "weapon": nothing is carried, the clips are those of the claws
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
 # clip -> the moves seen in it. A strike or a guard ends back in the idle stand.
 MOVES = {"wait": ["idle"], "run_front": ["run"], "run_back": ["run"], "run_left": ["run"], "run_right": ["run"], "boost": ["boost"]}
-PLAYER = [*MOVES, "melee1", "Melee2", "Melee3"]
+def player(body): return [*MOVES, *(("Claw_01", "Claw_02", "Claw_03") if body in FISTS else ("melee1", "Melee2", "Melee3"))]
 STUDIO = {"待機-loop": "wait", "前進-loop": "run_front", "後退-loop": "run_back", "左移動-loop": "run_left", "右移動-loop": "run_right", "ブースト-loop": "boost",
-    **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))}}
+    **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))},
+    **{f"拳撃{k+1}": clip for k, clip in enumerate(("Claw_01", "Claw_02", "Claw_03"))}}
 
 def calc(code, patch):
     """How the values become a pose. The stamps only see the values, so docs/machines.json keeps this next to them ("tuning_calc")."""
@@ -28,21 +30,22 @@ def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswi
 def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
-    out = {}; arms = slot == "arms"; both = weapon in TWO_HANDS
-    carried = "" if weapon in NO_SHIELD or claw(weapon) or body in NO_LEFT_HAND else shield
+    out = {}; arms = slot == "arms"; both = weapon in TWO_HANDS; fist = weapon in FISTS.values()
+    carried = "" if weapon in NO_SHIELD or claw(weapon) or fist or body in NO_LEFT_HAND else shield
     for e in rows:
         scope, held = e.get("motion", "*"), e.get("weapon", "*")
         if e["slot"] != slot or e["part"] not in ("*", body) or e.get("torso", "*") not in ("*", body): continue
         if not (scope in (move, "*") or scope == "carry" and move in CARRY or scope == "strike" and strike(move)): continue
         if scope == "*" and arms and both and not (move in CARRY or move.startswith(("Heavy_", "Hammer_"))): continue
         if arms and weapon in LANCES and move not in ("guard", "Bash") and held == "*": continue
-        if held not in ("CLAW" if arms and claw(weapon) else "*", weapon) or e.get("shield", "*") not in ("*", carried): continue
+        if held not in ("" if arms and fist else "CLAW" if arms and claw(weapon) else "*", weapon) or e.get("shield", "*") not in ("*", carried): continue
         for k, v in e["v"].items(): out[k] = out.get(k, 0)+v
-    if arms: out = {k: v for k, v in out.items() if (k in CLAW_KEYS if claw(weapon) else (k in TWO_HAND_KEYS) == both)}
+    if arms: out = {k: v for k, v in out.items() if (k in CLAW_KEYS if claw(weapon) or fist else (k in TWO_HAND_KEYS) == both)}
     return {k: round(float(v), 4) for k, v in sorted(out.items()) if v}
 
 def stamp(rows, body, clip, weapon="AMB", shield="AMB"):
     if clip in ("nexus", "solo"): return ""
+    if body in FISTS: weapon = FISTS[body]
     seen = {f"{move} {slot}": t for move in MOVES.get(clip, [clip, "idle"]) for slot in ("head", "torso", "arms", "legs") if (t := total(rows, slot, body, weapon, move, shield))}
     return hashlib.sha256(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:12] if seen else ""
 
