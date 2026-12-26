@@ -536,7 +536,6 @@
    "name": "ビットタラン",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ビットタラン",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -555,7 +554,6 @@
    "name": "カイト",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "カイト",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -574,7 +572,6 @@
    "name": "バイシクルスター",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "バイクマン",
    "game": "登録済み（待機の動きだけ）",
    "studio": {
@@ -594,7 +591,6 @@
    "name": "キラービー",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ガトリングヘリ",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -613,7 +609,6 @@
    "name": "トラッキー",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "六輪牙獣 TUSKER",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -632,7 +627,6 @@
    "name": "ベール",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "オーブランス",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -652,7 +646,6 @@
    "name": "クアッド",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "クアッド",
    "game": "登録済み（配信版だけに入っています）",
    "studio": {
@@ -672,7 +665,6 @@
    "name": "ボスH 浮遊砲",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスH 浮遊砲",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -692,7 +684,6 @@
    "name": "ボスB 双刃",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスB 双刃",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -712,7 +703,6 @@
    "name": "ボスG 双砲",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスG 双砲",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -732,7 +722,6 @@
    "name": "ボスI 送風",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ボスI 送風",
    "game": "登録済み（ゲートから戦えます）",
    "studio": {
@@ -779,7 +768,6 @@
    "name": "ダンスーズ",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "ダンスーズ",
    "game": "登録済み（ゲートから戦えます）",
    "note": "名前は仮称。白磁の装甲をまとう舞踏型のボス。動きは16種類、ゲーム用モデルは19,968三角形。",
@@ -800,7 +788,6 @@
    "name": "パラディン",
    "kind": "boss",
    "state": "done",
-   "state_note": "新しい動きは配信の準備中",
    "game_name": "パラディン",
    "game": "登録済み（ゲートから戦えます）",
    "note": "名前は仮称。大剣と翼を持つ白い騎士型のボス。動きは15種類、ゲーム用モデルは19,744三角形。",
