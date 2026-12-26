@@ -1836,6 +1836,26 @@
    }
   },
   {
+   "id": "ARIES",
+   "name": "アリエス",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "アリエス",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "巻き角の騎士の上半身と、四本脚の馬の体を持つ半人半馬のボス。全高4.0m。右手の剣、左手の盾、角、蹄、刃の付いた尾で戦う。17動作、19,906三角形。",
+   "studio": {
+    "machine": "aries"
+   },
+   "search": "Aries 牡羊 羊 ひつじ 角 半人半馬 ケンタウロス centaur 馬 騎士 剣 盾 尾 突進 ボス",
+   "pack": {
+    "file": "ARIES-r1.pck",
+    "bytes": 7108204,
+    "sha256": "403ed759a908de841a410d8fcd4e9bf0aae3b6c7006c306beae1bc95e9e0a011",
+    "model_sha256": "959e9033a66fd6dd176c1815399ea92d8875c9238a035eca05fa5be4f70aa2b5",
+    "built_from": "SERA v693"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "訓練用ターゲット",
    "kind": "npc",

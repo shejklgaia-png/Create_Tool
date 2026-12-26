@@ -689,5 +689,27 @@
    "Hit": "よろけ",
    "Defeat": "撃破"
   }
+ },
+ "ARIES": {
+  "model": "res://aries_gate/ARIES.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "歩き",
+   "Back-loop": "後ろ歩き",
+   "TurnL-loop": "左へ向き直る",
+   "TurnR-loop": "右へ向き直る",
+   "Slash": "横薙ぎ",
+   "Combo": "二連撃",
+   "Thrust": "突進突き",
+   "ShieldBash": "盾打ち",
+   "TailSweep": "尾の薙ぎ払い",
+   "Stomp": "踏みつけ",
+   "ChargeReady": "突進（構え）",
+   "Charge-loop": "突進（走り）",
+   "ChargeEnd": "突進（かち上げ）",
+   "Intro": "登場",
+   "Hit": "よろけ",
+   "Down": "撃破"
+  }
  }
 }
