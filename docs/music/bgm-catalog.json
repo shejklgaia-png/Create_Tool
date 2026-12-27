@@ -312,6 +312,66 @@
       "title": "Rime / Jawlock（打楽器から合奏へ）",
       "category": "制作曲：ボス戦・Rime / Jawlock",
       "src": "media/bgm/rime-jawlock-ab.mp3"
+    },
+    {
+      "id": "break-circuit-01-glassline",
+      "title": "Glassline（172 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-01-glassline.mp3"
+    },
+    {
+      "id": "break-circuit-02-hex-maw",
+      "title": "Hex Maw（176 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-02-hex-maw.mp3"
+    },
+    {
+      "id": "break-circuit-03-tidal-memory",
+      "title": "Tidal Memory（164 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-03-tidal-memory.mp3"
+    },
+    {
+      "id": "break-circuit-04-phase-thief",
+      "title": "Phase Thief（180 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-04-phase-thief.mp3"
+    },
+    {
+      "id": "break-circuit-05-amber-guard",
+      "title": "Amber Guard（170 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-05-amber-guard.mp3"
+    },
+    {
+      "id": "break-circuit-06-null-sanctum",
+      "title": "Null Sanctum（160 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-06-null-sanctum.mp3"
+    },
+    {
+      "id": "break-circuit-07-skyhook",
+      "title": "Skyhook（178 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-07-skyhook.mp3"
+    },
+    {
+      "id": "break-circuit-08-iron-swarm",
+      "title": "Iron Swarm（182 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-08-iron-swarm.mp3"
+    },
+    {
+      "id": "break-circuit-09-whiteout",
+      "title": "Whiteout（168 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-09-whiteout.mp3"
+    },
+    {
+      "id": "break-circuit-10-last-relay",
+      "title": "Last Relay（174 BPM）",
+      "category": "制作曲：戦闘・BREAK CIRCUIT",
+      "src": "media/bgm/break-circuit-10-last-relay.mp3"
     }
   ]
 }
