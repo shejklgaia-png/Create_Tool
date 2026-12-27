@@ -143,12 +143,17 @@ func _wear(ids: Array) -> void:
 		rig._process(DT)
 		await get_tree().process_frame
 	_idle(40)
+	_dress()
 	for doll in dolls:
 		doll.follow(rig)
 		doll.rebuild()
 	span = _width()
 	busy = false
 	_tell(ids)
+
+## 着せた後、写しを作る前に呼ぶ。shoulder_relay のビューワーが使う。
+func _dress() -> void:
+	pass
 
 ## 立ち姿の横幅(武器は数えない)に、少しの間を足した長さ。高さも測る。
 func _width() -> float:
@@ -516,6 +521,13 @@ func _still(asked: PackedStringArray) -> void:
 		dolls[1].visible = beside
 		for doll in dolls:
 			doll.bare = bool(job.get("bare", false))
+			doll.only = job.get("only", [])
+		dolls[0].relay = Vector2(job.relay[0], job.relay[1]) if job.has("relay") else Vector2.ZERO
+		if job.has("relay"):
+			dolls[0].rebuild()
+		if job.has("dump"): # 胴、腕、頭の形を測る時だけ
+			_show()
+			load("res://dump.gd").write(dolls[0], job.dump)
 		dolls[0].mix = float(job.get("mix", 1.0))
 		for line in lines:
 			line.visible = bool(job.get("lines", false))

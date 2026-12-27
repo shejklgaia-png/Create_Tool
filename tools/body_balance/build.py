@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Turn the balance trial into web packs.
-usage: build.py GAME_ROOT STAGE GODOT OUT
+usage: build.py GAME_ROOT STAGE GODOT OUT [EXTRA]
 GAME_ROOT is a checkout of the game, which is only read. STAGE and OUT must not exist.
 OUT gets base.pck (the game rig, its scripts and the viewer), sets/<ID>.pck (one machine type each: its model and
-picture, read only when somebody picks it) and receipt.json."""
+picture, read only when somebody picks it) and receipt.json.
+EXTRA is a folder with another viewer built on this one: its viewer.json says {"scene": script, "files": [names]} (see ../shoulder_relay)."""
 import hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 root, stage, godot, out = [Path(a).resolve() for a in sys.argv[1:5]]; here = Path(__file__).resolve().parent
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 stage.mkdir(parents=True); (out/"sets").mkdir(parents=True)
-MINE = ("balance_viewer.gd", "balance_puppet.gd", "fit.json")
-for name in (*MINE, "set_packs.gd"): shutil.copy2(here/name, stage/name)
+extra = Path(sys.argv[5]).resolve() if len(sys.argv) > 5 else None; more = json.loads((extra/"viewer.json").read_text()) if extra else dict(scene="balance_viewer.gd", files=[])
+MINE = {n: here/n for n in ("balance_viewer.gd", "balance_puppet.gd", "fit.json")} | {n: extra/n for n in more["files"]}
+for name, src in (*MINE.items(), ("set_packs.gd", here/"set_packs.gd")): shutil.copy2(src, stage/name)
 refs = lambda p: re.findall(r'res://([^"\'\s]+)', p.read_text(encoding="utf-8"))
-todo, seen = [r for n in MINE[:2] for r in refs(stage/n)]+["models/modular/SERA_Sword_1000T.glb", "models/modular/SERA_Shield_1000T.glb"], {}
+todo, seen = [r for n in MINE if n.endswith(".gd") for r in refs(stage/n)]+["models/modular/SERA_Sword_1000T.glb", "models/modular/SERA_Shield_1000T.glb"], {}
 while todo:
     rel = todo.pop(); src = root/rel
     if rel in seen or rel in MINE or not src.is_file(): continue
@@ -34,7 +36,7 @@ assert len(sources) >= 49 and "NEON" in sources and all((stage/p).is_file() for 
 # The damaged white keeps its picture unpacked inside the model (11 MB). Store the same pixels as the other types do.
 damaged = stage/(sources["D02"]+".import"); text = damaged.read_text(); assert "gltf/embedded_image_handling=3" in text
 damaged.write_text(text.replace("gltf/embedded_image_handling=3", "gltf/embedded_image_handling=1"))
-(stage/"viewer.tscn").write_text('[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://balance_viewer.gd" id="1"]\n[node name="BalanceViewer" type="Node3D"]\nscript = ExtResource("1")\n')
+(stage/"viewer.tscn").write_text('[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://'+more["scene"]+'" id="1"]\n[node name="BalanceViewer" type="Node3D"]\nscript = ExtResource("1")\n')
 cel = re.search(r"\[shader_globals\]\n.*?(?=\n\[|\Z)", (root/"project.godot").read_text(encoding="utf-8"), re.S)[0]
 (stage/"project.godot").write_text('config_version=5\n[application]\nconfig/name="SERA balance trial"\nrun/main_scene="res://viewer.tscn"\nconfig/features=PackedStringArray("4.7","GL Compatibility")\n[display]\nwindow/size/viewport_width=720\nwindow/size/viewport_height=960\nwindow/stretch/mode="disabled"\n[input_devices]\npointing/emulate_mouse_from_touch=false\n[rendering]\nrenderer/rendering_method="gl_compatibility"\nrenderer/rendering_method.mobile="gl_compatibility"\n'+cel+"\n")
 def run(*args):
@@ -52,6 +54,6 @@ run("--path", stage, "--export-pack", "Web", out/"base.pck")
 packs = {p.stem: dict(bytes=p.stat().st_size, sha256=sha(p)) for p in sorted((out/"sets").glob("*.pck"))}
 receipt = dict(game_version=re.search(r'config/name="([^"]+)"', (root/"project.godot").read_text(encoding="utf-8"))[1],
     game_commit=subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
-    game_sources=len(seen), viewer_sha256={n: sha(here/n) for n in MINE}, base=dict(bytes=(out/"base.pck").stat().st_size, sha256=sha(out/"base.pck")), sets=packs)
+    game_sources=len(seen), viewer_sha256={n: sha(p) for n, p in MINE.items()}, base=dict(bytes=(out/"base.pck").stat().st_size, sha256=sha(out/"base.pck")), sets=packs)
 (out/"receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1)+"\n")
 print(receipt["game_version"], receipt["game_commit"][:8], "base", round(receipt["base"]["bytes"]/1e6, 2), "MB, sets", len(packs), round(sum(p["bytes"] for p in packs.values())/1e6, 1), "MB, D02", round(packs["D02"]["bytes"]/1e6, 2))

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+		<title>中継ぎの試作 | SERA</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.icon.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+:root{--deep:#14202a;--pane:#1c2c37;--well:#26394633;--line:#3a5060;--ink:#edf4f6;--dim:#a6bac5;--red:#ff6a5f;--go:#ffd166;--good:#86e0a6;--sky:#a9bbc7;--foot:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+[hidden]{display:none!important}
+#status{display:none!important}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#263a47;touch-action:manipulation;cursor:pointer}
+button{padding:0 10px;font-size:13px}button:disabled,select:disabled{opacity:.45}
+button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#20190a;font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible,.list:focus-visible{outline:3px solid #7fdbe0;outline-offset:2px}
+#head{position:fixed;inset:0 0 auto;z-index:20;box-sizing:border-box;height:calc(46px + var(--top));padding:var(--top) 12px 0;display:flex;align-items:center;gap:10px;background:var(--deep)}
+#head a{color:var(--dim);text-decoration:none;font-size:13px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#head h1{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#head span{margin-left:auto;font-size:11.5px;white-space:nowrap;color:var(--go);border:1px solid currentColor;border-radius:99px;padding:3px 9px}
+#mode{position:fixed;z-index:20;top:calc(46px + var(--top));left:0;right:0;height:80px;box-sizing:border-box;padding:0 12px;background:var(--deep)}
+#seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#seg button{flex:1;min-height:42px;border:0;border-radius:0;background:none;font-size:14px;color:var(--dim)}#seg button+button{border-left:1px solid var(--line)}#seg button[aria-pressed=true]{background:var(--go);color:#20190a}
+#size{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:34px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#size b{font-size:14.5px}#size i{font-style:normal;color:var(--dim)}#size .on b{color:var(--go)}
+#views{position:fixed;z-index:18;top:calc(134px + var(--top));left:10px;right:10px;display:flex;gap:6px;pointer-events:none}
+#views button{pointer-events:auto;background:#14202acc;padding:0 12px}#views button[aria-pressed=true]{background:var(--go)}#views u{flex:1}
+#tags{position:fixed;z-index:17;left:0;right:0;bottom:calc(var(--panel,280px) + 8px);display:flex;pointer-events:none;text-align:center;font-size:12.5px;font-weight:700}
+#tags span{flex:1}#tags em{font-style:normal;background:#14202acc;border-radius:99px;padding:4px 12px}
+#canvas{position:fixed!important;top:calc(126px + var(--top));left:0;width:100%!important;height:calc(100% - 126px - var(--top) - var(--panel,280px))!important;display:block;touch-action:none;outline:none}
+#busy{position:fixed;z-index:19;left:50%;top:44%;transform:translateX(-50%);max-width:80%;background:#14202ae6;border-radius:12px;padding:12px 18px;font-size:14px;line-height:1.6;text-align:center;pointer-events:none}
+#panel{position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;height:calc(284px + var(--foot));padding:0 0 var(--foot);background:var(--pane);display:flex;flex-direction:column;border-radius:14px 14px 0 0}
+#panel.big{top:calc(126px + var(--top));height:auto;border-radius:0}
+#tabs{display:flex;padding:0 4px;border-bottom:1px solid var(--line);flex:none}
+#tabs button{flex:1 1 auto;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--dim);padding:2px 3px 0;white-space:nowrap}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--go);font-weight:700}
+#grow{flex:0 0 48px!important;font-size:12px!important;color:var(--go)!important}
+.page{flex:1;min-height:0;display:flex;flex-direction:column}
+.list{overflow:auto;overscroll-behavior:contain;padding:10px 12px;box-sizing:border-box;flex:1;min-height:0}
+#stands{display:flex;gap:8px;overflow:auto hidden}
+.stand{flex:0 0 112px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--sky);text-align:left}
+.stand[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-1px;background:var(--sky)}
+.stand img{width:100%;aspect-ratio:34/50;object-fit:cover;object-position:50% 100%;flex:1;min-height:0;display:block}
+.stand span{background:#263a47;color:var(--ink);font-weight:400;padding:4px 7px 5px;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stand small{display:block;color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+.big #stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;overflow:auto;align-content:start}
+.big .stand img{flex:none}
+#sorts{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;flex:none}#sorts button{flex:none;min-height:40px;border-radius:99px;padding:0 13px}
+.sum{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:var(--dim)}.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.clash{width:100%;display:flex;gap:10px;padding:0;margin-bottom:8px;overflow:hidden;text-align:left;background:#22343f}
+.clash .two{flex:0 0 196px;display:flex;gap:2px;position:relative}.clash img{width:97px;height:97px;display:block;background:var(--sky)}
+.clash .two i{position:absolute;bottom:0;font-style:normal;font-size:10.5px;background:#14202acc;padding:1px 6px}.clash .two i+i{left:99px}
+.clash p{margin:0;padding:7px 8px 6px 0;font-size:12.5px;line-height:1.45;min-width:0;overflow-wrap:anywhere}.clash p b{display:block;font-size:13.5px}.clash p small{color:var(--dim);font-size:11.5px;display:block}
+.mm{font-variant-numeric:tabular-nums;white-space:nowrap}.mm.up{color:var(--red)}.mm.down{color:var(--good)}
+#one h2{margin:0;font-size:16px;line-height:1.4}#one p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--dim)}#one p b{color:var(--ink)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:4px 10px;align-items:center;font-size:12.5px;margin:8px 0;font-variant-numeric:tabular-nums}.bars s{display:block;height:9px;border-radius:9px;background:var(--dim);text-decoration:none;min-width:2px}.bars s.t{background:var(--go)}
+.foot{display:flex;gap:6px;padding:8px 12px 10px;flex:none}.foot button{flex:1}
+#fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;align-content:start}#fields label{font-size:11.5px;color:var(--dim);min-width:0}#fields select{display:block;width:100%;margin-top:2px;padding:0 4px;font-size:13px;color:var(--ink);text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid+.grid{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.grid button{padding:0 1px}#clips{grid-template-columns:repeat(6,1fr)}#clips button{font-size:12.5px}
+#about{font-size:13px;line-height:1.75}#about h2{font-size:14px;margin:16px 0 2px;color:var(--go)}#about h2:first-child{margin-top:0}#about p{margin:0}
+#about table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums}#about th,#about td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}#about th{color:var(--dim);font-weight:400}#about th:first-child,#about td:first-child{text-align:left;white-space:normal}
+@media(min-width:860px){
+#panel,#panel.big{top:46px;left:auto;width:430px;height:auto;border-radius:0}#grow{display:none}#mode,#views{right:430px}#views{right:440px}#tags{right:430px;bottom:12px}
+#canvas{width:calc(100% - 430px)!important;height:calc(100% - 126px)!important}#busy{left:calc(50% - 215px)}
+#stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(4,1fr);overflow:auto;align-content:start}.stand img{flex:none}#seg{max-width:460px}#size{max-width:460px}}
+@media(max-height:680px) and (max-width:859px){#panel{height:calc(236px + var(--foot))}}
+.kind[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-3px;background:#22343f;color:var(--ink);font-weight:400}.kind p{line-height:1.5}
+#arms h2{font-size:14px;margin:14px 0 6px;color:var(--go)}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.armcard{flex:none}.armcard img{flex:none;aspect-ratio:1;object-position:50% 50%}
+#size i{font-size:12px}#size b{font-size:14px}#size span{overflow:hidden;text-overflow:ellipsis}#size span+span{flex:none}
+.grid.two{grid-template-columns:repeat(2,1fr)}.slide{display:block;margin-top:14px;font-size:13px;color:var(--dim)}.slide b{color:var(--ink);font-size:15px;margin-left:6px;font-variant-numeric:tabular-nums}.slide input{display:block;width:100%;height:40px;margin:0;accent-color:var(--go);touch-action:pan-y}
+#long .sum{margin-top:10px}#about ul{margin:4px 0;padding-left:1.3em}#about p+p{margin-top:6px}
+</style>
+<header id="head"><a href="../../../../index.html">← 一覧</a><h1>中継ぎの試作</h1><span>試作・本編には未反映</span></header>
+<section id="mode" aria-label="見くらべ"><div id="seg" role="group"><button data-mode="now">中継ぎなし</button><button data-mode="new">中継ぎあり</button><button data-mode="both">並べる</button></div><div id="size"></div></section>
+<div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="30">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><u></u><button id="alone" aria-pressed="false">胴だけ</button></div>
+<div id="tags" hidden aria-hidden="true"><span><em>なし</em></span><span><em>あり</em></span></div>
+<section id="panel" aria-label="操作">
+ <div id="tabs" role="tablist"><button role="tab" data-tab="kind">4種類</button><button role="tab" data-tab="arm">腕をかえる</button><button role="tab" data-tab="long">長さ</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
+ <div class="page" id="kind"><div class="list" id="kinds" tabindex="0"></div></div>
+ <div class="page" id="arm" hidden><div class="list" id="arms" tabindex="0"><p class="sum" id="armsum"></p><div id="grid"></div><h2>ほかの組み換え</h2><div id="fields"></div></div></div>
+ <div class="page" id="long" hidden><div class="list" tabindex="0">
+  <div class="grid two"><button id="auto" aria-pressed="true">腕に合わせる（自動）</button><button id="near" aria-pressed="true">上半身に寄る</button></div>
+  <label class="slide">肩を外へ出す長さ <b id="outv"></b><input id="out" type="range" min="2" max="8" step="0.5"></label>
+  <label class="slide">肩を下げる長さ <b id="downv"></b><input id="down" type="range" min="0" max="3" step="0.5"></label>
+  <p class="sum">つまみを動かすと、中継ぎの部品がどう伸び縮みするかを見られます。腕の装甲が始まる所まで、板どうしがずれて開きます。</p></div></div>
+ <div class="page" id="move" hidden><div class="list" tabindex="0"><div class="grid" id="clips"></div><div class="grid"><button id="play">停止</button><button id="step">1コマ送る</button><button id="speed">速さ 1×</button></div><div class="grid"><button data-toggle="weapon" aria-pressed="false">剣と盾</button><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="floor" aria-pressed="true">床</button></div></div></div>
+ <div class="page" id="info" hidden><div class="list" id="about" tabindex="0"></div></div>
+</section>
+<div id="busy" role="status">読み込んでいます…</div>
+<script>
+window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(String(e.message)));addEventListener('unhandledrejection',e=>window.balanceErrors.push(String(e.reason)));
+(()=>{
+ 'use strict';
+ const D={"kinds":{"curved":{"name":"曲面の胴","lead":"胴のふくらみに沿った板を、花びらのように重ねる","arms":"SOH","points":["胴と同じ丸みの板を、前に3枚・後ろに3枚。外の板ほど大きく、内の板の上にかぶさります。","間からのぞく芯と、わきの下の肋は暗い色。板と板のすき間を、奥で埋めます。","桃色の線は胸の線の続き。外の板の縁と、肩の輪へつなげました。"],"torso":"TAR","members":[["TAR",40],["FUJ",32],["RAI",31],["RBA",19],["S04",19],["RBH",17],["RBC",16],["NEON",14],["SND",13],["RBG",12],["MNO",10],["WHL",8],["RBD",7],["DOM",7],["VAL",7],["SWF",7],["RIN",5],["KAM",5]],"parts":21,"tris":2416},"angular":{"name":"角面の胴","lead":"縦長の箱と、段になった板を組み合わせる","arms":"LPS","points":["前に縦長の箱を2列。内側は高く、外側は低くして、段をつけました。","後ろは薄い放熱板を7枚。上は胴の肩から外へ下がる2段の板です。","間は暗い箱と、肩の軸受け、下から支える三角の板と棒で埋めます。"],"torso":"WHT","members":[["DME",10],["SOH",10],["TIN",10],["WHT",6],["D02",6],["R07",2],["S13",2],["FIN",2],["PAK",2],["MAR",1],["TWN",1],["ORG",1]],"parts":37,"tris":1855},"edged":{"name":"刃の面の胴","lead":"胸のとがった面の続きを、刃の形で扇に重ねる","arms":"FIN","points":["前に刃を4枚、後ろに3枚。根元は胴のわきに集まり、先は肩へ開きます。","刃の間から、暗い下の刃と骨、金色の腱がのぞきます。","胴の白い面と同じ模様の材質で、胸から続いて見えるようにしました。"],"torso":"BLD","members":[["C",14],["TAL",13],["BLD",12],["RNG",11],["HKG",11],["SPK",10],["HWK",9],["LPS",9],["S01",4],["KRG",4],["AST",4],["SUI",3],["ARIA",3],["IVR",3],["VSP",2],["OBS",2]],"parts":19,"tris":1536},"machine":{"name":"機械むき出しの胴","lead":"鉄骨の枠に、動く仕掛けを詰める","arms":"WHT","points":["溝形の鉄骨の枠に、大きな歯車と小さな歯車2つ、歯車の覆い、軸受け、ばね。","前の溝には油圧の筒と細い管、後ろの溝には縦の管を2本。","胴にもとからある2本の軸は、覆いの上の受けで支えます。"],"torso":"MAK","members":[["MAK",19],["BAN",12],["BEN",9],["GAI",7]],"parts":59,"tris":4096}},"names":{"ARIA":"アリア","AST":"アストラ","BAN":"スプリング","BEN":"ピストン","BLD":"サーベル","D":"アイリス","D02":"破損シタホワイト外装","DME":"アポロ","DOM":"Lゴーレム","E":"グレイブ","FIN":"ミリタリー","FUJ":"フジバニー","GAI":"ボルト","HKG":"ファング","HWK":"Lホーク","IVR":"アイボリー","KAM":"ボイラー","KRG":"レイブン","LPS":"ラピス","MAK":"ウインチ","MAR":"タービン","MNO":"サイクロプス","NEON":"ネオン","OBS":"Lアメジスト","ORG":"オレンジ","PAK":"スカベンジャー","R07":"ヘヴィ","RAI":"サクラバニー","RBA":"ルナバニー","RBC":"ローラーバニー","RBD":"ボクサーバニー","RBG":"シールドバニー","RBH":"ウイングバニー","RIN":"Lサイクロン","RNG":"オービット","S01":"セラワン","S04":"ベテラン","S13":"モノリス","SND":"Lステレオ","SOH":"バイソン","SPK":"ソーン","SUI":"エメラルド","SWF":"Lフェニックス","TAL":"スコーピオン","TAR":"タルトバニー","TIN":"クラシック","TWN":"スラッシャー","VAL":"Lバルキリー","VSP":"ベスパ","WHL":"ホイール","WHT":"セラホワイト","C":"F1"},"options":{"head":["PAK","TAR","RBD","MNO","WHT","D02","S04","FUJ","FIN","RAI","MAK","ARIA","TIN","NEON","GAI","OBS","DOM","RIN","SND","VAL","SWF","HWK","IVR","D","AST","DME","RBH","SUI","ORG","RNG","E","BLD","RBG","TAL","BAN","TWN","S01","SPK","MAR","SOH","BEN","HKG","R07","VSP","WHL","KAM","S13","LPS","RBA","KRG","RBC"],"torso":["PAK","TAR","RBD","MNO","WHT","D02","S04","FUJ","FIN","RAI","MAK","ARIA","TIN","NEON","GAI","C","OBS","DOM","RIN","SND","VAL","SWF","HWK","IVR","AST","DME","RBH","SUI","ORG","RNG","BLD","RBG","TAL","BAN","TWN","S01","SPK","MAR","SOH","BEN","HKG","R07","VSP","WHL","KAM","S13","LPS","RBA","KRG","RBC"],"arms":["PAK","TAR","RBD","MNO","WHT","D02","S04","FUJ","FIN","RAI","MAK","ARIA","TIN","NEON","GAI","C","OBS","DOM","RIN","SND","VAL","SWF","HWK","IVR","AST","DME","RBH","SUI","ORG","RNG","BLD","RBG","TAL","BAN","TWN","S01","SPK","MAR","SOH","BEN","HKG","R07","VSP","WHL","KAM","S13","LPS","RBA","KRG","RBC"],"legs":["PAK","TAR","RBD","MNO","WHT","D02","S04","FUJ","FIN","RAI","MAK","ARIA","TIN","NEON","GAI","OBS","DOM","RIN","SND","VAL","SWF","HWK","IVR","AST","DME","RBH","SUI","ORG","RNG","BLD","RBG","TAL","BAN","TWN","S01","SPK","MAR","SOH","BEN","HKG","R07","VSP","WHL","KAM","S13","LPS","RBA","KRG","RBC"],"booster":["PAK","RBD","WHT","D02","FIN","MAK","ARIA","GAI","C","RIN","SND","SWF","AST","RBH","SUI","ORG","RNG","RBG","TAL","S01","SOH","BEN","R07","VSP","KAM","S13","LPS","RBA","KRG","RBC"]},"booster":{"ARIA":"ARIA","AST":"AST","BAN":"WHT","BEN":"BEN","BLD":"WHT","C":"C","D02":"D02","DME":"WHT","DOM":"WHT","FIN":"FIN","FUJ":"WHT","GAI":"GAI","HKG":"WHT","HWK":"WHT","IVR":"WHT","KAM":"KAM","KRG":"KRG","LPS":"LPS","MAK":"MAK","MAR":"WHT","MNO":"WHT","NEON":"NONE","OBS":"WHT","ORG":"ORG","PAK":"PAK","R07":"R07","RAI":"WHT","RBA":"RBA","RBC":"RBC","RBD":"RBD","RBG":"RBG","RBH":"RBH","RIN":"RIN","RNG":"RNG","S01":"S01","S04":"NONE","S13":"S13","SND":"SND","SOH":"SOH","SPK":"WHT","SUI":"SUI","SWF":"SWF","TAL":"TAL","TAR":"WHT","TIN":"WHT","TWN":"WHT","VAL":"WHT","VSP":"VSP","WHL":"WHT","WHT":"WHT"},"total":483,"reach":{"TAR":{"ARIA":[0.08,0,106,54],"BLD":[0.08,0.03,58,21],"FIN":[0.08,0.03,105,58],"HWK":[0.08,0,72,46],"LPS":[0.08,0.03,132,97],"NEON":[0,0,40,13],"R07":[0.08,0,120,96],"RBD":[0.08,0.03,100,54],"RNG":[0.08,0,73,46],"SND":[0.08,0,85,52],"SWF":[0.04,0.03,60,49],"TWN":[0.04,0,78,52],"WHT":[0.08,0,100,91],"AST":[0.08,0.03,85,47],"D02":[0.08,0,100,91],"FUJ":[0,0,23,11],"IVR":[0.08,0.03,74,27],"MAK":[0,0,98,95],"OBS":[0.08,0.03,110,58],"RAI":[0,0,2,2],"RBG":[0.04,0,121,98],"S01":[0.08,0,77,60],"SOH":[0.08,0.03,132,75],"TAL":[0,0,50,22],"VAL":[0.06,0.03,65,59],"BAN":[0.08,0.03,66,18],"DME":[0.08,0,136,107],"GAI":[0.04,0,66,42],"KAM":[0.08,0,86,41],"MAR":[0.08,0,92,55],"ORG":[0.08,0,67,26],"RBA":[0,0,33,17],"RBH":[0,0,46,19],"S04":[0.04,0,69,52],"SPK":[0.08,0.03,100,70],"TAR":[0,0,0,0],"VSP":[0.08,0,88,36],"BEN":[0.08,0.03,90,46],"DOM":[0.08,0.03,126,74],"HKG":[0.08,0,70,14],"KRG":[0,0,39,19],"MNO":[0.08,0,68,35],"PAK":[0.08,0.03,89,39],"RBC":[0.08,0,96,49],"RIN":[0.06,0,81,62],"S13":[0.02,0.03,117,107],"SUI":[0.08,0.03,53,30],"TIN":[0.08,0.03,94,46],"WHL":[0.08,0.03,52,35]},"WHT":{"BEN":[0.04,0.03,59,14],"DOM":[0.04,0.03,52,12],"HKG":[0,0,1,1],"KRG":[0,0,0,0],"MNO":[0,0,16,16],"PAK":[0,0,20,20],"RBC":[0,0,-1,-1],"RIN":[0,0,10,10],"S13":[0.08,0,71,44],"SUI":[0,0,0,0],"TIN":[0,0,21,16],"WHL":[0,0,12,12],"ARIA":[0,0,25,10],"BLD":[0,0,14,14],"FIN":[0,0,32,8],"HWK":[0,0,4,4],"LPS":[0.08,0.03,70,18],"NEON":[0,0,0,0],"R07":[0.04,0.03,61,19],"RBD":[0.06,0.03,54,18],"RNG":[0,0,20,20],"SND":[0,0,0,0],"SWF":[0,0,6,6],"TWN":[0,0,17,17],"WHT":[0,0,0,0],"AST":[0,0,21,17],"D02":[0,0,0,0],"FUJ":[0,0,42,18],"IVR":[0,0,0,0],"MAK":[0,0,22,19],"OBS":[0,0,28,19],"RAI":[0,0,42,22],"RBG":[0,0,35,13],"S01":[0,0,0,0],"SOH":[0,0,30,19],"TAL":[0,0,0,0],"VAL":[0,0,13,13],"BAN":[0,0,0,0],"DME":[0,0,0,0],"GAI":[0,0,4,4],"KAM":[0,0,31,18],"MAR":[0,0,27,16],"ORG":[0,0,0,0],"RBA":[0,0,-4,-4],"RBH":[0,0,-1,-1],"S04":[0,0,14,14],"SPK":[0,0,47,14],"TAR":[0,0,0,0],"VSP":[0,0,20,20]},"BLD":{"BAN":[0,0,4,4],"DME":[0,0,39,4],"GAI":[0,0,8,8],"KAM":[0.02,0,68,56],"MAR":[0.08,0,62,37],"ORG":[0,0,15,15],"RBA":[0,0,1,1],"RBH":[0,0,0,0],"S04":[0.08,0.03,54,16],"SPK":[0,0,46,10],"TAR":[0,0,6,6],"VSP":[0.08,0.03,65,14],"BEN":[0,0,33,19],"DOM":[0.08,0.03,77,30],"HKG":[0,0,5,5],"KRG":[0,0,18,18],"MNO":[0,0,50,13],"PAK":[0,0,7,7],"RBC":[0,0,0,0],"RIN":[0,0,41,16],"S13":[0.08,0,105,80],"SUI":[0,0,8,8],"TIN":[0.08,0.03,70,17],"WHL":[0,0,0,0],"ARIA":[0,0,42,22],"BLD":[0,0,0,0],"FIN":[0.08,0,73,18],"HWK":[0,0,11,11],"LPS":[0.06,0.03,52,14],"NEON":[0,0,8,8],"R07":[0,0,74,69],"RBD":[0.04,0.03,55,19],"RNG":[0,0,18,18],"SND":[0,0,23,16],"SWF":[0,0,9,9],"TWN":[0,0,42,16],"WHT":[0,0,48,14],"AST":[0,0,40,20],"D02":[0,0,48,13],"FUJ":[0,0,7,7],"IVR":[0,0,15,15],"MAK":[0.06,0,79,72],"OBS":[0,0,42,19],"RAI":[0,0,10,10],"RBG":[0.08,0,86,23],"S01":[0,0,38,17],"SOH":[0,0,13,13],"TAL":[0,0,0,0],"VAL":[0,0,9,9]},"MAK":{"AST":[0,0,45,34],"D02":[0,0,37,17],"FUJ":[0.08,0,62,29],"IVR":[0,0,45,24],"MAK":[0,0,0,0],"OBS":[0.08,0,56,38],"RAI":[0.08,0,89,62],"RBG":[0,0,23,7],"S01":[0,0,52,52],"SOH":[0,0,10,10],"TAL":[0,0,34,16],"VAL":[0.08,0,64,52],"BAN":[0,0,0,0],"DME":[0,0,23,18],"GAI":[0,0,0,0],"KAM":[0,0,0,0],"MAR":[0,0,14,14],"ORG":[0.08,0,67,5],"RBA":[0.08,0,64,7],"RBH":[0,0,18,18],"S04":[0,0,0,0],"SPK":[0,0,0,0],"TAR":[0.08,0,71,17],"VSP":[0.08,0,66,9],"BEN":[0,0,7,7],"DOM":[0.08,0,56,32],"HKG":[0,0,3,3],"KRG":[0,0,12,12],"MNO":[0,0,0,0],"PAK":[0.08,0,62,41],"RBC":[0,0,1,1],"RIN":[0,0,42,3],"S13":[0,0,49,14],"SUI":[0.08,0,58,3],"TIN":[0.08,0,60,4],"WHL":[0,0,0,0],"ARIA":[0.08,0,80,59],"BLD":[0.08,0,66,2],"FIN":[0.08,0,57,33],"HWK":[0,0,48,19],"LPS":[0,0,5,5],"NEON":[0,0,0,0],"R07":[0,0,5,5],"RBD":[0.08,0.03,108,101],"RNG":[0,0,46,8],"SND":[0.06,0,60,17],"SWF":[0.08,0,68,53],"TWN":[0,0,28,13],"WHT":[0.08,0,78,56]}},"sets":{"ARIA":[4185160,"7fbcd14d"],"AST":[3010368,"0bd0cb71"],"BAN":[1367208,"a2358083"],"BEN":[1306920,"6fa1aad5"],"BLD":[1066560,"6018b2f4"],"D02":[8620580,"6b3cbaa3"],"DME":[1928128,"87bf9883"],"DOM":[1521152,"84f6a44a"],"FIN":[1683160,"7256cc53"],"FUJ":[1442848,"e688178c"],"GAI":[1258056,"b274c15f"],"HKG":[1052680,"d3e77795"],"HWK":[1693600,"a2b78d7d"],"IVR":[230904,"d486ce6e"],"KAM":[1340584,"ef388e14"],"KRG":[2658368,"560b4d2a"],"LPS":[228408,"5d03d6ec"],"MAK":[1356712,"45956415"],"MAR":[219000,"f135bb4a"],"MNO":[963168,"42855bfd"],"NEON":[239676,"01f10946"],"OBS":[1608672,"edf7b5aa"],"PAK":[2013952,"0dd261da"],"R07":[2405400,"0508d79a"],"RAI":[1465280,"84dc529e"],"RBA":[2661312,"16b783a2"],"RBC":[2483104,"997d5fe5"],"RBD":[2796576,"1d3082ef"],"RBG":[2683008,"33e44326"],"RBH":[2564256,"c06f3db6"],"RIN":[1460000,"a3725835"],"RNG":[1080224,"b2559b8d"],"S01":[214396,"41933488"],"S04":[2330132,"0c3873e4"],"S13":[2929092,"d1072f7c"],"SND":[1576000,"5b6669f5"],"SOH":[2044768,"7ab11451"],"SPK":[982592,"e177804b"],"SUI":[230872,"9f6d8a61"],"SWF":[1478272,"84f037d7"],"TAL":[1225664,"7595bcdb"],"TAR":[1557440,"ba128f8e"],"TIN":[1448352,"646c2e68"],"TWN":[188312,"f06abeea"],"VAL":[1544032,"f8716a43"],"VSP":[1345116,"941d7c96"],"WHL":[1079040,"2ba5824c"],"WHT":[182452,"8c01f438"]},"from":"../../body-balance/r1/sets/","game":"v721","headnote":"頭は、49種を全部の動きで調べました。中継ぎに食い込む深さが、もとの胴に食い込む深さより1cm以上大きくなる頭はありません。"};
+ const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),ask=new URLSearchParams(location.search);
+ const SLOTS={head:'頭',torso:'胴',arms:'腕',legs:'脚',booster:'背部'},KEYS=Object.keys(SLOTS),name=id=>D.names[id]||(id==='NONE'?'なし':id);
+ const KIND=Object.fromEntries(Object.entries(D.kinds).map(([k,v])=>[v.torso,{...v,id:k}])),row=(t,a)=>(D.reach[t]&&D.reach[t][a])||[0,0,0,0];
+ const CLIPS=[['nexus','立ち姿'],['wait','待機'],['front','前進'],['boost','ブースト'],['back','後退'],['left','左へ'],['right','右へ'],['guard','ガード'],['strike1','攻撃1'],['strike2','攻撃2'],['strike3','攻撃3']];
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+ const set=(t,a)=>[t,t,a,t,D.booster[t],'AMB','AMB'];
+ let ready=false,worn=set('TAR','SOH'),mode='new',state={},speed=1,got=new Set(),work=null,next=null,hold=null,alone=false,near=true,grid='';
+ const send=(...a)=>{if(ready)window.balanceCommand(...a)},say=t=>{$('busy').hidden=!t;if(t)$('busy').textContent=t};
+ // Godot は canvas の実画素を読む。表示の大きさは CSS が持つ。
+ const canvas=$('canvas'),fit=()=>{if(innerWidth<860&&!$('panel').classList.contains('big'))document.documentElement.style.setProperty('--panel',Math.ceil($('panel').getBoundingClientRect().height)+'px');
+  const r=canvas.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2.5),w=Math.max(1,Math.floor(r.width*k)),h=Math.max(1,Math.floor(r.height*k));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h};
+ fit();const watch=new ResizeObserver(()=>requestAnimationFrame(fit));watch.observe($('panel'));watch.observe(canvas);addEventListener('resize',fit);
+ const grow=on=>{$('panel').classList.toggle('big',on);$('grow').textContent=on?'たたむ':'広げる';$('grow').setAttribute('aria-expanded',on)};
+ const page=id=>{all('#panel>.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)))};
+ all('[role=tab]').forEach(b=>b.onclick=()=>page(b.dataset.tab));$('grow').onclick=()=>grow(!$('panel').classList.contains('big'));
+
+ // 選ばれた型のデータだけを受け取る。続けて選んだ時は、最後の1つだけを着せる。
+ async function need(ids){
+  const list=[...new Set(ids)].filter(i=>D.sets[i]&&!got.has(i)),sum=list.reduce((n,i)=>n+D.sets[i][0],0);let done=0;
+  await Promise.all(list.map(async i=>{
+   const r=await fetch(`${D.from}${i}.pck?${D.sets[i][1]}`);if(!r.ok)throw new Error(`${name(i)}を受け取れませんでした（${r.status}）`);
+   const parts=[],reader=r.body.getReader();for(;;){const{done:end,value}=await reader.read();if(end)break;parts.push(value);done+=value.length;say(`${list.map(name).join('・')}を読み込んでいます… ${Math.min(99,Math.round(done/sum*100))}%`)}
+   const whole=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let at=0;for(const p of parts){whole.set(p,at);at+=p.length}
+   window.balanceEngine.copyToFS(`/packs/${i}.pck`,whole.buffer);send('pack',`/packs/${i}.pck`);got.add(i)}));
+ }
+ async function put(ids){
+  if(work){next=ids;return}
+  let fresh;work=new Promise(r=>fresh=r);
+  try{
+   if(ids.some(i=>D.sets[i]&&!got.has(i)))say('読み込んでいます…');await need(ids);
+   say('組み立てています…');await new Promise(r=>setTimeout(r,30));
+   const back=new Promise(r=>window.balanceWorn=json=>r(JSON.parse(json)));
+   send('wear',JSON.stringify(ids));worn=(await back).worn;paint();say('');
+  }catch(e){window.balanceErrors.push(String(e));say(String(e.message||e)+' 通信を確かめて、もう一度選んでください。');setTimeout(()=>say(''),5000)}
+  work=null;fresh();if(next){const n=next;next=null;put(n)}
+ }
+ const wear=ids=>{if(String(ids)!==String(worn))put(ids)},change=(k,v)=>{const n=worn.slice();n[k]=v;n[5]=n[6]='AMB';wear(n)};
+ const now=()=>hold||[row(worn[1],worn[2])[0],row(worn[1],worn[2])[1]];
+
+ function setMode(m){mode=m;send('beside',m==='both');if(m!=='both')send('trial',m==='new');paint()}
+ all('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ const cm=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'cm';
+ function paint(){
+  const t=worn[1],a=worn[2],r=row(t,a),[o,d]=now();
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('tags').hidden=mode!=='both';
+  const left=el('span'),right=el('span');left.append(el('b',name(t)),el('i',' の胴に '),el('b',name(a)),el('i',' の腕'));
+  right.append(o?el('i','肩 外へ '):el('i',a===t?'もとの腕':'中継ぎは要らない腕'));if(o){right.append(el('b',cm(o)));if(d)right.append(el('i','・下へ '),el('b',cm(d)))}$('size').replaceChildren(left,right);
+  all('.kind').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===t)));
+  if(grid!==t){grid=t;arms(t)}all('.armcard').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===a)));
+  KEYS.forEach((s,k)=>{const f=$('f-'+s);if(f)f.value=worn[k]});
+  $('auto').setAttribute('aria-pressed',String(!hold));$('near').setAttribute('aria-pressed',String(near));$('alone').setAttribute('aria-pressed',String(alone));
+  $('out').value=o*100;$('down').value=d*100;$('outv').textContent=o?cm(o):'なし';$('downv').textContent=cm(d);
+ }
+ // 4種類
+ for(const t in KIND){const k=KIND[t],b=el('button',null,'clash kind'),two=el('span',null,'two'),p=el('p');b.dataset.id=t;for(const v of['off','on']){const i=el('img');i.src=`img/${t}-${v}.webp`;i.alt='';i.decoding='async';two.append(i)}two.append(el('i','なし'),el('i','あり'));
+  p.append(el('b',k.name),el('small',`${name(t)}の胴`),k.lead);b.append(two,p);b.onclick=()=>{grow(false);if(mode==='now')setMode('new');wear(set(t,k.arms))};$('kinds').append(b)}
+ // 腕
+ function arms(t){const list=Object.keys(D.reach[t]).filter(a=>D.reach[t][a][0]).sort((x,y)=>D.reach[t][y][2]-D.reach[t][x][2]),s=$('armsum');
+  s.replaceChildren(`${name(t)}の胴で、中継ぎが要る腕は `,el('b',list.length+'種'),'。数字は、動きの中でいちばん深い食い込みの計算値（なし → あり）です。');
+  $('grid').replaceChildren(...list.map(a=>{const b=el('button',null,'stand armcard'),i=el('img'),x=D.reach[t][a],n=el('span',name(a));b.dataset.id=a;i.src=`img/${t}-${a}.webp`;i.alt='';i.loading='lazy';i.decoding='async';n.append(el('small',`${x[2]} → ${x[3]}mm`));b.append(i,n);b.onclick=()=>{if(mode==='now')setMode('new');change(2,a)};return b}))}
+ function field(s,k,ids){const l=el('label',SLOTS[s]),f=el('select');f.id='f-'+s;for(const i of ids){const o=el('option',name(i));o.value=i;f.append(o)}if(s==='booster'){const o=el('option','（付かない）');o.value='NONE';o.hidden=true;f.append(o)}f.onchange=()=>change(k,f.value);l.append(f);$('fields').append(l)}
+ KEYS.forEach((s,k)=>field(s,k,s==='torso'?Object.keys(KIND):D.options[s]));
+ // 長さ
+ const push=()=>{send('reach',JSON.stringify(hold||[-1,0]));if(hold&&mode==='now')setMode('new');paint()};
+ $('out').oninput=$('down').oninput=()=>{hold=[$('out').value/100,$('down').value/100];push()};$('auto').onclick=()=>{hold=null;push()};
+ $('near').onclick=()=>{near=!near;send('near',near);paint()};$('alone').onclick=()=>{alone=!alone;send('alone',alone);paint()};
+ // 動き
+ for(const[id,t]of CLIPS){const b=el('button',t);b.dataset.clip=id;b.onclick=()=>send('clip',id);$('clips').append(b)}
+ $('play').onclick=()=>send('play',!state.playing);$('step').onclick=()=>send('step',1);$('speed').onclick=()=>{speed={1:.5,.5:.25,.25:1}[speed];$('speed').textContent=`速さ ${speed}×`;send('speed',speed)};
+ all('[data-toggle]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));send(b.dataset.toggle,on)});
+ all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view)));
+ // 説明
+ {const add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x));
+  add('この試作','頭身をそろえた試作の体で、小さな胴に大きな肩の腕を付けると、肩が胴や頭に食い込みます。胴と肩の間に部品を入れて、肩を外へ出すのが中継ぎです。横へ棒を伸ばすのではなく、胴の形に合わせて間を立体で詰めました。','胴を形で4種類に分け、1つずつ試作しています。');
+  for(const t in KIND){const k=KIND[t],u=el('ul');k.points.forEach(x=>u.append(el('li',x)));add(`${k.name}: ${name(t)}`,u,`片側 部品${k.parts}個・三角${k.tris.toLocaleString()}枚。中継ぎが要る腕は${Object.values(D.reach[t]).filter(x=>x[0]).length}種。`)}
+  const tb=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));tb.append(x)};r('th','種類','胴','組');for(const k of Object.values(D.kinds))r('td',k.name,k.members.length+'種',k.members.reduce((n,m)=>n+m[1],0)+'組');
+  add('胴の分け方',tb,...Object.values(D.kinds).map(k=>`${k.name}: ${k.members.map(m=>name(m[0])).join('、')}`));
+  add('食い込みの数え方','待機、前進、ブースト、攻撃、ガードの全部のコマで、腕と頭・胴・脚・武器の重なりを計算し、もとの機体のままでも重なる分を引いた、いちばん深い所です。計算による目安です。中継ぎの部品と腕の装甲の重なりは数えていません。大きく腕を振る時は、触れる組が残ります。',D.headnote);
+  add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画を使っています。中継ぎの色と模様は、胴の材質をそのまま使いました。ゲームにも配信中のアプリにも入っていません。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。')}
+ page('kind');paint();
+ window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='中継ぎの試作 | SERA')document.title='中継ぎの試作 | SERA';
+  all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));$('play').textContent=state.playing?'停止':'再生';$('step').disabled=$('play').disabled=state.clip==='nexus';
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
+ window.balanceReady=()=>{ready=true;fit();const t=KIND[ask.get('t')]?ask.get('t'):'TAR',a=D.options.arms.includes(ask.get('a'))?ask.get('a'):KIND[t].arms;send('lines',false);send('weapon',false);setMode('new');put(set(t,a))};
+ window.seraBoot={progress:(a,b)=>{if(!ready&&b)say('読み込んでいます… '+Math.round(a/b*100)+'%')},started:()=>{},fail:e=>{say('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.balanceErrors.push(String(e))}};
+})();
+</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"mainPack":"base.pck","args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../../sera-weapons/r3-native/index","experimentalVK":false,"fileSizes":{"base.pck":11928812,"../../sera-weapons/r3-native/index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = window.balanceEngine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+window.seraBoot.fail(String(err));
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+window.seraBoot.progress(current,total);
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

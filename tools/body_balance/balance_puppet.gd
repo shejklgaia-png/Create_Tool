@@ -11,8 +11,17 @@ var fit: Dictionary
 var mix := 1.0
 ## 剣と盾を隠す
 var bare := false
+## 見せる部位だけを挙げる。空なら全部
+var only: Array = []
 ## 計算だけに使う時は、写しを作らない
 var dry := false
+## 中継ぎの伸び。x = 肩を外へ出す長さ、y = 下げる長さ(m)
+var relay := Vector2.ZERO
+## 中継ぎの形(relay.json)。{胴の型式: [{paint, mesh, v}]}
+var kits := {}
+## 腕ごとの伸び(reach.json)。{胴の型式: {face, least, most, arms: {腕の型式: [外装の始まり, 外, 下]}}}
+var reach := {}
+var plates: Array[MeshInstance3D] = []
 var _src: Array[Node3D] = []
 var _up: PackedInt32Array = []
 var _edge: PackedStringArray = [] # 親からの長さに掛ける部位
@@ -42,6 +51,7 @@ func rebuild() -> void:
 		_worn.append(gear.current_for(slot))
 	_src.clear(); _up.clear(); _edge.clear(); _own.clear(); _copy.clear(); _side.clear()
 	_walk(rig.get_node("Waist"), -1, "legs")
+	_plates()
 	_at.resize(_src.size())
 	for i in _src.size():
 		if _side[i] is String:
@@ -127,10 +137,12 @@ func sync() -> void:
 			_at[i] = foot + (here - foot) * float(k[_edge[i]])
 		else:
 			_at[i] = _at[up] + (here - _src[up].global_position) * float(k[_edge[i]])
+			if String(node.name) in ["Shoulder_L", "Shoulder_R"]:
+				_at[i] += _reach(node)
 		var copy: MeshInstance3D = _copy[i]
 		if copy == null:
 			continue
-		copy.visible = seen[i] and node.mesh != null and not (bare and _own[i] == "weapon")
+		copy.visible = seen[i] and node.mesh != null and not (bare and _own[i] == "weapon") and (only.is_empty() or _own[i] in only)
 		if not copy.visible:
 			continue
 		var size: float = k[_own[i]]
@@ -140,6 +152,10 @@ func sync() -> void:
 		if copy.material_override != node.material_override: copy.material_override = node.material_override
 		var turn := node.global_transform.basis
 		copy.transform = Transform3D(Basis(turn.x * size, turn.y * size, turn.z * size), _at[i])
+	var on: Transform3D = place(rig.get_node("Waist/Torso/Chest"))
+	for plate in plates:
+		plate.transform = on
+		plate.visible = only.is_empty() or "relay" in only
 
 ## この写しは武器か
 func holds(copy: MeshInstance3D) -> bool:
@@ -150,3 +166,58 @@ func place(node: Node3D) -> Transform3D:
 	var i := _src.find(node)
 	if i < 0: return node.global_transform
 	return Transform3D(node.global_transform.basis.orthonormalized(), _at[i])
+
+## 中継ぎが肩を運ぶ向きと長さ。胸から見て真横へ出し、下げる。
+func _reach(node: Node3D) -> Vector3:
+	var chest: Basis = (rig.get_node("Waist/Torso/Chest") as Node3D).global_transform.basis.orthonormalized()
+	var side := -1.0 if String(node.name) == "Shoulder_L" else 1.0
+	return chest.x * side * relay.x * mix - chest.y * relay.y * mix
+
+## 中継ぎの部品を、今の伸びに合わせて作る。材質は、着けている胴の部品の物を使う。
+func _plates() -> void:
+	for old in plates:
+		old.free()
+	plates.clear()
+	if relay.x <= 0.0 or mix < 0.5 or not kits.has(_worn[1]):
+		return
+	var room: Dictionary = reach[_worn[1]] # 腕の外装が始まる所まで開く
+	var step := Vector3(relay.x - 0.08, -relay.y, 0.0)
+	if room.arms.has(_worn[2]):
+		step.x = clampf(float(room.arms[_worn[2]][0]) + relay.x - 0.004 - float(room.face), float(room.least), float(room.most))
+	for group: Dictionary in kits[_worn[1]]:
+		var paint: Material = null
+		for copy: MeshInstance3D in _copy:
+			if copy != null and String(copy.name).contains("_torso__Chest__" + str(group.mesh)):
+				paint = copy.material_override if copy.material_override != null else copy.get_active_material(0)
+		var data: Array = group.v
+		var at := PackedVector3Array()
+		var uv := PackedVector2Array()
+		var up := PackedVector3Array()
+		for side in [1.0, -1.0]:
+			for i in range(0, data.size(), 18):
+				var p: Array[Vector3] = []
+				var q: Array[Vector2] = []
+				for k in 3:
+					var o: int = i + k * 6
+					var w := float(data[o + 3]) / 1000.0
+					var here := Vector3(data[o], data[o + 1], data[o + 2]) / 10000.0 + step * w
+					p.append(Vector3(here.x * side, here.y, here.z))
+					q.append(Vector2(data[o + 4], data[o + 5]) / 100000.0)
+				if side > 0.0: # 表は時計回り
+					p.reverse(); q.reverse()
+				var n := (p[2] - p[0]).cross(p[1] - p[0]).normalized()
+				for k in 3:
+					at.append(p[k]); uv.append(q[k]); up.append(n)
+		var made := []
+		made.resize(Mesh.ARRAY_MAX)
+		made[Mesh.ARRAY_VERTEX] = at
+		made[Mesh.ARRAY_NORMAL] = up
+		made[Mesh.ARRAY_TEX_UV] = uv
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, made)
+		var plate := MeshInstance3D.new()
+		plate.name = "RELAY_%s__%s" % [_worn[1], group.paint]
+		plate.mesh = mesh
+		plate.material_override = paint
+		add_child(plate)
+		plates.append(plate)

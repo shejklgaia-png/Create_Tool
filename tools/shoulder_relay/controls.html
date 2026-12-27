@@ -1,0 +1,174 @@
+<style>
+:root{--deep:#14202a;--pane:#1c2c37;--well:#26394633;--line:#3a5060;--ink:#edf4f6;--dim:#a6bac5;--red:#ff6a5f;--go:#ffd166;--good:#86e0a6;--sky:#a9bbc7;--foot:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+[hidden]{display:none!important}
+#status{display:none!important}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#263a47;touch-action:manipulation;cursor:pointer}
+button{padding:0 10px;font-size:13px}button:disabled,select:disabled{opacity:.45}
+button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#20190a;font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible,.list:focus-visible{outline:3px solid #7fdbe0;outline-offset:2px}
+#head{position:fixed;inset:0 0 auto;z-index:20;box-sizing:border-box;height:calc(46px + var(--top));padding:var(--top) 12px 0;display:flex;align-items:center;gap:10px;background:var(--deep)}
+#head a{color:var(--dim);text-decoration:none;font-size:13px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#head h1{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#head span{margin-left:auto;font-size:11.5px;white-space:nowrap;color:var(--go);border:1px solid currentColor;border-radius:99px;padding:3px 9px}
+#mode{position:fixed;z-index:20;top:calc(46px + var(--top));left:0;right:0;height:80px;box-sizing:border-box;padding:0 12px;background:var(--deep)}
+#seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#seg button{flex:1;min-height:42px;border:0;border-radius:0;background:none;font-size:14px;color:var(--dim)}#seg button+button{border-left:1px solid var(--line)}#seg button[aria-pressed=true]{background:var(--go);color:#20190a}
+#size{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:34px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#size b{font-size:14.5px}#size i{font-style:normal;color:var(--dim)}#size .on b{color:var(--go)}
+#views{position:fixed;z-index:18;top:calc(134px + var(--top));left:10px;right:10px;display:flex;gap:6px;pointer-events:none}
+#views button{pointer-events:auto;background:#14202acc;padding:0 12px}#views button[aria-pressed=true]{background:var(--go)}#views u{flex:1}
+#tags{position:fixed;z-index:17;left:0;right:0;bottom:calc(var(--panel,280px) + 8px);display:flex;pointer-events:none;text-align:center;font-size:12.5px;font-weight:700}
+#tags span{flex:1}#tags em{font-style:normal;background:#14202acc;border-radius:99px;padding:4px 12px}
+#canvas{position:fixed!important;top:calc(126px + var(--top));left:0;width:100%!important;height:calc(100% - 126px - var(--top) - var(--panel,280px))!important;display:block;touch-action:none;outline:none}
+#busy{position:fixed;z-index:19;left:50%;top:44%;transform:translateX(-50%);max-width:80%;background:#14202ae6;border-radius:12px;padding:12px 18px;font-size:14px;line-height:1.6;text-align:center;pointer-events:none}
+#panel{position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;height:calc(284px + var(--foot));padding:0 0 var(--foot);background:var(--pane);display:flex;flex-direction:column;border-radius:14px 14px 0 0}
+#panel.big{top:calc(126px + var(--top));height:auto;border-radius:0}
+#tabs{display:flex;padding:0 4px;border-bottom:1px solid var(--line);flex:none}
+#tabs button{flex:1 1 auto;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--dim);padding:2px 3px 0;white-space:nowrap}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--go);font-weight:700}
+#grow{flex:0 0 48px!important;font-size:12px!important;color:var(--go)!important}
+.page{flex:1;min-height:0;display:flex;flex-direction:column}
+.list{overflow:auto;overscroll-behavior:contain;padding:10px 12px;box-sizing:border-box;flex:1;min-height:0}
+#stands{display:flex;gap:8px;overflow:auto hidden}
+.stand{flex:0 0 112px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--sky);text-align:left}
+.stand[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-1px;background:var(--sky)}
+.stand img{width:100%;aspect-ratio:34/50;object-fit:cover;object-position:50% 100%;flex:1;min-height:0;display:block}
+.stand span{background:#263a47;color:var(--ink);font-weight:400;padding:4px 7px 5px;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stand small{display:block;color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+.big #stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;overflow:auto;align-content:start}
+.big .stand img{flex:none}
+#sorts{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;flex:none}#sorts button{flex:none;min-height:40px;border-radius:99px;padding:0 13px}
+.sum{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:var(--dim)}.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.clash{width:100%;display:flex;gap:10px;padding:0;margin-bottom:8px;overflow:hidden;text-align:left;background:#22343f}
+.clash .two{flex:0 0 196px;display:flex;gap:2px;position:relative}.clash img{width:97px;height:97px;display:block;background:var(--sky)}
+.clash .two i{position:absolute;bottom:0;font-style:normal;font-size:10.5px;background:#14202acc;padding:1px 6px}.clash .two i+i{left:99px}
+.clash p{margin:0;padding:7px 8px 6px 0;font-size:12.5px;line-height:1.45;min-width:0;overflow-wrap:anywhere}.clash p b{display:block;font-size:13.5px}.clash p small{color:var(--dim);font-size:11.5px;display:block}
+.mm{font-variant-numeric:tabular-nums;white-space:nowrap}.mm.up{color:var(--red)}.mm.down{color:var(--good)}
+#one h2{margin:0;font-size:16px;line-height:1.4}#one p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--dim)}#one p b{color:var(--ink)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:4px 10px;align-items:center;font-size:12.5px;margin:8px 0;font-variant-numeric:tabular-nums}.bars s{display:block;height:9px;border-radius:9px;background:var(--dim);text-decoration:none;min-width:2px}.bars s.t{background:var(--go)}
+.foot{display:flex;gap:6px;padding:8px 12px 10px;flex:none}.foot button{flex:1}
+#fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;align-content:start}#fields label{font-size:11.5px;color:var(--dim);min-width:0}#fields select{display:block;width:100%;margin-top:2px;padding:0 4px;font-size:13px;color:var(--ink);text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid+.grid{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.grid button{padding:0 1px}#clips{grid-template-columns:repeat(6,1fr)}#clips button{font-size:12.5px}
+#about{font-size:13px;line-height:1.75}#about h2{font-size:14px;margin:16px 0 2px;color:var(--go)}#about h2:first-child{margin-top:0}#about p{margin:0}
+#about table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums}#about th,#about td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}#about th{color:var(--dim);font-weight:400}#about th:first-child,#about td:first-child{text-align:left;white-space:normal}
+@media(min-width:860px){
+#panel,#panel.big{top:46px;left:auto;width:430px;height:auto;border-radius:0}#grow{display:none}#mode,#views{right:430px}#views{right:440px}#tags{right:430px;bottom:12px}
+#canvas{width:calc(100% - 430px)!important;height:calc(100% - 126px)!important}#busy{left:calc(50% - 215px)}
+#stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(4,1fr);overflow:auto;align-content:start}.stand img{flex:none}#seg{max-width:460px}#size{max-width:460px}}
+@media(max-height:680px) and (max-width:859px){#panel{height:calc(236px + var(--foot))}}
+.kind[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-3px;background:#22343f;color:var(--ink);font-weight:400}.kind p{line-height:1.5}
+#arms h2{font-size:14px;margin:14px 0 6px;color:var(--go)}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.armcard{flex:none}.armcard img{flex:none;aspect-ratio:1;object-position:50% 50%}
+#size i{font-size:12px}#size b{font-size:14px}#size span{overflow:hidden;text-overflow:ellipsis}#size span+span{flex:none}
+.grid.two{grid-template-columns:repeat(2,1fr)}.slide{display:block;margin-top:14px;font-size:13px;color:var(--dim)}.slide b{color:var(--ink);font-size:15px;margin-left:6px;font-variant-numeric:tabular-nums}.slide input{display:block;width:100%;height:40px;margin:0;accent-color:var(--go);touch-action:pan-y}
+#long .sum{margin-top:10px}#about ul{margin:4px 0;padding-left:1.3em}#about p+p{margin-top:6px}
+</style>
+<header id="head"><a href="../../../../index.html">← 一覧</a><h1>中継ぎの試作</h1><span>試作・本編には未反映</span></header>
+<section id="mode" aria-label="見くらべ"><div id="seg" role="group"><button data-mode="now">中継ぎなし</button><button data-mode="new">中継ぎあり</button><button data-mode="both">並べる</button></div><div id="size"></div></section>
+<div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="30">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><u></u><button id="alone" aria-pressed="false">胴だけ</button></div>
+<div id="tags" hidden aria-hidden="true"><span><em>なし</em></span><span><em>あり</em></span></div>
+<section id="panel" aria-label="操作">
+ <div id="tabs" role="tablist"><button role="tab" data-tab="kind">4種類</button><button role="tab" data-tab="arm">腕をかえる</button><button role="tab" data-tab="long">長さ</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
+ <div class="page" id="kind"><div class="list" id="kinds" tabindex="0"></div></div>
+ <div class="page" id="arm" hidden><div class="list" id="arms" tabindex="0"><p class="sum" id="armsum"></p><div id="grid"></div><h2>ほかの組み換え</h2><div id="fields"></div></div></div>
+ <div class="page" id="long" hidden><div class="list" tabindex="0">
+  <div class="grid two"><button id="auto" aria-pressed="true">腕に合わせる（自動）</button><button id="near" aria-pressed="true">上半身に寄る</button></div>
+  <label class="slide">肩を外へ出す長さ <b id="outv"></b><input id="out" type="range" min="2" max="8" step="0.5"></label>
+  <label class="slide">肩を下げる長さ <b id="downv"></b><input id="down" type="range" min="0" max="3" step="0.5"></label>
+  <p class="sum">つまみを動かすと、中継ぎの部品がどう伸び縮みするかを見られます。腕の装甲が始まる所まで、板どうしがずれて開きます。</p></div></div>
+ <div class="page" id="move" hidden><div class="list" tabindex="0"><div class="grid" id="clips"></div><div class="grid"><button id="play">停止</button><button id="step">1コマ送る</button><button id="speed">速さ 1×</button></div><div class="grid"><button data-toggle="weapon" aria-pressed="false">剣と盾</button><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="floor" aria-pressed="true">床</button></div></div></div>
+ <div class="page" id="info" hidden><div class="list" id="about" tabindex="0"></div></div>
+</section>
+<div id="busy" role="status">読み込んでいます…</div>
+<script>
+window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(String(e.message)));addEventListener('unhandledrejection',e=>window.balanceErrors.push(String(e.reason)));
+(()=>{
+ 'use strict';
+ const D=/*DATA*/;
+ const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),ask=new URLSearchParams(location.search);
+ const SLOTS={head:'頭',torso:'胴',arms:'腕',legs:'脚',booster:'背部'},KEYS=Object.keys(SLOTS),name=id=>D.names[id]||(id==='NONE'?'なし':id);
+ const KIND=Object.fromEntries(Object.entries(D.kinds).map(([k,v])=>[v.torso,{...v,id:k}])),row=(t,a)=>(D.reach[t]&&D.reach[t][a])||[0,0,0,0];
+ const CLIPS=[['nexus','立ち姿'],['wait','待機'],['front','前進'],['boost','ブースト'],['back','後退'],['left','左へ'],['right','右へ'],['guard','ガード'],['strike1','攻撃1'],['strike2','攻撃2'],['strike3','攻撃3']];
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+ const set=(t,a)=>[t,t,a,t,D.booster[t],'AMB','AMB'];
+ let ready=false,worn=set('TAR','SOH'),mode='new',state={},speed=1,got=new Set(),work=null,next=null,hold=null,alone=false,near=true,grid='';
+ const send=(...a)=>{if(ready)window.balanceCommand(...a)},say=t=>{$('busy').hidden=!t;if(t)$('busy').textContent=t};
+ // Godot は canvas の実画素を読む。表示の大きさは CSS が持つ。
+ const canvas=$('canvas'),fit=()=>{if(innerWidth<860&&!$('panel').classList.contains('big'))document.documentElement.style.setProperty('--panel',Math.ceil($('panel').getBoundingClientRect().height)+'px');
+  const r=canvas.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2.5),w=Math.max(1,Math.floor(r.width*k)),h=Math.max(1,Math.floor(r.height*k));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h};
+ fit();const watch=new ResizeObserver(()=>requestAnimationFrame(fit));watch.observe($('panel'));watch.observe(canvas);addEventListener('resize',fit);
+ const grow=on=>{$('panel').classList.toggle('big',on);$('grow').textContent=on?'たたむ':'広げる';$('grow').setAttribute('aria-expanded',on)};
+ const page=id=>{all('#panel>.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)))};
+ all('[role=tab]').forEach(b=>b.onclick=()=>page(b.dataset.tab));$('grow').onclick=()=>grow(!$('panel').classList.contains('big'));
+
+ // 選ばれた型のデータだけを受け取る。続けて選んだ時は、最後の1つだけを着せる。
+ async function need(ids){
+  const list=[...new Set(ids)].filter(i=>D.sets[i]&&!got.has(i)),sum=list.reduce((n,i)=>n+D.sets[i][0],0);let done=0;
+  await Promise.all(list.map(async i=>{
+   const r=await fetch(`${D.from}${i}.pck?${D.sets[i][1]}`);if(!r.ok)throw new Error(`${name(i)}を受け取れませんでした（${r.status}）`);
+   const parts=[],reader=r.body.getReader();for(;;){const{done:end,value}=await reader.read();if(end)break;parts.push(value);done+=value.length;say(`${list.map(name).join('・')}を読み込んでいます… ${Math.min(99,Math.round(done/sum*100))}%`)}
+   const whole=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let at=0;for(const p of parts){whole.set(p,at);at+=p.length}
+   window.balanceEngine.copyToFS(`/packs/${i}.pck`,whole.buffer);send('pack',`/packs/${i}.pck`);got.add(i)}));
+ }
+ async function put(ids){
+  if(work){next=ids;return}
+  let fresh;work=new Promise(r=>fresh=r);
+  try{
+   if(ids.some(i=>D.sets[i]&&!got.has(i)))say('読み込んでいます…');await need(ids);
+   say('組み立てています…');await new Promise(r=>setTimeout(r,30));
+   const back=new Promise(r=>window.balanceWorn=json=>r(JSON.parse(json)));
+   send('wear',JSON.stringify(ids));worn=(await back).worn;paint();say('');
+  }catch(e){window.balanceErrors.push(String(e));say(String(e.message||e)+' 通信を確かめて、もう一度選んでください。');setTimeout(()=>say(''),5000)}
+  work=null;fresh();if(next){const n=next;next=null;put(n)}
+ }
+ const wear=ids=>{if(String(ids)!==String(worn))put(ids)},change=(k,v)=>{const n=worn.slice();n[k]=v;n[5]=n[6]='AMB';wear(n)};
+ const now=()=>hold||[row(worn[1],worn[2])[0],row(worn[1],worn[2])[1]];
+
+ function setMode(m){mode=m;send('beside',m==='both');if(m!=='both')send('trial',m==='new');paint()}
+ all('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ const cm=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'cm';
+ function paint(){
+  const t=worn[1],a=worn[2],r=row(t,a),[o,d]=now();
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('tags').hidden=mode!=='both';
+  const left=el('span'),right=el('span');left.append(el('b',name(t)),el('i',' の胴に '),el('b',name(a)),el('i',' の腕'));
+  right.append(o?el('i','肩 外へ '):el('i',a===t?'もとの腕':'中継ぎは要らない腕'));if(o){right.append(el('b',cm(o)));if(d)right.append(el('i','・下へ '),el('b',cm(d)))}$('size').replaceChildren(left,right);
+  all('.kind').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===t)));
+  if(grid!==t){grid=t;arms(t)}all('.armcard').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===a)));
+  KEYS.forEach((s,k)=>{const f=$('f-'+s);if(f)f.value=worn[k]});
+  $('auto').setAttribute('aria-pressed',String(!hold));$('near').setAttribute('aria-pressed',String(near));$('alone').setAttribute('aria-pressed',String(alone));
+  $('out').value=o*100;$('down').value=d*100;$('outv').textContent=o?cm(o):'なし';$('downv').textContent=cm(d);
+ }
+ // 4種類
+ for(const t in KIND){const k=KIND[t],b=el('button',null,'clash kind'),two=el('span',null,'two'),p=el('p');b.dataset.id=t;for(const v of['off','on']){const i=el('img');i.src=`img/${t}-${v}.webp`;i.alt='';i.decoding='async';two.append(i)}two.append(el('i','なし'),el('i','あり'));
+  p.append(el('b',k.name),el('small',`${name(t)}の胴`),k.lead);b.append(two,p);b.onclick=()=>{grow(false);if(mode==='now')setMode('new');wear(set(t,k.arms))};$('kinds').append(b)}
+ // 腕
+ function arms(t){const list=Object.keys(D.reach[t]).filter(a=>D.reach[t][a][0]).sort((x,y)=>D.reach[t][y][2]-D.reach[t][x][2]),s=$('armsum');
+  s.replaceChildren(`${name(t)}の胴で、中継ぎが要る腕は `,el('b',list.length+'種'),'。数字は、動きの中でいちばん深い食い込みの計算値（なし → あり）です。');
+  $('grid').replaceChildren(...list.map(a=>{const b=el('button',null,'stand armcard'),i=el('img'),x=D.reach[t][a],n=el('span',name(a));b.dataset.id=a;i.src=`img/${t}-${a}.webp`;i.alt='';i.loading='lazy';i.decoding='async';n.append(el('small',`${x[2]} → ${x[3]}mm`));b.append(i,n);b.onclick=()=>{if(mode==='now')setMode('new');change(2,a)};return b}))}
+ function field(s,k,ids){const l=el('label',SLOTS[s]),f=el('select');f.id='f-'+s;for(const i of ids){const o=el('option',name(i));o.value=i;f.append(o)}if(s==='booster'){const o=el('option','（付かない）');o.value='NONE';o.hidden=true;f.append(o)}f.onchange=()=>change(k,f.value);l.append(f);$('fields').append(l)}
+ KEYS.forEach((s,k)=>field(s,k,s==='torso'?Object.keys(KIND):D.options[s]));
+ // 長さ
+ const push=()=>{send('reach',JSON.stringify(hold||[-1,0]));if(hold&&mode==='now')setMode('new');paint()};
+ $('out').oninput=$('down').oninput=()=>{hold=[$('out').value/100,$('down').value/100];push()};$('auto').onclick=()=>{hold=null;push()};
+ $('near').onclick=()=>{near=!near;send('near',near);paint()};$('alone').onclick=()=>{alone=!alone;send('alone',alone);paint()};
+ // 動き
+ for(const[id,t]of CLIPS){const b=el('button',t);b.dataset.clip=id;b.onclick=()=>send('clip',id);$('clips').append(b)}
+ $('play').onclick=()=>send('play',!state.playing);$('step').onclick=()=>send('step',1);$('speed').onclick=()=>{speed={1:.5,.5:.25,.25:1}[speed];$('speed').textContent=`速さ ${speed}×`;send('speed',speed)};
+ all('[data-toggle]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));send(b.dataset.toggle,on)});
+ all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view)));
+ // 説明
+ {const add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x));
+  add('この試作','頭身をそろえた試作の体で、小さな胴に大きな肩の腕を付けると、肩が胴や頭に食い込みます。胴と肩の間に部品を入れて、肩を外へ出すのが中継ぎです。横へ棒を伸ばすのではなく、胴の形に合わせて間を立体で詰めました。','胴を形で4種類に分け、1つずつ試作しています。');
+  for(const t in KIND){const k=KIND[t],u=el('ul');k.points.forEach(x=>u.append(el('li',x)));add(`${k.name}: ${name(t)}`,u,`片側 部品${k.parts}個・三角${k.tris.toLocaleString()}枚。中継ぎが要る腕は${Object.values(D.reach[t]).filter(x=>x[0]).length}種。`)}
+  const tb=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));tb.append(x)};r('th','種類','胴','組');for(const k of Object.values(D.kinds))r('td',k.name,k.members.length+'種',k.members.reduce((n,m)=>n+m[1],0)+'組');
+  add('胴の分け方',tb,...Object.values(D.kinds).map(k=>`${k.name}: ${k.members.map(m=>name(m[0])).join('、')}`));
+  add('食い込みの数え方','待機、前進、ブースト、攻撃、ガードの全部のコマで、腕と頭・胴・脚・武器の重なりを計算し、もとの機体のままでも重なる分を引いた、いちばん深い所です。計算による目安です。中継ぎの部品と腕の装甲の重なりは数えていません。大きく腕を振る時は、触れる組が残ります。',D.headnote);
+  add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画を使っています。中継ぎの色と模様は、胴の材質をそのまま使いました。ゲームにも配信中のアプリにも入っていません。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。')}
+ page('kind');paint();
+ window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='中継ぎの試作 | SERA')document.title='中継ぎの試作 | SERA';
+  all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));$('play').textContent=state.playing?'停止':'再生';$('step').disabled=$('play').disabled=state.clip==='nexus';
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
+ window.balanceReady=()=>{ready=true;fit();const t=KIND[ask.get('t')]?ask.get('t'):'TAR',a=D.options.arms.includes(ask.get('a'))?ask.get('a'):KIND[t].arms;send('lines',false);send('weapon',false);setMode('new');put(set(t,a))};
+ window.seraBoot={progress:(a,b)=>{if(!ready&&b)say('読み込んでいます… '+Math.round(a/b*100)+'%')},started:()=>{},fail:e=>{say('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.balanceErrors.push(String(e))}};
+})();
+</script>
