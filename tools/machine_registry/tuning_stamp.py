@@ -9,7 +9,7 @@ DATA = "parts_src/src/assets/sera_part_tuning_data.gd"      # in the Motion Stud
 CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
-NO_SHIELD = (*TWO_HANDS, "K"); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
+KATANAS = ("K", "KTA", "KTB"); NO_SHIELD = (*TWO_HANDS, *KATANAS); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
 ARM_COMBOS = {"KAM": ("KMB", "KILN", "大槌"), "MAK": ("MKB", "WINCH", "吊り鉤"), "BLD": ("BDB", "SCYTHE", "長刃")}      # arms with a weapon and three strikes of their own: arms -> (weapon, combo set in the game, name of the strikes). No arm values, no shield
 FISTS = {"RBD": "RBF", "TWN": "TWB"}      # arms with a built-in "weapon" (fists, twin blades): nothing is carried, the clips are those of the claws
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
@@ -31,10 +31,10 @@ def entries(path): return [json.loads(line) for line in re.findall(r"^\s*(\{.*\}
 def version(path): return int(re.search(r"const VERSION := (\d+)", Path(path).read_text(encoding="utf-8"))[1])
 def strike(move): return move in ("melee1", "Melee2", "Melee3") or move.startswith(("Melee_katana", "Heavy_0", "Hammer_0", "Claw_0", "Vespa"))
 def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
-# twin blades, knuckles and poles (WR45-WR59): both arms come from the combo set as they are, without arm values. The clips are those of bake_weapon.gd
+# twin blades, knuckles, poles (WR45-WR59) and long swords (WR61-WR68, recorded with their royal set): both arms come from the combo set as they are, without arm values. The clips are those of bake_weapon.gd
 COMBOS = {"TB": ["RUSH_1", "RUSH_2", *(f"QUICK_{k}" for k in range(1, 6))], "NK": ["JAB_R", "STRAIGHT_R", "HOOK_R", "UPPER_R"],
-    "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))]}
-def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
+    "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))], "LS": [f"ROYAL_{k}" for k in range(1, 4)]}
+def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]|LS[A-H]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
     if slot == "arms" and combo(weapon): return {}
@@ -63,8 +63,8 @@ def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
 
 def weapon_clips(kind, item):
     if kind == "weapon_l": return ["wait", "guard", "Bash"]
-    if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), "guard", "Bash"]
+    if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), *(() if item.startswith("LS") else ("guard", "Bash"))]
     if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
     if item in HAMMERS: return ["wait", "Hammer_01", "Hammer_02", "Hammer_03"]
     if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03"]
-    return ["wait", "Melee_katana", "Melee_katana2"] if item == "K" else ["wait", "melee1", "Melee2", "Melee3"]
+    return ["wait", "Melee_katana", "Melee_katana2"] if item in KATANAS else ["wait", "melee1", "Melee2", "Melee3"]

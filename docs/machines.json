@@ -3362,6 +3362,206 @@
     "model_sha256": "4fdbcd58f0e4318831cc0bd0d7fb4bd87d5727558179e39ca18b1c8d3fe28481",
     "built_from": "SERA v690"
    }
+  },
+  {
+   "id": "WR61",
+   "name": "サファイアソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "三日月形の鍔に青い宝石を入れた、まっすぐな両刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSA sapphire 青 宝石 両刃",
+   "pack": {
+    "file": "WR61-r1.pck",
+    "bytes": 749540,
+    "sha256": "78ee6883c7995a70ff6269ce493b6c55659e293ce597e06e2cedf425ddc3368d",
+    "model_sha256": "60654090d9d2548617db5e4ae855171097994b6cc86f8abc81ae13933f376ee8",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR62",
+   "name": "クレセントソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "片側だけに大きな三日月の鍔を持つ、先細りの両刃。赤い宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSB crescent 三日月 赤 宝石 両刃",
+   "pack": {
+    "file": "WR62-r1.pck",
+    "bytes": 727940,
+    "sha256": "06215ec675a1e5fdb8c4960adb8c49857211c3e6c0e9b88a8fe0e8ca899b9d5f",
+    "model_sha256": "f932f08dd0cbb07a33de48b06a5a1620150b09952abc86eaa0229cb72d139e53",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR63",
+   "name": "ウイングソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "翼のように開いた鍔と、幅の広い両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSC wing 翼 橙 幅広 両刃",
+   "pack": {
+    "file": "WR63-r1.pck",
+    "bytes": 791956,
+    "sha256": "43ee651c9be6ef53da17813247a58e4e71bead7edb896d4574312a90cdce9937",
+    "model_sha256": "95240599142d6baea591f2391879505f45e4e63e3d79ac2ea7b1c402b8ec89b9",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR64",
+   "name": "ナイトソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "金の十字の鍔と、丸い柄頭を持つ騎士の剣。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSD knight 騎士 十字 金 両刃",
+   "pack": {
+    "file": "WR64-r1.pck",
+    "bytes": 715828,
+    "sha256": "eb7ad34f916327cc48963bef0e4db6fb0a12c98597a7f7b80be0cda67dfa6d7c",
+    "model_sha256": "7e4cdb2876257b8faee2af3322b68a59aceb53e92408c4944bc9b2b24bb7c4f4",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR65",
+   "name": "フランベルジュ",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "刀身が炎のように波打つ両刃。鍔に紫の宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSE flamberge 炎 波 紫 宝石 両刃",
+   "pack": {
+    "file": "WR65-r1.pck",
+    "bytes": 787300,
+    "sha256": "b85533b1ca413d8eb87c3016fb604e85da7b684eda4ad205a06743577c96cf09",
+    "model_sha256": "a2a02c95150ec29de023951beaca511d073304621d813887af1e1bc85224c78f",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR66",
+   "name": "カーブソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "刀身に長い抜き穴のある、大きく反った片刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSF curved 反り 片刃 黒",
+   "pack": {
+    "file": "WR66-r1.pck",
+    "bytes": 761588,
+    "sha256": "7fb721ffe4bdae6ff9e64d7e423d19c4fc2330e0de6733dc4b14033f8f0528b7",
+    "model_sha256": "e5543f6649a8803e1b6af54622c3e050af568f3593dee5cbc14bb98a212b3e4f",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR67",
+   "name": "ピストンソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "白い装甲と、手を守る枠、機械の筒を付けた、幅の広い片刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSG piston 機械 白 装甲 片刃",
+   "pack": {
+    "file": "WR67-r1.pck",
+    "bytes": 763268,
+    "sha256": "05f715b1b1838d23e59e15530f82d44391bf7e6e922a0dad926f9f090cb5a9d8",
+    "model_sha256": "17c97c6968ddee471c420584c9f64a23ef3087ba4ec706b36b15ded8a457898c",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR68",
+   "name": "リーフソード",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "葉のように中ほどがふくらむ両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSH leaf 葉 橙 両刃",
+   "pack": {
+    "file": "WR68-r1.pck",
+    "bytes": 741124,
+    "sha256": "51f7dc4386e8de86d1976da8698d80b97b5a2b916376b56b0388df654fbb1d90",
+    "model_sha256": "83ae88757192f689046771922932d68b826f80a57d75b3b681db5cccba31d3bf",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR69",
+   "name": "チョクトウ",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "反りのない、まっすぐな黒い刀。紫の灯りが入る。鞘に納めて構え、斬る時に抜く刀。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTA chokuto 直刀 黒 紫",
+   "pack": {
+    "file": "WR69-r1.pck",
+    "bytes": 573940,
+    "sha256": "d6d100818edcfce42ed8048c5e476654d83913dd0ea821a843738ea7c74ffd2d",
+    "model_sha256": "abe43d7dca18a7dbe3a6c042318959845eca9a5fa15ae4057310a15331bd6f11",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "WR70",
+   "name": "タチ",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新228で配信",
+   "note": "白と紺の、反りのある刀。水色の灯りが入る。鞘に納めて構え、斬る時に抜く刀。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTB tachi 太刀 白 紺 水色",
+   "pack": {
+    "file": "WR70-r1.pck",
+    "bytes": 555652,
+    "sha256": "f0e19758c25fcfcf7da1e5c0f6a9cb04ac86707c8f2984d13a7b67482831406e",
+    "model_sha256": "f7931cd709aaf0e471a6e4771eebe6a2a844680e27534f59ea08ed1614e6cfc2",
+    "built_from": "SERA v707"
+   }
   }
  ]
 }

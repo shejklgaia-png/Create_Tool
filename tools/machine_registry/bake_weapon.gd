@@ -13,14 +13,16 @@ const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め
 const HeavySword = preload("res://scripts/sera_wr05.gd")
 const Claw = preload("res://scripts/sera_claw.gd")
 const Hammer = preload("res://scripts/sera_hammer.gd")
-## Pairs of blades, pairs of knuckles and poles (WR45-WR59) strike with the combo sets the player picks in the game:
-## {class: {set: [[clip, label], ...]}}. Every set of the class is recorded.
+## Pairs of blades, pairs of knuckles, poles (WR45-WR59) and long swords (WR61-WR68) strike with the combo sets the player picks in the game:
+## {class: {set: [[clip, label], ...]}}. Every set of the class is recorded. A long sword also has the plain cuts of the
+## great swords; those are on the pages of the great swords.
 const COMBOS := {
     "TWIN": {"RUSH": [["RUSH_1", "ラッシュ1"], ["RUSH_2", "ラッシュ2"]],
         "QUICK": [["QUICK_1", "クイック1"], ["QUICK_2", "クイック2"], ["QUICK_3", "クイック3"], ["QUICK_4", "クイック4"], ["QUICK_5", "クイック5"]]},
     "FIST": {"STRIKE": [["JAB_R", "ジャブ"], ["STRAIGHT_R", "ストレート"], ["HOOK_R", "フック"], ["UPPER_R", "アッパー"]]},
     "POLE": {"SENBU": [["SENBU_1", "旋武1"], ["SENBU_2", "旋武2"], ["SENBU_3", "旋武3"]],
-        "THRUST": [["THRUST_1", "スラスト1"], ["THRUST_2", "スラスト2"], ["THRUST_3", "スラスト3"], ["THRUST_4", "スラスト4"]]}}
+        "THRUST": [["THRUST_1", "スラスト1"], ["THRUST_2", "スラスト2"], ["THRUST_3", "スラスト3"], ["THRUST_4", "スラスト4"]]},
+    "LONG": {"ROYAL": [["ROYAL_1", "ロイヤル1"], ["ROYAL_2", "ロイヤル2"], ["ROYAL_3", "ロイヤル3"]]}}
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
     "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3",
     "Hammer_01": "振り下ろし", "Hammer_02": "かち上げ", "Hammer_03": "叩きつけ", "guard": "ガード", "Bash": "盾殴り"}
@@ -38,12 +40,15 @@ func _bake(out: String, id: String) -> void:
     for i in 60:
         rig._process(1.0 / 60.0)
     var meshes := _meshes()
-    var claw := Claw.is_claw(item)
+    var long: bool = item in gear.HandRules.LONGSWORDS
+    var claw: bool = Claw.is_claw(item) and not long # a long sword only borrows the moves of the combo sets
     solo = _solo_claws(meshes, item) if claw else _solo(meshes, item, kind)
     shown = {}
-    # The katana swaps the blade in the sheath for the one in the hand; keep both and record the swap.
-    if item == "K":
-        for m: Node in gear.katana_drawn_meshes + gear.katana_sheathed_blade_meshes:
+    # A katana swaps the blade in the sheath for the one in the hand; keep both and record the swap.
+    var katana: bool = gear.HandRules.is_katana(item)
+    if katana:
+        for m: Node in (gear.katana_drawn_meshes + gear.katana_sheathed_blade_meshes).filter(
+                func(one: Node) -> bool: return one.get_meta("sera_equipment_set", "") == item):
             shown[m] = {}
             if not meshes.has(m):
                 meshes.append(m)
@@ -54,8 +59,8 @@ func _bake(out: String, id: String) -> void:
         shown[m]["wait"] = [m.is_visible_in_tree()]
     clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
-        var strikes: Array = Claw.STRIKES if claw else Hammer.STRIKES if Hammer.is_hammer(item) else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if item == "K" else ["melee1", "Melee2", "Melee3"]
-        var group := String(gear.HandRules.ARMS.get(item, ""))
+        var strikes: Array = Claw.STRIKES if claw else Hammer.STRIKES if Hammer.is_hammer(item) else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if katana else ["melee1", "Melee2", "Melee3"]
+        var group := "LONG" if long else String(gear.HandRules.ARMS.get(item, ""))
         if group != "":
             strikes = []
             for set_id: String in COMBOS[group]:
