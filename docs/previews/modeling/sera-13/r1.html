@@ -769,7 +769,7 @@ async function start(){
  const entryParams=new URLSearchParams(location.search);
  const entrySet=entryParams.get('set')||(!entryParams.has('part')&&!entryParams.has('clip')?'S13':''), entryPart=entryParams.get('part'), entryClip=entryParams.get('clip');
  if(Object.hasOwn(SETS,entrySet))wanted=preset(D.catalog,entrySet);
- if(Object.hasOwn(D.catalog,entryPart)&&!D.catalog[entryPart].restricted){
+ if(Object.hasOwn(D.catalog,entryPart)&&!D.catalog[entryPart].restricted&&entryPart!=='T03'&&entryPart!=='A03'){
   const slot=D.catalog[entryPart].s;wanted[slot]=entryPart;
   if(slot==='booster'&&(wanted.head==='H12'||wanted.torso==='T09')){wanted.head='H06';wanted.torso='T04';}
   if(slot.startsWith('weapon_')){
@@ -856,7 +856,7 @@ async function start(){
   const desc=make('label',body,null,label);desc.htmlFor='p_'+slot;
   const select=make('select',body);select.id='p_'+slot;
   for(const [id,row] of Object.entries(D.catalog)){
-   if(row.s!==slot||row.restricted)continue;
+   if(row.s!==slot||row.restricted||id==='T03'||id==='A03')continue;
    const name=row.n.replace(/\s+(頭部|腕部|胴部|胴体部|脚部|ブースター)$/,'');
    select.add(new Option(name,id));
   }

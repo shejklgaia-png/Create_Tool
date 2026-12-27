@@ -294,23 +294,6 @@
       ]
     },
     {
-      "id": "f1-a03-intake",
-      "tool": "parts",
-      "title": "A03 F1 MECHANICAL 両腕・装備設定",
-      "latest": "R31-PAIR",
-      "updated_at": "2026-12-02T07:50:04Z",
-      "updated_for": "R31-PAIR:1",
-      "versions": [
-        {
-          "version": "R31-PAIR",
-          "path": "previews/modeling/f1-mechanical/a03-intake.html",
-          "status": "新規登録候補・WebGL専用受付",
-          "description": "左右対称の両腕一式、二重関節144°、左右肩接続点・サイズ・性能・素材・EXPORT。正式ゲーム登録前。",
-          "git_blob_sha": "6f19a1725deb04b8f42a1a4d812ee174dc9b916c"
-        }
-      ]
-    },
-    {
       "id": "slideleg",
       "tool": "motion",
       "title": "スライド足 D 360°滑走",
@@ -1494,45 +1477,6 @@
           "native_receipt_sha256": "ae79b9828662ab395665eb94f754ac4575320894eac184ea5c42d67e4d3487cf"
         },
         {
-          "version": "R24-INTAKE",
-          "path": "previews/modeling/torso/r24-intake.html",
-          "status": "装備設定受付・本編未登録",
-          "description": "採用胴体143%・首120%固定、名称・性能・素材・効果の設定とEXPORT。正式モデル接続・アイコン未実装。",
-          "git_blob_sha": "b9d07f7d6cdaa34e0513ec379e3d450d3e018eae",
-          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0"
-        },
-        {
-          "version": "R24-M2",
-          "path": "previews/modeling/torso/r24-m2.html",
-          "status": "首調整版・既存Godot Webランタイム再利用・実ブラウザ未確認",
-          "description": "胴体143%初期（100〜200%）、首120%初期（−100〜300%、標準深さ100%）。ユーザー指定比率。旧版への切替あり。前版の実機表示確認、新設定の再起動・装着干渉未確認。 装備設定受付: R24-INTAKE。",
-          "git_blob_sha": "306562e4910405cdeab61b162cb45562ae00589d",
-          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
-          "base_native_export_commit": "b2efdf4b38cdda39eaa5a816c4b3a7e30a721a1a",
-          "base_native_receipt_sha256": "aa1ee03d4e44000edd3b051853f2fdf02fc62a98fa197508701495607220173a",
-          "patch_receipt": "previews/modeling/torso/r24-m2/neck-adjust-receipt.json"
-        },
-        {
-          "version": "R24-M1",
-          "path": "previews/modeling/torso/r24-m1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "元Standardモーションの腹部・胸部・肩の相対角度をR24へ紐付けた全身試作。元モデル切替・13モーション・速度変更。軸ねじり・ゲーム内補間/照準/判定・連続干渉未確認。",
-          "git_blob_sha": "0227d061caf2b7336a5d83e40933fa1aae3953c5",
-          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
-          "native_export_commit": "94ba76becf16c98fcd7f513fe69cb41e04968912",
-          "native_receipt_sha256": "818aed80694e290778ff852055095c75d93cb11cf1e05933ee45f5056abf37b7"
-        },
-        {
-          "version": "R24-F",
-          "path": "previews/modeling/torso/r24-f.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "P5基準・原本2786四角面のみ・首/腰/左右肩の接続リングすべて10角形・実8620三角形。839離散姿勢でR23比新規干渉候補0件。フラット版。連続干渉・実機未確認。",
-          "git_blob_sha": "0bb28c6b54a7dfd45d5c98414a359476f6407c15",
-          "source_glb_sha256": "820a125e22d589479dd729f7243d4f264bf41d50b1c39a4eec20d870bdbbfff0",
-          "native_export_commit": "7e569b26e3d5c6a2233656025742e0ba28c0111c",
-          "native_receipt_sha256": "fc5e1ced25c181bcbaf37e7bc6d6a7c0c8a8c8e3f54b0d0ba1d50723da14ffa8"
-        },
-        {
           "version": "R23-F",
           "path": "previews/modeling/torso/r23-f.html",
           "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
@@ -1855,7 +1799,7 @@
         }
       ],
       "updated_at": "2026-12-02T15:12:47Z",
-      "updated_for": "R25-C-N1:38"
+      "updated_for": "R25-C-N1:34"
     },
     {
       "id": "figure",
@@ -2049,290 +1993,6 @@
       ],
       "updated_at": "2026-12-01T14:00:46Z",
       "updated_for": "R03-N1:2"
-    },
-    {
-      "id": "f1-mechanical",
-      "tool": "modeling",
-      "title": "F1 MECHANICAL 腕部試作",
-      "latest": "R31",
-      "versions": [
-        {
-          "version": "R31",
-          "path": "previews/modeling/f1-mechanical/r31.html",
-          "status": "WebGL比較用・実機未確認",
-          "description": "二重肘関節の最大屈曲144°（80°+64°）。連動145姿勢で直立交差候補を除いた新規交差なし。",
-          "git_blob_sha": "4dba475a3476deee633ae4ebd2871d96be905910"
-        },
-        {
-          "version": "R30",
-          "path": "previews/modeling/f1-mechanical/r30.html",
-          "status": "WebGL比較用・実機未確認",
-          "description": "中央リンク固定の肘装甲、二重関節110°、左右の軸を個別調整。",
-          "git_blob_sha": "bda354e4d88e7fab53ede285269ad9c8ec2ba0a0"
-        },
-        {
-          "version": "R29-N1",
-          "path": "previews/modeling/f1-mechanical/r29-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "肘装甲が屈曲角の50%で同軸追従。56姿勢の半角誤差0°、6接続全成立。回転装甲の意図外交差0、固定軸受周辺交差候補4組。肘・装甲角の表示、握り・連続再生・拡大対応。",
-          "git_blob_sha": "3003c3321ce1bb9ffc243435a2bbc3037985bd88",
-          "source_glb_sha256": "d71633a6de573ffed104111b3de2b6b1b4bd1435f4e3c85c02781c73b437a3d7",
-          "native_export_commit": "773a25bf8b6853dec3f4749e3d9a136a98a12c6c",
-          "native_receipt_sha256": "9cd0f1b3a1dcf73aa72cae17a7d4c104a3c45dea5218b84b9b5687c1f055404d"
-        },
-        {
-          "version": "R28-N1",
-          "path": "previews/modeling/f1-mechanical/r28-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "屈曲方向を反転。コンパクト立体肘装甲、幅182mm・背面116mm・側面104mm。固定金具と回転軸の交差候補2組、全可動固定側の新規8組。",
-          "git_blob_sha": "124b350ed095602b3d0b70d5d737f22383a047c4",
-          "source_glb_sha256": "d095cc2739ffa50a91c5a14639abd32b5e65344271a2d4eb8498933068ee5398",
-          "native_export_commit": "450e47f944f8f904968826c97b09703b5092b6d1",
-          "native_receipt_sha256": "1dde6cb4124d3fd66b4238f8f4eb11b110fcd9d72df277ef693cd2acee8e98a4"
-        },
-        {
-          "version": "R27-N1",
-          "path": "previews/modeling/f1-mechanical/r27-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "肘装甲の幅182mm・背面高さ180mm・側面高さ150mm。固定6接続成立、0〜110°の56姿勢で新規交差0、最小頂点距離4mm。握り操作と肘角度・連続再生・拡大に対応。指の既存課題は残る。",
-          "git_blob_sha": "54d343f3014b71b0abf111722fb5913260637ea5",
-          "source_glb_sha256": "4fd902a6db5f04fdbd252466bbb6a63b223d5ffee74a8756820517d7d0e99806",
-          "native_export_commit": "ea1d452d583267b4762bbb69e59390ec221da73b",
-          "native_receipt_sha256": "d34a5d37e4bbc172714e5cc91a54254c5495abc6bbac4dda0181b9641c39a718"
-        },
-        {
-          "version": "R25-N1",
-          "path": "previews/modeling/f1-mechanical/r25-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "五指の厚み18%増、横幅6〜14%増（母指10%増）。掌との幅比100.37%、示指基部との投影余白9.12mm。握り新規干渉候補12組／終端外装新規5組。母指対向・中指薬指交差候補は要改善。",
-          "git_blob_sha": "e76aa37a35cd7dfa54f87b5fc0382e5151d659d4",
-          "source_glb_sha256": "aaf1c63ad914b3c9654005bca372d03aba0381086bdfb9a3efc584e98540d20f",
-          "native_export_commit": "0961a486f28f4bd597aaa7821f189c6c423af01a",
-          "native_receipt_sha256": "7714a731fe14f3ff07c9709226be904a99ec32d901df76115658590552c4d8da"
-        },
-        {
-          "version": "R24-N1",
-          "path": "previews/modeling/f1-mechanical/r24-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "手首側台形・指側矩形の掌。コブ投影面積85.1%増、主平面1047.37mm²、示指基部との投影余白9.12mm。握り新規干渉候補14組／終端5組。",
-          "git_blob_sha": "076b03c0c30f38c6700b6d8b374396577b65d475",
-          "source_glb_sha256": "1891e404303a5afc499cf0ba68cadfb101787a383570fe375c96d5d157a411b5",
-          "native_export_commit": "a4c5052312eea850be930b176b9929a60334d61e",
-          "native_receipt_sha256": "dbecfe6a9c35e681bb3e04ed088750b91df281bd1a6b8064864d1739a388fcb8"
-        },
-        {
-          "version": "R23-N1",
-          "path": "previews/modeling/f1-mechanical/r23-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "手首以降を四角・台形主体に再構成。コブを掌外周へ沿わせ、示指基部との投影余白9.12mm。握り新規干渉候補11組／終端4組。",
-          "git_blob_sha": "a32ccbfbf59eedd207147a1bf2ce5faae0bfcfd0",
-          "source_glb_sha256": "c9f37efe6ef98332b6eca8c54a416c831668edacc286d95eef6cfeae498f19aa",
-          "native_export_commit": "ac9082354a51677edc2cde21f833cd2d98fdd5d4",
-          "native_receipt_sha256": "70cb8cd2bd9a189d40ad7f758c78f3fb08962a2a4f91adbbeec7f83ce705a818"
-        },
-        {
-          "version": "R22-N1",
-          "path": "previews/modeling/f1-mechanical/r22-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "親指基部をコブに接続。掌と四指の幅比99.04%、示指基部との投影余白8.12mm。親指回旋量と終端干渉候補4組は要改善。",
-          "git_blob_sha": "5039a6cdf3d93ed9a9f74c13a52e8af04b08f907",
-          "source_glb_sha256": "068be35210514f78f7e6f5d283281c0f18e2e1d9e4f5b378330d6180b9f044e6",
-          "native_export_commit": "192d15269811ce9873dc8493fd5cdcf7df9bf7a9",
-          "native_receipt_sha256": "becfcd2dc0dd1590289a5846e195f5a5a4575c3aea024fb2017968330fda0110"
-        },
-        {
-          "version": "R21-N1",
-          "path": "previews/modeling/f1-mechanical/r21-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "小指側の掌外周を手首関節に合わせて修正。平手・握りの比較用。親指対向未完成、手首屈曲時交差候補1組。",
-          "git_blob_sha": "52a33bd47764ee08a9b4ac2030bce653bce38d89",
-          "source_glb_sha256": "7c8708cbc85b12e9aede93d426fa3d6936fb6d6f4173db5f25f0262373f00074",
-          "native_export_commit": "6ed013102f0805861b9368430a28cd415c1f80c5",
-          "native_receipt_sha256": "014a8b85284f4dcda9517b9f7b4bdbed35f3b990ea7f360e0ee5afafbb2fc684"
-        },
-        {
-          "version": "R20-N1",
-          "path": "previews/modeling/f1-mechanical/r20-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "親指の付け根・中手骨・回旋軸を再設計。平手と拳の可動比較用。親指の対向未完成、新規干渉候補5組／終端新規0組。",
-          "git_blob_sha": "32bc01bd1fd61b8eba65eca0e224957ccd9ffb4e",
-          "source_glb_sha256": "dda7fa16f5b20aa44f775a5aaec68d3284e7d052934516a6d8d01232a75e8a82",
-          "native_export_commit": "d8d2896835eeb6c07364e5caa8f5385df4c55ad0",
-          "native_receipt_sha256": "e6affc1f99cadb3ef6e8882593b9586e990f6638e5fa369534cb673a1e09d452"
-        },
-        {
-          "version": "R19-N1",
-          "path": "previews/modeling/f1-mechanical/r19-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "c3da68aa194e1a76c888ad9e02d3cb53454ee2fc",
-          "source_glb_sha256": "103452b972c357373d6eab77f527a008fd294aee9f981677b3368f7f8907e414",
-          "native_export_commit": "f43b9702521857c701e29a4bde97b7fee0fd6d8b",
-          "native_receipt_sha256": "a56ee55fbe3d38ca5e3cb4e04ad06a5073946a44e16235412b85f5f6b12cab6a"
-        },
-        {
-          "version": "R17-N1",
-          "path": "previews/modeling/f1-mechanical/r17-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "d109021fd307948e62d1369e0c3ecae1750926a9",
-          "source_glb_sha256": "f3ad9c53e10e4e3a7c284fae644536461bc2ed70faf2d9942da72b166968d714",
-          "native_export_commit": "5d0896f1b99eff9debbedd7b4ba17a9583c2b3d6",
-          "native_receipt_sha256": "b1229737244c5450cff0a1a6d65a06a9b8e3450cc0b230dfb77b492e0fe9dc49"
-        },
-        {
-          "version": "R16-N1",
-          "path": "previews/modeling/f1-mechanical/r16-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "6efecbc8120a009307c71474f3de063da9a1ecfc",
-          "source_glb_sha256": "7773e711354ea16d18225f44197ca911386577dac121c39b88678b288b015040",
-          "native_export_commit": "c2ada49b8341d0842f87ccbc3d97d8abc731be39",
-          "native_receipt_sha256": "2a2762d04c5283af52783b432198e944b06d9c86dc06617be2214502bcca509e"
-        },
-        {
-          "version": "R13C-N1",
-          "path": "previews/modeling/f1-mechanical/r13c-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "99520bbe354f89096a66302ed3e47c46116a6443",
-          "source_glb_sha256": "5e58dfb7185968dd101e4b6a812a185734e9e74e3671b801b80ad6b45183dd7e",
-          "native_export_commit": "e927d60fec311947c5423f3f28c6c12a8259b498",
-          "native_receipt_sha256": "da85348e39fcbadf2160b472288c8e668f77236dcd211418bc902bd1fe75a376"
-        },
-        {
-          "version": "R13B-N1",
-          "path": "previews/modeling/f1-mechanical/r13b-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "203f0e3f291019b2fea86c0236d8bb7e561e62be",
-          "source_glb_sha256": "a5c225fbb613d2bb7e9394744c7d9e78a983d462f88adba6de1a226dc0ede72d",
-          "native_export_commit": "74421266dcdb26dd27483400b83385dbd4fcd65a",
-          "native_receipt_sha256": "57673da47ff25c10e91bdc78a2b33565e0face674bde3b1d0a17eb0c5896528c"
-        },
-        {
-          "version": "R12-N1",
-          "path": "previews/modeling/f1-mechanical/r12-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "235d42219c4500b3db602109521fa68ae2438408",
-          "source_glb_sha256": "5f97fe960b9487da0421a15c8e653ddb6da27be8e2e12d3c36ca3ce718d9fcd6",
-          "native_export_commit": "9581d4ec77d1cbae71b86b314c3a6751c47c576f",
-          "native_receipt_sha256": "6230f0d75ca2693186ae7e2c917a6ddb887d85cdc7741279a14fbf8115d236fb"
-        },
-        {
-          "version": "R11-N1",
-          "path": "previews/modeling/f1-mechanical/r11-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "f63d41365e9f674a2e16f1d033ce63539600a6cb",
-          "source_glb_sha256": "755e5883a4dfd9115223eba769d448de7a48024b7fd79f7c4cf615e010a0ba2e",
-          "native_export_commit": "3daecd7c92ba6c17515757a79ef11968f6a3c869",
-          "native_receipt_sha256": "3a60e2b209279a1b2b4eff439a7d3308b5b6f5cb8b8a118adaaca6f2ae16df45"
-        },
-        {
-          "version": "R10-N1",
-          "path": "previews/modeling/f1-mechanical/r10-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "956212d3746f9a22620d53c59703899c7f66b077",
-          "source_glb_sha256": "a723e3292ca3e91afca3ee92869335d85a9e8903f87c06c64174c0889f551306",
-          "native_export_commit": "0769d869a601e57e09bcc452dcc904149cb34dd7",
-          "native_receipt_sha256": "2fa3ad549a2b872e26c2654dfdf04c586ac6861218d99e51734fbe18c104c5e9"
-        },
-        {
-          "version": "R09-N1",
-          "path": "previews/modeling/f1-mechanical/r09-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "ef61e96a9bdf82c440b5678f7aba01c779f98b9d",
-          "source_glb_sha256": "153ba0ef90b52d6dff2bcfb805bd6b46b58f4a41b0247723ce55700e2b6d65a8",
-          "native_export_commit": "9438830576eb65a5f9fd2f8bac3430d0ab429cd2",
-          "native_receipt_sha256": "feea1c697514cc9f25a339d800564a96c756c87278ddeebd13fe72d15ed15d73"
-        },
-        {
-          "version": "R08-N1",
-          "path": "previews/modeling/f1-mechanical/r08-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "隣接装甲の対応辺を整合・腹部/腰部の共有境界から再構築。三層内装・日本語屈曲UI維持。可動干渉未確認。",
-          "git_blob_sha": "13bd65fe2b1ab6cbe3d5a55990e0287cd69855b6",
-          "source_glb_sha256": "dcd12e6d614d41b41fe5e3fa8c7c1a7b36573d6b8f2ce4f67b4bd3b17e4220c8",
-          "native_export_commit": "6ee2700659c726aba741d781b1ef838bdf3a3195",
-          "native_receipt_sha256": "131748c085a82f8f243453b280739956d559f04ad77df315c3f16f0a820c0cee"
-        },
-        {
-          "version": "R07B-N1",
-          "path": "previews/modeling/f1-mechanical/r07b-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "b743a56a84fdbc90cce779058f109148c3e5d540",
-          "source_glb_sha256": "56c7dafc1755d14bbca4dabb5c97f9cd8c31cc184ab050f7a99721ac4cb6d491",
-          "native_export_commit": "502ae21e1db4f7e39467ed4579618d3209725057",
-          "native_receipt_sha256": "1a4eb36c6ae581666f9ef96be7f489891571328960b374b9d28fbd88a8f665af"
-        },
-        {
-          "version": "R06-N1",
-          "path": "previews/modeling/f1-mechanical/r06-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "967fdebb23cd5f2258cd9862aa545ba789b161eb",
-          "source_glb_sha256": "acbea53c84a07680aa808b1b3b66cc662723402afeee7e213bd721d7381dad52",
-          "native_export_commit": "a4fb8f1913a15e14d50feabf6e65b08af02f63a5",
-          "native_receipt_sha256": "45d0c7b9f39e6a6f3c067fef0c3ae40f7694b46a44ec9e5c5eb2a456682565d6"
-        },
-        {
-          "version": "R05-N1",
-          "path": "previews/modeling/f1-mechanical/r05-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "e6fd93ae2205a18df79c4830b3440a349ae299ea",
-          "source_glb_sha256": "bf470414361c011109dceca8a2a80a2890212039fafdb4b457ac82bb042fab3f",
-          "native_export_commit": "73bfa23e550c6d51fb7a8dbf0a1055baf9038315",
-          "native_receipt_sha256": "ea1f6727290931554695e603f2876af6804635c7ae3c6981a77a0accc2329279"
-        },
-        {
-          "version": "R04-N1",
-          "path": "previews/modeling/f1-mechanical/r04-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "24c5921cffd40df86d0acf079d8bb6453fa94010",
-          "source_glb_sha256": "099bb012ee3977a5b91bbfdcf6e0142e779728de6310803300d72d5426ad7ef6",
-          "native_export_commit": "0468d339f241eada7003d6a20d878e6488a8324b",
-          "native_receipt_sha256": "b1fff93353dab04e1d16685c6f60a2acffce4edc6c6d8e88eaac4ece29dd17e4"
-        },
-        {
-          "version": "R03-N1",
-          "path": "previews/modeling/f1-mechanical/r03-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "331f97a860cb932ce58430dc33749977900d5369",
-          "source_glb_sha256": "40dbf540c67b4bf613777bf435094b6c6a4e549e8c0292f1a0b16aac5c86d087",
-          "native_export_commit": "aa1976375cb430899e751f736f26be459ae50629",
-          "native_receipt_sha256": "2677edda4f3462bc35433454350ed109373cba61490ee39ed80f18e3db60802f"
-        },
-        {
-          "version": "R02-N1",
-          "path": "previews/modeling/f1-mechanical/r02-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "b0b7661a573c6c2fc9f19e820e933166a8efa7e6",
-          "source_glb_sha256": "46abec194f49e934ab5c09bca7dfc7869bb2aea8402f910ac5bb37e2d6fd930f",
-          "native_export_commit": "2e3824e5dda5a7418075cca1f58c0e27f526f6f0",
-          "native_receipt_sha256": "a4d63d48a156a66bff5096f075583983d4ca23cc324cc27d2e7b7b266eb2b227"
-        },
-        {
-          "version": "R01-N1",
-          "path": "previews/modeling/f1-mechanical/r01-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
-          "source_glb_sha256": "7637f1585cc7af644eb4e2fb7ef0d044484217c07284c25c604de2a344ad4e2e",
-          "native_export_commit": "02ad66384f7b713651aeadf43202af7e168b1453",
-          "native_receipt_sha256": "b6a232ca8af1d1b85596c95246808becbb37826cbaf58d05b5b0a71eaf3479a5"
-        }
-      ],
-      "updated_at": "2026-12-02T07:13:57Z",
-      "updated_for": "R31:28"
     },
     {
       "id": "s-l02",
@@ -2705,26 +2365,6 @@
       "updated_for": "R02-N1:1"
     },
     {
-      "id": "common-connector-native-shoulder",
-      "tool": "modeling",
-      "title": "T03・A03 共通肩関節接続",
-      "latest": "R01-N1",
-      "versions": [
-        {
-          "version": "R01-N1",
-          "path": "previews/modeling/common-connector-native-shoulder/r01-n1.html",
-          "status": "GodotネイティブWeb出力・HTTPS／Android比較未確認",
-          "description": "実GLBのGodotネイティブプレビュー。回転・ピンチ・視点・枠線／照明切替。",
-          "git_blob_sha": "a30faaa4e6bdbe2e46ff851b84e193f84270bbdb",
-          "source_glb_sha256": "2ad106bbeda7e588f3e99afc9e414357dffa63c856b077250da53a324892a436",
-          "native_export_commit": "3a8852bf62f19f43d2b5914519d8698939907d57",
-          "native_receipt_sha256": "0c599b33bc1a187a56a442e9692aedb00ab6476765b71ef61db8c9c7c08d4e2e"
-        }
-      ],
-      "updated_at": "2026-12-02T14:51:14Z",
-      "updated_for": "R01-N1:1"
-    },
-    {
       "id": "female-android-texsta",
       "tool": "texture",
       "title": "Female Android / TEXSTA V3",
@@ -2858,7 +2498,7 @@
           "status": "ゲーム本編採用済み",
           "description": "R1の形状を基に装甲を面取り。肩とブースター、膝と太ももなどの干渉を軽減し、修正した親指と低い頭部を維持しました。5部位・6,000三角形。「肩」「膝」で拡大し、「R1と比較」で同じ姿勢を見比べられます。 本編へ実装済み（H13/T11/A11/L12/B08）。このページの動作は公開時のプレビューです。",
           "source_glb_sha256": "5120004da92c286f53fc412515caea383ce9e3d56bfb494932d82423268b3a5a",
-          "git_blob_sha": "6087c497d37b6ac03f48be234376821f4c4d8f79",
+          "git_blob_sha": "684643708209bd409c64b5910fb447883d1f300b",
           "glb": "previews/modeling/sera-13/r4.glb",
           "sha256": "ac4869b2ac02b0a48d4838c17f2cdda5ddb4fd27efb88638dcef6ed3c8e0d436",
           "catalogue": "assembly-30ce68d.html",
@@ -2877,7 +2517,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "R1の輪郭に合わせて、肩・胸・前腕・腰・脚の装甲に面取りを追加しました。R2で修正した親指と低い頭部を維持し、全身6,000三角形・5部位です。「R1と比較」で同じ角度のまま旧版に切り替えられます。",
           "source_glb_sha256": "829b4d80b560ec3f799fab5b10baaec580a8f25f015fe609dfdf20c46bc0400f",
-          "git_blob_sha": "f35531e669c91e90111a6af8ac3d0279002730cf",
+          "git_blob_sha": "363f41aabfa9b76fa125334a2038838f7e536c9c",
           "glb": "previews/modeling/sera-13/r3.glb",
           "sha256": "19f5a944242b49a43e27914e3f8bef25c002e2610af21232ed43e3c47a030eec",
           "catalogue": "assembly-30ce68d.html",
@@ -2896,7 +2536,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "左右の親指を人差し指側に直し、頭部を約42 mm下げて胸の装甲に収めました。全身の面と陰影を整え、5部位で6,000三角形を維持しています。「拡大」で右手・頭部・左手を確認できます。",
           "source_glb_sha256": "5d4e55e149d555c15a05fd1d7aa79332e42b22e6f6c6dcd46cf853b680a55bde",
-          "git_blob_sha": "b5149e6a3a4aef777c6310f874761cd8f561eb0c",
+          "git_blob_sha": "2934bbeed5c69e9954968dd3bb855a6016eb6e35",
           "glb": "previews/modeling/sera-13/r2.glb",
           "sha256": "850d457e228893fd0f7669ec0d5b8fa915f562c90790a0e749bf1a90387d0bd5",
           "catalogue": "assembly-30ce68d.html",
@@ -2915,7 +2555,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "セラ13の頭部・胴体・腕部・脚部・ブースターを組み換えられます。機体一式で6,000三角形。B08の基部と2つのヒンジを左右連動で調整できます。既存のモーションを使ったブラウザ表示です。",
           "source_glb_sha256": "199678996d038d040b51e630fb1288d50bbd9f86e4c66608f052fdd6518b1f9a",
-          "git_blob_sha": "49d928b35307e105ec9ebfda9efbc943bb5e0825",
+          "git_blob_sha": "8846e15a4a237eb9b561425e86314ba0de2720b3",
           "glb": "previews/modeling/sera-13/r1.glb",
           "sha256": "ae58102f30c7483cc9058fafc1988cc1ac082ef80ac130a131758e295dfc9dc0",
           "catalogue": "assembly-30ce68d.html",

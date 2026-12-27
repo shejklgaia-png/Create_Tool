@@ -19,8 +19,9 @@ def card(cls, state, search, href, label, image, code, name, badge):
     tail = '<svg aria-hidden="true"><use href="#open"/></svg>' if href else "<em>画像のみ</em>"
     return (f'<{tag} class="{cls}" data-state="{state}" data-search="{esc(search)}"{link} aria-label="{esc(label)}"><span class="pic">{mark}'
         f'<img alt="" loading="lazy" decoding="async" src="{esc(image)}"></span><span class="meta"><span>{esc(code)}</span>{tail}</span><b>{esc(name)}</b></{tag}>')
-# Parts the user had removed from the game, the portal and Motion Studio (2026-12-24): bird legs and heavy legs D.
-GONE = {"L03", "L04"}
+# Parts the user had removed from the game, the portal and Motion Studio: bird legs and heavy legs D (2026-12-24),
+# the R24-M2 torso and the F1 arms (2026-12-27).
+GONE = {"L03", "L04", "T03", "A03"}
 racks = {}
 order = lambda m: list(STATES).index(m["state"])
 for kind, title in KINDS.items():

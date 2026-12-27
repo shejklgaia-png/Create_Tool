@@ -38,7 +38,7 @@ h2{font-size:15px;margin:10px 0 2px}
 a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #b7e3f7;outline-offset:-2px}
 footer{margin-top:16px;padding-top:8px;font-size:12px}
 </style></head><body><main>
-<header><a href="index.html" class="action" style="display:inline-flex;align-items:center">← SERA ポータル</a><h1 style="font-size:23px;margin-top:18px">制作資料・旧プレビュー</h1><p>試作・比較・過去版のアーカイブです。本編で選べる装備とは異なります。</p><p><a href="index.html#library" style="color:#ffda7d;display:inline-flex;align-items:center;min-height:44px">現在の装備一覧へ →</a></p><p><a class="action primary" style="display:inline-flex;align-items:center" href="previews/modeling/neon-r24-hair/">ネオン頭部 × R24胴体：髪の可動比較</a></p><p><a class="action primary" style="display:inline-flex;align-items:center" href="previews/modeling/r24-f1-fit/">R24胴体・F1腕：既存パーツとの換装検査</a></p></header>
+<header><a href="index.html" class="action" style="display:inline-flex;align-items:center">← SERA ポータル</a><h1 style="font-size:23px;margin-top:18px">制作資料・旧プレビュー</h1><p>試作・比較・過去版のアーカイブです。本編で選べる装備とは異なります。</p><p><a href="index.html#library" style="color:#ffda7d;display:inline-flex;align-items:center;min-height:44px">現在の装備一覧へ →</a></p></header>
 <div class="actions" aria-label="SERAの音楽"><a class="action primary" href="music/">BGMライブラリを開く</a></div>
 <nav id="filters" aria-label="制作ツール"></nav>
 <h2 id="sectionTitle">制作プレビュー</h2><p class="meta" id="status" role="status">登録一覧を読み込み中…</p>
@@ -85,13 +85,12 @@ function render(){
    c.append(launch);
    const details=el('details',undefined,'card-details');
    const isTorso=p.tool==='modeling'&&p.id==='torso';
-   details.append(el('summary',isTorso?'詳細・連動試作':'詳細・履歴'));
+   details.append(el('summary','詳細・履歴'));
    const body=el('div',undefined,'detail-body');
    if(latest.description)body.append(el('p',latest.description));
    const actions=el('div',undefined,'actions');
    const history=(p.tool==='modeling'&&p.id==='torso')?[latest]:p.versions;
    if(history.length>1){let select=el('select');select.setAttribute('aria-label',p.title+'の過去版を選択');for(const v of history){let option=el('option',v.version+' / '+v.status);option.value=v.path;select.append(option)}let old=link('選択版を開く',select.value,'action');select.onchange=()=>old.href=select.value;actions.append(select,old)}
-   if(p.tool==='modeling'&&p.id==='torso'){const trial=p.versions.find(v=>v.version==='R24-M2')||p.versions.find(v=>v.version==='R24-M1');if(trial)actions.append(link('全身モーション連動試作',trial.path,'action'));}
    if(actions.childElementCount)body.append(actions);
    details.append(body);c.append(details);
    $('cards').append(c);
