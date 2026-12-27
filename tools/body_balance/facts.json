@@ -68,7 +68,7 @@
   "VSP": "ベスパ",
   "WHL": "ホイール",
   "WHT": "セラホワイト",
-  "C": "F1"
+  "C": "BST-S01"
  },
  "body": {
   "PAK": [
@@ -232,7 +232,6 @@
    "TIN",
    "NEON",
    "GAI",
-   "C",
    "OBS",
    "DOM",
    "RIN",
@@ -284,7 +283,6 @@
    "TIN",
    "NEON",
    "GAI",
-   "C",
    "OBS",
    "DOM",
    "RIN",
@@ -410,7 +408,6 @@
   "BAN": "WHT",
   "BEN": "BEN",
   "BLD": "WHT",
-  "C": "C",
   "D02": "D02",
   "DME": "WHT",
   "DOM": "WHT",

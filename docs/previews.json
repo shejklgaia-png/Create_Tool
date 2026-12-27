@@ -2925,7 +2925,7 @@
       "tool": "modeling",
       "title": "頭身をそろえる試作",
       "latest": "r1",
-      "updated_at": "2026-12-27T08:34:59Z",
+      "updated_at": "2026-12-27T12:20:54Z",
       "updated_for": "r1:1",
       "versions": [
         {
@@ -2933,7 +2933,7 @@
           "path": "previews/modeling/body-balance/r1/index.html",
           "status": "試作・本編未反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
           "description": "スカベンジャー（6.3頭身）より頭身の低い14機を、スカベンジャーと同じ頭身と身長にそろえた試作。体と頭の大きさだけを変え、脚の割合、肩幅、太さは残した。今の本編との切り替えと並べ見、頭・胴・腕・脚・背部の自由な組み換え、パーツが食い込む組み合わせ47例の一覧（絵つき、今と試作の深さ）を収録。機体のデータは、選んだ型だけを受け取る。",
-          "git_blob_sha": "baa3a85ae96d85233e280e68ab4d90681d86471d",
+          "git_blob_sha": "76dd77618437adee57abb8ee0ea0772b9b4661f4",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -3065,7 +3065,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "837d75a8166e6018d5443946b375288cb3427fc8862df651ab43e3f33be7f2d0",
+            "index.html": "0d7f5342725674d39ac78ea8e4a46ea470edfae6d3193ce182489d7980dae4cf",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "41170d2ac558dfd9483e7709840c7a7726606e1b8b88f6c08939888194118281",
@@ -3126,7 +3126,7 @@
       "tool": "modeling",
       "title": "中継ぎの試作",
       "latest": "r2",
-      "updated_at": "2026-12-27T11:37:19Z",
+      "updated_at": "2026-12-27T12:20:54Z",
       "updated_for": "r2:2",
       "versions": [
         {
@@ -3768,7 +3768,7 @@
           "path": "previews/modeling/shoulder-relay/r1/index.html",
           "status": "形状候補・本編未反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
           "description": "頭身をそろえた試作の体で、小さな胴と大きな肩の間を埋める「中継ぎ」の試作4種。胴を形で4種類（曲面・角面・刃の面・機械むき出し）に分け、タルトバニー、セラホワイト、サーベル、ウインチで1つずつ作った。中継ぎの有無の切り替えと並べ見、中継ぎが要る腕77組の絵の一覧、頭・腕・脚・背部の自由な組み換え、長さの調整、動きの確認ができる。",
-          "git_blob_sha": "175a0a1af162e0127a55fd15450def04225affdd",
+          "git_blob_sha": "50e3c28f59b177a0d11d9c8c65c36d1455de9914",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../body-balance/r1/sets/ARIA.pck": "7fbcd14df3011dc7f78506507032a96a195f6aaa0d86ea7408f3f6c649113f72",
@@ -3909,7 +3909,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "810f366b3406666775c0b2eccab8c2709c8ce78828ce30c3b15b2fcd0d850f3d",
+            "index.html": "5d17e01c478320b7a840578f0626019c08bb702cbb718b0a7a7ad4fcb10063fb",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "3cb01538a155c1a9d3f4fb968c4f0e66a421db01e86ecd1eaabd8ae1c1cfb614"
