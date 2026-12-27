@@ -97,7 +97,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  async function need(ids){
   const list=[...new Set(ids)].filter(i=>D.sets[i]&&!got.has(i)),sum=list.reduce((n,i)=>n+D.sets[i][0],0);let done=0;
   await Promise.all(list.map(async i=>{
-   const r=await fetch(`sets/${i}.pck?${D.sets[i][1]}`);if(!r.ok)throw new Error(`${name(i)}を受け取れませんでした（${r.status}）`);
+   const r=await fetch(`${D.from}${i}.pck?${D.sets[i][1]}`);if(!r.ok)throw new Error(`${name(i)}を受け取れませんでした（${r.status}）`);
    const parts=[],reader=r.body.getReader();for(;;){const{done:end,value}=await reader.read();if(end)break;parts.push(value);done+=value.length;say(`${list.map(name).join('・')}を読み込んでいます… ${Math.min(99,Math.round(done/sum*100))}%`)}
    const whole=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let at=0;for(const p of parts){whole.set(p,at);at+=p.length}
    window.balanceEngine.copyToFS(`/packs/${i}.pck`,whole.buffer);send('pack',`/packs/${i}.pck`);got.add(i)}));
@@ -125,7 +125,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('tags').hidden=mode!=='both';
   if(size){const f=(raw,label,on)=>{const s=raw.map(v=>Math.round(v*1000)/1000+1e-6);const n=el('span',null,on?'on':'');n.append(el('i',label+' '),el('b',`${s[0].toFixed(2)}m・${(s[0]/(s[0]-s[1])).toFixed(1)}頭身`));return n};$('size').replaceChildren(f(size[0],'今',mode!=='new'),f(size[1],'試作',mode!=='now'))}
   all('.stand').forEach(b=>{const id=b.dataset.id,v=mode==='now'?'now':'new',src=`img/${id}-${v}.webp`,img=b.querySelector('img');if(img.getAttribute('src')!==src)img.src=src;b.setAttribute('aria-pressed',String(!example&&KEYS.slice(0,4).every((s,k)=>worn[k]===id)));
-   const[h,m]=D.body[id];b.querySelector('small').textContent=v==='now'?`${h.toFixed(1)}頭身 ${m.toFixed(2)}m`:'6.3頭身 1.93m'});
+   const[h,m]=D.body[id];b.querySelector('small').textContent=v==='now'?`${h.toFixed(1)}頭身 ${m.toFixed(2)}m`:`${id==='PAK'?'6.3':'6.0'}頭身 1.93m`});
   KEYS.forEach((s,k)=>{const f=$('f-'+s);if(f)f.value=worn[k]});
   const full=KEYS.slice(0,4).every((s,k)=>worn[k]===worn[0])&&D.options.legs.includes(worn[0]);$('f-all').value=full?worn[0]:'';
   $('undo').disabled=!past.length;$('single').hidden=!example;$('all').hidden=!!example;if(example)detail();
@@ -135,7 +135,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  // 干渉の例
  const kind=e=>SLOTS[e.kind],MOVES={wait:'待機',front:'前進',boost:'ブースト',guard:'ガード',strike1:'攻撃1',strike2:'攻撃2',strike3:'攻撃3'},title=e=>`${kind(e)}だけ${name(e.a)}、ほかは${name(e.b)}`;
  const mm=e=>{const n=el('span',`今 ${e.now} → 試作 ${e.new}mm`,'mm '+(e.new-e.now>=10?'up':e.now-e.new>=10?'down':''));return n};
- const SORTS=[['すべて',()=>true],['試作で深くなる',e=>e.group==='worse'],['試作でほぼ消える',e=>e.group==='better'],...[...new Set(D.examples.map(e=>e.cat))].map(c=>[c,e=>e.cat===c])];let sort=0,list=D.examples;
+ const SORTS=[['すべて',()=>true],['試作で深くなる',e=>e.group==='worse'],['試作で大きく減る',e=>e.group==='better'],...[...new Set(D.examples.map(e=>e.cat))].map(c=>[c,e=>e.cat===c])];let sort=0,list=D.examples;
  function cards(){
   list=D.examples.filter(SORTS[sort][1]);all('#sorts button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===sort)));
   const c=D.count,sum=el('p',null,'sum');sum.append('1か所だけ替えた',el('b',c.sets.toLocaleString()+'組'),'を計算。もとの機体のままでも重なる分を引いて、5cm以上食い込む組は、今 ',el('b',c.deeper[0].toLocaleString()),' → 試作 ',el('b',c.deeper[1].toLocaleString()),'。下は代表の例です。');
@@ -164,12 +164,12 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  // 説明
  {const t=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));t.append(x)};r('th','機体','今の頭身','今の身長','体','頭');for(const i of D.order){const[h,m,b,k]=D.body[i];r('td',name(i),h.toFixed(1),m.toFixed(2)+'m',Math.round(b*100)+'%',Math.round(k*100)+'%')}
   const c=D.count,add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x));
-  add('そろえたもの','スカベンジャー（6.3頭身、1.93m）より頭身の低い14機を、頭のてっぺんとあごの高さがスカベンジャーと同じになるよう、体と頭の大きさを変えました。1式なら、15機とも6.3頭身・1.93mです。耳、角、アンテナは高さに数えません。');
+  add('そろえたもの','スカベンジャーより頭身の低い14機を、6.0頭身・1.93mにそろえました。身長はスカベンジャーと同じです。スカベンジャー（6.3頭身）は比べるために入れてあり、大きさは変えていません。耳、角、アンテナは高さに数えません。',Object.assign(el('a','前の版（6.3頭身にそろえた試作）を開く'),{href:'../r1/index.html',style:'color:var(--go);display:inline-block;padding:12px 0'}));
   add('残した個性','脚の長さの割合、肩幅、太さ、装甲の形は変えていません。武器と盾は、もとの大きさのままです。');
   add('変えた大きさ',t);
-  add('混ぜて組んだ時','脚の長さの違いが残るため、身長と頭身は少しずれます。この15機どうしなら、今は4.1〜7.8頭身・1.66〜2.49m、試作は5.2〜7.4頭身・1.59〜2.26mの間です。');
-  add('食い込みの数え方',`1か所だけ替えた${c.sets.toLocaleString()}組を、待機、前進、ブースト、攻撃、ガードで計算しました。もとの機体のままでも重なっている分を差し引いて、2cm以上深く食い込む組は、今${c.deep[0].toLocaleString()}組、試作${c.deep[1].toLocaleString()}組。5cm以上は、今${c.deeper[0].toLocaleString()}組、試作${c.deeper[1].toLocaleString()}組です。全体の数は計算による目安で、「干渉の例」の${D.examples.length}組は、1組ずつ動かして測りました。2か所以上替えた組は数えていません。`,'試作で深くなる組の半分ほどは、体を86%に縮めたボルトがらみです。');
-  add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画をそのまま使い、大きさだけを変えて見せています。試作の大きさは、ゲームにも配信中のアプリにも入っていません。剣と盾は標準の1組だけです。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。目安線は、スカベンジャーの頭のてっぺん（赤）とあご（青）の高さです。')}
+  add('混ぜて組んだ時','脚の長さの違いが残るため、身長と頭身は少しずれます。この15機どうしなら、今は4.1〜7.8頭身・1.66〜2.49m、試作は5.0〜7.3頭身・1.59〜2.23mの間です。');
+  add('食い込みの数え方',`1か所だけ替えた${c.sets.toLocaleString()}組を、待機、前進、ブースト、攻撃、ガードで計算しました。もとの機体のままでも重なっている分を差し引いて、2cm以上深く食い込む組は、今${c.deep[0].toLocaleString()}組、試作${c.deep[1].toLocaleString()}組。5cm以上は、今${c.deeper[0].toLocaleString()}組、試作${c.deeper[1].toLocaleString()}組です。全体の数は計算による目安で、「干渉の例」の${D.examples.length}組は、1組ずつ動かして測りました。2か所以上替えた組は数えていません。`,'試作で2cm以上深くなる134組のうち38組は、体を85%に縮めたボルトがらみです。');
+  add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画をそのまま使い、大きさだけを変えて見せています。その後に本編へ入った、肩の「中継ぎ」は付いていません。試作の大きさは、ゲームにも配信中のアプリにも入っていません。剣と盾は標準の1組だけです。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。目安線は、試作の14機でそろえた頭のてっぺん（赤）とあご（青）の高さです。')}
  cards();page('unit');paint();
  window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='頭身をそろえる試作 | SERA')document.title='頭身をそろえる試作 | SERA';
   all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));$('play').textContent=state.playing?'停止':'再生';if(example)$('run').textContent=state.playing?'止める':'動かす';$('step').disabled=$('play').disabled=state.clip==='nexus';

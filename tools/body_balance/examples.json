@@ -7,7 +7,7 @@
 "a": "FIN",
 "b": "RAI",
 "now": 167,
-"new": 148,
+"new": 157,
 "ids": [
 "RAI",
 "RAI",
@@ -38,7 +38,7 @@
 "a": "VSP",
 "b": "RAI",
 "now": 177,
-"new": 147,
+"new": 155,
 "ids": [
 "RAI",
 "RAI",
@@ -69,7 +69,7 @@
 "a": "DOM",
 "b": "FUJ",
 "now": 139,
-"new": 136,
+"new": 140,
 "ids": [
 "FUJ",
 "FUJ",
@@ -100,7 +100,7 @@
 "a": "LPS",
 "b": "TAR",
 "now": 192,
-"new": 134,
+"new": 141,
 "ids": [
 "TAR",
 "TAR",
@@ -131,7 +131,7 @@
 "a": "SOH",
 "b": "TAR",
 "now": 141,
-"new": 132,
+"new": 134,
 "ids": [
 "TAR",
 "TAR",
@@ -162,7 +162,7 @@
 "a": "S04",
 "b": "SPK",
 "now": 169,
-"new": 131,
+"new": 140,
 "ids": [
 "S04",
 "SPK",
@@ -173,7 +173,7 @@
 "AMB"
 ],
 "clip": "strike3",
-"step": 25,
+"step": 22,
 "yaw": 351,
 "pitch": 6,
 "tall": 1.25,
@@ -193,7 +193,7 @@
 "a": "TAR",
 "b": "MAK",
 "now": 115,
-"new": 98,
+"new": 104,
 "ids": [
 "MAK",
 "TAR",
@@ -223,8 +223,8 @@
 "kind": "head",
 "a": "RAI",
 "b": "R07",
-"now": 176,
-"new": 150,
+"now": 177,
+"new": 156,
 "ids": [
 "RAI",
 "R07",
@@ -255,7 +255,7 @@
 "a": "R07",
 "b": "FUJ",
 "now": 186,
-"new": 140,
+"new": 145,
 "ids": [
 "FUJ",
 "R07",
@@ -286,7 +286,7 @@
 "a": "MNO",
 "b": "FUJ",
 "now": 156,
-"new": 137,
+"new": 140,
 "ids": [
 "FUJ",
 "MNO",
@@ -348,7 +348,7 @@
 "a": "TAL",
 "b": "WHT",
 "now": 128,
-"new": 127,
+"new": 132,
 "ids": [
 "WHT",
 "TAL",
@@ -379,7 +379,7 @@
 "a": "S04",
 "b": "GAI",
 "now": 194,
-"new": 155,
+"new": 161,
 "ids": [
 "S04",
 "GAI",
@@ -410,7 +410,7 @@
 "a": "RBD",
 "b": "FUJ",
 "now": 174,
-"new": 136,
+"new": 146,
 "ids": [
 "FUJ",
 "FUJ",
@@ -441,7 +441,7 @@
 "a": "R07",
 "b": "WHT",
 "now": 164,
-"new": 124,
+"new": 132,
 "ids": [
 "WHT",
 "WHT",
@@ -472,7 +472,7 @@
 "a": "R07",
 "b": "ARIA",
 "now": 119,
-"new": 113,
+"new": 123,
 "ids": [
 "ARIA",
 "ARIA",
@@ -502,8 +502,8 @@
 "kind": "booster",
 "a": "LPS",
 "b": "TIN",
-"now": 80,
-"new": 72,
+"now": 81,
+"new": 82,
 "ids": [
 "TIN",
 "TIN",
@@ -534,7 +534,7 @@
 "a": "RNG",
 "b": "TIN",
 "now": 71,
-"new": 68,
+"new": 75,
 "ids": [
 "TIN",
 "TIN",
@@ -565,7 +565,7 @@
 "a": "RBD",
 "b": "GAI",
 "now": 126,
-"new": 93,
+"new": 102,
 "ids": [
 "RBD",
 "GAI",
@@ -596,7 +596,7 @@
 "a": "RBD",
 "b": "TAL",
 "now": 127,
-"new": 83,
+"new": 93,
 "ids": [
 "RBD",
 "TAL",
@@ -627,7 +627,7 @@
 "a": "FIN",
 "b": "FUJ",
 "now": 96,
-"new": 73,
+"new": 79,
 "ids": [
 "FUJ",
 "FUJ",
@@ -657,8 +657,8 @@
 "kind": "torso",
 "a": "KAM",
 "b": "RBD",
-"now": 162,
-"new": 162,
+"now": 164,
+"new": 164,
 "ids": [
 "RBD",
 "KAM",
@@ -689,7 +689,7 @@
 "a": "KAM",
 "b": "ARIA",
 "now": 152,
-"new": 155,
+"new": 153,
 "ids": [
 "ARIA",
 "KAM",
@@ -720,7 +720,7 @@
 "a": "S04",
 "b": "RBD",
 "now": 131,
-"new": 136,
+"new": 134,
 "ids": [
 "RBD",
 "S04",
@@ -775,37 +775,6 @@
 "slot": "arms"
 },
 {
-"id": "30",
-"group": "left",
-"cat": "腕と胴",
-"kind": "arms",
-"a": "RAI",
-"b": "MAK",
-"now": 135,
-"new": 126,
-"ids": [
-"MAK",
-"MAK",
-"RAI",
-"MAK",
-"MAK",
-"AMB",
-"AMB"
-],
-"clip": "wait",
-"step": 30,
-"yaw": 337,
-"pitch": 6,
-"tall": 1.25,
-"bone": "Waist/Torso/Chest/Shoulder_R/UpperArm_R/Forearm_R",
-"at": [
-0.2764,
--0.1386,
-0.0272
-],
-"slot": "arms"
-},
-{
 "id": "31",
 "group": "left",
 "cat": "腕と胴",
@@ -813,7 +782,7 @@
 "a": "FUJ",
 "b": "S04",
 "now": 118,
-"new": 117,
+"new": 116,
 "ids": [
 "S04",
 "S04",
@@ -844,7 +813,7 @@
 "a": "FUJ",
 "b": "DME",
 "now": 230,
-"new": 232,
+"new": 233,
 "ids": [
 "DME",
 "FUJ",
@@ -875,7 +844,7 @@
 "a": "GAI",
 "b": "RBG",
 "now": 216,
-"new": 221,
+"new": 220,
 "ids": [
 "RBG",
 "GAI",
@@ -906,7 +875,7 @@
 "a": "TAR",
 "b": "WHT",
 "now": 145,
-"new": 145,
+"new": 144,
 "ids": [
 "WHT",
 "TAR",
@@ -968,7 +937,7 @@
 "a": "RBD",
 "b": "NEON",
 "now": 18,
-"new": 46,
+"new": 41,
 "ids": [
 "RBD",
 "NEON",
@@ -999,7 +968,7 @@
 "a": "R07",
 "b": "RBD",
 "now": 0,
-"new": 43,
+"new": 38,
 "ids": [
 "RBD",
 "RBD",
@@ -1030,7 +999,7 @@
 "a": "GAI",
 "b": "RBD",
 "now": 129,
-"new": 190,
+"new": 189,
 "ids": [
 "RBD",
 "GAI",
@@ -1061,7 +1030,7 @@
 "a": "RBG",
 "b": "GAI",
 "now": 113,
-"new": 170,
+"new": 174,
 "ids": [
 "GAI",
 "GAI",
@@ -1092,7 +1061,7 @@
 "a": "GAI",
 "b": "DME",
 "now": 17,
-"new": 76,
+"new": 79,
 "ids": [
 "DME",
 "GAI",
@@ -1123,7 +1092,7 @@
 "a": "MNO",
 "b": "GAI",
 "now": 10,
-"new": 71,
+"new": 72,
 "ids": [
 "GAI",
 "GAI",
@@ -1185,7 +1154,7 @@
 "a": "SOH",
 "b": "RBD",
 "now": 90,
-"new": 11,
+"new": 16,
 "ids": [
 "RBD",
 "SOH",
@@ -1216,7 +1185,7 @@
 "a": "FUJ",
 "b": "TWN",
 "now": 74,
-"new": 7,
+"new": 17,
 "ids": [
 "FUJ",
 "TWN",
@@ -1247,7 +1216,7 @@
 "a": "BAN",
 "b": "TAR",
 "now": 84,
-"new": 2,
+"new": 10,
 "ids": [
 "TAR",
 "BAN",
@@ -1278,7 +1247,7 @@
 "a": "S04",
 "b": "ARIA",
 "now": 74,
-"new": 0,
+"new": 15,
 "ids": [
 "S04",
 "ARIA",
@@ -1309,7 +1278,7 @@
 "a": "RBD",
 "b": "WHL",
 "now": 105,
-"new": 13,
+"new": 28,
 "ids": [
 "RBD",
 "WHL",
