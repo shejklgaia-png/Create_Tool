@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "3cb5f6194fa7",
+ "tuning_calc": "147b6d35b094",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -720,18 +720,18 @@
     "legs": "L28"
    },
    "game": "登録済み（装備して遊べます）",
-   "note": "白と灰色の角ばった機体。両腕の先が長い剣の「ツインブレード腕」で、手がなく、武器と盾は持てない。攻撃は両手クローの動きを使う。専用のブースターはない。名前は仮。更新205で配信。",
+   "note": "白と灰色の角ばった機体。胸の中央が船首のように前へ突き出している。両腕は、前腕がそのまま長い剣になる「ツインブレード腕」で、手がなく、武器と盾は持てない。攻撃は両手クローの動きを使う。専用のブースターはない。胸と腕の形は本編v698で作り直した（更新220で配信）。",
    "studio": {
     "machine": "souken",
     "parts": true
    },
    "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子 双剣機",
    "pack": {
-    "file": "TWN-r1.pck",
-    "bytes": 582540,
-    "sha256": "ada3e8ebc9163a4750d4abeeaa69e6ce4f67fe47f47779485f26bd21d7aec7fb",
-    "model_sha256": "b9c3ed8b884f9bea9e03d1e537903bcf70e5ff9f657ce009372f38c65f55aeea",
-    "built_from": "SERA v680"
+    "file": "TWN-r2.pck",
+    "bytes": 531340,
+    "sha256": "777a473d9b7bbaa25b9faeeb0c5adee3ea3f42031e4fc1991e65fc5a79554b6e",
+    "model_sha256": "49bfa6b690301eafc633330dc93aedf289af415a67b17ac96d2e333fed6a6acd",
+    "built_from": "SERA v698"
    }
   },
   {
