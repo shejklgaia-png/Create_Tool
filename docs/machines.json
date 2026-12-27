@@ -1179,11 +1179,11 @@
    },
    "search": "SPK Kyokukan 棘冠 きょくかん とげ 冠 棘 spike crown 白 黄 棘冠機",
    "pack": {
-    "file": "SPK-r1.pck",
-    "bytes": 1417116,
-    "sha256": "29fb57eacee51fc72ab262ff12791054132e8c7842e07f561c37ebb688abd3b2",
-    "model_sha256": "08c51773fcdaaebf2dcafb4c89cdb583795fad10603e5d30232274f016041b04",
-    "built_from": "SERA v688"
+    "file": "SPK-r2.pck",
+    "bytes": 1416796,
+    "sha256": "2b621a90d0bc2b9621c557a1fd5618c85364974093d6b6f1faa56bd78cc44115",
+    "model_sha256": "05eb0a7bed670be7aa52456c6b1da493e26288d2c4e33bb6b2c66fcbfd732494",
+    "built_from": "SERA v705"
    }
   },
   {
