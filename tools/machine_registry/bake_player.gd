@@ -7,6 +7,7 @@ const Rig = preload("res://scripts/sera_rig.gd")
 const NexusPose = preload("res://scripts/sera_nexus_exhibit_pose.gd")
 const VespaPose = preload("res://scripts/sera_vespa_pose.gd")
 const Catalog = preload("res://scripts/sera_prototype_catalog.gd")
+const HandRules = preload("res://scripts/sera_hand_equipment_rules.gd")
 const SLOTS := ["head", "torso", "arms", "legs", "booster"]
 ## What the outline pass and the coated NEON shells read from a mesh.
 const KEPT_META := [&"sera_skip_common_id_outline", &"FX_NO_OUTLINE", &"sera_neon_optical_native_tint"]
@@ -15,6 +16,8 @@ const LABELS := {"nexus": "ネクサス", "wait": "待機", "run_front": "前進
     "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3"}
 ## Arms that end in blades (TWN) strike with the same clips under a name of their own.
 const BLADES := ["TWN"]
+## Arms with a weapon and a chain of their own (KAM, MAK, BLD): combo set in the game -> name of its strikes.
+const OWN := {"KILN": "大槌", "WINCH": "吊り鉤", "SCYTHE": "長刃"}
 var player: CharacterBody3D
 var rig: Node3D
 var gear: RefCounted
@@ -70,16 +73,23 @@ func _bake(out: String, id: String) -> void:
     _settle()
     # The fighting arms (RBD) and the twin blade arms (TWN) carry nothing: they strike with their own fists or blades, through the clips of the claws.
     var fists: bool = gear.claw_equipped()
+    # The tool arms (KAM, MAK) and the long blade arms (BLD) have three strikes of their own.
+    var own := String(HandRules.ARM_COMBOS.get(gear.current_for("weapon_r"), ""))
+    var strikes: Array = ["Claw_01", "Claw_02", "Claw_03"] if fists else ["melee1", "Melee2", "Melee3"]
+    if own != "":
+        assert(OWN.has(own))
+        strikes = (rig.claw_arms.combo().stages as Array).map(func(stage: String) -> String: return "Claw_0_" + stage)
     # The game gives the Vespa arms no weapon and no attack.
     if id != "VSP":
-        for strike in ["Claw_01", "Claw_02", "Claw_03"] if fists else ["melee1", "Melee2", "Melee3"]:
+        for strike: String in strikes:
             var rows := []
             rig.start_strike(strike)
             for i in roundi(float(rig.animations[strike]["length"]) * 60.0):
                 rows.append(_row(nodes))
                 rig._process(1.0 / 60.0)
             rig.finish_attack(false, false, true)
-            for i in 40:
+            # These strikes end in the air; record the whole way down.
+            for i in 40 if own == "" else roundi(float(rig.animations[strike.replace("Claw_0_", "Claw_Return_")]["length"]) * 60.0) + 12:
                 rows.append(_row(nodes))
                 rig._process(1.0 / 60.0)
             clips[strike] = [rows, rows.size() / 60.0]
@@ -92,7 +102,7 @@ func _bake(out: String, id: String) -> void:
     _save(out + "/model.scn", meshes, nodes, rest, clips)
     var list := []
     for clip: String in clips:
-        list.append({"id": clip, "label": _named(LABELS[clip], id), "loop": not _strikes(clip), "box": boxes[clip]})
+        list.append({"id": clip, "label": _label(clip, id, LABELS), "loop": not _strikes(clip), "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
     file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP" and not fists, "body": id, "hand": gear.current_for("weapon_r") if fists else hands[0], "shield": hands[1], "clips": list}))
     file.close()
@@ -116,7 +126,9 @@ func _new_rig(ids: Array) -> void:
     gear = rig.equipment_handler
     for k in SLOTS.size():
         gear.select_part(SLOTS[k], ids[k], false)
-    gear.select_part("weapon_r", hands[0], false)
+    # The long blade arms (BLD) fight with their own blades unless another weapon is asked for.
+    var blades := HandRules.arm_blade_choice({"arms": ids[SLOTS.find("arms")]})
+    gear.select_part("weapon_r", blades if blades != "" and hands[0] == "AMB" else hands[0], false)
     gear.select_part("weapon_l", hands[1], false)
     for i in 30:
         rig._process(1.0 / 60.0)
@@ -151,6 +163,12 @@ func _nexus(legs: String) -> void:
         gear.attachment_runtime.translate_local(rig.get_node("Waist/Torso/Chest/Neck"), Vector3.UP * lift)
     var soles: Dictionary = gear.get_active_foot_heights()
     rig.position.y = -minf(float(soles["L"]), float(soles["R"]))
+
+func _label(clip: String, id: String, names: Dictionary) -> String:
+    for set_id: String in OWN:
+        if clip.begins_with("Claw_0_" + set_id):
+            return OWN[set_id] + clip.get_slice("_", 3)
+    return _named(names[clip], id)
 
 func _named(label: String, id: String) -> String:
     return label.replace("拳撃", "双剣") if id in BLADES else label

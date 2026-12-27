@@ -782,24 +782,18 @@
     "booster": "B23"
    },
    "game": "登録済み（装備して遊べます）",
-   "note": "丸い釜の胴に焚き口の扉が付いた、脚の短い重量機。黄色い一つ目、右手は槌、左手は大きなペンチ、背中に煙突。武器は付かない。更新206で配信。",
+   "note": "丸い釜の胴に焚き口の扉が付いた、脚の短い重量機。黄色い一つ目、右手は槌、左手は大きなペンチ、背中に煙突。両腕は、この槌とペンチで戦う特殊武器腕で、武器と盾は持てない。攻撃は専用の3段（大槌1〜3）。更新206で配信、専用の攻撃は更新222。",
    "studio": {
     "machine": "kam",
     "parts": true
    },
-   "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ 釜胴機",
+   "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ 特殊武器腕 大槌 火ばさみ 釜胴機",
    "pack": {
-    "file": "KAM-r1.pck",
-    "bytes": 1762228,
-    "sha256": "ecbca5e651450222a8df4495492de78b43269e3ca7e66f08b8de0f96268b9a63",
-    "model_sha256": "13859e1151bfab68babeb5b60a7035711aadaecdd7224a1cb4b16ec1ce759f10",
-    "built_from": "SERA v682",
-    "tuning": {
-     "run_front": "9ad2b5f5f884",
-     "run_back": "9ad2b5f5f884",
-     "run_right": "9ad2b5f5f884",
-     "run_left": "9ad2b5f5f884"
-    }
+    "file": "KAM-r2.pck",
+    "bytes": 1842056,
+    "sha256": "0a7f6cf115f84b412b72570494b7ddf3e77a8200217f8afe90d97e8428a841bf",
+    "model_sha256": "26bcc247d1d85e0f8b736a018c684d123ccfc41d43122f761d449c7760d1d7f5",
+    "built_from": "SERA v701"
    }
   },
   {
@@ -877,24 +871,18 @@
     "booster": "B25"
    },
    "game": "登録済み（装備して遊べます）",
-   "note": "潜水兜の頭と、胸の縄巻きの重量機。右手は鉤、左手ははさみ、重なった肩の板、背中に滑車の腕。武器は付かない。更新206で配信。",
+   "note": "潜水兜の頭と、胸の縄巻きの重量機。右手は鉤、左手ははさみ、重なった肩の板、背中に滑車の腕。両腕は、この鉤とはさみで戦う特殊武器腕で、武器と盾は持てない。攻撃は専用の3段（吊り鉤1〜3）。更新206で配信、専用の攻撃は更新222。",
    "studio": {
     "machine": "mak",
     "parts": true
    },
-   "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン 巻上機",
+   "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン 特殊武器腕 吊り鉤 つかみ具 巻上機",
    "pack": {
-    "file": "MAK-r1.pck",
-    "bytes": 1780324,
-    "sha256": "08fd8046c4b0e3ed09773af69bfafad1d8a8a83ea0d1017f0725d5b47310541c",
-    "model_sha256": "b7f1c8a125ce9baec5c64d45c3e07f15662ec31171769974fb3530d997bdeeb0",
-    "built_from": "SERA v682",
-    "tuning": {
-     "run_front": "f97deebb98b4",
-     "run_back": "f97deebb98b4",
-     "run_right": "f97deebb98b4",
-     "run_left": "f97deebb98b4"
-    }
+    "file": "MAK-r2.pck",
+    "bytes": 1849448,
+    "sha256": "bc775327317731b4b06bb52f53bf782dcf6798d13b1c26be6a40287ce26375ec",
+    "model_sha256": "77a8243dca845a6a3a47d0ce28c7bebb9108dc4fb4bedba3ed23679ccc64cd63",
+    "built_from": "SERA v701"
    }
   },
   {
@@ -1239,18 +1227,18 @@
     "legs": "L46"
    },
    "game": "登録済み（装備して遊べます）",
-   "note": "頭に細長い角が2本。前腕から長い刃が下へ伸びる、細身の白い機体。腿に縦長の窓があり、目は青い。専用のブースターはない。武器は付かない。更新212で配信。",
+   "note": "頭に細長い角が2本。前腕から長い刃が下へ伸びる、細身の白い機体。腿に縦長の窓があり、目は青い。専用のブースターはない。両腕は、前腕の長い刃で戦う特殊武器腕で、専用の3段（長刃1〜3）で斬る。右手武器と両手武器にも持ち替えられるが、盾は持てない。更新212で配信、専用の攻撃は更新222。",
    "studio": {
     "machine": "chojin",
     "parts": true
    },
-   "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 long blade 細身 白 青 長刃機",
+   "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 特殊武器腕 腕の長刃 long blade 細身 白 青 長刃機",
    "pack": {
-    "file": "BLD-r1.pck",
-    "bytes": 1481388,
-    "sha256": "c6096b1bd95074bdf1c29a1c677e13645aa8e39629c5cf1de89f92a6cc013539",
-    "model_sha256": "1d92443554edbcf01e4ea9474bf173022624c3e9e0954e48d80f673bf776ec52",
-    "built_from": "SERA v688"
+    "file": "BLD-r2.pck",
+    "bytes": 1507728,
+    "sha256": "a3e9f8537717acb441e25da69f359525100eda98c2831a5c5059159676c25a3a",
+    "model_sha256": "1c2fc4d7cb23f10860dd730aaffba1b45e15a55f5708f80eff18fe608b00a9a6",
+    "built_from": "SERA v701"
    }
   },
   {

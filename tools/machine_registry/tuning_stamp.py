@@ -10,15 +10,18 @@ CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 NO_SHIELD = (*TWO_HANDS, "K"); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
+ARM_COMBOS = {"KAM": ("KMB", "KILN", "大槌"), "MAK": ("MKB", "WINCH", "吊り鉤"), "BLD": ("BDB", "SCYTHE", "長刃")}      # arms with a weapon and three strikes of their own: arms -> (weapon, combo set in the game, name of the strikes). No arm values, no shield
 FISTS = {"RBD": "RBF", "TWN": "TWB"}      # arms with a built-in "weapon" (fists, twin blades): nothing is carried, the clips are those of the claws
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}
 # clip -> the moves seen in it. A strike or a guard ends back in the idle stand.
 MOVES = {"wait": ["idle"], "run_front": ["run"], "run_back": ["run"], "run_left": ["run"], "run_right": ["run"], "boost": ["boost"]}
-def player(body): return [*MOVES, *(("Claw_01", "Claw_02", "Claw_03") if body in FISTS else ("melee1", "Melee2", "Melee3"))]
+def own(body): return [f"Claw_0_{ARM_COMBOS[body][1]}_{k}" for k in (1, 2, 3)]
+def player(body): return [*MOVES, *(own(body) if body in ARM_COMBOS else ("Claw_01", "Claw_02", "Claw_03") if body in FISTS else ("melee1", "Melee2", "Melee3"))]
 STUDIO = {"待機-loop": "wait", "前進-loop": "run_front", "後退-loop": "run_back", "左移動-loop": "run_left", "右移動-loop": "run_right", "ブースト-loop": "boost",
     **{f"{word}{k+1}": clip for word in ("斬撃", "突き") for k, clip in enumerate(("melee1", "Melee2", "Melee3"))},
-    **{f"{word}{k+1}": clip for word in ("拳撃", "双剣") for k, clip in enumerate(("Claw_01", "Claw_02", "Claw_03"))}}
+    **{f"{word}{k+1}": clip for word in ("拳撃", "双剣") for k, clip in enumerate(("Claw_01", "Claw_02", "Claw_03"))},
+    **{f"{name[2]}{k+1}": clip for body, name in ARM_COMBOS.items() for k, clip in enumerate(own(body))}}
 
 def calc(code, patch):
     """How the values become a pose. The stamps only see the values, so docs/machines.json keeps this next to them ("tuning_calc")."""
@@ -31,7 +34,7 @@ def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
 # twin blades, knuckles and poles (WR45-WR59): both arms come from the combo set as they are, without arm values. The clips are those of bake_weapon.gd
 COMBOS = {"TB": ["RUSH_1", "RUSH_2", *(f"QUICK_{k}" for k in range(1, 6))], "NK": ["JAB_R", "STRAIGHT_R", "HOOK_R", "UPPER_R"],
     "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))]}
-def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]", item))
+def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
     if slot == "arms" and combo(weapon): return {}
@@ -51,6 +54,7 @@ def total(rows, slot, body, weapon, move, shield="AMB"):
 def stamp(rows, body, clip, weapon="AMB", shield="AMB"):
     if clip in ("nexus", "solo"): return ""
     if body in FISTS: weapon = FISTS[body]
+    if body in ARM_COMBOS and weapon == "AMB": weapon = ARM_COMBOS[body][0]
     seen = {f"{move} {slot}": t for move in MOVES.get(clip, [clip, "idle"]) for slot in ("head", "torso", "arms", "legs") if (t := total(rows, slot, body, weapon, move, shield))}
     return hashlib.sha256(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:12] if seen else ""
 

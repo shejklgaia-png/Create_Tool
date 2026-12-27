@@ -82,7 +82,7 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
                 line.append(Dump.place(local))
             out.append(line)
         boxes[clip] = []
-        made[_named(NAMES[clip], id)] = {"length": length, "rows": out}
+        made[_label(clip, id, NAMES)] = {"length": length, "rows": out}
     # Rest: no joint turned, each joint at its usual distance, soles on the floor.
     var joints := []
     var rest := {}
