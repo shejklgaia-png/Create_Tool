@@ -1,7 +1,7 @@
 # 中継ぎの試作
 
 頭身をそろえた試作（`../body_balance/`）の体で、小さな胴と大きな肩の間を埋める部品「中継ぎ」の試作（2026-12-27 ユーザー依頼）。
-公開先は `docs/previews/modeling/shoulder-relay/`。**ゲーム本編とモーションスタジオには入れていない。** 形はすべて「形状候補」。
+公開先は `docs/previews/modeling/shoulder-relay/`。**2026-12-27 に本編v738へ入れた**（ユーザー指示）。本編の `assets/shoulder_relay/relay.bin` と `scripts/sera_shoulder_relay.gd`。頭身をそろえる試作は入れていないので、寸法は本編の体格で計算し直してある（549組）。
 
 ## ユーザーが決めた方向
 - 横に張り出すだけの形にしない。密度のある物にする。
@@ -49,6 +49,10 @@
 | `check/dump.gd` | 胴や腕の形を、胸の座標で書き出す。次の胴を作る時に使う |
 | `check/heads.py` | 全部の頭が、全部の動きで中継ぎに食い込む深さ（`../body_balance/check/measure/` の記録が要る） |
 | `check/reach.py`、`check/room.py` | 腕ごとの、装甲が始まる所の測り方（同じ） |
+
+## 本編へ入れる
+`game/pack.py relay.bin 本編の大きさのreach.json 本編/assets/shoulder_relay/relay.bin`。寸法は `game/reach.py`、要る組の表は `game/table.py`（どちらも頭身の計測の記録 `needN` が要る。場所は先頭の行で決める）。
+本編の体格が変わったら（頭身・首・肩の寄せ）、寸法を計算し直して入れ直す。腕や胴を足した時も同じ。
 
 ## 作り直し方
 1. `python3 check/shape.py`（胴を並べて指定できる。49種を4つに分けると約10秒）が bad 0。`python3 check/heads.py 胴` の一番上が10mm未満。`python3 export.py relay.bin`。

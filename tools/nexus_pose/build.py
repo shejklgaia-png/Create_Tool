@@ -21,7 +21,7 @@ DEPENDENCY = re.compile(
 LIVE = (
     "models/core/Standard.bbmodel", "models/core/Equipment.bbmodel",
     "models/core/BirdLeg.bbmodel", "models/core/Katana.bbmodel",
-    "assets/sera_source.json", "tools/equipment_intake/bst_s01_r03.glb",
+    "assets/sera_source.json",
 ) + RUNTIME_MODELS
 
 PROJECT = """config_version=5

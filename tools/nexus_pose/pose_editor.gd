@@ -7,7 +7,7 @@ const Clearance = preload("res://scripts/sera_nexus_arm_clearance.gd")
 const SLOTS := ["head", "torso", "arms", "legs", "booster", "weapon_r", "weapon_l"]
 const DEFAULT_PARTS := {
     "head": "WHT", "torso": "WHT", "arms": "WHT", "legs": "WHT",
-    "booster": "C", "weapon_r": "AMB", "weapon_l": "AMB",
+    "booster": "ARIA", "weapon_r": "AMB", "weapon_l": "AMB",
 }
 const EDITABLE := [
     "Head", "Neck", "Chest", "Torso", "Waist", "Shoulder_L", "Shoulder_R",

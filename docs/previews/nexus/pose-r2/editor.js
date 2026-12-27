@@ -16,7 +16,7 @@ const groups = [
 const allowed = {
     head: ["A", "WHT", "ARIA"], torso: ["A", "WHT", "ARIA"],
     arms: ["A", "WHT", "ARIA"], legs: ["A", "WHT", "ARIA"],
-    booster: ["A", "B", "C", "ARIA"], weapon_r: ["A", "B", "AMB"], weapon_l: ["A", "B", "AMB"],
+    booster: ["A", "B", "ARIA"], weapon_r: ["A", "B", "AMB"], weapon_l: ["A", "B", "AMB"],
 };
 const presetNames = {WHT: "セラホワイト", ARIA: "ARIA", A: "標準A"};
 const cameraStart = {yaw: 24, pitch: 8, zoom: 1, panX: 0, panY: 0};
@@ -52,7 +52,6 @@ function axesFor(name) {
 }
 function partName(slot, part) {
     if (part === "AMB") return slot === "weapon_r" ? "WR04 ソード" : "WL03 シールド";
-    if (part === "C" && slot === "booster") return "BST-S01";
     if (part === "A" && slot === "weapon_r") return "標準ブレード";
     if (part === "A" && slot === "weapon_l") return "標準シールド";
     if (part === "B") return "重装B";
@@ -268,7 +267,8 @@ function buildControls() {
 function readyEditor(data) {
     if (ready) return;
     clearTimeout(loadTimer);
-    defaults = data.parts;
+    // BST-S01 was removed (2026-12-27). The pack still starts with it.
+    defaults = {...data.parts, booster: data.parts.booster === "C" ? "ARIA" : data.parts.booster};
     options = data.options;
     jointIds = data.joints;
     rotationAxes = data.axes;
