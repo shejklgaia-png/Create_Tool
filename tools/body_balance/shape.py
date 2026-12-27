@@ -55,7 +55,7 @@ def table(h,c,J):
     return np.array(q),g
 def block(h,b): # 手と足は1つの倍率
     a=np.concatenate([t.reshape(-1,3) for s,_,k,n,t in h['tri'] if k==b]);return np.ptp(a,0)
-heads=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/fit.json'))['heads'];five={'WHT','D02','S04','MNO','TAR','RBD','FUJ'};out={}
+heads=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/fit.json'))['heads'];out={}
 for i in ORD:
     h=M[i];J=joints(h);e=dict(joints={k:[round(float(x),4) for x in v] for k,v in J.items() if k.startswith(('SPLIT_'+i,'NEON','BOOSTER')) or k.split('_')[0] in('Waist','Torso','Chest','Neck','Head','Shoulder','UpperArm','Forearm','Hand','Thigh','LowerLeg','Foot')})
     for c in CH:
@@ -67,7 +67,7 @@ for i in ORD:
     e['narrow']={'Shoulder':.8,'Thigh':.74} if i=='NEON' else {'Shoulder':1.0,'Thigh':1.0} # 細身は肩と股の幅を少し内側に
     if i=='NEON': e['foot'][0]=e['foot'][2]=1.25
     if i=='TIN': e['goal']={k:[(.115 if k[-1]=='R' else -.115)*np.sign(JP['Thigh_R'][0])*1.3,.965,JP[k][2]] for k in('Thigh_L','Thigh_R')} # 股の輪がベルトの横へ出ない高さ
-    t,cn=heads[i];n=J['Head'][1]-J['Neck'][1];e['group']=5 if i in five else 6;e['head']={str(R):round(JP['Neck'][1]/(R*(t-cn)-(n+t)),4) for R in(5,6)} if i!='PAK' else {'5':1.0,'6':1.0}
+    t,cn=heads[i];n=J['Head'][1]-J['Neck'][1];e['group']=6;e['head']={str(R):round(JP['Neck'][1]/(R*(t-cn)-(n+t)),4) for R in(5,6)} if i!='PAK' else {'5':1.0,'6':1.0}
     out[i]=e;print(i,'腰/腹/胸',e['girth']['core'],'すね/腿',e['girth']['leg'],'上腕/前腕',e['girth']['arm'])
-for k in 'TAR RBD FUJ RAI MAK TIN GAI'.split(): out.pop(k) # バニー系と錆系は個性を残すため対象外(ユーザー指示)
+for k in 'TAR RBD FUJ RAI MAK TIN GAI NEON'.split(): out.pop(k) # バニー系と錆系とネオンは個性を残すため対象外(ユーザー指示)
 json.dump(dict(knots={c:[round(float(v),4) for v in KN[c]] for c in KN},types=out),open(os.path.dirname(os.path.abspath(__file__))+'/body.json','w'),default=float)
