@@ -153,11 +153,11 @@
    "assembly": "VSP",
    "search": "Vespa",
    "pack": {
-    "file": "VSP-r3.pck",
-    "bytes": 1497868,
-    "sha256": "34e3b94ad560b5902d666674e95e690d97839963d61e5d68c39f0e33db913414",
-    "model_sha256": "c706c0cbc20fe58443cf8ca21256184de404c953551d3a6d0fb919323dc5036a",
-    "built_from": "SERA v656",
+    "file": "VSP-r4.pck",
+    "bytes": 1501500,
+    "sha256": "2df2fffd2e258db544a5b8426769efa0328b9706189b666e5592e80f1ee182ab",
+    "model_sha256": "2296fb4f541235097fc3f9b58235c21fdc542abc1b385a7256c778eaa8a83046",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "92ecad5ecf33",
      "run_back": "92ecad5ecf33",
@@ -334,11 +334,11 @@
    },
    "search": "Backpack バックパック機",
    "pack": {
-    "file": "PAK-r2.pck",
-    "bytes": 2387652,
-    "sha256": "42fa3411d8b1dbae82deb7a43e8882f5943e3eef2ba6f617da166d53404754f4",
-    "model_sha256": "57de2e33f5a45178355afd9f350fb70c0dac128e258db0b247d76ad9cfe1bc7c",
-    "built_from": "SERA v645",
+    "file": "PAK-r3.pck",
+    "bytes": 2392900,
+    "sha256": "41348261cee07a578834c8a88291a0811e6aa41b6b29f2f22451b598561b3ebb",
+    "model_sha256": "ee9784a21e3bb4c166c7560170dc9ffd5519f14bd206a66b8b282e4271c4364c",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "ae7b9507be52",
      "run_back": "ae7b9507be52",
@@ -429,11 +429,11 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane 黒鋼機",
    "pack": {
-    "file": "KRG-r5.pck",
-    "bytes": 3103516,
-    "sha256": "abc0d8fd1ffcd59bfd65087761c76a59acb384a9e969825fd04e629ae8079058",
-    "model_sha256": "c2b6fe7f1a5ac21e54806c131c5f4326366540b5a01c1e71f73702dea30aaacc",
-    "built_from": "SERA v672",
+    "file": "KRG-r6.pck",
+    "bytes": 3108828,
+    "sha256": "0b13eafb576d46a350790ef23e9e9bc9a6e859e3915d2c2160bf5b41207f2fcc",
+    "model_sha256": "8fdc79a2214fae0804533be3c93cc95069ec9d12434a56cd4056b9049af38675",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "d427327cda67",
      "run_back": "d427327cda67",
@@ -499,11 +499,11 @@
    },
    "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚 白刃機",
    "pack": {
-    "file": "IVR-r3.pck",
-    "bytes": 618524,
-    "sha256": "2c9921c492787dc4683a3bbdd9e1a27e2a5c13adf90fcfc2b4ab8beaefafe260",
-    "model_sha256": "6ff0a85edd7ea7bcda75bd588d9676fbe7dfef371a5dd258d37aadee648fac8d",
-    "built_from": "SERA v672",
+    "file": "IVR-r4.pck",
+    "bytes": 623212,
+    "sha256": "ce5e43a01dfd03e0d593934af7354dcb05c7430b3e7abd15d943c3c253799643",
+    "model_sha256": "faa20bf38f01a89b744a04bdef3202335f3223e7638fe04269f52034fd3a1b93",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "66cebef2c3a3",
      "run_back": "66cebef2c3a3",
@@ -533,11 +533,11 @@
    },
    "search": "SUI Suiran 翠嵐 すいらん 青緑 緑 軽量 細身 ツインアイ バイザー 翠嵐機",
    "pack": {
-    "file": "SUI-r1.pck",
-    "bytes": 656020,
-    "sha256": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
-    "model_sha256": "fe7a4ceea43e6edb02be6b3a62f45162d3f308adc0de8f9e9171a93f6e21dc0b",
-    "built_from": "SERA v672"
+    "file": "SUI-r2.pck",
+    "bytes": 660404,
+    "sha256": "07c4f3101eea4a7f1fe04ca5374650783ae148f1ae4b4ed76031d2a645de952f",
+    "model_sha256": "f6aa62c503de1fbba7c5f5b30c4d49264302601b66950a1c59186e2730c57f68",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -561,11 +561,11 @@
    },
    "search": "RBA Houto 砲兎 ほうと うさぎ 兎 rabbit 白 薄紫 紫 耳 細身 砲兎機",
    "pack": {
-    "file": "RBA-r1.pck",
-    "bytes": 3099716,
-    "sha256": "f4ff14ffb749c24ed26ff6f93dbfd76c5fba4e7cc8a3eea593fed4c218f52f93",
-    "model_sha256": "6d67091ba50c8ed2b0b7ed6e77ac30b2fe45ca4582c54a76d3e304546cd51461",
-    "built_from": "SERA v678"
+    "file": "RBA-r2.pck",
+    "bytes": 3104516,
+    "sha256": "dd5cc48f1cd0c0b5770164c8e3cc57f672e5e516625f3ade308bd975bc1fda9b",
+    "model_sha256": "74740300268311f67a2652bd6eb6d3efa7bfaae4e675327a3e9df87eb9ac048a",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -589,11 +589,11 @@
    },
    "search": "RBC Kuto 駆兎 くと うさぎ 兎 rabbit 白 青緑 緑 車輪 ローラー 耳 駆兎機",
    "pack": {
-    "file": "RBC-r1.pck",
-    "bytes": 2902356,
-    "sha256": "b783c9f64d2f0435dd6d48c9d20270a678d98aa7edadc5bb681b9d30d954fda1",
-    "model_sha256": "0481c3aee0a90b66728453157e5773f4cd1e7422e49b80239574725f901c36a1",
-    "built_from": "SERA v678"
+    "file": "RBC-r2.pck",
+    "bytes": 2907172,
+    "sha256": "43a2968390b88b64cbbea0a0daf1f3a0291f5160d92e7cba9469770d9015bd48",
+    "model_sha256": "0d39a9ae7d50737fcd84311272bf0df22ea6ddf97f19d07c211b3527189ad763",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -617,11 +617,11 @@
    },
    "search": "RBD Kento 拳兎 けんと うさぎ 兎 rabbit 橙 オレンジ 拳 格闘 格闘腕 パンチ 重量 耳 拳兎機",
    "pack": {
-    "file": "RBD-r2.pck",
-    "bytes": 3121780,
-    "sha256": "ffbbd3afcb53a26cdae78a5474bcbbb2083bea17ad234ef2830e3fc3fd44df76",
-    "model_sha256": "c70017c4009ede53cf9e25c9cf61ce6395e816c16baff2a8abf422e75272171c",
-    "built_from": "SERA v683"
+    "file": "RBD-r3.pck",
+    "bytes": 3126692,
+    "sha256": "82a9419adeab6d2d3b2417c205842ac846f8a7e042035af760974976923b8d83",
+    "model_sha256": "2a807695228c1bb3f3a13335a248c91474125caee2b44064854122604c2cafaa",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -645,11 +645,11 @@
    },
    "search": "RBG Junto 盾兎 じゅんと たてと うさぎ 兎 rabbit 白 臙脂 赤 重量 大盾 耳 盾兎機",
    "pack": {
-    "file": "RBG-r1.pck",
-    "bytes": 3129316,
-    "sha256": "024554b01a37f5e6b30204c8b51af4dc9c96a96d09e55fdb5d782fd36998a79f",
-    "model_sha256": "b71329d3b1acc6cfb1e002d26ef3c9ad16d4a296e0c990de15de76540ea5a9c1",
-    "built_from": "SERA v678"
+    "file": "RBG-r2.pck",
+    "bytes": 3134276,
+    "sha256": "15dcc2f7d8ec74a563d9021245bf737f55bb2428077b3779953425fafb6b5f56",
+    "model_sha256": "625d0c6f01da1d750eab9f2f39a0e6a1bccd065ee583ad7c6939b6bbbc08df7c",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -673,11 +673,11 @@
    },
    "search": "RBH Shouto 翔兎 しょうと うさぎ 兎 rabbit 紫 白 浮遊 ホバー 翼 耳 翔兎機",
    "pack": {
-    "file": "RBH-r1.pck",
-    "bytes": 2986548,
-    "sha256": "e9fc8902830e96c3ce3912cfc58bfaad75fe5ca15e9959888683a0bfb805f053",
-    "model_sha256": "e3465768c20947ea46a96a2742eb45102d02300cf6b8cb7fe637849ff96ced22",
-    "built_from": "SERA v678"
+    "file": "RBH-r2.pck",
+    "bytes": 2991156,
+    "sha256": "a29e363d9ac6a5b83164e41730c52ca8b53e7bf376fdb5a9140738b950ad4335",
+    "model_sha256": "8eba3663325031b972622e3939d30bc47fff5bad93f1a24996b7457186827112",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -700,11 +700,11 @@
    },
    "search": "MAR Marusou 丸装甲 まるそうこう 丸い 白 黒 単眼 一つ目 タービン 襟 丸装甲機",
    "pack": {
-    "file": "MAR-r1.pck",
-    "bytes": 611052,
-    "sha256": "9f1d8991bd1b0d007a179eaa3833c162a28f3f928af07d44393e5f62429e673e",
-    "model_sha256": "1412c4eaca71f646b9aca28abc55cd509067f8791be57a07580472e8a13424a2",
-    "built_from": "SERA v680"
+    "file": "MAR-r2.pck",
+    "bytes": 611964,
+    "sha256": "0c18f4b55c4eaca423b3aafb7692ce2b1bac2abe9de70b6ce8407c3f698d709d",
+    "model_sha256": "01c48a8e460faf1336b7898736b3aeb67f05bbe6577558846994212c45618555",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -727,11 +727,11 @@
    },
    "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子 双剣機",
    "pack": {
-    "file": "TWN-r3.pck",
-    "bytes": 530428,
-    "sha256": "027779fb99370014d25a3b127d45275e0f6b2338c03987f92974815560d24aaf",
-    "model_sha256": "385c236abcd4021ebe9f0c1b334b09446f5efd83d8cd21d0fd7a9b7f99d97c6e",
-    "built_from": "SERA v712"
+    "file": "TWN-r4.pck",
+    "bytes": 530444,
+    "sha256": "e45b6e7bb2df3b5b2ca751195c53784741eb7d1b8f70bbf6451fff46e73572de",
+    "model_sha256": "9caf9a9005b9afd50dec28e9aac1f9e8280016aa0ba7eda915b972a905339a81",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -755,11 +755,11 @@
    },
    "search": "GAI Gaishi 碍子 がいし 錆 サビ 廃材 変電 コイル 白い碍子 はさみ 碍子機",
    "pack": {
-    "file": "GAI-r1.pck",
-    "bytes": 1694420,
-    "sha256": "fc653ee593ae808d31489a2344c8177a30f3ecbe9e001765ef495606f81c04ef",
-    "model_sha256": "9fb847126ccf9d88363426293484f9d0e221e1bd7a778f79031b227ecec87036",
-    "built_from": "SERA v682",
+    "file": "GAI-r2.pck",
+    "bytes": 1695252,
+    "sha256": "b9121c0be340154eae527ce312ea6b6855c5ecb38bb739abb97c5e311abd7765",
+    "model_sha256": "707f11e5d8096963e6899b64cbe5be2daecdb54de882f00766b7daa32ef02f9f",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "f97deebb98b4",
      "run_back": "f97deebb98b4",
@@ -844,11 +844,11 @@
    },
    "search": "BAN 板バネ いたばね 板ばね バネ 錆 サビ 廃材 細身 双眼 真ちゅう 板バネ機",
    "pack": {
-    "file": "BAN-r1.pck",
-    "bytes": 1772788,
-    "sha256": "39b153a14040f1017231736d047be821483ece5e538bebb5a1ed2e875c5cf22e",
-    "model_sha256": "158e4973f24a9acbd61c0c00428d286d01d09db9540b3fbc3e494050881aa1e6",
-    "built_from": "SERA v682",
+    "file": "BAN-r2.pck",
+    "bytes": 1773876,
+    "sha256": "cf4a2557c579122871a939a126c4d159d6ef93224f6f623d734d5611d26c5425",
+    "model_sha256": "7e89806518dfe9c3bbc4f80ed005996f20fce8eea29b58f71143cd31d79c569f",
+    "built_from": "SERA v714",
     "tuning": {
      "run_front": "f97deebb98b4",
      "run_back": "f97deebb98b4",
@@ -878,11 +878,11 @@
    },
    "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン 特殊武器腕 吊り鉤 つかみ具 巻上機",
    "pack": {
-    "file": "MAK-r3.pck",
-    "bytes": 1849592,
-    "sha256": "4ba71d6943b952e2b939e743a5ec964deeb45c4cda85afbdeddf7e50cbdb69eb",
-    "model_sha256": "40f951667e5710b8bb7c2cc0235de57a7127d24b5d4fe33a976e5fdad2dae021",
-    "built_from": "SERA v709"
+    "file": "MAK-r4.pck",
+    "bytes": 1860168,
+    "sha256": "08383ba8873fb3256025aec7d5ae5a572a0db572eb7480378c49900a314120f2",
+    "model_sha256": "fa2b9a6e28952694743d09500b07f184e36fdfa17bf1d5b65940eada9aebf59c",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -959,11 +959,11 @@
    },
    "search": "DOM Hakutou 白陶 はくとう 白 橙 丸い 重装 ヘルメット 白陶機",
    "pack": {
-    "file": "DOM-r1.pck",
-    "bytes": 1954660,
-    "sha256": "7bd212c4f33568ab2ad6c69dd79ce8a732473ad07e70446bdb4c07c27b510be8",
-    "model_sha256": "097b2801298bf849b95a215ecdc8bff0c49e75cc584892f201223c6ab5bcd05e",
-    "built_from": "SERA v686"
+    "file": "DOM-r2.pck",
+    "bytes": 1956116,
+    "sha256": "d02814e40fe1e340273629dbaf6060d6de945effabed68de54ce88d64e92a568",
+    "model_sha256": "c67db1062112c7dfef350a8a6d94c5ffc511d72348a7668a71c50076ea38e58f",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -987,11 +987,11 @@
    },
    "search": "RIN Sourin 双輪 そうりん 白 金 黄 ファン 丸い 緑の目 双輪機",
    "pack": {
-    "file": "RIN-r1.pck",
-    "bytes": 1851076,
-    "sha256": "395ee39d9b22e6d9d98d0334ca77317dd3947e1a657c5753558b3e09b70c976f",
-    "model_sha256": "0fc13843b71a801e3049ed6f51191f7ab42d32e0928a41054178cdf870bbeb54",
-    "built_from": "SERA v686"
+    "file": "RIN-r2.pck",
+    "bytes": 1851860,
+    "sha256": "e4dad47fc17b8dfc7a481da59e6b8e9deced3940c123c5901c1a36f77870e27a",
+    "model_sha256": "4603721dc9c3957a7e4efbc4c10f4cb3caf9a01dca52521ff71aadda6ca04fd4",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1014,11 +1014,11 @@
    },
    "search": "VAL Hakuyoku 白翼 はくよく 白 金 羽根 騎士 裾 角 白翼機",
    "pack": {
-    "file": "VAL-r1.pck",
-    "bytes": 1979748,
-    "sha256": "6f90b2cafd5f02e82ffef8b0f802a6b64dfc3f372e35a5ff0398964c76334fc9",
-    "model_sha256": "31bed9734478adce6cf0eaf2292b586a3bf71104d02aa60f512d0d9cb567e2c8",
-    "built_from": "SERA v686"
+    "file": "VAL-r2.pck",
+    "bytes": 1980948,
+    "sha256": "3c7a02f7e5a99932ac4fe457139ca560964fedc2fa132a57ba54800267e0fff7",
+    "model_sha256": "4595a95d4dad10577f1e15714cc5c8f3c6185903960aad8eb7002b1fa1b031b3",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1041,11 +1041,11 @@
    },
    "search": "OBS Shishou 紫晶 ししょう 紫 水晶 結晶 角 赤い目 紫晶機",
    "pack": {
-    "file": "OBS-r1.pck",
-    "bytes": 2058468,
-    "sha256": "ddcac5e17d039f4eead3b9fa7b1798433ac53e0ac9a29a4ce89315217119c4d3",
-    "model_sha256": "78b35db3cea3510327f27f3004e628de372a424b0b3d2aad5269c8c9bc00a992",
-    "built_from": "SERA v686"
+    "file": "OBS-r2.pck",
+    "bytes": 2059508,
+    "sha256": "23614b3217a4bebe9791d511ccdf27a1da111eaea62289c4af03ac5efe602f2e",
+    "model_sha256": "1c0f75badea3ceab4dd8bd88b9d3ee0653ed72d8791681c48ed90ac5950d5dd7",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1097,11 +1097,11 @@
    },
    "search": "SWF Touyoku 橙翼 とうよく 白 橙 オレンジ 翼 角 細身 橙翼機",
    "pack": {
-    "file": "SWF-r1.pck",
-    "bytes": 1898164,
-    "sha256": "9ac7384ce9e6f9a44846accec7ec517620111b6b4689f05c59fd62260a887f71",
-    "model_sha256": "2c6d78bff01ce973dcdab19e8d5682847dc93d6809162af6368cc809c5692bca",
-    "built_from": "SERA v686"
+    "file": "SWF-r2.pck",
+    "bytes": 1898884,
+    "sha256": "089391bfc1b33c945855e41759faf854eb6a7295577ee827d3841750207ca010",
+    "model_sha256": "b51f2259f52118a7aaf6be876d06286ffe9c31bca99b74d65b800d5dcc75037d",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1125,11 +1125,11 @@
    },
    "search": "RNG Kanyoku 環翼 かんよく 輪 リング 翼 ring wing 白 橙 二足 環翼機",
    "pack": {
-    "file": "RNG-r1.pck",
-    "bytes": 1484668,
-    "sha256": "553143a490b56b32b8d026f98b7c8343158375e3ed6ecef54460b153474c2aff",
-    "model_sha256": "322837fb67122a50db2455c893aed8909d45ecc7666813b000bc0068598193f1",
-    "built_from": "SERA v688"
+    "file": "RNG-r2.pck",
+    "bytes": 1485900,
+    "sha256": "0ef2c6f698d1b14258d0eebfa39e6af45d90ff1389e173b7f040bab20d5075ac",
+    "model_sha256": "60489d91abb3f892002688fd39214ff395ad9a1c0bd5829dc6489b5bf2872c07",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1152,11 +1152,11 @@
    },
    "search": "MNO Tangan 単眼 たんがん 一つ目 赤い目 mono eye 白 爪 大きな肩 単眼機",
    "pack": {
-    "file": "MNO-r1.pck",
-    "bytes": 1372220,
-    "sha256": "8de927e1ed1bc573312014c8d158b6388042a77179f4968b66a73b86bc03fbe4",
-    "model_sha256": "11bf675dbb97b62d8cfb95a57e6fb8896906dadfec20c971c8535f106c041c55",
-    "built_from": "SERA v688"
+    "file": "MNO-r2.pck",
+    "bytes": 1373132,
+    "sha256": "d4c352dbe208121b5ba0ab52476a29954214edd485063a2d0fcdd86e1a69b486",
+    "model_sha256": "7b58926c86aac3a2c29165a7fb0d2912bfcdb9855570ec1dd77bcf31ee49b3c9",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1234,11 +1234,11 @@
    },
    "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 特殊武器腕 腕の長刃 long blade 細身 白 青 長刃機",
    "pack": {
-    "file": "BLD-r3.pck",
-    "bytes": 1507584,
-    "sha256": "acc9a03261e790ccbe3b7df32561bdba223d3b3b0e646e10d4f981aee48f1fa1",
-    "model_sha256": "dae071357a193429e2377fd05a213e0dddebe7872f340792bf47ac924c258f0e",
-    "built_from": "SERA v709"
+    "file": "BLD-r4.pck",
+    "bytes": 1516288,
+    "sha256": "7898b87ce1c550e044fe09b251961f97fff13d3b15c9f0e421d29109f56a088b",
+    "model_sha256": "aa9ebce98cf772969b38f5265b088350f3f8d6581da0f3bf6faa7e8cbd7048f9",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1261,11 +1261,11 @@
    },
    "search": "WHL Sharin 車輪 しゃりん 車輪 タイヤ wheel 金 白 黄 車輪機",
    "pack": {
-    "file": "WHL-r1.pck",
-    "bytes": 1487564,
-    "sha256": "09d194a693aaaaf3609872b588242fea8803aaa3289278004acbc25aaaf7c8e7",
-    "model_sha256": "a4027bbb4d06de0f9b4421d4277a1521963efb31367a2d29f265aac1a8f233e0",
-    "built_from": "SERA v688"
+    "file": "WHL-r2.pck",
+    "bytes": 1489164,
+    "sha256": "2383eab62271d687c1b1eb1e233bb71df6b7d60d24746f3a84019d37ab8d37d5",
+    "model_sha256": "08ce3061602a9e8e0429f5311e2bd7fc09402187c4b5fe8e9e0351979b7dfffc",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1288,11 +1288,11 @@
    },
    "search": "DME Dome ドーム 宇宙服 宇宙飛行士 アストロノート 丸い 兜 卵 重量 白 ドーム機",
    "pack": {
-    "file": "DME-r1.pck",
-    "bytes": 2410428,
-    "sha256": "9180b82d2d99367d21dff028a78b8afc26b76efd26f6546f25c6a9457b217feb",
-    "model_sha256": "7de2e67e7f003b292896edebfdd17d9dc82e7034057d50076590702b0d7a9ed0",
-    "built_from": "SERA v691"
+    "file": "DME-r2.pck",
+    "bytes": 2411484,
+    "sha256": "9c8731edff3575f8498bcd42a5cc708f17591da031763eb6863e9f5b092d6224",
+    "model_sha256": "85b02950cc8f2028c322adcf474271ae1dfcbc6a29ab2afea8a87293cab47088",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1316,11 +1316,11 @@
    },
    "search": "SOH 双砲 そうほう 二連砲 キャノン 大砲 砲 角 白 紺 双砲機",
    "pack": {
-    "file": "SOH-r1.pck",
-    "bytes": 2501452,
-    "sha256": "80e65755e23e13dbdc6a450f12db68cba6c20be15f013e67c618533c1627dfc3",
-    "model_sha256": "23615f8388de328ae56bc03d4263cc035c3a75ba1cf9a8d8a2516f6e6f2c823c",
-    "built_from": "SERA v691"
+    "file": "SOH-r2.pck",
+    "bytes": 2502460,
+    "sha256": "7ce8cef222c71bf4d0be443c0c93ba15844a70491d9e4aadaf71b3a51a56ca2c",
+    "model_sha256": "26a29ea7dd975ee3075b94f9ee4cb9b6ea947aa0659c85218e9b78ec520d43cd",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1370,11 +1370,11 @@
    },
    "search": "TAR Taruto たると うさぎ 兎 rabbit バニー 樽 たる 砲口 水色 白 丸い 耳 格闘 拳 噴射 エネルギー 特殊武器腕 砲拳 たるの砲拳 樽兎機",
    "pack": {
-    "file": "TAR-r1.pck",
-    "bytes": 2196308,
-    "sha256": "5c5b537669a758dce9a2e3060c6e4b7ea98fdb965eba7f70d0b2a019401cb557",
-    "model_sha256": "1b6c49d5fa8dc88c14dc350f69c55178af98834a082f3f0586521fc07f732cf7",
-    "built_from": "SERA v707"
+    "file": "TAR-r2.pck",
+    "bytes": 2236244,
+    "sha256": "76a4a4bb94e000d2b97f6884447a590005253277e646f57798db74cd1bde33de",
+    "model_sha256": "cc6ff6b5d6fa6032a5f0b8d8d651df3fe5fb4b56c7587ec461155c1b2adf433a",
+    "built_from": "SERA v714"
    }
   },
   {
@@ -1425,11 +1425,11 @@
    },
    "search": "LPS Lapis らぴす 瑠璃 るり 青い結晶 クリスタル 青 白 ドーム 耳 翼 バインダー 刃 瑠璃機",
    "pack": {
-    "file": "LPS-r1.pck",
-    "bytes": 656724,
-    "sha256": "2baf3b5f53e9372143ee66f2acda4e73f80e769571849dda2d05d135d57565fa",
-    "model_sha256": "ec5b9cc846fbd85c61a2b95a6c9961433667da2d94712ccc1f6309611364c9b7",
-    "built_from": "SERA v710"
+    "file": "LPS-r2.pck",
+    "bytes": 656804,
+    "sha256": "f5b8604cb8555085935db0187e71783c6fdc87bd21afbe7196307aa88c870fcd",
+    "model_sha256": "f352f40a96ab844e87c5cd168a2099b287dc83c29a27f9299a3b414750b1e271",
+    "built_from": "SERA v714"
    }
   },
   {
