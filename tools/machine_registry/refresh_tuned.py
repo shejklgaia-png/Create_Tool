@@ -82,7 +82,7 @@ def splice(path, raw, clips, stamps, prefix):
     """Replace the named clips. The joints of the studio model were moved onto their real hinges when it was made;
     the still NEXUS stand, which no tuning touches, tells by how much."""
     j, d = load(path); N = j["nodes"]; joints = raw["joints"]; parents = [x["parent"] for x in joints]
-    index = {n["name"]: i for i, n in enumerate(N) if n.get("name")}; above = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
+    index = {n["name"]: i for i, n in enumerate(N) if n.get("name") and not n.get("extras", {}).get("weapon")}; above = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
     at = [index.get(x["name"], index.get(prefix+x["name"])) for x in joints]
     assert None not in at and len(at) == len(index), f"{path}: the joints changed, make the whole model again"
     assert all(above.get(i) == (at[p] if p >= 0 else None) for i, p in zip(at, parents)), f"{path}: the joint tree changed"
@@ -212,7 +212,10 @@ if __name__ == "__main__":
         for i, c in a.items(): print("モーションスタジオの記録が古い:", i, *c)
         for i, c in b.items(): print("ポータルの記録が古い:", i, *c)
         if calc_changed(Path(sys.argv[2])): print("動きの計算が、記録した時と違う(ID を付けずに実行すると、動きが変わった機体だけを録り直す)")
-        sys.exit(bool(a or b or calc_changed(Path(sys.argv[2]))))
+        import studio_attacks      # the attacks added by studio_attacks.py are recorded with that tool, not here
+        c = studio_attacks.stale(Path(sys.argv[2]))
+        for i, w in c.items(): print("攻撃の記録が古い(studio_attacks.py で録り直す):", i, *w)
+        sys.exit(bool(a or b or c or calc_changed(Path(sys.argv[2]))))
     args = sys.argv[1:]; since = args[1] if args[:1] == ["--since"] else None; args = args[2:] if since else args
     if len(args) < 4: sys.exit(__doc__)
     main(*[Path(a).resolve() for a in args[:4]], args[4:], since)

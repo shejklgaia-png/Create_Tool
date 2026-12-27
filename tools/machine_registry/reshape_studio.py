@@ -13,7 +13,7 @@ from refresh_tuned import load, pack
 def main(before, after, model, out):
     a, b = (json.loads((Path(p)/"raw.json").read_text()) for p in (before, after)); j, d = load(model); N = j["nodes"]
     names = [x["name"] for x in a["joints"]]; assert names == [x["name"] for x in b["joints"]], "the joints changed"
-    index = {n["name"]: i for i, n in enumerate(N) if n.get("name")}; assert set(index) == set(names), "the model has other joints"
+    index = {n["name"]: i for i, n in enumerate(N) if n.get("name") and not n.get("extras", {}).get("weapon")}; assert set(index) == set(names), "the model has other joints"
     def read(k):
         c = j["accessors"][k]; v = j["bufferViews"][c["bufferView"]]; w = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[c["type"]]
         return np.frombuffer(bytes(d), {5126: "<f4", 5125: "<u4"}[c["componentType"]], c["count"]*w, v.get("byteOffset", 0)+c.get("byteOffset", 0)).reshape(-1, w)
@@ -46,13 +46,14 @@ def main(before, after, model, out):
         if max(np.linalg.norm(step[c][k]) for c in ("ネクサス", "待機-loop")) < 5e-4: continue      # legs in a stride differ by themselves
         N[i]["translation"] = (np.array(N[i].get("translation", [0, 0, 0]))+rest).tolist(); print(f"  {name} moved", np.round(rest*1000, 1).tolist(), "mm in the stand,", np.round(step["待機-loop"][k]*1000, 1).tolist(), "waiting")
         for clip in j["animations"]:
+            if clip.get("extras", {}).get("attack"): continue      # studio_attacks.py records those again for the new shape
             move = by(clip["name"])[k]; tracks = [c for c in clip["channels"] if c["target"] == dict(node=i, path="translation")]
             assert tracks or np.linalg.norm(move-rest) < 1e-3, f"{clip['name']}: {name} needs a track of its own"
             for c in tracks:
                 s = clip["samplers"][c["sampler"]]; key = s["output"], k, tuple(move)
                 if key not in done: done[key] = put(read(s["output"])+move, j["accessors"][s["output"]])
                 s["output"] = done[key]
-    write(out, *pack(j, d)); print(Path(out).name, len(b["parts"]), "parts,", changed, "surfaces reshaped,", len(j["animations"]), "clips kept")
+    write(out, *pack(j, d)); print(Path(out).name, len(b["parts"]), "parts,", changed, "surfaces reshaped,", len(j["animations"]), "clips kept", "(now add the attacks again: studio_attacks.py)" if any(c.get("extras", {}).get("attack") for c in j["animations"]) else "")
 
 if __name__ == "__main__":
     if len(sys.argv) != 5: sys.exit(__doc__)
