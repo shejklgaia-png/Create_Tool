@@ -74,6 +74,12 @@
       "src": "media/bgm/tsugihagi-hana-sumi-v01.mp3"
     },
     {
+      "id": "twin-lights",
+      "title": "ふたつの灯（Twin Lights）",
+      "category": "制作曲：メインテーマ",
+      "src": "media/bgm/twin-lights.mp3"
+    },
+    {
       "id": "phase-lock-r02",
       "title": "PHASE LOCK（初期版）",
       "category": "制作曲：オープニング",
