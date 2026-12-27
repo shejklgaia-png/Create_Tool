@@ -741,7 +741,18 @@
    "Ram": "突進",
    "Intro_Boot": "登場",
    "Hit": "よろけ",
-   "Defeat": "撃破"
+   "Defeat": "撃破",
+   "Main_Beam_R": "主砲照射・右",
+   "Main_Beam_L": "主砲照射・左",
+   "Main_Beam_B": "主砲照射・後ろ",
+   "Side_Stomp_R": "右横の踏みつけ",
+   "Side_Stomp_L": "左横の踏みつけ",
+   "Rear_Stomp_R": "右後ろの踏みつけ",
+   "Rear_Stomp_L": "左後ろの踏みつけ",
+   "Hind_Kick": "後ろ蹴り",
+   "Side_Ram_R": "右への体当たり",
+   "Side_Ram_L": "左への体当たり",
+   "Back_Ram": "後ろへの体当たり"
   }
  },
  "BITTARAN_SERPENT": {
@@ -760,7 +771,20 @@
    "Venom_Volley": "三連の毒弾",
    "Intro_Boot": "登場",
    "Hit": "よろけ",
-   "Defeat": "撃破"
+   "Defeat": "撃破",
+   "Spine_Beam_R": "背骨の照射・右",
+   "Spine_Beam_L": "背骨の照射・左",
+   "Spine_Beam_B": "背骨の照射・後ろ",
+   "Side_Claw_R": "右への爪",
+   "Side_Claw_L": "左への爪",
+   "Side_Pounce_R": "右への飛びかかり",
+   "Side_Pounce_L": "左への飛びかかり",
+   "Tail_Stab_R": "右への尾突き",
+   "Tail_Stab_L": "左への尾突き",
+   "Tail_Slam": "尾の叩きつけ",
+   "Tail_Lash": "尾の往復",
+   "Back_Leap": "後ろへの飛びかかり",
+   "Body_Slam": "腹の押しつぶし"
   }
  },
  "BITTARAN_HOVER": {
@@ -778,7 +802,16 @@
    "Spin_Strike": "旋回打ち",
    "Intro_Boot": "登場",
    "Hit": "よろけ",
-   "Defeat": "撃破"
+   "Defeat": "撃破",
+   "Jet_Charge_R": "噴射突進・右",
+   "Jet_Charge_L": "噴射突進・左",
+   "Jet_Charge_B": "噴射突進・後ろ",
+   "Jet_Blast_R": "噴射の吹きつけ・右",
+   "Jet_Blast_L": "噴射の吹きつけ・左",
+   "Jet_Blast_B": "噴射の吹きつけ・後ろ",
+   "Orbit_Beam_R": "横流れの照射・右",
+   "Orbit_Beam_L": "横流れの照射・左",
+   "Orbit_Beam_B": "横流れの照射・後ろ"
   }
  }
 }

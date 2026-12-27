@@ -1458,17 +1458,17 @@
    "state": "done",
    "game_name": "ビットタラン・アーセナル",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "ビットタランの軍用型。主砲に、左右のガトリング、肩のミサイル、あごの銃座を加えた。動きは16種類、ゲーム用モデルは19,976三角形。",
+   "note": "ビットタランの軍用型。主砲に、左右のガトリング、肩のミサイル、あごの銃座を加えた。横や後ろの相手にも、体の向きを変えずに踏みつけ、蹴り、体当たり、主砲で攻める。動きは27種類、ゲーム用モデルは19,976三角形。",
    "studio": {
     "machine": "bittaran-arsenal"
    },
    "search": "Bittaran Arsenal ミリタリー 軍用 ガトリング ミサイル 主砲 四脚 緑",
    "pack": {
-    "file": "BITTARAN_ARSENAL-r1.pck",
-    "bytes": 1918796,
-    "sha256": "ed6e0f14ff6bd934902310c46653874b097762f831a098f03b8eda95612f722a",
-    "model_sha256": "0002e7d92fce3f5957c97dca534a6069eecb35d7931ca7b6770f2354cc688d84",
-    "built_from": "SERA v735"
+    "file": "BITTARAN_ARSENAL-r2.pck",
+    "bytes": 3313420,
+    "sha256": "00cf1ddd94da8477195b4e94a95d6fac57ff3ee7089d3548958ebbeea0f8d092",
+    "model_sha256": "26a484a45f744c4177fb322b9b41b968ed0a35c3f01756d8d5964b761abf3117",
+    "built_from": "SERA v743"
    }
   },
   {
@@ -1478,17 +1478,17 @@
    "state": "done",
    "game_name": "ビットタラン・セルペント",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "ビットタランの生物型。細長い背骨と首、尾を持ち、爪、噛みつき、尾、飛びかかりと、背中の砲で狙う。動きは14種類、ゲーム用モデルは7,308三角形。",
+   "note": "ビットタランの生物型。太い背骨と首、尾を持つ。前後左右のどこにいる相手にも、体の向きを変えずに、爪、飛びかかり、尾、背中の砲で攻める。動きは27種類、ゲーム用モデルは8,260三角形。",
    "studio": {
     "machine": "bittaran-serpent"
    },
    "search": "Bittaran Serpent 生物 細長い 尾 爪 骨 白 四脚",
    "pack": {
-    "file": "BITTARAN_SERPENT-r1.pck",
-    "bytes": 1537756,
-    "sha256": "c8885e7f1d9fb47a1404df0bb3f18cce3c809bb96af9f570024aa148ed986e12",
-    "model_sha256": "f5e1873c58b970a3e5f62154e83e5777fa18a40f07f7a9e3f8e139a3e7d95426",
-    "built_from": "SERA v735"
+    "file": "BITTARAN_SERPENT-r2.pck",
+    "bytes": 3519564,
+    "sha256": "b6a421dd809dc13c1dbf7446f011cdce38bb70609ae1275b681f47ac2ccf8be3",
+    "model_sha256": "f44ff8680937f966367e5d6b9619ed4362ac0dd1c1ad0010338ea0fedaff4601",
+    "built_from": "SERA v743"
    }
   },
   {
@@ -1498,17 +1498,17 @@
    "state": "done",
    "game_name": "ビットタラン・ホバー",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "ビットタランの浮遊型。脚の代わりに四つの推進器で浮く。突進、落下、噴射と、横へ流れながらの照射で狙う。動きは13種類、ゲーム用モデルは13,156三角形。",
+   "note": "ビットタランの浮遊型。脚の代わりに四つの推進器で浮く。突進、落下、噴射と、横へ流れながらの照射を、体の向きを変えずにどの方向へも出す。動きは22種類、ゲーム用モデルは13,156三角形。",
    "studio": {
     "machine": "bittaran-hover"
    },
    "search": "Bittaran Hover 浮遊 スラスター 推進器 飛行 青",
    "pack": {
-    "file": "BITTARAN_HOVER-r1.pck",
-    "bytes": 1088844,
-    "sha256": "397a5bdb53f71959bbf72b09f6f6758e4e75f20f17a5669ff837986d1d7d1aa9",
-    "model_sha256": "2772a2aa3b002ac73d6c7b3599c1c7ab1f6d4996f5af9df138ec0518a4daea3d",
-    "built_from": "SERA v735"
+    "file": "BITTARAN_HOVER-r2.pck",
+    "bytes": 1906332,
+    "sha256": "070cfab46b23c91a57cb4f4ce28394b4912fa2bb1ac031f833ee43922930f285",
+    "model_sha256": "a6234c658d30cf2291290295ef6013bceafc1bc532595c667b69dc375be1c8b9",
+    "built_from": "SERA v743"
    }
   },
   {
