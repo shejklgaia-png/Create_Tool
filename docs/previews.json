@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-27T04:17:49Z",
+      "updated_at": "2026-12-27T05:01:59Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -31,7 +31,7 @@
             "packs/BASILISK-r1.pck": "0e56a7d33af9cb6f0af8ea77d75a95c727f3c020adc40cb203d5855e28b3e5e6",
             "packs/BEN-r1.pck": "013ec146bf6f7ed0f4947fea868c3d5826816814fd623c006f8b70c495b15b73",
             "packs/BIKEMAN-r2.pck": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
-            "packs/BITTARAN-r2.pck": "df202e6c1ccbece02e4e5fa95a2276391100200da7f47845fd8798f0e37aa4b2",
+            "packs/BITTARAN-r3.pck": "b65d274e15058b88b0da2830288cead72ed9f7286d69482c03de9d6aaa942f9e",
             "packs/BLADERABBIT-r1.pck": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
             "packs/BLD-r3.pck": "acc9a03261e790ccbe3b7df32561bdba223d3b3b0e646e10d4f981aee48f1fa1",
             "packs/BOSSB-r2.pck": "b3732c85e8c938f85e0bcc4650dbc8af8416871056e680cfaf751c3a799ff5e0",

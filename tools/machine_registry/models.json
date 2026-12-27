@@ -1,6 +1,6 @@
 {
  "BITTARAN": {
-  "model": "res://models/bosses/bittaran_r5.glb",
+  "model": "local://bittaran_r5_telescope.glb",
   "loops": [
    "Wait",
    "Idle",

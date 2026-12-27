@@ -1443,11 +1443,11 @@
     "machine": "bittaran"
    },
    "pack": {
-    "file": "BITTARAN-r2.pck",
-    "bytes": 6960424,
-    "sha256": "df202e6c1ccbece02e4e5fa95a2276391100200da7f47845fd8798f0e37aa4b2",
-    "model_sha256": "9dac46a6184d5bb7eabc466dcbe11097b519484137c96501b6082ffabeed850e",
-    "built_from": "SERA v642"
+    "file": "BITTARAN-r3.pck",
+    "bytes": 7227400,
+    "sha256": "b65d274e15058b88b0da2830288cead72ed9f7286d69482c03de9d6aaa942f9e",
+    "model_sha256": "af5a174ea53966c1d7ae8c2bc0cf73f43e2be5f9f346e0b8cf7f66196a459616",
+    "built_from": "SERA v713"
    }
   },
   {
