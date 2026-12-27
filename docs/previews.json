@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-26T23:45:30Z",
+      "updated_at": "2026-12-27T00:14:34Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -24,7 +24,7 @@
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "packs/ARIA-r1.pck": "9833ea4a3773e0b597f53797dc6d9caf986d1e6032e8853be2d8678b3c30d321",
-            "packs/ARIES-r1.pck": "403ed759a908de841a410d8fcd4e9bf0aae3b6c7006c306beae1bc95e9e0a011",
+            "packs/ARIES-r2.pck": "72d7226dec6cca6d73d99c8216b41e1744f19a82bda4a3de8dc2c68d62b961e4",
             "packs/AST-r6.pck": "72492a9738ac89a85051d35da7eecc6332baff7264b13f3985924b95b6ff89bf",
             "packs/BAN-r1.pck": "39b153a14040f1017231736d047be821483ece5e538bebb5a1ed2e875c5cf22e",
             "packs/BARRAGE-r1.pck": "e6191dc64cb2a53ee3107a1c69174e50334e0b819ad384c9d9c0a2694698a697",

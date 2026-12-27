@@ -1854,11 +1854,11 @@
    },
    "search": "Aries 牡羊 羊 ひつじ 角 半人半馬 ケンタウロス centaur 馬 騎士 剣 盾 尾 突進 ボス",
    "pack": {
-    "file": "ARIES-r1.pck",
-    "bytes": 7108204,
-    "sha256": "403ed759a908de841a410d8fcd4e9bf0aae3b6c7006c306beae1bc95e9e0a011",
-    "model_sha256": "959e9033a66fd6dd176c1815399ea92d8875c9238a035eca05fa5be4f70aa2b5",
-    "built_from": "SERA v693"
+    "file": "ARIES-r2.pck",
+    "bytes": 7110476,
+    "sha256": "72d7226dec6cca6d73d99c8216b41e1744f19a82bda4a3de8dc2c68d62b961e4",
+    "model_sha256": "5eef14051de50c133e0415d2f70b6db0121a67a770185d0e1e65960a0d4940e2",
+    "built_from": "SERA v699"
    }
   },
   {
