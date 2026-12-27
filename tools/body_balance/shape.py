@@ -72,6 +72,9 @@ for i in ORD:
         c=n+cn;e['neck']={}
         for R in(5,6): k=1.619/(R-1)/(t-cn);e['head'][str(R)]=round(k,4);e['neck'][str(R)]=round(float(1.619-JP['Neck'][1]-k*c),4)
         print(i,'首を伸ばす',e['neck'],e['head'])
+    if i in('FIN','ARIA'): # 採用済みの頭の大きさは変えず、見えているあごの先(頭の部品の下端)を1.619mへ上げる
+        low=min(p[:,:,1].min() for s,_,b,_,p in h['tri'] if s=='head' and b=='Head')-floor(h)-J['Neck'][1]
+        e['neck']={str(R):round(float(1.619-JP['Neck'][1]-e['head'][str(R)]*low),4) for R in(5,6)};print(i,'首を伸ばす',e['neck'],'下端',low)
     out[i]=e;print(i,'腰/腹/胸',e['girth']['core'],'すね/腿',e['girth']['leg'],'上腕/前腕',e['girth']['arm'])
-for k in 'TAR RBD FUJ RAI MAK TIN GAI NEON'.split(): out.pop(k) # バニー系と錆系とネオンは個性を残すため対象外(ユーザー指示)
+for k in 'TAR RBD FUJ RAI MAK TIN GAI NEON MNO S04 D02'.split(): out.pop(k) # WHT、FIN、ARIA だけを対象にする。ほかは個性を残すため対象外(ユーザー指示)
 json.dump(dict(knots={c:[round(float(v),4) for v in KN[c]] for c in KN},types=out),open(os.path.dirname(os.path.abspath(__file__))+'/body.json','w'),default=float)

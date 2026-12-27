@@ -4,7 +4,7 @@ const {chromium}=require('playwright');(async()=>{
  const p=await b.newPage({viewport:{width:300,height:640},deviceScaleFactor:.6});const log=[];p.on('console',m=>{if(['error','warning'].includes(m.type()))log.push(m.text().slice(0,200))});p.on('pageerror',e=>log.push('PAGE '+e.message));p.on('crash',()=>console.log('CRASH',lane));p.on('framenavigated',f=>log.push('NAV '+f.url()));p.on('requestfailed',r=>log.push('FAIL '+r.url()));
  const idle=async()=>{await p.waitForFunction(()=>window.balanceLast&&document.getElementById('busy').hidden,null,{timeout:40000})};
  const values=()=>p.$$eval('#fields select',s=>s.slice(1).map(x=>x.value).join('/'));
- await p.goto('http://localhost:8765/previews/modeling/body-balance/r5/index.html?m=PAK');await idle();let done=0,bad=[];
+ await p.goto('http://localhost:8765/previews/modeling/body-balance/r6/index.html?m=PAK');await idle();let done=0,bad=[];
  
  const E=JSON.parse(require('fs').readFileSync(''+__dirname+'/../examples.json'));
  if(what==='ex')for(let i=lane;i<E.length;i+=n){await p.evaluate(k=>document.querySelectorAll('.clash')[k].click(),i);await p.waitForTimeout(60);await idle();const v=await values(),h=await p.textContent('#one h2'),s=await p.evaluate(()=>window.balanceLast);if(v!==E[i].ids.slice(0,5).map((x,k)=>k===4&&(E[i].ids[0]==='NEON'||E[i].ids[1]==='S04')?'NONE':x).join('/'))bad.push(E[i].id+' '+v);done++}
