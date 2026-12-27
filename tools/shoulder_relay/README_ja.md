@@ -55,6 +55,7 @@
 2. `python3 ../body_balance/build.py 本編のフォルダ 作業プロジェクト(新) Godot 出力(新) このフォルダ`。本編は、使い回す型ごとの pack（`body-balance/r1/sets`）と同じコミットにする。
 3. `python3 stills.py 絵のフォルダ` の後、4つの `jobs-N.json` を同時に撮る（`xvfb-run godot --fixed-fps 60 --main-pack 出力/base.pck -- 絵のフォルダ 絵のフォルダ/jobs-N.json ポータルの sets`）。
 4. `python3 page.py 出力 絵のフォルダ r3`。公開済みの版は上書きしない。`python3 ../shared_engine.py --check` が0件。
+5. push の後、公開ページが新しくなったかを確かめる。GitHub の配信が10分で時間切れになった時は、同じコミットのやり直し（rerun）では進まなかった。新しいコミットを送って配信し直す（2026-12-27）。
 
 ## 分かっていること
 - 頭（49種）が、もとの胴より1cm以上深く中継ぎに食い込む組は、49種とも無い。
