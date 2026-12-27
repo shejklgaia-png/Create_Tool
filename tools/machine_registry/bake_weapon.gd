@@ -39,6 +39,8 @@ func _bake(out: String, id: String) -> void:
     assert(gear.current_for(kind) == item)
     for i in 60:
         rig._process(1.0 / 60.0)
+        if i < 6: # the game measures a new outfit a few frames later
+            await process_frame
     var meshes := _meshes()
     var long: bool = item in gear.HandRules.LONGSWORDS
     var claw: bool = Claw.is_claw(item) and not long # a long sword only borrows the moves of the combo sets
@@ -124,6 +126,8 @@ func _strike(nodes: Array, clip: String) -> Array:
         back = roundi(float(rig.animations[Hammer.BACKS[Hammer.STRIKES.find(clip)]]["length"]) * 60.0) + 12
     elif combo_of.has(clip): # so does every strike of a combo set
         back = roundi(float(rig.animations[clip.replace("Claw_0_", "Claw_Return_")]["length"]) * 60.0) + 12
+    elif String(rig.current_clip).begins_with("Katana_noto"): # a katana goes back into its sheath
+        back = roundi(float(rig.animations[rig.current_clip]["length"]) * 60.0) + 20
     rows.append_array(_run(nodes, back))
     _settle()
     return [rows, rows.size() / 60.0]

@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "729cd22a4db6",
+ "tuning_calc": "5e60c93a4f96",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -1986,17 +1986,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "配信済み",
-   "note": "鞘に納めて構え、斬る時に抜く。両手で使うため、盾は持たない。",
+   "note": "鞘に納めて構え、斬る時に抜く。斬った後は、鞘が刀身を迎えに行って納める。両手で使うため、盾は持たない。",
    "studio": {
     "parts": true
    },
    "search": "刀 日本刀 katana 鞘",
    "pack": {
-    "file": "WR03-r1.pck",
-    "bytes": 699804,
-    "sha256": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
-    "model_sha256": "eed0e0f396096c697418cab8ba878f5bad9a37e3fa5740c35c69004a41032a9f",
-    "built_from": "SERA v620"
+    "file": "WR03-r2.pck",
+    "bytes": 859532,
+    "sha256": "7ef4bba305dd03d4582c19c4609c4869214aa5c85184e92fc1db9bb50133adff",
+    "model_sha256": "08b99e63094ade9819bf937f53dd71d5614be972c0b7cabc057bf9806f4696a6",
+    "built_from": "SERA v725"
    }
   },
   {
@@ -3639,17 +3639,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "反りのない、まっすぐな黒い刀。紫の灯りが入る。鞘に納めて構え、斬る時に抜く刀。盾は持たない。",
+   "note": "反りのない、まっすぐな黒い刀。紫の灯りが入る。鞘に納めて構え、斬る時に抜く刀。斬った後は、鞘が刀身を迎えに行って納める。盾は持たない。",
    "studio": {
     "parts": true
    },
    "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTA chokuto 直刀 黒 紫",
    "pack": {
-    "file": "WR69-r1.pck",
-    "bytes": 573940,
-    "sha256": "d6d100818edcfce42ed8048c5e476654d83913dd0ea821a843738ea7c74ffd2d",
-    "model_sha256": "abe43d7dca18a7dbe3a6c042318959845eca9a5fa15ae4057310a15331bd6f11",
-    "built_from": "SERA v707"
+    "file": "WR69-r2.pck",
+    "bytes": 708356,
+    "sha256": "835246b4f0d8b56b110cf81ea19de0d190d2b0b8a3f119d892c5cf5c079ab71f",
+    "model_sha256": "5e787d426b8dc70db478334bcbd152a6fe1ff8c5f1267292ed2f7222444dc5d4",
+    "built_from": "SERA v725"
    }
   },
   {
@@ -3659,17 +3659,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "白と紺の、反りのある刀。水色の灯りが入る。鞘に納めて構え、斬る時に抜く刀。盾は持たない。",
+   "note": "白と紺の、反りのある刀。水色の灯りが入る。鞘に納めて構え、斬る時に抜く刀。斬った後は、鞘が刀身を迎えに行って納める。盾は持たない。",
    "studio": {
     "parts": true
    },
    "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTB tachi 太刀 白 紺 水色",
    "pack": {
-    "file": "WR70-r1.pck",
-    "bytes": 555652,
-    "sha256": "f0e19758c25fcfcf7da1e5c0f6a9cb04ac86707c8f2984d13a7b67482831406e",
-    "model_sha256": "f7931cd709aaf0e471a6e4771eebe6a2a844680e27534f59ea08ed1614e6cfc2",
-    "built_from": "SERA v707"
+    "file": "WR70-r2.pck",
+    "bytes": 692628,
+    "sha256": "fe7959480097e2396b0b3234eeae98ef3b7ab8b243edc7579aa32f78a3695570",
+    "model_sha256": "e2b5d860e81c64c65fa6f46f8051e06e023ed6b14ec77902e31403f647fbe980",
+    "built_from": "SERA v725"
    }
   }
  ]

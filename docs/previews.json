@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-27T09:13:12Z",
+      "updated_at": "2026-12-27T09:37:22Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -115,7 +115,7 @@
             "packs/WL15-r1.pck": "c22aae3bec7c247580b07aa205b34d2d03800b1f714a699c3e5be78265e33d9b",
             "packs/WL16-r1.pck": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
             "packs/WL17-r1.pck": "80d518e61bfd140137b3af4badb3b8b6e1a9182e824a2472d0bb819e5109dd49",
-            "packs/WR03-r1.pck": "27252f0eddce8759295ad13affe67e9a776615e4174129158c0fc3da03917c41",
+            "packs/WR03-r2.pck": "7ef4bba305dd03d4582c19c4609c4869214aa5c85184e92fc1db9bb50133adff",
             "packs/WR04-r2.pck": "773ee32376632d5724ea372d51760f3aa5015ae096f83b044bf47cc16205546e",
             "packs/WR05-r2.pck": "301fc27eedfbbe75deee987f59d388e65cd30fc666fcdaa54330074bf1d8a544",
             "packs/WR06-r2.pck": "098f4a764e2d5534e78cb1cc41589c12711ddaf7b410ba19216ca4292d7975f9",
@@ -181,8 +181,8 @@
             "packs/WR66-r1.pck": "7fb721ffe4bdae6ff9e64d7e423d19c4fc2330e0de6733dc4b14033f8f0528b7",
             "packs/WR67-r1.pck": "05f715b1b1838d23e59e15530f82d44391bf7e6e922a0dad926f9f090cb5a9d8",
             "packs/WR68-r1.pck": "51f7dc4386e8de86d1976da8698d80b97b5a2b916376b56b0388df654fbb1d90",
-            "packs/WR69-r1.pck": "d6d100818edcfce42ed8048c5e476654d83913dd0ea821a843738ea7c74ffd2d",
-            "packs/WR70-r1.pck": "f0e19758c25fcfcf7da1e5c0f6a9cb04ac86707c8f2984d13a7b67482831406e"
+            "packs/WR69-r2.pck": "835246b4f0d8b56b110cf81ea19de0d190d2b0b8a3f119d892c5cf5c079ab71f",
+            "packs/WR70-r2.pck": "fe7959480097e2396b0b3234eeae98ef3b7ab8b243edc7579aa32f78a3695570"
           }
         }
       ]

@@ -34,7 +34,7 @@
 ## 武装を足す・直す
 1. 本編の main に登録し、Android向けに配信する。
 2. `docs/machines.json` の `weapons` に項目を足す。`id` は型式（`WR08` など）、`kind` は右手が `weapon_r`、左手が `weapon_l`、`release` は配信した更新番号。
-3. 本編の複製の中で `godot --headless --path 複製 -s res://machine_registry/bake_weapon.gd -- 出力先 WR08`。標準機のセラホワイトに持たせ、単体・装備・攻撃（盾はガードと盾殴り、両手のクローは攻撃とガードと体当たり）を本編のリグから記録する。単体の向きが逆さや斜めになる時は `LEAN` に角度を足す。ツインブレード・ナックル・ポール（WR45〜WR59）は、選べるコンボセットの技を全部記録する（`bake_weapon.gd` と `tuning_stamp.py` の `COMBOS`。同じ種類の武器を足す時は、型式を足すだけ。新しいコンボの時は両方に技を足す）。長剣（WR61〜WR68）は「ロイヤル」の3段を記録する（ガードと体当たりは無い。「ノーマル」は両手剣と同じ動きなので載せない）。刀（`HandRules.KATANAS`）は鞘と抜いた刀身の両方を記録する。型式を足した時は `tuning_stamp.py` の `KATANAS` にも書く。
+3. 本編の複製の中で `godot --headless --path 複製 -s res://machine_registry/bake_weapon.gd -- 出力先 WR08`。標準機のセラホワイトに持たせ、単体・装備・攻撃（盾はガードと盾殴り、両手のクローは攻撃とガードと体当たり）を本編のリグから記録する。単体の向きが逆さや斜めになる時は `LEAN` に角度を足す。ツインブレード・ナックル・ポール（WR45〜WR59）は、選べるコンボセットの技を全部記録する（`bake_weapon.gd` と `tuning_stamp.py` の `COMBOS`。同じ種類の武器を足す時は、型式を足すだけ。新しいコンボの時は両方に技を足す）。長剣（WR61〜WR68）は「ロイヤル」の3段を記録する（ガードと体当たりは無い。「ノーマル」は両手剣と同じ動きなので載せない）。刀（`HandRules.KATANAS`）は鞘と抜いた刀身の両方を記録する。型式を足した時は `tuning_stamp.py` の `KATANAS` にも書く。 刀（`K`・`KTA`・`KTB`）は、斬撃に続く納刀が終わるまでを、1つの動きとして記録する（本編v725から）。
 4. `build_pack.py`、`build_site.py`、`build_portal.py` は機体と同じ。画像は本編の装備アイコンを余白だけ切り、`docs/machines/WR08.webp` に置く。
 5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
 6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。
