@@ -1405,6 +1405,34 @@
    }
   },
   {
+   "id": "LPS",
+   "name": "ラピス",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ラピス",
+   "parts": {
+    "head": "H54",
+    "torso": "T52",
+    "arms": "A52",
+    "legs": "L53",
+    "booster": "B32"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白い装甲に青い結晶。白い輪に包まれた黒いドームの頭、くちばしの形の胸、肩と膝の大きな青い結晶。背中には、耳のように立つ二枚の翼と、下がる二本の刃。翼と刃は飾りで、撃ったり斬ったりはできない。武器は付かない。更新230で配信。",
+   "studio": {
+    "machine": "lapis",
+    "parts": true
+   },
+   "search": "LPS Lapis らぴす 瑠璃 るり 青い結晶 クリスタル 青 白 ドーム 耳 翼 バインダー 刃 瑠璃機",
+   "pack": {
+    "file": "LPS-r1.pck",
+    "bytes": 656724,
+    "sha256": "2baf3b5f53e9372143ee66f2acda4e73f80e769571849dda2d05d135d57565fa",
+    "model_sha256": "ec5b9cc846fbd85c61a2b95a6c9961433667da2d94712ccc1f6309611364c9b7",
+    "built_from": "SERA v710"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",
