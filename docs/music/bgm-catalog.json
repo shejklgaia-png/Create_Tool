@@ -50,6 +50,30 @@
       "src": "https://raw.githubusercontent.com/shejklgaia-png/-/5c0aae1f0f2bee7cfb8378c32a6284851433575f/opening/audio/phase_lock_r03/phase_battle.ogg"
     },
     {
+      "id": "tsugihagi-netsu-v01",
+      "title": "継ぎ接ぎ（熱）",
+      "category": "制作曲：メインテーマ",
+      "src": "media/bgm/tsugihagi-netsu-v01.mp3"
+    },
+    {
+      "id": "tsugihagi-hana-netsu-v01",
+      "title": "継ぎ接ぎ（華・熱）",
+      "category": "制作曲：メインテーマ",
+      "src": "media/bgm/tsugihagi-hana-netsu-v01.mp3"
+    },
+    {
+      "id": "tsugihagi-sumi-v01",
+      "title": "継ぎ接ぎ（澄）",
+      "category": "制作曲：メインテーマ",
+      "src": "media/bgm/tsugihagi-sumi-v01.mp3"
+    },
+    {
+      "id": "tsugihagi-hana-sumi-v01",
+      "title": "継ぎ接ぎ（華・澄）",
+      "category": "制作曲：メインテーマ",
+      "src": "media/bgm/tsugihagi-hana-sumi-v01.mp3"
+    },
+    {
       "id": "phase-lock-r02",
       "title": "PHASE LOCK（初期版）",
       "category": "制作曲：オープニング",
