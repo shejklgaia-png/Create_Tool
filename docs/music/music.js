@@ -1,12 +1,14 @@
 'use strict';
 const official=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/-\/[0-9a-f]{40}\/(?:BGM\/[a-z0-9_]+\.ogg|assets\/neural_flow_loop\.ogg|opening\/audio\/phase_lock_r03\/phase_(?:op|battle)\.ogg)$/;
 const atlas=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/battle-atlas\/(?:areas|bosses)\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.mp3$/;
+const homeLights=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/home-lights\/(starter|base|nexus)\/\1-0[1-3]\.mp3$/;
 function checkedMusicPath(value){
  if(typeof value!=='string')return null;
- if(official.test(value)||atlas.test(value))return value;
+ if(official.test(value)||atlas.test(value)||homeLights.test(value))return value;
  return /^media\/bgm\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(value)?value:null;
 }
-const modes={area:'エリア',boss:'ボス'};
+const modes={area:'エリア',boss:'ボス',hub:'拠点'};
+const hubKeywords={starter:'初期拠点',base:'BASE ベース',nexus:'NEXUS ネクサス'};
 function tracksFromCatalog(catalog){
  if(catalog?.schema!=='sera.portal.bgm.v1'||!Array.isArray(catalog.tracks))throw Error('bad catalogue');
  const seen=new Set(),songs=[];
@@ -39,7 +41,7 @@ function run(){
  let songs=[],active='',mode='all',queue=[];
  function select(track){
   player.hidden=false;active=track.id;
-  by('context').textContent=track.bossName||track.areaName||'試聴';
+  by('context').textContent=track.bossName||track.areaName||track.hubName||'試聴';
   by('current').textContent=track.title;by('audio-message').textContent='';
   for(const b of list.querySelectorAll('button.track'))b.setAttribute('aria-pressed',String(b.dataset.id===active));
   if(audio.getAttribute('src')!==track.src)audio.src=track.src;
@@ -51,7 +53,7 @@ function run(){
   for(const track of songs){
    const id=mode==='all'?(track.category||'制作曲'):track[mode+'Id'];
    if(!id||(picker.value&&picker.value!==id))continue;
-   if(filter&&![track.title,track.category,track.areaName,track.bossName].some(text=>text&&normalize(text).includes(filter)))continue;
+   if(filter&&![track.title,track.category,track.areaName,track.bossName,track.hubName,hubKeywords[track.hubId]].some(text=>typeof text==='string'&&normalize(text).includes(filter)))continue;
    if(!groups.has(id))groups.set(id,[]);
    groups.get(id).push(track);
   }
@@ -93,7 +95,7 @@ function run(){
  }
  function navigate(next,id=''){
   const url=new URL(location.href);
-  for(const key of ['area','boss','group'])url.searchParams.delete(key);
+  for(const key of [...Object.keys(modes),'group'])url.searchParams.delete(key);
   if(id)url.searchParams.set(next,id);
   else if(next!=='all')url.searchParams.set('group',next);
   if(url.href!==location.href)history.pushState(null,'',url);

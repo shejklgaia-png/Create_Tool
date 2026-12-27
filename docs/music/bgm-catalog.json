@@ -1020,6 +1020,78 @@
       "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/serpent/serpent.mp3",
       "bossId": "serpent",
       "bossName": "ビットタラン・セルペント"
+    },
+    {
+      "id": "home-starter-01",
+      "title": "01  トタン屋根の夜　1:40",
+      "category": "拠点曲｜初期拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/starter/starter-01.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点"
+    },
+    {
+      "id": "home-starter-02",
+      "title": "02  ふたりぶんの工具　1:32",
+      "category": "拠点曲｜初期拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/starter/starter-02.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点"
+    },
+    {
+      "id": "home-starter-03",
+      "title": "03  灯りを消さずに　1:44",
+      "category": "拠点曲｜初期拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/starter/starter-03.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点"
+    },
+    {
+      "id": "home-base-01",
+      "title": "01  クレートの朝仕事　1:34",
+      "category": "拠点曲｜BASE",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/base/base-01.mp3",
+      "hubId": "base",
+      "hubName": "BASE"
+    },
+    {
+      "id": "home-base-02",
+      "title": "02  炉のそばで　1:40",
+      "category": "拠点曲｜BASE",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/base/base-02.mp3",
+      "hubId": "base",
+      "hubName": "BASE"
+    },
+    {
+      "id": "home-base-03",
+      "title": "03  三本の作業腕　1:34",
+      "category": "拠点曲｜BASE",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/base/base-03.mp3",
+      "hubId": "base",
+      "hubName": "BASE"
+    },
+    {
+      "id": "home-nexus-01",
+      "title": "01  検査リングの青　1:44",
+      "category": "拠点曲｜NEXUS",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/nexus/nexus-01.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS"
+    },
+    {
+      "id": "home-nexus-02",
+      "title": "02  換装シーケンス　1:36",
+      "category": "拠点曲｜NEXUS",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/nexus/nexus-02.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS"
+    },
+    {
+      "id": "home-nexus-03",
+      "title": "03  ゲートが開く前に　1:48",
+      "category": "拠点曲｜NEXUS",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/nexus/nexus-03.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS"
     }
   ]
 }

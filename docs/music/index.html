@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>SERA BGMライブラリ</title>
-<link rel="stylesheet" href="music.css?v=20261228-groups">
-<script src="music.js?v=20261228-groups" defer></script>
+<link rel="stylesheet" href="music.css?v=20261228-hubs">
+<script src="music.js?v=20261228-hubs" defer></script>
 </head>
 <body>
 <header class="top"><a href="../" aria-label="SERAポータルに戻る">← SERA ポータル</a><span>SOUND ARCHIVE</span></header>
 <main>
 <section class="intro" aria-labelledby="title">
 <p class="tag">SERA / AUDIO</p><h1 id="title">BGMライブラリ</h1>
-<p>エリアやボスを選び、曲名をタップして試聴できます。</p>
+<p>エリア・ボス・拠点で絞り込み、曲名をタップして試聴できます。</p>
 <p>BREAK CIRCUIT 全10曲は <a href="https://github.com/shejklgaia-png/-/blob/main/BGM/break_circuit/stems/README_ja.md">演出用分離音源・Godotでの使い方</a>（ドラム・ベース・シンセ・アンビエント）も利用できます。</p>
 </section>
 <div id="player" class="player" hidden>
@@ -30,10 +30,11 @@
 <button type="button" data-mode="all" aria-pressed="true">すべて</button>
 <button type="button" data-mode="area" aria-pressed="false">エリア別</button>
 <button type="button" data-mode="boss" aria-pressed="false">ボス別</button>
+<button type="button" data-mode="hub" aria-pressed="false">拠点別</button>
 </div>
 <div class="filters">
 <div id="group-picker" hidden><label id="group-label" for="group"></label><select id="group"></select></div>
-<div><label for="filter">曲名・エリア名・ボス名で検索</label><input id="filter" type="search" placeholder="例：NEXUS" autocomplete="off"></div>
+<div><label for="filter">曲名・エリア・ボス・拠点で検索</label><input id="filter" type="search" placeholder="例：NEXUS" autocomplete="off"></div>
 </div>
 </div>
 <p id="status" role="status">曲目を読み込んでいます。</p>
