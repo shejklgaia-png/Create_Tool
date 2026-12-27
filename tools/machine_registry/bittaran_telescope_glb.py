@@ -29,11 +29,11 @@ for tube in rec["tubes"]:
         for f in tube["faces"]:
             tri = np.array(f["i"], int).reshape(-1, 3)[:, ::-1]   # Godotは時計回りが表、glTFは反時計回りが表
             prims.append(dict(attributes=dict(POSITION=put(np.array(f["v"], float).reshape(-1, 3), 34962), NORMAL=put(np.array(f["n"], float).reshape(-1, 3), 34962),
-                TEXCOORD_0=put(np.array(f["uv"], float).reshape(-1, 2), 34962)), indices=put(tri.reshape(-1), 34963), material=paint[f["material"]]))
+                **(dict(TEXCOORD_0=put(np.array(f["uv"], float).reshape(-1, 2), 34962)) if f["uv"] else {})), indices=put(tri.reshape(-1), 34963), material=paint[f["material"]]))
         j["meshes"].append(dict(name="Telescope", primitives=prims)); made[key] = len(j["meshes"])-1
     joint, link = name[tube["joint"]], links.get(tube["joint"])
     if link is None:
-        rest = np.array(N[name[tube["next"]]]["translation"], float); word = "R5HockSocket" if "LowerLeg" in tube["joint"] else "R5AnkleSocket"
+        rest = np.array(N[name[tube["next"]]]["translation"], float); word = "HockSocket" if "LowerLeg" in tube["joint"] else "AnkleSocket"
         sockets = [k for k in N[joint]["children"] if "mesh" in N[k] and any(word in str(v) for v in [N[k].get("name", ""), json.dumps(N[k].get("extras", {}))])]
         assert len(sockets) == 1, (tube["joint"], sockets)
         N[sockets[0]].setdefault("name", "Telescope_"+tube["joint"]+"_Socket")   # 動く節には、重ならない名前が要る

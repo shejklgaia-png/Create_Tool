@@ -29,7 +29,7 @@ func _initialize() -> void:
     var pose: Object = world.get("bittaran_r5_pose")
     var out := {"stretch": Tuning.stretch, "game": ProjectSettings.get_setting("application/config/name"), "tubes": [], "clips": {}}
     var links: Dictionary = visual.get("_telescopes")
-    var kit: Node = (load("res://models/bosses/bittaran_r5_telescope.scn") as PackedScene).instantiate()
+    var kit: Node = (load("res://models/bosses/bittaran_r6_telescope.scn") as PackedScene).instantiate()
     for code in links:
         for link in links[code]:
             var holder: Node3D = link["holder"]
@@ -40,7 +40,7 @@ func _initialize() -> void:
                 for s in tube.mesh.get_surface_count():
                     var a := tube.mesh.surface_get_arrays(s)
                     faces.append({"material": tube.mesh.surface_get_name(s), "v": _flat3(a[Mesh.ARRAY_VERTEX]), "n": _flat3(a[Mesh.ARRAY_NORMAL]),
-                        "uv": _flat2(a[Mesh.ARRAY_TEX_UV]), "i": a[Mesh.ARRAY_INDEX]})
+                        "uv": _flat2(a[Mesh.ARRAY_TEX_UV]) if a[Mesh.ARRAY_TEX_UV] != null else [], "i": a[Mesh.ARRAY_INDEX]})
                 var q := holder.basis.get_rotation_quaternion()
                 out["tubes"].append({"joint": str(holder.get_parent().name), "next": str((link["next"] as Node3D).name), "stage": stage,
                     "rotation": [q.x, q.y, q.z, q.w], "faces": faces})

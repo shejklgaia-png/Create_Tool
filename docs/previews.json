@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-27T10:39:36Z",
+      "updated_at": "2026-12-27T12:26:45Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -31,7 +31,10 @@
             "packs/BASILISK-r1.pck": "0e56a7d33af9cb6f0af8ea77d75a95c727f3c020adc40cb203d5855e28b3e5e6",
             "packs/BEN-r2.pck": "b9fe3adeb8b15005a0f40727fb616208ea8aefb7b9ccc0b53c36660feb96055a",
             "packs/BIKEMAN-r2.pck": "4e763b48f684d3a3f9a1ca5ce50e0c55f405f21c6d51aab10f7525b67d200cae",
-            "packs/BITTARAN-r3.pck": "b65d274e15058b88b0da2830288cead72ed9f7286d69482c03de9d6aaa942f9e",
+            "packs/BITTARAN-r4.pck": "c19fb47a36ad1a1aafb01eb59fbf1a1e13f15bb8afae227037762dbadeb30f46",
+            "packs/BITTARAN_ARSENAL-r1.pck": "ed6e0f14ff6bd934902310c46653874b097762f831a098f03b8eda95612f722a",
+            "packs/BITTARAN_HOVER-r1.pck": "397a5bdb53f71959bbf72b09f6f6758e4e75f20f17a5669ff837986d1d7d1aa9",
+            "packs/BITTARAN_SERPENT-r1.pck": "c8885e7f1d9fb47a1404df0bb3f18cce3c809bb96af9f570024aa148ed986e12",
             "packs/BLADERABBIT-r1.pck": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
             "packs/BLD-r4.pck": "7898b87ce1c550e044fe09b251961f97fff13d3b15c9f0e421d29109f56a088b",
             "packs/BOSSB-r2.pck": "b3732c85e8c938f85e0bcc4650dbc8af8416871056e680cfaf751c3a799ff5e0",

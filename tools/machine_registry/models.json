@@ -1,6 +1,6 @@
 {
  "BITTARAN": {
-  "model": "local://bittaran_r5_telescope.glb",
+  "model": "local://bittaran_r6_telescope.glb",
   "loops": [
    "Wait",
    "Idle",
@@ -721,6 +721,64 @@
    "Intro": "登場",
    "Hit": "よろけ",
    "Down": "撃破"
+  }
+ },
+ "BITTARAN_ARSENAL": {
+  "model": "res://taran_gate/ARSENAL.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "前進",
+   "Back-loop": "後退",
+   "TurnL-loop": "左旋回",
+   "TurnR-loop": "右旋回",
+   "Main_Beam": "主砲照射",
+   "Gatling_Sweep": "ガトリング掃射",
+   "Missile_Salvo": "ミサイル斉射",
+   "Stomp_L": "左前脚の踏みつけ",
+   "Stomp_R": "右前脚の踏みつけ",
+   "Leg_Sweep": "なぎ払い",
+   "Body_Press": "胴の押しつぶし",
+   "Ram": "突進",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "BITTARAN_SERPENT": {
+  "model": "res://taran_gate/SERPENT.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "前進",
+   "Back-loop": "後退",
+   "TurnL-loop": "左旋回",
+   "TurnR-loop": "右旋回",
+   "Claw_Combo": "爪の三連",
+   "Bite": "噛みつき",
+   "Tail_Whip": "尾の旋回",
+   "Pounce": "飛びかかり",
+   "Spine_Beam": "背骨の照射",
+   "Venom_Volley": "三連の毒弾",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
+ },
+ "BITTARAN_HOVER": {
+  "model": "res://taran_gate/HOVER.glb",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "前進",
+   "Back-loop": "後退",
+   "TurnL-loop": "左旋回",
+   "TurnR-loop": "右旋回",
+   "Jet_Charge": "噴射突進",
+   "Drop_Press": "落下の押しつぶし",
+   "Jet_Blast": "噴射の吹きつけ",
+   "Orbit_Beam": "横流れの照射",
+   "Spin_Strike": "旋回打ち",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
   }
  }
 }
