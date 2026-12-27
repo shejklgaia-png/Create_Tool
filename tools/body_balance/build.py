@@ -21,8 +21,6 @@ while todo:
     seen[rel] = sha(src); (stage/rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, stage/rel)
     if src.with_name(src.name+".import").is_file(): shutil.copy2(src.with_name(src.name+".import"), stage/(rel+".import"))
     if src.suffix in (".gd", ".gdshader", ".gdshaderinc", ".tres", ".tscn"): todo += refs(src)
-# The Grave head is no GLB: its own mesh and pictures, opened by a path made at run time.
-shutil.copytree(root/"assets/grave_h05", stage/"assets/grave_h05")
 # The game reads one GLB per type: ModularArmor.SOURCES. Everything else goes into the base pack.
 gd = (root/"scripts/sera_modular_armor.gd").read_text(encoding="utf-8"); sources = {}
 names = dict(re.findall(r'^const (\w+)\s*(?::=|: String =|=)\s*"(\w+)"', gd, re.M)); links = dict(re.findall(r'^const (\w+)\s*(?::=|: String =|=)\s*"res://(models/modular/[^"]+\.glb)"', gd, re.M))

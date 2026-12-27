@@ -217,37 +217,6 @@
 "slot": "arms"
 },
 {
-"id": "08",
-"group": "left",
-"cat": "頭と腕",
-"kind": "head",
-"a": "D",
-"b": "LPS",
-"now": 146,
-"new": 96,
-"ids": [
-"D",
-"LPS",
-"LPS",
-"LPS",
-"LPS",
-"AMB",
-"AMB"
-],
-"clip": "strike1",
-"step": 31,
-"yaw": 56,
-"pitch": 6,
-"tall": 1.25,
-"bone": "Waist/Torso/Chest/Shoulder_L/SPLIT_LPS_ShoulderArmor_L",
-"at": [
-0.2138,
-0.1314,
-0.0681
-],
-"slot": "arms"
-},
-{
 "id": "09",
 "group": "left",
 "cat": "頭と胴",
@@ -403,37 +372,6 @@
 "slot": "torso"
 },
 {
-"id": "14",
-"group": "left",
-"cat": "頭と胴",
-"kind": "head",
-"a": "D",
-"b": "SPK",
-"now": 139,
-"new": 115,
-"ids": [
-"D",
-"SPK",
-"SPK",
-"SPK",
-"WHT",
-"AMB",
-"AMB"
-],
-"clip": "strike3",
-"step": 25,
-"yaw": 28,
-"pitch": 6,
-"tall": 1.25,
-"bone": "Waist/Torso/Chest",
-"at": [
--0.0182,
-0.3003,
-0.0319
-],
-"slot": "torso"
-},
-{
 "id": "15",
 "group": "left",
 "cat": "頭と背部",
@@ -558,37 +496,6 @@
 "slot": "booster"
 },
 {
-"id": "19",
-"group": "left",
-"cat": "頭と背部",
-"kind": "head",
-"a": "E",
-"b": "KAM",
-"now": 120,
-"new": 104,
-"ids": [
-"E",
-"KAM",
-"KAM",
-"KAM",
-"KAM",
-"AMB",
-"AMB"
-],
-"clip": "strike3",
-"step": 70,
-"yaw": 15,
-"pitch": 6,
-"tall": 1.25,
-"bone": "Waist/Torso/Chest/BOOSTER_KAM",
-"at": [
--0.0168,
-0.3554,
--0.0946
-],
-"slot": "booster"
-},
-{
 "id": "20",
 "group": "left",
 "cat": "頭と背部",
@@ -680,37 +587,6 @@
 1.0491
 ],
 "slot": "weapon_r"
-},
-{
-"id": "23",
-"group": "left",
-"cat": "頭と武器・盾",
-"kind": "head",
-"a": "D",
-"b": "SWF",
-"now": 104,
-"new": 84,
-"ids": [
-"D",
-"SWF",
-"SWF",
-"SWF",
-"SWF",
-"AMB",
-"AMB"
-],
-"clip": "strike3",
-"step": 16,
-"yaw": 19,
-"pitch": 6,
-"tall": 1.25,
-"bone": "Waist/Torso/Chest/Shoulder_L/UpperArm_L/Forearm_L/Hand_L/Shield",
-"at": [
-0.4098,
-0.3817,
--0.1611
-],
-"slot": "weapon_l"
 },
 {
 "id": "24",

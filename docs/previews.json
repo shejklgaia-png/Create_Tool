@@ -866,604 +866,6 @@
       "updated_for": "R71:54"
     },
     {
-      "id": "grave",
-      "tool": "modeling",
-      "title": "GRAVE 頭部パーツ",
-      "latest": "Q08-T5-R13",
-      "versions": [
-        {
-          "version": "Q08-R13-ICON",
-          "path": "previews/modeling/grave/grave-h05-icon-studio-r13.html",
-          "status": "撮影構図比較・原本同梱／Godot正式アイコン未生成",
-          "description": "H05グレイブR13の承認済み比較形状・UV・表面計算を同梱。透明512px CPU比較出力。正式アイコンは実Godot撮影。",
-          "git_blob_sha": "df93c99bc45c0dd4ee38d2ff46c5b6bad95acf72"
-        },
-        {
-          "version": "Q08-T5-R13",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r13.html",
-          "status": "ユーザー承認・デザイン暫定完成（正式UVベイク・本編未反映）",
-          "description": "顎先ラインの極性反転。後頭上部と左右後部肩装甲の固定縁陰影を反転。R12側面、天面、顎下暗色帯、元UV、摩耗0〜5維持。",
-          "git_blob_sha": "37b07a493a98a9d44728edeffb31413c3a1b73c9"
-        },
-        {
-          "version": "Q08-T5-R12",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r12.html",
-          "status": "側面段差明暗反転・実描画未確認",
-          "description": "左右頬装甲・後方側面装甲のみパネル線上側を暗く下側を明るく修正。天面・顎・実凸凹縁・摩耗0〜5・ボルト維持。",
-          "git_blob_sha": "4c1cd3e750dff07e33e007c33e3de11c46a29f12"
-        },
-        {
-          "version": "Q08-T5-R11",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r11.html",
-          "status": "整備済み0・段差固定陰影／実描画未確認",
-          "description": "R10採用。段階0は段階1の薄い擦れから最大4局所のみ、1〜5維持。硬い凸縁・凹縁と既存パネル段差の固定アルベド陰影、個別切替。形状・ボルト・色維持。正式UVベイク・本編未反映。",
-          "git_blob_sha": "2cb9b6399db0ec7d3f4b5cffc0b6afb5a03b9bac"
-        },
-        {
-          "version": "Q08-SKIN-COMPARE-01",
-          "path": "previews/modeling/grave/v64a-l3-q08-skin-compare.html",
-          "status": "現行R10＋新4案／座標マスク比較試作・実ブラウザ未確認",
-          "description": "MONOLITH／VECTOR／INDUSTRIAL／CERAMIC。R10を保持し、同形状・同視点・摩耗・ボルト・配色で切替／左右比較。正式UVベイク・ゲーム本編未反映。",
-          "git_blob_sha": "a97d229fc8bf9a54906d89058664b97eda47faec"
-        },
-        {
-          "version": "Q08-T5-R10",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r10.html",
-          "status": "ボルト識別性強化・独立表示（比較候補）",
-          "description": "32か所の径11.3〜14.0mm、銀色面取り・暗色六角穴、摩耗合成最大20%、独立表示。実Q08形状と公開用描画コードで新品/最大摩耗のR9比較を目視（中性テクスチャ入力、正式UV合成未確認）。",
-          "git_blob_sha": "4c05d58b5f041c8e0aabffe299d22e4f93b06b70"
-        },
-        {
-          "version": "Q08-T5-R9",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r9.html",
-          "status": "旧比較／摩耗とボルトの識別性不足",
-          "description": "Q08実形状の外側面へ法線沿いの締結座・六角穴を32か所配置。直径8.4〜10.4mm。R8摩耗・R7線維持。R2基礎ローカル比較描画済み、公開R8合成・正式UVベイク未確認。",
-          "git_blob_sha": "37dd093ee4fe2e0ec4c763a045567020853094c5"
-        },
-        {
-          "version": "Q08-T5-R8",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r8.html",
-          "status": "5段階のピクセル摩耗／顎色調整（比較候補）",
-          "description": "Q08実形状・R7線維持。2.2mm座標固定マップ、擦れ・欠け・サビ・垂れ・孔食・疑似深穴、素材粗さ/金属度変化、顎下相対57%。実形状5段階ローカル比較済み、正式UVベイク/公開合成/実機未確認。",
-          "git_blob_sha": "97984ed848f8fdb3022f8af50956af02d56a2c40"
-        },
-        {
-          "version": "Q08-T5-R7",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r7.html",
-          "status": "細線・直線化（暫定比較）",
-          "description": "512px二値マスク廃止、座標連続線幅2.5mm、天面横線1本、顎下暗灰。別途2048pxベイク。R2基礎6方向ローカル目視、公開R5合成未確認。",
-          "git_blob_sha": "8b4f606d1c3543da74e78bf05aa2d69862885c04"
-        },
-        {
-          "version": "Q08-T5-R6",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r6.html",
-          "status": "不採用／実機で線の波打ち・ぼけ",
-          "description": "Q08形状維持、23層の実テクスタ1024px再ベイクから512px二値比較マスク。R5基礎、旧線除去、摩耗・ハッチ保持方針。公開実機未確認。",
-          "git_blob_sha": "fce853286f9910ba8864e5d5e8359e7c35f5127f"
-        },
-        {
-          "version": "Q08-T5-R5",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r5.html",
-          "status": "顎下端ダークグレー",
-          "description": "テクスタ独立縁マスク、下顎のみ色を抑え、線・摩耗・他部位はR4維持。1024比較用。",
-          "git_blob_sha": "a1be15b163b4be53efe6bc3721c958a8f10a2378"
-        },
-        {
-          "version": "Q08-T5-R4",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r4.html",
-          "status": "パネルライン連続化・摩耗維持",
-          "description": "14本の主線再ベイク、顎線の接続、同一UV島内の微小隙間補完、R3ハッチ維持。1024比較候補。",
-          "git_blob_sha": "4a03b191f8dfcb785f74674e5ebeb580091ff490"
-        },
-        {
-          "version": "Q08-T5-R3",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r3.html",
-          "status": "非対称ハッチ・摩耗対応",
-          "description": "R3実テクスタ差分をXOR復元し、摩耗マスクを独立反映。縦レバー・片側ヒンジ、摩耗0〜100%。1024量子化比較用。",
-          "git_blob_sha": "2dbc3a7b45045d9166f68c586152beae0120d9a7"
-        },
-        {
-          "version": "Q08-T5-R2",
-          "path": "previews/modeling/grave/v64a-l3-q08-t5-r2.html",
-          "status": "正規テクスタ・新意匠候補",
-          "description": "旧意匠廃棄。5箇所ハッチ、パネル境界、ラッチ、識別07、支持リング。2048原本から1024量子化表示。Q08形状維持。",
-          "git_blob_sha": "598e3d3ef3f2a05c82448fa907a933c263c1e53c"
-        },
-        {
-          "version": "Q08-TEXSTA-R1.4",
-          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-4.html",
-          "status": "CPU描画・GPU非依存",
-          "description": "実UVと実ベイク6種2048pxをCanvas2Dに描画。回転・色変更・部品表示。旧GPU版併設。",
-          "git_blob_sha": "61d455c52e4bc45bc1a706a1796cc18e59deda3a"
-        },
-        {
-          "version": "Q08-TEXSTA-R1.3",
-          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-3.html",
-          "status": "形状先行・実テクスタ互換読込",
-          "description": "互換展開を遮断する条件を削除。形状先行、実ベイクUV・2048pxを後から取得。失敗時に形状保持しエラー表示。",
-          "git_blob_sha": "7f09555036bd3c960bde100c79f05b93c8ed99f1"
-        },
-        {
-          "version": "Q08-TEXSTA-R1.2",
-          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-2.html",
-          "status": "実テクスタ直接読込・ZIP不要",
-          "description": "全6種2048px実ベイク・UV原本をGitHub Pagesに格納し、直接取得。SHA-256照合、deflate互換処理、旧ZIP選択廃止。",
-          "git_blob_sha": "267a7b09baa8e25cf7aa1386314cb48b33d0135f"
-        },
-        {
-          "version": "Q08-TEXSTA-R1.1",
-          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1-1.html",
-          "status": "実テクスタ読込修正版",
-          "description": "キャッシュ待機を排除し両ZIP対応。失敗段階を上部に表示。実ベイクのデータ・形状・色変更維持。",
-          "git_blob_sha": "b28dcdd1c884a2d7adcf342166d9366c000bff8e"
-        },
-        {
-          "version": "Q08-TEXSTA-R1",
-          "path": "previews/modeling/grave/v64a-l3-q08-texsta-r1.html",
-          "status": "実テクスタ6種・端末内ZIP読込",
-          "description": "実ベイク2048px・24マップ／再構築済み。配布ZIP選択、ハッシュ照合、端末キャッシュ。比較候補。",
-          "git_blob_sha": "932b6cbc5759a342fabfbca05590aaf9ef592363"
-        },
-        {
-          "version": "V64A-L3-Q08-TSET",
-          "path": "previews/modeling/grave/v64a-l3-q08-finishes.html",
-          "status": "6種テクスチャ試作比較",
-          "description": "T1セラミック／T2チタン／T3軍用／T4複合／T5試作機／T6歴戦。Q08形状・ハード陰影・色変更維持。",
-          "git_blob_sha": "b484ddf43b22fc65c688c674d65eace89692c624"
-        },
-        {
-          "version": "V64A-L3-Q08",
-          "path": "previews/modeling/grave/v64a-l3-q08.html",
-          "status": "天面・側面実形状平面化",
-          "description": "側面6部品の主面と天面16面群を平面化。ハード陰影、2,990三角面維持。静止非共面交差候補数変化なし。",
-          "git_blob_sha": "40152db4085b5179b8eb27354fdbef8557f7aad4"
-        },
-        {
-          "version": "V64A-L3-Q07",
-          "path": "previews/modeling/grave/v64a-l3-q07.html",
-          "status": "制作面単位ハードシェーディング",
-          "description": "ソフト廃止、四角面内部の法線統一、面境界ハード。Q05形状・2990面維持。",
-          "git_blob_sha": "df4366072f53e65d76526746760a8fe661bc57b8"
-        },
-        {
-          "version": "V64A-L3-Q06",
-          "path": "previews/modeling/grave/v64a-l3-q06.html",
-          "status": "全体の三角面陰影を平滑化",
-          "description": "全59部品・8,970角法線。四角面内部の対角線1,135本を平滑化、鋭い稜線保持。Q05形状同一、旧陰影切替。",
-          "git_blob_sha": "7bd997d17abcc938d0cf7280b51fd2287b73de6b"
-        },
-        {
-          "version": "V64A-L3-Q05",
-          "path": "previews/modeling/grave/v64a-l3-q05.html",
-          "status": "後ろ上がり下顎・黒装甲追従比較",
-          "description": "顎先固定、後端との高低差33mm、黒装甲接合縁0.75mm。描画2,990面維持。",
-          "git_blob_sha": "d5855b0795c5f0cd0e2c9ca34332c3756f602c7c"
-        },
-        {
-          "version": "V64A-L3-Q04",
-          "path": "previews/modeling/grave/v64a-l3-q04.html",
-          "status": "顎本体の首側下端再構築・黒装甲追従",
-          "description": "二列の四角面で下縁再構築、首側最大12mm延長。黒装甲の接合縁0.75mmオフセット。描画2,990面。",
-          "git_blob_sha": "19d51402ee7e3b55ad20c227a771090d6260d296"
-        },
-        {
-          "version": "V64A-L3-Q03",
-          "path": "previews/modeling/grave/v64a-l3-q03.html",
-          "status": "顎下装甲密着形状比較",
-          "description": "接合縁7頂点の対応オフセット0.75mm。非共面交差候補0、左右対称・2982描画三角面維持。",
-          "git_blob_sha": "02518be10dcc1297d24f5b8e093fe557dd53be82"
-        },
-        {
-          "version": "V64A-L3-Q02",
-          "path": "previews/modeling/grave/v64a-l3-q02.html",
-          "status": "顎下装甲修正比較",
-          "description": "後端幅204→140mm、後方張り出し12mm短縮、高さ6mm抑制。L3の面構成保持。",
-          "git_blob_sha": "5a4759f119d2f0413f424c7c0b1ab27c60c45eaf"
-        },
-        {
-          "version": "V64A-L3-Q01",
-          "path": "previews/modeling/grave/v64a-l3-q01.html",
-          "status": "四角面整理比較／制作原本",
-          "description": "四角面1,130・三角面722。描画2,982三角面と頂点はL3と同一。制作面／三角化稜線切替。",
-          "git_blob_sha": "047c37375436eab67b0443984691073f63c223a0"
-        },
-        {
-          "version": "V64A-L3",
-          "path": "previews/modeling/grave/v64a-l3.html",
-          "status": "ユーザー採用形状／テクスチャ工程基準",
-          "description": "L3 2,982面・59部品。原本と5段階比較保持。UV/GLB未確認。",
-          "git_blob_sha": "6a4496b17bcb2dc68e49f2ae4ed474a6c042f346"
-        },
-        {
-          "version": "V64A-LOD",
-          "path": "previews/modeling/grave/v64a-lod.html",
-          "status": "5段階形状比較／実GLB未確認",
-          "description": "4,308面から4,144 / 3,776 / 2,982 / 2,330 / 1,726面。59部品保持、稜線表示・色変更対応。",
-          "git_blob_sha": "a42c341120009d9d9bc5006eb1c39fad700ae46c"
-        },
-        {
-          "version": "V64A-T02",
-          "path": "previews/modeling/grave/v64a-t02.html",
-          "status": "カラーリング比較／ゲーム未接続",
-          "description": "13材質一括、59部品×材質の個別色、パレットJSON出力。形状とラスタ固定。",
-          "git_blob_sha": "8bc628256b9137a1714d0d1da1abfa6900c9e89f"
-        },
-        {
-          "version": "V64A-T01",
-          "path": "previews/modeling/grave/v64a-t01.html",
-          "status": "第1塗装比較／UVベイク・実GLB未確認",
-          "description": "V64A形状固定。13材質、4種の64×64ラスタ仕上げマップ、テクスチャON/OFF。WebGL暫定。",
-          "git_blob_sha": "502ee1a4b447685ee951f27f1f226339c97b499a"
-        },
-        {
-          "version": "V64A",
-          "path": "previews/modeling/grave/v64a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "天面バイザーの下縁で左右グレー装甲上半分を覆う。10断面50%、59部品4308三角面。実GLB・目視・干渉未確認。",
-          "git_blob_sha": "14cdb55848650b90ace784782b373075e06f00e2"
-        },
-        {
-          "version": "V63A",
-          "path": "previews/modeling/grave/v63a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "左右補助青線を25mm後退、黒い凹型保持枠へ2mm埋め込み。実GLB・目視・固定未確認。",
-          "git_blob_sha": "af79411be5f849fbbb7d5d981ed6e6f029028a50"
-        },
-        {
-          "version": "V62A",
-          "path": "previews/modeling/grave/v62a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "単眼を追加10mm後退、合計30mm。限定投影検査で可視性維持。実GLB・目視未確認。",
-          "git_blob_sha": "b7fd4e99c1e62acac1f2feeb4b33f0d17dee9fdc"
-        },
-        {
-          "version": "V61A",
-          "path": "previews/modeling/grave/v61a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "単眼ユニット20mm後退、内部接続面適合。既存内部交差候補あり、実GLB・目視未確認。",
-          "git_blob_sha": "1f418e623ca7abbac1fb5883963f5aa65b878251"
-        },
-        {
-          "version": "V60A",
-          "path": "previews/modeling/grave/v60a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "強化リブの高さに中央黒装甲を一致。既存交差候補あり、実GLB・目視未確認。",
-          "git_blob_sha": "141ad66e9cdfd3a8c8418482518f5c5b542b9469"
-        },
-        {
-          "version": "V59A",
-          "path": "previews/modeling/grave/v59a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "強化リブ型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
-          "git_blob_sha": "b0c74e5be46793875de5a33b363853d7faa2e55a"
-        },
-        {
-          "version": "V59B",
-          "path": "previews/modeling/grave/v59b.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "分割装甲型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
-          "git_blob_sha": "431535350da4a268653d48f66eb5cc51be3c9c1c"
-        },
-        {
-          "version": "V59C",
-          "path": "previews/modeling/grave/v59c.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "冷却ダクト型・左右側頭部のバイザー下を補助装甲で被覆。実GLB・固定・目視未確認。",
-          "git_blob_sha": "7c3c6ef5cf8be1d9aaa8dd0ca8be8a99accd3d26"
-        },
-        {
-          "version": "V58A",
-          "path": "previews/modeling/grave/v58a.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "強化リブ型：左右の天面に幅の狭い長手方向の強化リブ。最大26mm隆起。 実モデル・干渉・目視未確認。",
-          "git_blob_sha": "74765a829bf041a5c2b28195d8f323f29e37d66b"
-        },
-        {
-          "version": "V58B",
-          "path": "previews/modeling/grave/v58b.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "分割装甲型：白装甲に片側3本の横方向の実形状溝。最大8mmの凹み。独立可動部品ではありません。 実モデル・干渉・目視未確認。",
-          "git_blob_sha": "f37ffe180b304d489bafe2567cbc9ccda330a234"
-        },
-        {
-          "version": "V58C",
-          "path": "previews/modeling/grave/v58c.html",
-          "status": "比較候補／実GLB未照合",
-          "description": "冷却ダクト型：中央黒装甲の凹面を最大14mmとし、5本の横方向フィンを一体造形。貫通穴ではありません。 実モデル・干渉・目視未確認。",
-          "git_blob_sha": "08882984f00cbc374f2bab38218a31f81f70d28a"
-        },
-        {
-          "version": "V57B",
-          "path": "previews/modeling/grave/v57b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "白天面に最大17mmの隆起、黒スパインに最大9mmの凹面。外周と接続を維持。実GLB・目視・干渉・Godot未確認。",
-          "git_blob_sha": "1c75552e20238a5b97f4dbaf3aa57388079d4784"
-        },
-        {
-          "version": "V56B",
-          "path": "previews/modeling/grave/v56b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "段付き鏡筒・環状ライト・凸型レンズへ変更。V55B実8方向目視済み。V56B実GLB・目視・干渉・Godot未確認。",
-          "git_blob_sha": "1fbed24b802195ea4913cb71e6c179c68967f4d4"
-        },
-        {
-          "version": "V55B",
-          "path": "previews/modeling/grave/v55b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V54B実レンダリング目視に基づく黒装甲の奥行き適合。平均前後距離24.06→10.49mm。V55B実GLB・目視・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "25bcce943f5c61507a9d2c16b49920f31ba7c520"
-        },
-        {
-          "version": "V54B",
-          "path": "previews/modeling/grave/v54b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "上端を幅18mmの平坦な縁へ変更し、頬装甲内側方向へ延長。下側と他部品固定。実GLB・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "174d8e0fdb5076a27a6c93aec5f37f43900fdc2c"
-        },
-        {
-          "version": "V53B",
-          "path": "previews/modeling/grave/v53b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "上端19mm短縮、下側の折れ・出っ張りを連続面へ整理。既存外装固定。浮き・固定・実GLB・Godot・HTTPS未確認。",
-          "git_blob_sha": "9074081bd9ec127d924d08e26982fd40363cdfdd"
-        },
-        {
-          "version": "V52B",
-          "path": "previews/modeling/grave/v52b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "黒色プレート下側外縁最大26mm拡張、上端・下端先端固定、左右三角面鏡像一致。実GLB・視覚的被覆・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "8d9c53aa1be36f1cf63c703254d48f69b4f0dec5"
-        },
-        {
-          "version": "V51B",
-          "path": "previews/modeling/grave/v51b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "黒色プレート高さ141mm、上端はマスクより36mm高く、下端はマスク投影内に収束。既存外装固定。実GLB・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "b8e3ec8f5a7a9dc5ea926f177ab6699b8b14ffec"
-        },
-        {
-          "version": "V50B",
-          "path": "previews/modeling/grave/v50b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "黒色内向きガードの斜辺と平面を整理。既存外装固定、限定交差候補0。実GLB・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "8bf70ae1478508960d1f90548e6f1311a04acda6"
-        },
-        {
-          "version": "V49B",
-          "path": "previews/modeling/grave/v49b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "黒色の内向きマスク保護プレート。外側半幅121→106mm、既存外装固定。実GLB・固定・Godot・HTTPS未確認。",
-          "git_blob_sha": "32e2f5f2f0545e3474d386484f0b9f56d7c6f039"
-        },
-        {
-          "version": "V48B",
-          "path": "previews/modeling/grave/v48b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "左右の隙間保護プレート追加、中央稜線・金属グレー、既存V47B形状固定。実GLB・取付・Godot・HTTPS未確認。",
-          "git_blob_sha": "cd09f71ce9a336f58a13c105c55803a6eb2bfa93"
-        },
-        {
-          "version": "V47B",
-          "path": "previews/modeling/grave/v47b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V46Bマスク固定。内部5部品と黒顎下プレートを適合、前端14頂点一致、修正6部品の非共面交差候補0。実GLB・Godot・HTTPS未確認。",
-          "git_blob_sha": "4eed5c1c5c6d080b0069a176a42d4a7a2bfe4121"
-        },
-        {
-          "version": "V46B",
-          "path": "previews/modeling/grave/v46b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "顎マスク154頂点・152四角面に再構築。頬接合・鼻顎先維持、中央くびれ緩和、グレー暗色化。実GLB・Godot・HTTPS未確認。",
-          "git_blob_sha": "07ce2b4b09d665257bf39c5c7cddec0f74aa6fc2"
-        },
-        {
-          "version": "V45B",
-          "path": "previews/modeling/grave/v45b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "マスク中間面を外側最大4mm、前方最大9mm膨らませる。頬接合・輪郭・鼻顎先保持。実モデル・Godot・HTTPS未確認。",
-          "git_blob_sha": "9f5eb55b8935d5baf874f683fae7a6138aaaeb53"
-        },
-        {
-          "version": "V44B-R",
-          "path": "previews/modeling/grave/v44b-r.html",
-          "status": "実GLB局所形状照合／修正待ち",
-          "description": "52部品2732三角面の局所座標照合。黒三角露出・折れ残存、固定舌9.172mm。未採用。原本UV・法線・Godot描画・HTTPS未確認。",
-          "git_blob_sha": "a21b8e88ab8ca35d767900d5c81d087522bfe11d"
-        },
-        {
-          "version": "V44B",
-          "path": "previews/modeling/grave/v44b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V43B幅・高さ維持、顎側縁の前後傾斜直線化・前面凹凸補正・頬接合追従。斜め初期表示。実モデル・Godot・HTTPS未確認。",
-          "git_blob_sha": "4515bdd09b98b2254482715a5c0e910cd342f4b7"
-        },
-        {
-          "version": "V43B",
-          "path": "previews/modeling/grave/v43b.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V42B基準、マスク上部+12mm、中段約+8mm、下部+4mm、最下部維持。頬接合座標維持。実モデル・Godot・HTTPS未確認。",
-          "git_blob_sha": "bc9c42a7bd0e4251520a40573625b9b1d607007a"
-        },
-        {
-          "version": "V42B",
-          "path": "previews/modeling/grave/v42b.html",
-          "status": "目視修正待ち／暫定形状",
-          "description": "頬顎接合0mm、52部品2732三角面。横折れ・台形感、固定舌隙間8.447mm。変更4部品実GLB三角面照合、全体座標指紋不一致。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "47d290ca38f4943de7161b07aefcb92eac74a5ca"
-        },
-        {
-          "version": "V41B比較",
-          "path": "previews/modeling/grave/v41b-comparison.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V40B基準、逆三角化弱・中・強、側面座標固定、顎下カバー追従。同一視点切替。",
-          "git_blob_sha": "5073eb56c70cb270f7e4582b1d0a8c7580ef2b44"
-        },
-        {
-          "version": "V40B",
-          "path": "previews/modeling/grave/v40b.html",
-          "status": "実モデル確認／採用保留",
-          "description": "V39B-2基準、くびれ16mm下げ・鼻先顎先固定、前面なだらか化。52部品2676三角、接合27/28、中央固定座隙間9.397mm、干渉候補103。採用保留。 Godot描画・HTTPS未確認。",
-          "git_blob_sha": "9f9b3ef7086ca276fead306885fc7554e66d13a3"
-        },
-        {
-          "version": "V39B比較",
-          "path": "previews/modeling/grave/v39b-comparison.html",
-          "status": "設計比較／実GLB未照合",
-          "description": "V38B-2基準、くびれ位置8/16/24mm下げ、直線基準深さ14mm維持、鼻先・顎先・顎下固定。",
-          "git_blob_sha": "435bccdf829223826bb65289d151f67377a7ca12"
-        },
-        {
-          "version": "V38B比較",
-          "path": "previews/modeling/grave/v38b-comparison.html",
-          "status": "設計比較／実モデル生成中",
-          "description": "原型＋25/50/75%緩和、同一視点切替、顎下シャープ化。実GLB未照合・採用保留。",
-          "git_blob_sha": "2bf1b7dd24433bc1e23616c9b8e892c9b3d24ced"
-        },
-        {
-          "version": "V37B",
-          "path": "previews/modeling/grave/v37b.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "V36A顎・顎下黒カバーを実GLB照合で完全移植。白バイザー先端を一体化、後方暗色維持。接合28/28、干渉候補103、顎と筐体交差51、暗色スパインと白頭頂交差40。採用保留。 Godot描画同等性・HTTPS未確認。",
-          "git_blob_sha": "c6f7e00dbdff71964dad2014b6ff6588ee69159e"
-        },
-        {
-          "version": "V36B",
-          "path": "previews/modeling/grave/v36b.html",
-          "status": "新規初回実モデル・手動修正前／採用保留",
-          "description": "部品別設計図DF-001 Rev.Aから新規造形。52部品2408三角、接合24/26（2件は参照名誤り）、全52部品接続、干渉候補102。初回実モデル、手動修正前・採用保留。 Godot描画同等性・HTTPS未確認。",
-          "git_blob_sha": "93ad5dd14e58890364a0e2050a182e823ede9ee1"
-        },
-        {
-          "version": "V36A",
-          "path": "previews/modeling/grave/v36a.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "V36A改修案。鼻段差を斜面化しレンズ交差18→0、眼窩交差82→72、接合37/37。鼻の横長感は残存。新規V36Bと比較予定。採用保留。 Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "aa942533c89b0ae80e896dc519438e0d3db4e122"
-        },
-        {
-          "version": "V35",
-          "path": "previews/modeling/grave/v35.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "レンズ下縁まで顎マスク延長、鼻・くびれ・顎先を連続化。鼻部分に横長の段差が残る。レンズ交差18、眼窩交差82、接合36/37、干渉候補92。採用保留。 Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "f906aafc9b75ae74924c91683a84b3572bff125f"
-        },
-        {
-          "version": "V34",
-          "path": "previews/modeling/grave/v34.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "V33不採用、V32から再構築。顎先維持、翼状張り出し解消、黒レール・光学ブロックとの交差0、顎ゼロ面積0、接合37/37、干渉候補91。眼窩ハウジング交差40、黒フレーム露出残存、外観採用保留。 Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "c87ba1446928bed75c0ecc4f3036fd9f33e7e5d1"
-        },
-        {
-          "version": "V33",
-          "path": "previews/modeling/grave/v33.html",
-          "status": "不採用・比較履歴のみ",
-          "description": "ユーザー不採用。顎上端の横方向への翼状拡張が不適切。V32を基準にV34で再設計。",
-          "git_blob_sha": "5599f50d71d41a0a2344158e8004a47f3e852941"
-        },
-        {
-          "version": "V32",
-          "path": "previews/modeling/grave/v32.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "顎先カメラ前面より3mm後方、くびれ30mm。接合37/37、干渉候補92。光学ブロック交差43→90、顎ゼロ面積2。採用保留。 Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "4ceba8b7d135afeb717265a05c5676749f848006"
-        },
-        {
-          "version": "V31",
-          "path": "previews/modeling/grave/v31.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "頬右上辺に沿う段付き装甲。軸受交差8→0、接合37/37、干渉候補92。顎ゼロ面積1。 Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "672865247aaf26db26699406c1d26eb612719647"
-        },
-        {
-          "version": "V30",
-          "path": "previews/modeling/grave/v30.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "後部側面面合わせ、頬交差10→0、軸受交差8、接合36/37、57部品3180三角。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "54e2ea0806cc622dedefdd164f15c242cd1c81b8"
-        },
-        {
-          "version": "V29",
-          "path": "previews/modeling/grave/v29.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "黒装甲を白裏面へ取付、灰白交差52→0、新構造接合37/37。黒白88・黒灰190交差面ペア要精査。57部品3180三角。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "05c0ffbeeed48f2a81099a1ad2288450bd4b1c74"
-        },
-        {
-          "version": "V28",
-          "path": "previews/modeling/grave/v28.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "顔幅小幅拡張、灰白隙間残存。接合35/37、光学離隔15.618mmに悪化。57部品3180三角。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "5b4815124be04a6ab3d3a729896d6087f2ef6f06"
-        },
-        {
-          "version": "V27",
-          "path": "previews/modeling/grave/v27.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "後部装甲6組の交差面ペア65→0、全干渉候補100→94、57部品3180三角、接合35/37。変更5部品実GLB照合。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "61d776918f5b308cd034908f2363395b70ac913d"
-        },
-        {
-          "version": "V26",
-          "path": "previews/modeling/grave/v26.html",
-          "status": "実モデル確認・共通ID枠線暫定／採用保留",
-          "description": "後部フレームの突出解消、干渉候補108→100。57部品3180三角。顎ゼロ面積面1、後部骨格GLB縮退三角8残存。変更部品実GLB照合。Godot同等性・HTTPS未確認。",
-          "git_blob_sha": "d253ac1f7cadc651cdf954211e7dc680b5ae7de6"
-        },
-        {
-          "version": "V25-ID1",
-          "path": "previews/modeling/grave/v25-id1.html",
-          "status": "共通枠線シェーダー・WebGL2暫定／実起動未確認",
-          "description": "V25形状維持。ゲーム共通RGB12可視IDシェーダー本体を変換、外4/内0/境界1px、旧稜線廃止。Godot実描画との同等性は未検証。",
-          "git_blob_sha": "543ca407d4c411dbb471e422893df73306b12f47"
-        },
-        {
-          "version": "V25",
-          "path": "previews/modeling/grave/v25.html",
-          "status": "実GLB照合形状・暫定・ゲーム非同等",
-          "description": "頬三層構造、内部骨格/受け/外装。57部品3180三角面、直接交差解消、顎ゼロ面積1。Godotネイティブ版は未ビルド。",
-          "git_blob_sha": "ccf8eb227c826a6942fecb79da00afd421d6f45f"
-        },
-        {
-          "version": "V24",
-          "path": "previews/modeling/grave/v24.html",
-          "status": "実GLB照合形状・採用保留",
-          "description": "頬装甲と骨格の交差面ペア87→73、顎と黒フレーム169→213に悪化。実GLB 55部品・3124三角面、V23と有向面対応一致、変更頂点照合済み。再構成形状、原本UV・法線・バイト列は別。",
-          "git_blob_sha": "c186573f6c069c2ad000120cc6320cec240dd2cf"
-        },
-        {
-          "version": "V23",
-          "path": "previews/modeling/grave/v23.html",
-          "status": "実GLB照合形状・承認前",
-          "description": "V23: 黒い前面骨格と白い側面装甲を分離。実GLBの55部品・3124三角面と照合一致した再構成形状。陰影・稜線、分解、部品選択。原本GLBのバイト列・UV・法線は未転送、原本成果物リンクあり。顎干渉残存。",
-          "git_blob_sha": "825623291be13d11bc29815556825814b0d33ac0"
-        },
-        {
-          "version": "V20",
-          "path": "previews/modeling/grave/v20.html",
-          "status": "実モデル・承認前",
-          "description": "バイザー下面の弓形・鏡像面構成修正。実GLB比較、55部品、2716三角形。GLB三角分割の左右差・既存干渉は残存。",
-          "git_blob_sha": "37a7bb345d113e082c77a5ae5306b87011a19259"
-        },
-        {
-          "version": "V19",
-          "path": "previews/modeling/grave/v19.html",
-          "status": "実モデル・承認前",
-          "description": "V17〜V19の実GLB比較、8方向レンダー、全55部品単体、陰影・稜線・分解・GLB保存。残存干渉は未解決。",
-          "git_blob_sha": "1b73b1340308926f0428453e4f23aca40a1520ed"
-        },
-        {
-          "version": "V17",
-          "path": "previews/modeling/grave/v17.html",
-          "status": "承認前・比較候補",
-          "description": "V1〜V17（V6三案）比較、装甲着脱・分解・55部品単体表示・実GLB保存。ゲーム描画近似、実機未確認。",
-          "git_blob_sha": "4eea3811aac5be99e7760a061970e94bce3e3d7d"
-        }
-      ],
-      "updated_at": "2026-11-30T10:57:42Z",
-      "updated_for": "Q08-T5-R13:84"
-    },
-    {
       "id": "torso",
       "tool": "modeling",
       "title": "新規胴体パーツ",
@@ -2462,7 +1864,7 @@
       "tool": "modeling",
       "title": "セラ13 連結スタビライザー",
       "latest": "R4",
-      "updated_at": "2026-12-27T12:54:25Z",
+      "updated_at": "2026-12-27T14:32:18Z",
       "updated_for": "R4:4",
       "versions": [
         {
@@ -2471,7 +1873,7 @@
           "status": "ゲーム本編採用済み",
           "description": "R1の形状を基に装甲を面取り。肩とブースター、膝と太ももなどの干渉を軽減し、修正した親指と低い頭部を維持しました。5部位・6,000三角形。「肩」「膝」で拡大し、「R1と比較」で同じ姿勢を見比べられます。 本編へ実装済み（H13/T11/A11/L12/B08）。このページの動作は公開時のプレビューです。",
           "source_glb_sha256": "5120004da92c286f53fc412515caea383ce9e3d56bfb494932d82423268b3a5a",
-          "git_blob_sha": "b3a3d10d75a16c38712bf3de98e1143b95833f03",
+          "git_blob_sha": "a5667ae3374c52348dc920d91d164c3ac7477714",
           "glb": "previews/modeling/sera-13/r4.glb",
           "sha256": "ac4869b2ac02b0a48d4838c17f2cdda5ddb4fd27efb88638dcef6ed3c8e0d436",
           "catalogue": "assembly-30ce68d.html",
@@ -2490,7 +1892,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "R1の輪郭に合わせて、肩・胸・前腕・腰・脚の装甲に面取りを追加しました。R2で修正した親指と低い頭部を維持し、全身6,000三角形・5部位です。「R1と比較」で同じ角度のまま旧版に切り替えられます。",
           "source_glb_sha256": "829b4d80b560ec3f799fab5b10baaec580a8f25f015fe609dfdf20c46bc0400f",
-          "git_blob_sha": "b2f0528f77b4243b9c7116f4d6fd682d912f0c34",
+          "git_blob_sha": "ff14cb355aaebb5c95fefa5d92bdf3782c5c741d",
           "glb": "previews/modeling/sera-13/r3.glb",
           "sha256": "19f5a944242b49a43e27914e3f8bef25c002e2610af21232ed43e3c47a030eec",
           "catalogue": "assembly-30ce68d.html",
@@ -2509,7 +1911,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "左右の親指を人差し指側に直し、頭部を約42 mm下げて胸の装甲に収めました。全身の面と陰影を整え、5部位で6,000三角形を維持しています。「拡大」で右手・頭部・左手を確認できます。",
           "source_glb_sha256": "5d4e55e149d555c15a05fd1d7aa79332e42b22e6f6c6dcd46cf853b680a55bde",
-          "git_blob_sha": "950eb2cb5307b824be0c46478710b79381e451b0",
+          "git_blob_sha": "a7bc6201c4a2c4718e4183d78ed3be95cdb7a877",
           "glb": "previews/modeling/sera-13/r2.glb",
           "sha256": "850d457e228893fd0f7669ec0d5b8fa915f562c90790a0e749bf1a90387d0bd5",
           "catalogue": "assembly-30ce68d.html",
@@ -2528,7 +1930,7 @@
           "status": "ゲーム向け試作・本編未採用",
           "description": "セラ13の頭部・胴体・腕部・脚部・ブースターを組み換えられます。機体一式で6,000三角形。B08の基部と2つのヒンジを左右連動で調整できます。既存のモーションを使ったブラウザ表示です。",
           "source_glb_sha256": "199678996d038d040b51e630fb1288d50bbd9f86e4c66608f052fdd6518b1f9a",
-          "git_blob_sha": "b9d077863523d24c3d524c6fce60b19cb4664415",
+          "git_blob_sha": "6d0c899610e299153eccf2576a737dfb309cb96c",
           "glb": "previews/modeling/sera-13/r1.glb",
           "sha256": "ae58102f30c7483cc9058fafc1988cc1ac082ef80ac130a131758e295dfc9dc0",
           "catalogue": "assembly-30ce68d.html",
@@ -2898,15 +2300,15 @@
       "tool": "modeling",
       "title": "頭身をそろえる試作",
       "latest": "r1",
-      "updated_at": "2026-12-27T12:54:25Z",
+      "updated_at": "2026-12-27T14:32:18Z",
       "updated_for": "r1:1",
       "versions": [
         {
           "version": "r1",
           "path": "previews/modeling/body-balance/r1/index.html",
           "status": "試作・本編未反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
-          "description": "スカベンジャー（6.3頭身）より頭身の低い14機を、スカベンジャーと同じ頭身と身長にそろえた試作。体と頭の大きさだけを変え、脚の割合、肩幅、太さは残した。今の本編との切り替えと並べ見、頭・胴・腕・脚・背部の自由な組み換え、パーツが食い込む組み合わせ47例の一覧（絵つき、今と試作の深さ）を収録。機体のデータは、選んだ型だけを受け取る。",
-          "git_blob_sha": "bd89c942a3e4a952337a3c0995c475979e6d0d1d",
+          "description": "スカベンジャー（6.3頭身）より頭身の低い14機を、スカベンジャーと同じ頭身と身長にそろえた試作。体と頭の大きさだけを変え、脚の割合、肩幅、太さは残した。今の本編との切り替えと並べ見、頭・胴・腕・脚・背部の自由な組み換え、パーツが食い込む組み合わせ43例の一覧（絵つき、今と試作の深さ）を収録。機体のデータは、選んだ型だけを受け取る。",
+          "git_blob_sha": "1f8208d80effb1b61055161b8a44b9aa322688f7",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -2925,8 +2327,6 @@
             "img/06-now.webp": "e4f45100131814d637b5e5940aa405b0a4915105e8f25ef00a9ac76bac08e6bf",
             "img/07-new.webp": "5d9946b7fe7d035ea1378d47cbea8d8f0350be78aa40a4ba12b75cf8e610b878",
             "img/07-now.webp": "e650f84e2d5c9a14fce1d3c1e1fb07fc10b8b88beadabf206873dbe345e8fbb0",
-            "img/08-new.webp": "fcfe8644b63b9ddbbd33ed92979d992db5e652172719f027e1a575965e82aeca",
-            "img/08-now.webp": "18273bc0e5d910a9c35d737b2c7dc404df8b11e26ecbdc603a3382d4f83fc38e",
             "img/09-new.webp": "919e44cacde469f95e1c47d2187682a095663cb48dcfa74dc2fe54cc4292752a",
             "img/09-now.webp": "afd0a64196d466cb7a492504f56eb6a4ee1b922bc4d51e17cd68197e9c6653ad",
             "img/10-new.webp": "f1c27e61a621c3920b58776182d6e20e85149f3d3965aa21e581a9b6192eb49b",
@@ -2937,8 +2337,6 @@
             "img/12-now.webp": "57568c8e14203ec8eb347e3b080addf6b9df29f979e9b200762a5bd8a7199693",
             "img/13-new.webp": "4ed960c397f229396afe08da6a0c9534920b0a65d53d9b251858faea2c938c26",
             "img/13-now.webp": "ecfe2c0c9eb90848744ea07d1f8307f5c12629f5a89ba41b1151c4128514b02a",
-            "img/14-new.webp": "1a30978a9f0427168e584f309e76830edab487926946ed3971ce92da0b4f1e41",
-            "img/14-now.webp": "dfae26f0395a623be2a8ec310de4fafd3a71520c5656a65591d469cf301b34ff",
             "img/15-new.webp": "6de65ee370ca403898b40ecef022fe3690a89ee338b13177007449dd7b7dc569",
             "img/15-now.webp": "3055362265be95c4260738277944f6dd271e7def258045c7aa421f7f0ac83f67",
             "img/16-new.webp": "6d32ce13f9b8aef481a3c5f8460fc582d6a9ad74e1a1eeb20e21cf01c384cff2",
@@ -2947,16 +2345,12 @@
             "img/17-now.webp": "95a1fc4f2b5e17e6f4b55af4b7418419716e6dd6793426977121f37557fadd58",
             "img/18-new.webp": "c8b1fef645af4f4195dc6d6c1a557ac2d15324945012b9d501dbe60c3f90d7c4",
             "img/18-now.webp": "15af36f213b45d871641dac015773e3acbc1e6f25a498cecef24aa25da5e8703",
-            "img/19-new.webp": "74beda862e6a561b78366013f91d3f4bfdf80138c883514c7662a81cafc40b53",
-            "img/19-now.webp": "d2ce3476dd9ad3d31c86967a08d3f63c1d3b5d73c6c19c0b9024bbda14adc05b",
             "img/20-new.webp": "5fd8cb25fcc05d0429b6951c58b81b8a566cb5e19c7b3557036d0b4b40d3f3c5",
             "img/20-now.webp": "9462540abe74e272c94c782bd33b6fcad6d3b16160c4d1f508ce77706ad09747",
             "img/21-new.webp": "80c38e59a32e25c36404e73a0bcab64b1938373f353a77423efa7b9cc6265209",
             "img/21-now.webp": "e8a065887dd1312756cba3ff259af2730c32ab85a4773b4e8d2101c9a44bc7c3",
             "img/22-new.webp": "688e148aea416b0a555af7cf5428526549f35bd1f6b4753c7bc8a475dbcca48b",
             "img/22-now.webp": "c563ca6e7f35388e4c63e384efd3f1d214c8d58406fe3ef59ff36618322df692",
-            "img/23-new.webp": "d50bc18a6e05f2bd29dc5aa86bcb28c0890c1bf36512aeb514c2a6829d161fb9",
-            "img/23-now.webp": "397e667ff475b2cb27d2aa30c4c37300fc9c2d3f77713c8cde369f8e8cf29692",
             "img/24-new.webp": "0c6eed1a3bebc709a926401af5698f321ee1b921145bba637086dbcb4c9ed1b9",
             "img/24-now.webp": "7eb586f7b903fe672562024ce72063a2ee0e7d04114c89b1aef50eabce88fb1f",
             "img/25-new.webp": "6603f416b5eed1393470bd36ac2787b00f3ae39ab0f195efcb3d899fec177139",
@@ -3038,7 +2432,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "7a24173790a539e393c7099a5714bc33d0615c164f1f6cd37beb7182bb3bbbe0",
+            "index.html": "f2ce7a3ff5e89858eefa361c446b5c2ec4d36a8158a498921750e96eef3ce9fb",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "41170d2ac558dfd9483e7709840c7a7726606e1b8b88f6c08939888194118281",
@@ -3099,7 +2493,7 @@
       "tool": "modeling",
       "title": "中継ぎの試作",
       "latest": "r2",
-      "updated_at": "2026-12-27T12:54:25Z",
+      "updated_at": "2026-12-27T14:32:18Z",
       "updated_for": "r2:2",
       "versions": [
         {
@@ -3107,7 +2501,7 @@
           "path": "previews/modeling/shoulder-relay/r2/index.html",
           "status": "本編v738に反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
           "description": "頭身をそろえた試作の体で、小さな胴と大きな肩の間を埋める「中継ぎ」の試作。r1の4種と同じ考え方で残りも作り、今の胴49種すべてにそろえた。胴を種類（曲面18・角面12・刃の面15・機械むき出し4）で絞って選べる。中継ぎの有無の切り替えと並べ見、中継ぎが要る腕469組の絵の一覧、頭・腕・脚・背部の自由な組み換え、長さの調整、動きの確認ができる。 2026-12-27 に本編v738へ反映（寸法は、頭身をそろえる前の今の本編の体格で計算し直した549組）。",
-          "git_blob_sha": "d17607aaaeaf3d66790de498cfe42de117337e8a",
+          "git_blob_sha": "7821eaed4070867b8d0ef3bee9579627bf87698b",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../body-balance/r1/sets/ARIA.pck": "7fbcd14df3011dc7f78506507032a96a195f6aaa0d86ea7408f3f6c649113f72",
@@ -3730,7 +3124,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "f53fa23a14f286075d4b684cd3a97620cb869d3865f1ceadf6b0888ef1ec6e46",
+            "index.html": "1d438aec7c115b19389151176a39b605b02353ad2104a3235f01ade2b540654b",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "f6562f812157b623a72cbc08a5bd30303d2e3b1b3e8e959b4f08513df8c02a31"
@@ -3741,7 +3135,7 @@
           "path": "previews/modeling/shoulder-relay/r1/index.html",
           "status": "形状候補・本編未反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
           "description": "頭身をそろえた試作の体で、小さな胴と大きな肩の間を埋める「中継ぎ」の試作4種。胴を形で4種類（曲面・角面・刃の面・機械むき出し）に分け、タルトバニー、セラホワイト、サーベル、ウインチで1つずつ作った。中継ぎの有無の切り替えと並べ見、中継ぎが要る腕77組の絵の一覧、頭・腕・脚・背部の自由な組み換え、長さの調整、動きの確認ができる。",
-          "git_blob_sha": "90f325673df1fccd5f1e878cb3e7a87342f7d52f",
+          "git_blob_sha": "1e8af1231b6eeacde8c50a5658693de27fa1b4a5",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../body-balance/r1/sets/ARIA.pck": "7fbcd14df3011dc7f78506507032a96a195f6aaa0d86ea7408f3f6c649113f72",
@@ -3882,7 +3276,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "4ca73a01179b7ac2bff43f177bed7e9d937cd3bad9a02d14c0c8a50a7773eab6",
+            "index.html": "3be41088f953ef8365c3c39035f1ca94c7350fd45916f814045ee2f38411a6b2",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "3cb01538a155c1a9d3f4fb968c4f0e66a421db01e86ecd1eaabd8ae1c1cfb614"
