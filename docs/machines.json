@@ -2383,7 +2383,7 @@
   },
   {
    "id": "WR28",
-   "name": "星鋼",
+   "name": "アストラランス",
    "kind": "weapon_r",
    "state": "done",
    "game": "登録済み（装備して遊べます）",
@@ -2392,7 +2392,7 @@
    "studio": {
     "parts": true
    },
-   "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou",
+   "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou 星鋼",
    "pack": {
     "file": "WR28-r4.pck",
     "bytes": 1568964,
