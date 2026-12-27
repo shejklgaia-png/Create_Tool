@@ -8,7 +8,8 @@ from pathlib import Path
 DATA = "parts_src/src/assets/sera_part_tuning_data.gd"      # in the Motion Studio repository
 CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
-HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
+HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC", "LNA", "LNB", "LND", "LNE"); CARRY = ("idle", "run", "boost")
+# Values sent for the first lance (LNC) hold for every lance, as in the game
 KATANAS = ("K", "KTA", "KTB"); NO_SHIELD = (*TWO_HANDS, *KATANAS); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
 ARM_COMBOS = {"KAM": ("KMB", "KILN", "大槌"), "MAK": ("MKB", "WINCH", "吊り鉤"), "BLD": ("BDB", "SCYTHE", "長刃"),
     "RAI": ("RAF", "BUD", "結晶拳"), "TAR": ("TAF", "CASK", "砲拳"), "FUJ": ("FUF", "PETAL", "花籠手")}      # arms with a weapon and three strikes of their own: arms -> (weapon, first word of its strikes in the game, name of the strikes). No arm values, no shield
@@ -47,7 +48,7 @@ def total(rows, slot, body, weapon, move, shield="AMB"):
         if not (scope in (move, "*") or scope == "carry" and move in CARRY or scope == "strike" and strike(move)): continue
         if scope == "*" and arms and both and not (move in CARRY or move.startswith(("Heavy_", "Hammer_"))): continue
         if arms and weapon in LANCES and move not in ("guard", "Bash") and held == "*": continue
-        if held not in ("" if arms and fist else "CLAW" if arms and claw(weapon) else "*", weapon) or e.get("shield", "*") not in ("*", carried): continue
+        if held not in ("" if arms and fist else "CLAW" if arms and claw(weapon) else "*", weapon, "LNC" if weapon in LANCES else weapon) or e.get("shield", "*") not in ("*", carried): continue
         for k, v in e["v"].items(): out[k] = out.get(k, 0)+v
     if arms: out = {k: v for k, v in out.items() if (k in CLAW_KEYS if claw(weapon) or fist else (k in TWO_HAND_KEYS) == both)}
     return {k: round(float(v), 4) for k, v in sorted(out.items()) if v}

@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "5e60c93a4f96",
+ "tuning_calc": "6ff0ebe3e516",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -3473,6 +3473,86 @@
    }
   },
   {
+   "id": "WL18",
+   "name": "ダスクシールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "二枚の黒い肩板を金の長い刃で縁取り、中央に青い灯の杖を納めた盾。「ダスクランス」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J12 dusk 黒 金 青 夕闇 杖",
+   "pack": {
+    "file": "WL18-r1.pck",
+    "bytes": 589220,
+    "sha256": "0155653c74d1daae09f25d1bb828be310019f240b413c3bac6b6751879173f2e",
+    "model_sha256": "66805aedd785bcf3b7cc570c1e2b2e5b506d8ac63a30c4eb9cade610233358f9",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WL19",
+   "name": "セラフシールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "兜形の頂と青いV字の灯を持つ、白い逆三角形の盾。「セラフランス」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J13 seraph 白 青 金 三角 天使",
+   "pack": {
+    "file": "WL19-r1.pck",
+    "bytes": 546100,
+    "sha256": "fc98e905b73a47f5d49fd7074d07ab8f13ba865272f0de9cd0ebc3c2d07c0b14",
+    "model_sha256": "844a5ca578a671157a1c3a874dc75bd79ab1233598e2a774cc73d23ec7309cdd",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WL20",
+   "name": "バスティオンシールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "二つの青い灯が目のように光る、角を金具で固めた長方形の大盾。「バスティオンランス」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J14 bastion 白 黒 大盾 長方形 要塞",
+   "pack": {
+    "file": "WL20-r1.pck",
+    "bytes": 512164,
+    "sha256": "ed3e785e12cf390168cf559c39660054242ba702adb9df678f20457061313b17",
+    "model_sha256": "c87713a39c043fdef8b8a52fdced6b4427e47bb0b3ffadcf0989e7628abc2732",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WL21",
+   "name": "ヘリックスシールド",
+   "kind": "weapon_l",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "紺の羽が青い宝石のまわりに渦を巻く、金の縁の円盾。「ヘリックスランス」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "盾 shield J15 helix 紺 金 青 渦 円盾 丸盾 らせん 螺旋",
+   "pack": {
+    "file": "WL21-r1.pck",
+    "bytes": 613556,
+    "sha256": "4b67012616f70f57b5a9b32fcf2f42198646aa829389d2702f784222f58f1d76",
+    "model_sha256": "a04d727b4d8043d286fd87dc1dc1e9d4122e0e2758a7d7cccdd4325476b6ea85",
+    "built_from": "SERA v728"
+   }
+  },
+  {
    "id": "WR61",
    "name": "サファイアソード",
    "kind": "weapon_r",
@@ -3670,6 +3750,86 @@
     "sha256": "fe7959480097e2396b0b3234eeae98ef3b7ab8b243edc7579aa32f78a3695570",
     "model_sha256": "e2b5d860e81c64c65fa6f46f8051e06e023ed6b14ec77902e31403f647fbe980",
     "built_from": "SERA v725"
+   }
+  },
+  {
+   "id": "WR71",
+   "name": "ダスクランス",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "青い灯の籠を抱え、黒鉄の花弁を釣鐘形に重ねた片手槍。白と金の護拳が手を守る。突きで攻める。三段の突きは、アストラランスと同じ動き。「ダスクシールド」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ランス 槍 突き lance spear LNA dusk 黒 金 白 青 花弁 夕闇",
+   "pack": {
+    "file": "WR71-r1.pck",
+    "bytes": 705524,
+    "sha256": "1f9478e0df9681551bde6e2ac001be484a5f3b24db4c06282aff92d4609a6431",
+    "model_sha256": "5209d4600879c83d5e3d52e8b9a04cb95867fe8def87d95d9f2926bd5e59682f",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WR72",
+   "name": "セラフランス",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "白い装甲の根元から左右へ羽を広げる片手槍。折れた腕形の護拳が手を守る。突きで攻める。三段の突きは、アストラランスと同じ動き。「セラフシールド」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ランス 槍 突き lance spear LNB seraph 白 青 金 羽 天使",
+   "pack": {
+    "file": "WR72-r1.pck",
+    "bytes": 610164,
+    "sha256": "49558d90f544066c7c988212500066c7a30a41bdc4ebecf67fd0ae529f5a70e7",
+    "model_sha256": "655e84578174120289f386abb6277c6faf859d22b104225a7919af20daf76869",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WR73",
+   "name": "バスティオンランス",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "太い六角の穂を、油圧筒と大きな爪で支える重厚な片手槍。突きで攻める。三段の突きは、アストラランスと同じ動き。「バスティオンシールド」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ランス 槍 突き lance spear LND bastion 白 黒 重装 要塞 油圧",
+   "pack": {
+    "file": "WR73-r1.pck",
+    "bytes": 608852,
+    "sha256": "8b556960f4a0220d7daaa2101e776a7a7eb3194e5f3e426411a40b1e80f8a37f",
+    "model_sha256": "9a1c21d062498b3872757b379f8dfcbb0915955349b76f9fec6c454e406490bd",
+    "built_from": "SERA v728"
+   }
+  },
+  {
+   "id": "WR74",
+   "name": "ヘリックスランス",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新245で配信",
+   "note": "紺と銀の帯が穂先から鍔まで渦を巻き、青い芯を包む片手槍。突きで攻める。三段の突きは、アストラランスと同じ動き。「ヘリックスシールド」と対。",
+   "studio": {
+    "parts": true
+   },
+   "search": "ランス 槍 突き lance spear LNE helix 紺 銀 青 渦 らせん 螺旋",
+   "pack": {
+    "file": "WR74-r1.pck",
+    "bytes": 784788,
+    "sha256": "f31dc65a7435fef4d507e5348a471080e258b18946d77692ee4aab79c532c3ce",
+    "model_sha256": "958da4b131f4992d5979c65dbf03116be4340cc1a9d7ee3ea45bdb021f1263d1",
+    "built_from": "SERA v728"
    }
   }
  ]

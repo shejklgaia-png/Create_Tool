@@ -6,7 +6,7 @@ const BODY := "WHT"
 ## Rig sets whose mesh is not modelled straight up: a half turn, or the lean of the plate, in degrees.
 const LEAN := {"A": 180.0, "B": 180.0, "KRG": 18.0}
 ## Lances thrust instead of slashing.
-const LANCES := ["LNC"]
+const LANCES := ["LNC", "LNA", "LNB", "LND", "LNE"]
 ## Rapiers thrust, sweep, then thrust from a deep coil.
 const RAPIERS := ["RPA", "RPB", "RPC"]
 const RAPIER_NAMES := {"melee1": "突き", "Melee2": "払い", "Melee3": "溜め突き"}

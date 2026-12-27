@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-27T09:37:22Z",
+      "updated_at": "2026-12-27T10:39:36Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -115,6 +115,10 @@
             "packs/WL15-r1.pck": "c22aae3bec7c247580b07aa205b34d2d03800b1f714a699c3e5be78265e33d9b",
             "packs/WL16-r1.pck": "2d2070ebac62f74e67b0b7981901e889625a01b2ae0c77877293cee26ee196b9",
             "packs/WL17-r1.pck": "80d518e61bfd140137b3af4badb3b8b6e1a9182e824a2472d0bb819e5109dd49",
+            "packs/WL18-r1.pck": "0155653c74d1daae09f25d1bb828be310019f240b413c3bac6b6751879173f2e",
+            "packs/WL19-r1.pck": "fc98e905b73a47f5d49fd7074d07ab8f13ba865272f0de9cd0ebc3c2d07c0b14",
+            "packs/WL20-r1.pck": "ed3e785e12cf390168cf559c39660054242ba702adb9df678f20457061313b17",
+            "packs/WL21-r1.pck": "4b67012616f70f57b5a9b32fcf2f42198646aa829389d2702f784222f58f1d76",
             "packs/WR03-r2.pck": "7ef4bba305dd03d4582c19c4609c4869214aa5c85184e92fc1db9bb50133adff",
             "packs/WR04-r2.pck": "773ee32376632d5724ea372d51760f3aa5015ae096f83b044bf47cc16205546e",
             "packs/WR05-r2.pck": "301fc27eedfbbe75deee987f59d388e65cd30fc666fcdaa54330074bf1d8a544",
@@ -182,7 +186,11 @@
             "packs/WR67-r1.pck": "05f715b1b1838d23e59e15530f82d44391bf7e6e922a0dad926f9f090cb5a9d8",
             "packs/WR68-r1.pck": "51f7dc4386e8de86d1976da8698d80b97b5a2b916376b56b0388df654fbb1d90",
             "packs/WR69-r2.pck": "835246b4f0d8b56b110cf81ea19de0d190d2b0b8a3f119d892c5cf5c079ab71f",
-            "packs/WR70-r2.pck": "fe7959480097e2396b0b3234eeae98ef3b7ab8b243edc7579aa32f78a3695570"
+            "packs/WR70-r2.pck": "fe7959480097e2396b0b3234eeae98ef3b7ab8b243edc7579aa32f78a3695570",
+            "packs/WR71-r1.pck": "1f9478e0df9681551bde6e2ac001be484a5f3b24db4c06282aff92d4609a6431",
+            "packs/WR72-r1.pck": "49558d90f544066c7c988212500066c7a30a41bdc4ebecf67fd0ae529f5a70e7",
+            "packs/WR73-r1.pck": "8b556960f4a0220d7daaa2101e776a7a7eb3194e5f3e426411a40b1e80f8a37f",
+            "packs/WR74-r1.pck": "f31dc65a7435fef4d507e5348a471080e258b18946d77692ee4aab79c532c3ce"
           }
         }
       ]
