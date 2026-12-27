@@ -36,6 +36,8 @@ def claw(item): return bool(re.fullmatch(r"CL[A-J]", item))
 # twin blades, knuckles, poles (WR45-WR59) and long swords (WR61-WR68, recorded with their royal set): both arms come from the combo set as they are, without arm values. The clips are those of bake_weapon.gd
 COMBOS = {"TB": ["RUSH_1", "RUSH_2", *(f"QUICK_{k}" for k in range(1, 6))], "NK": ["JAB_R", "STRAIGHT_R", "HOOK_R", "UPPER_R"],
     "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))], "LS": [f"ROYAL_{k}" for k in range(1, 4)]}
+# "Flow" (great swords, the two-handed axe and long swords, SERA v754): no arm values either, the stance after it included. The ids of FLOWS in bake_weapon.gd
+FLOWS = [f"Claw_0_FLOW_{k}" for k in ("1", "M", "U_K", "SR_K", "SL_K")]; GREAT = ("GS", "AXH", "GSA", "GSB", "GSC")
 def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]|LS[A-H]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
@@ -57,7 +59,7 @@ def stamp(rows, body, clip, weapon="AMB", shield="AMB"):
     if clip in ("nexus", "solo"): return ""
     if body in FISTS: weapon = FISTS[body]
     if body in ARM_COMBOS and weapon == "AMB": weapon = ARM_COMBOS[body][0]
-    seen = {f"{move} {slot}": t for move in MOVES.get(clip, [clip, "idle"]) for slot in ("head", "torso", "arms", "legs") if (t := total(rows, slot, body, weapon, move, shield))}
+    seen = {f"{move} {slot}": t for move in MOVES.get(clip, [clip, "idle"]) for slot in ("head", "torso", "arms", "legs") if not (slot == "arms" and clip in FLOWS) and (t := total(rows, slot, body, weapon, move, shield))}
     return hashlib.sha256(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:12] if seen else ""
 
 def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
@@ -65,8 +67,8 @@ def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
 
 def weapon_clips(kind, item):
     if kind == "weapon_l": return ["wait", "guard", "Bash"]
-    if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), *(() if item.startswith("LS") else ("guard", "Bash"))]
+    if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), *(FLOWS if item.startswith("LS") else ("guard", "Bash"))]
     if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
     if item in HAMMERS: return ["wait", "Hammer_01", "Hammer_02", "Hammer_03"]
-    if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03"]
+    if item in TWO_HANDS: return ["wait", "Heavy_01", "Heavy_02", "Heavy_03", *(FLOWS if item in GREAT else ())]
     return ["wait", "Melee_katana", "Melee_katana2"] if item in KATANAS else ["wait", "melee1", "Melee2", "Melee3"]

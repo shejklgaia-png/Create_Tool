@@ -23,12 +23,18 @@ const COMBOS := {
     "POLE": {"SENBU": [["SENBU_1", "旋武1"], ["SENBU_2", "旋武2"], ["SENBU_3", "旋武3"]],
         "THRUST": [["THRUST_1", "スラスト1"], ["THRUST_2", "スラスト2"], ["THRUST_3", "スラスト3"], ["THRUST_4", "スラスト4"]]},
     "LONG": {"ROYAL": [["ROYAL_1", "ロイヤル1"], ["ROYAL_2", "ロイヤル2"], ["ROYAL_3", "ロイヤル3"]]}}
+## "Flow", the free combo set of the great swords and long swords. Every move of it follows the first cut, so each clip plays the
+## chain from the first cut on, linked at the moment the game takes the next input: [clip id, label, chain].
+const FLOWS := [["Claw_0_FLOW_1", "フロウ 袈裟斬り", ["FLOW_1"]], ["Claw_0_FLOW_M", "フロウ 溜め斬り", ["FLOW_1", "FLOW_V_K", "FLOW_H", "FLOW_M"]],
+    ["Claw_0_FLOW_U_K", "フロウ 切り上げ", ["FLOW_1", "FLOW_U_K"]], ["Claw_0_FLOW_SR_K", "フロウ 右の2連", ["FLOW_1", "FLOW_SR_K"]],
+    ["Claw_0_FLOW_SL_K", "フロウ 左の2連", ["FLOW_1", "FLOW_SL_K"]]]
 const NAMES := {"solo": "単体", "wait": "装備", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
     "Melee_katana": "斬撃1", "Melee_katana2": "斬撃2", "Claw_01": "斬撃1", "Claw_02": "斬撃2", "Claw_03": "斬撃3",
     "Hammer_01": "振り下ろし", "Hammer_02": "かち上げ", "Hammer_03": "叩きつけ", "guard": "ガード", "Bash": "盾殴り"}
 
 var now := ""
 var combo_of := {}
+var chains := {}
 
 func _bake(out: String, id: String) -> void:
     var spec: Dictionary = Catalog.spec(id)
@@ -69,6 +75,14 @@ func _bake(out: String, id: String) -> void:
                 for one: Array in COMBOS[group][set_id]:
                     strikes.append("Claw_0_" + one[0])
                     combo_of["Claw_0_" + one[0]] = [set_id, one[1]]
+        var flowing: String = gear.HandRules.weapon_class(item)
+        if "FLOW" in gear.HandRules.COMBO_SETS.get(flowing, []):
+            group = flowing
+            strikes = Array(strikes).duplicate()
+            for one: Array in FLOWS:
+                strikes.append(one[0])
+                combo_of[one[0]] = ["FLOW", one[1]]
+                chains[one[0]] = one[2]
         for strike: String in strikes:
             if combo_of.has(strike) and gear.HandRules.combo_choice(group) != combo_of[strike][0]:
                 gear.HandRules.combo_slots[group] = combo_of[strike][0]
@@ -76,8 +90,7 @@ func _bake(out: String, id: String) -> void:
             for m: Node in shown:
                 shown[m][strike] = []
             now = strike
-            rig.start_strike(strike)
-            clips[strike] = _strike(nodes, strike)
+            clips[strike] = _strike(nodes, strike, _lead(nodes, chains.get(strike, [])))
     # A pair of claws also guards and pushes, as a shield does.
     if kind != "weapon_r" or claw:
         rig.start_guard()
@@ -117,8 +130,19 @@ func _run(nodes: Array, count: int) -> Array:
         rig._process(1.0 / 60.0)
     return rows
 
-func _strike(nodes: Array, clip: String) -> Array:
-    var rows := _run(nodes, roundi(float(rig.animations[clip]["length"]) * 60.0))
+## Plays a chain up to its last strike, which it leaves started.
+func _lead(nodes: Array, chain: Array) -> Array:
+    var rows := []
+    for k in chain.size():
+        rig.start_strike("Claw_0_" + chain[k])
+        if k < chain.size() - 1:
+            rows.append_array(_run(nodes, int(rig.twin_arms.clip_info("Claw_0_" + chain[k]).cancel)))
+    if chain.is_empty():
+        rig.start_strike(now)
+    return rows
+
+func _strike(nodes: Array, clip: String, rows: Array = []) -> Array:
+    rows.append_array(_run(nodes, roundi(float(rig.animations[clip]["length"]) * 60.0)))
     rig.finish_attack(false, false, true)
     # A hammer swing ends in the air; record the whole way down.
     var back := 40

@@ -2086,17 +2086,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "配信済み",
-   "note": "両手で使う大剣。盾は持たない。",
+   "note": "両手で使う大剣。コンボセットは「ノーマル」「ヘヴィ」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "両手剣 heavy greatsword",
+   "search": "両手剣 heavy greatsword フロウ flow",
    "pack": {
-    "file": "WR05-r3.pck",
-    "bytes": 654916,
-    "sha256": "bc50919028cd8dcc1cec1af48a6cac43df078932edfbffd1c694d97176350429",
-    "model_sha256": "9dd1b97a85d09ded8904264b2f30b77ce15f04c0e965bdb61b89db63987f9ea9",
-    "built_from": "SERA v755",
+    "file": "WR05-r4.pck",
+    "bytes": 1131812,
+    "sha256": "e2e674ec330e1402dcb03cbc23b157a0f1756cfd4a04644aed8ab55146d1c934",
+    "model_sha256": "cf71a8b82fa39440a2aae852c9d7b00d3be482475808ab7d563262f1537f9261",
+    "built_from": "SERA v756",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2292,17 +2292,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新106で配信",
-   "note": "両手で使う大きな両刃の斧。盾は持たない。中央に赤い核。",
+   "note": "両手で使う大きな両刃の斧。コンボセットは「ノーマル」「ヘヴィ」「フロウ」から選べる。盾は持たない。中央に赤い核。",
    "studio": {
     "parts": true
    },
-   "search": "両手斧 両手武器 斧 axe greataxe heavy ソウコウ soukou 両刃 紫 double 大型",
+   "search": "両手斧 両手武器 斧 axe greataxe heavy ソウコウ soukou 両刃 紫 double 大型 フロウ flow",
    "pack": {
-    "file": "WR15-r4.pck",
-    "bytes": 627532,
-    "sha256": "5419bba1a3ad44ac0860163707581c2acc448241a4d6aa9a06cead4e42266a8d",
-    "model_sha256": "5d1b4e8555d2bc9b886ff75b7e31f342e639a0dbb875ac860f1423ccdacfaf86",
-    "built_from": "SERA v755",
+    "file": "WR15-r5.pck",
+    "bytes": 1104764,
+    "sha256": "00b2d98483594659e50ac2b94c4c0e1695908971260f25b1e7b1762bf664b88b",
+    "model_sha256": "4dc8ba5f23800105aee3dbc2f1b765ff3f29d84e2c6730fe5a6ee405913479a8",
+    "built_from": "SERA v756",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2818,17 +2818,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新124で配信",
-   "note": "両手で使う大剣。翼と舵輪をつばに組んだ機械仕掛け。盾は持たない。",
+   "note": "両手で使う大剣。翼と舵輪をつばに組んだ機械仕掛け。コンボセットは「ノーマル」「ヘヴィ」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ホウコウ houkou 鵬 翼 舵輪 機械 大型",
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ホウコウ houkou 鵬 翼 舵輪 機械 大型 フロウ flow",
    "pack": {
-    "file": "WR41-r3.pck",
-    "bytes": 707012,
-    "sha256": "ad21bf6ab00c68d4501a8bc66eb831b729a480a3b5686657225b6fbbd56ca265",
-    "model_sha256": "40873c5376009a2e2613280354b6ba4d675e7b34799c94a754544a8e0abd152c",
-    "built_from": "SERA v755",
+    "file": "WR41-r4.pck",
+    "bytes": 1181972,
+    "sha256": "74c19a93b814a5d8462100415be313e35a8951ac2f699817834c74a4d36efec7",
+    "model_sha256": "ff32ba7db880d19213c5006dbe3c82c299e6df8d86a6d7921b9e1d15c8b8b4a8",
+    "built_from": "SERA v756",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2844,17 +2844,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新124で配信",
-   "note": "両手で使う大剣。四角く重い刃の中に、炉の火を抱える。盾は持たない。",
+   "note": "両手で使う大剣。四角く重い刃の中に、炉の火を抱える。コンボセットは「ノーマル」「ヘヴィ」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ロコウ rokou 炉 火 四角 大型",
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ロコウ rokou 炉 火 四角 大型 フロウ flow",
    "pack": {
-    "file": "WR42-r3.pck",
-    "bytes": 778964,
-    "sha256": "4cd5b9b961d90b4818e6516e99e1261b8ca110f2228e191387c126bf6c2cf4d3",
-    "model_sha256": "b98b6f50c72737e36ab86d353d61a88f0241996ea1ccdf501720869a77bc4239",
-    "built_from": "SERA v755",
+    "file": "WR42-r4.pck",
+    "bytes": 1255876,
+    "sha256": "ead404cf105362b4058f125fb6fa8483bfd7d52994df63860a59b0b668585239",
+    "model_sha256": "f238605074cbddf58e603e69c4dbcd4c702af2a61e7746b250c5b4b35afbdf0d",
+    "built_from": "SERA v756",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2870,17 +2870,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新124で配信",
-   "note": "両手で使う大剣。銀の装甲の合わせ目を、金の光の筋が走る。盾は持たない。",
+   "note": "両手で使う大剣。銀の装甲の合わせ目を、金の光の筋が走る。コンボセットは「ノーマル」「ヘヴィ」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ショコウ shokou 曙 光 銀 金 装甲 大型",
+   "search": "両手剣 両手武器 大剣 剣 greatsword heavy ショコウ shokou 曙 光 銀 金 装甲 大型 フロウ flow",
    "pack": {
-    "file": "WR43-r3.pck",
-    "bytes": 705092,
-    "sha256": "d91614af33abf4c29cd04cbde3b1d70e9cf6af87ac239f8fb5b486fd28e8e957",
-    "model_sha256": "095d3956c2d0a4b2780770117bc4a40525f28336909da5b4b1479f288e6080b6",
-    "built_from": "SERA v755",
+    "file": "WR43-r4.pck",
+    "bytes": 1180948,
+    "sha256": "3ad114a874780500e7d1b549bc7ee885fdcd0b3ed42ff18fc02e66c83aaef9b0",
+    "model_sha256": "7259d5cb7b48a9904c3e57910afdd0fb8aab520954c6482416bad3c9b3ada6d7",
+    "built_from": "SERA v756",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -3620,17 +3620,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "三日月形の鍔に青い宝石を入れた、まっすぐな両刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "三日月形の鍔に青い宝石を入れた、まっすぐな両刃。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSA sapphire 青 宝石 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSA sapphire 青 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR61-r2.pck",
-    "bytes": 758468,
-    "sha256": "ead4a8bea23ffe44e32f1fb8af2b1de9b82e9c5d83efc11786a561394581765b",
-    "model_sha256": "310e0542d47df5b6091842005399905b378dceaf6de9ac844df148ce6f0db0ee",
-    "built_from": "SERA v755"
+    "file": "WR61-r3.pck",
+    "bytes": 1234548,
+    "sha256": "0bb3f25fefd4df8fce52776037a4eb808c6ae033286dbe3162dbed82c420fa82",
+    "model_sha256": "3033e9dfea56907f3ee40805f7ce264b8c901dd72482000c4b9eb59149621c77",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3640,17 +3640,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "片側だけに大きな三日月の鍔を持つ、先細りの両刃。赤い宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "片側だけに大きな三日月の鍔を持つ、先細りの両刃。赤い宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSB crescent 三日月 赤 宝石 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSB crescent 三日月 赤 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR62-r2.pck",
-    "bytes": 736740,
-    "sha256": "fb791949f6373c45643566cada25da30bea4b6f3dacaa25246218051b97cddaa",
-    "model_sha256": "3f33c7b4cd33470ef280bd7a142425e2202bc3d6b4ab82b940e986bbc9fcb044",
-    "built_from": "SERA v755"
+    "file": "WR62-r3.pck",
+    "bytes": 1213572,
+    "sha256": "a5f5423a0cfc5a7d7a61f017fe06bfa7440e7e2ace488146364804411d9b10d8",
+    "model_sha256": "95efbdf7155be1dd3ad1d56ae7951b2a56589df76b3c9329ea0a17acd69735a0",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3660,17 +3660,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "翼のように開いた鍔と、幅の広い両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "翼のように開いた鍔と、幅の広い両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSC wing 翼 橙 幅広 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSC wing 翼 橙 幅広 両刃 フロウ flow",
    "pack": {
-    "file": "WR63-r2.pck",
-    "bytes": 800948,
-    "sha256": "f2b611611411f6964707a32a3392712c21853479e9d274873f8fa734fb183a24",
-    "model_sha256": "0b1c7f9bcec8be49125cf8a6da25fcff9c72951e683a3e26cab6f6a49854b971",
-    "built_from": "SERA v755"
+    "file": "WR63-r3.pck",
+    "bytes": 1276468,
+    "sha256": "e40e86aeaa001016de70d686620919cf83418624a7f58c9ebe4a33eaec4eafb5",
+    "model_sha256": "b0f048f874e47bcd594c44bf6a6bfa7e64acb8d24cc38e6b6c288c23749f3112",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3680,17 +3680,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "金の十字の鍔と、丸い柄頭を持つ騎士の剣。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "金の十字の鍔と、丸い柄頭を持つ騎士の剣。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSD knight 騎士 十字 金 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSD knight 騎士 十字 金 両刃 フロウ flow",
    "pack": {
-    "file": "WR64-r2.pck",
-    "bytes": 724340,
-    "sha256": "d201bd5afd4ee449e69ddb62676b340f5cdad5fe12e664d81663425dec22d1d6",
-    "model_sha256": "f2cbdb4804e0efe5721e030c85f22640a36b389a2db1bc09502813dcf8577132",
-    "built_from": "SERA v755"
+    "file": "WR64-r3.pck",
+    "bytes": 1201700,
+    "sha256": "63535dde22ad724f036bbc59ce78c0eed8d68e18616437388ff67f295dc42e06",
+    "model_sha256": "558b9eb88c73a6bd99fbc029a46448442cb104d8696a6073787c529767f81bb8",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3700,17 +3700,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "刀身が炎のように波打つ両刃。鍔に紫の宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "刀身が炎のように波打つ両刃。鍔に紫の宝石が付く。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSE flamberge 炎 波 紫 宝石 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSE flamberge 炎 波 紫 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR65-r2.pck",
-    "bytes": 796164,
-    "sha256": "b11b80379db9992097d7e6261b6eeed132d28c0860e76bb0a8a5931b054637c8",
-    "model_sha256": "17fe717b8c87e9827ef76cc01b4714f76c91ff3fc547bd15672e58f1b198dea6",
-    "built_from": "SERA v755"
+    "file": "WR65-r3.pck",
+    "bytes": 1273108,
+    "sha256": "844a4cda5b0c10c06c0ed3efa4134f37f0ecf3a05dffc79a1e00738d4acea0a9",
+    "model_sha256": "85037c480aee25175dd27c68019ed2e3e19d1ee6752f93e696cfd3f2084f15e0",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3720,17 +3720,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "刀身に長い抜き穴のある、大きく反った片刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "刀身に長い抜き穴のある、大きく反った片刃。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSF curved 反り 片刃 黒",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSF curved 反り 片刃 黒 フロウ flow",
    "pack": {
-    "file": "WR66-r2.pck",
-    "bytes": 771124,
-    "sha256": "c01c0f5987e9a3070d6d35d5a535eb79d2aded30c1e16a00097eeaaf99ad834f",
-    "model_sha256": "cab23faaa2dcf35a2471fdd1c457f4553fc0482d9900eab65f2946dad87e92fe",
-    "built_from": "SERA v755"
+    "file": "WR66-r3.pck",
+    "bytes": 1247988,
+    "sha256": "ea6bd1bd6f40c8e9f96a4916ae50e1ea899ef902035161959b8bedd42f01f749",
+    "model_sha256": "6a18c017ecc196aa89ba805ae21564ad15e9bfdc6b75bd4442a96bd8529f90aa",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3740,17 +3740,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "白い装甲と、手を守る枠、機械の筒を付けた、幅の広い片刃。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "白い装甲と、手を守る枠、機械の筒を付けた、幅の広い片刃。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSG piston 機械 白 装甲 片刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSG piston 機械 白 装甲 片刃 フロウ flow",
    "pack": {
-    "file": "WR67-r2.pck",
-    "bytes": 771524,
-    "sha256": "b135dc16118a65647bff7ce1129f28758e71ef9136f03bf9bf3940fb85131fc5",
-    "model_sha256": "89231edde9157f08e77409f924ab0e88b0ecc490965e7f823e05c0d1006b5813",
-    "built_from": "SERA v755"
+    "file": "WR67-r3.pck",
+    "bytes": 1247844,
+    "sha256": "f229f0fe69ee97f5159a2abc14ffea7e0443ffe540297b3f33553ef4003991eb",
+    "model_sha256": "f063a81c50f9693bc2f4e39a3a6fa5d1ae85c2413e8b23154272cea475315b0a",
+    "built_from": "SERA v756"
    }
   },
   {
@@ -3760,17 +3760,17 @@
    "state": "done",
    "game": "登録済み（装備して遊べます）",
    "release": "更新228で配信",
-   "note": "葉のように中ほどがふくらむ両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」と「ノーマル」から選べる。盾は持たない。",
+   "note": "葉のように中ほどがふくらむ両刃。鍔の中央に橙の灯りがある。両手で使う長剣。コンボセットは「ロイヤル」「ノーマル」「フロウ」から選べる。盾は持たない。",
    "studio": {
     "parts": true
    },
-   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSH leaf 葉 橙 両刃",
+   "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSH leaf 葉 橙 両刃 フロウ flow",
    "pack": {
-    "file": "WR68-r2.pck",
-    "bytes": 749588,
-    "sha256": "7c6b4cfed4d018e3288a14a38bbd7ee5c47774f25aeb0f6bde9a8b6fda785bf0",
-    "model_sha256": "18d2aad2d68de42d8f270e7c2064b8c12331c005022b87b5e42d30aaa1260733",
-    "built_from": "SERA v755"
+    "file": "WR68-r3.pck",
+    "bytes": 1225780,
+    "sha256": "b1963da130597057a38f91b00286a39306039adb3b116de112d5fd85fcbf382f",
+    "model_sha256": "63f6c24e3002befb878c3f61b734c1289078f31a38093956f3bd88ce4fa9a15d",
+    "built_from": "SERA v756"
    }
   },
   {
