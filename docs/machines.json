@@ -1478,17 +1478,17 @@
    "state": "done",
    "game_name": "ビットタラン・セルペント",
    "game": "登録済み（ゲートから戦えます）",
-   "note": "ビットタランの生物型。太い背骨と首、尾を持つ。前後左右のどこにいる相手にも、体の向きを変えずに、爪、飛びかかり、尾、背中の砲で攻める。動きは27種類、ゲーム用モデルは8,260三角形。",
+   "note": "ビットタランの生物型。太い背骨と首、尾、ねじれた筋肉の脚を持つ。前後左右のどこにいる相手にも、体の向きを変えずに、爪、飛びかかり、尾、背中の砲で攻める。動きは27種類、ゲーム用モデルは12,900三角形。",
    "studio": {
     "machine": "bittaran-serpent"
    },
    "search": "Bittaran Serpent 生物 細長い 尾 爪 骨 白 四脚",
    "pack": {
-    "file": "BITTARAN_SERPENT-r2.pck",
-    "bytes": 3519564,
-    "sha256": "b6a421dd809dc13c1dbf7446f011cdce38bb70609ae1275b681f47ac2ccf8be3",
-    "model_sha256": "f44ff8680937f966367e5d6b9619ed4362ac0dd1c1ad0010338ea0fedaff4601",
-    "built_from": "SERA v745"
+    "file": "BITTARAN_SERPENT-r3.pck",
+    "bytes": 3641532,
+    "sha256": "b221ea967769e3ad30536308497597573d02e0c87d0068938b6f404cd1275482",
+    "model_sha256": "d192e35a107fb1903b713f4f3dc7062f41f0299a37978cb6951d101ee1119302",
+    "built_from": "SERA v749"
    }
   },
   {
