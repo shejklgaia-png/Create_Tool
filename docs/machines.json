@@ -1484,11 +1484,11 @@
    },
    "search": "Bittaran Serpent 生物 細長い 尾 爪 骨 白 四脚",
    "pack": {
-    "file": "BITTARAN_SERPENT-r3.pck",
-    "bytes": 3641532,
-    "sha256": "b221ea967769e3ad30536308497597573d02e0c87d0068938b6f404cd1275482",
-    "model_sha256": "d192e35a107fb1903b713f4f3dc7062f41f0299a37978cb6951d101ee1119302",
-    "built_from": "SERA v749"
+    "file": "BITTARAN_SERPENT-r4.pck",
+    "bytes": 4051932,
+    "sha256": "bf2f7ccc145511591afeb627073936c99c91e8c900dbb66d5c88fa666e114e67",
+    "model_sha256": "73071ebdf031ba59186119afca6bd83ef87f36fb32a1fd1cef31aab2dbe307b2",
+    "built_from": "SERA v753"
    }
   },
   {
