@@ -1468,7 +1468,7 @@
     "bytes": 3313420,
     "sha256": "00cf1ddd94da8477195b4e94a95d6fac57ff3ee7089d3548958ebbeea0f8d092",
     "model_sha256": "26a484a45f744c4177fb322b9b41b968ed0a35c3f01756d8d5964b761abf3117",
-    "built_from": "SERA v743"
+    "built_from": "SERA v745"
    }
   },
   {
@@ -1488,7 +1488,7 @@
     "bytes": 3519564,
     "sha256": "b6a421dd809dc13c1dbf7446f011cdce38bb70609ae1275b681f47ac2ccf8be3",
     "model_sha256": "f44ff8680937f966367e5d6b9619ed4362ac0dd1c1ad0010338ea0fedaff4601",
-    "built_from": "SERA v743"
+    "built_from": "SERA v745"
    }
   },
   {
@@ -1508,7 +1508,7 @@
     "bytes": 1906332,
     "sha256": "070cfab46b23c91a57cb4f4ce28394b4912fa2bb1ac031f833ee43922930f285",
     "model_sha256": "a6234c658d30cf2291290295ef6013bceafc1bc532595c667b69dc375be1c8b9",
-    "built_from": "SERA v743"
+    "built_from": "SERA v745"
    }
   },
   {
