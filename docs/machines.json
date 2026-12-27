@@ -1447,7 +1447,7 @@
     "bytes": 3301980,
     "sha256": "c19fb47a36ad1a1aafb01eb59fbf1a1e13f15bb8afae227037762dbadeb30f46",
     "model_sha256": "c01226dc3a81d3f5931513bbe94c3621dab6a39bc985b04265945b6fac8edf5f",
-    "built_from": "SERA v733"
+    "built_from": "SERA v735"
    },
    "note": "四脚の大型ボス。砲は旋回台と伸びる二本の柱に載り、向きと高さを変えて撃つ。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて19,928三角形。"
   },
@@ -1468,7 +1468,7 @@
     "bytes": 1918796,
     "sha256": "ed6e0f14ff6bd934902310c46653874b097762f831a098f03b8eda95612f722a",
     "model_sha256": "0002e7d92fce3f5957c97dca534a6069eecb35d7931ca7b6770f2354cc688d84",
-    "built_from": "SERA v733"
+    "built_from": "SERA v735"
    }
   },
   {
@@ -1488,7 +1488,7 @@
     "bytes": 1537756,
     "sha256": "c8885e7f1d9fb47a1404df0bb3f18cce3c809bb96af9f570024aa148ed986e12",
     "model_sha256": "f5e1873c58b970a3e5f62154e83e5777fa18a40f07f7a9e3f8e139a3e7d95426",
-    "built_from": "SERA v733"
+    "built_from": "SERA v735"
    }
   },
   {
@@ -1508,7 +1508,7 @@
     "bytes": 1088844,
     "sha256": "397a5bdb53f71959bbf72b09f6f6758e4e75f20f17a5669ff837986d1d7d1aa9",
     "model_sha256": "2772a2aa3b002ac73d6c7b3599c1c7ab1f6d4996f5af9df138ec0518a4daea3d",
-    "built_from": "SERA v733"
+    "built_from": "SERA v735"
    }
   },
   {
