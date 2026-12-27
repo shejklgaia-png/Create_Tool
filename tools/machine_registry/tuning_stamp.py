@@ -10,7 +10,8 @@ CODE = "parts_src/src/scripts/sera_part_tuning.gd"
 PATCH = "parts_src/patch.py"      # corrections to the game's own scripts that Motion Studio carries
 HAMMERS = ("HMA",); TWO_HANDS = ("GS", "AXH", "GSA", "GSB", "GSC", *HAMMERS); LANCES = ("LNC",); CARRY = ("idle", "run", "boost")
 KATANAS = ("K", "KTA", "KTB"); NO_SHIELD = (*TWO_HANDS, *KATANAS); NO_LEFT_HAND = ("D02", "VSP")      # a shield stays chosen here, but is not carried
-ARM_COMBOS = {"KAM": ("KMB", "KILN", "大槌"), "MAK": ("MKB", "WINCH", "吊り鉤"), "BLD": ("BDB", "SCYTHE", "長刃")}      # arms with a weapon and three strikes of their own: arms -> (weapon, combo set in the game, name of the strikes). No arm values, no shield
+ARM_COMBOS = {"KAM": ("KMB", "KILN", "大槌"), "MAK": ("MKB", "WINCH", "吊り鉤"), "BLD": ("BDB", "SCYTHE", "長刃"),
+    "RAI": ("RAF", "BUD", "結晶拳"), "TAR": ("TAF", "CASK", "砲拳"), "FUJ": ("FUF", "PETAL", "花籠手")}      # arms with a weapon and three strikes of their own: arms -> (weapon, first word of its strikes in the game, name of the strikes). No arm values, no shield
 FISTS = {"RBD": "RBF", "TWN": "TWB"}      # arms with a built-in "weapon" (fists, twin blades): nothing is carried, the clips are those of the claws
 TWO_HAND_KEYS = {"hold", "grip_x", "grip_y", "grip_z", "blade_pitch", "blade_yaw", "blade_roll", "L_out", "R_out"}
 CLAW_KEYS = {a+b for a in ("L_", "R_") for b in ("claw_up", "claw_out", "claw_roll")}

@@ -64,6 +64,11 @@ static func _material(m: Material, folder: String) -> Dictionary:
         if m.emission_enabled:
             var g := _colour(m.emission)
             result.glow = [g[0] * m.emission_energy_multiplier, g[1] * m.emission_energy_multiplier, g[2] * m.emission_energy_multiplier]
+            # A light coloured by a picture (eyes, crystals): Motion Studio draws one colour per light, so show the picture itself instead.
+            if m.emission_texture != null:
+                picture = m.emission_texture
+                result.tint = [1, 1, 1, 1]
+                result.glow = [0, 0, 0]
     if picture != null:
         var image := picture.get_image()
         if image.is_compressed():
@@ -94,3 +99,7 @@ static func _see_through(m: ShaderMaterial, result: Dictionary) -> void:
         result["turned"] = true
     elif file == "sera_neon_bone.gdshader":
         result.tint = _colour(m.get_shader_parameter("bone_tint"))
+    elif file == "energy.gdshader": # the light round the fists of RAI, TAR and FUJ
+        result.tint = _colour((m.get_shader_parameter("rim") as Color).lerp(m.get_shader_parameter("core"), 0.25))
+        result.tint[3] = 0.22
+        result.glow = [result.tint[0] * 0.5, result.tint[1] * 0.5, result.tint[2] * 0.5]

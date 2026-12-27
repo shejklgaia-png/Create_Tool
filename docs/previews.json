@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-27T03:41:44Z",
+      "updated_at": "2026-12-27T03:54:45Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -43,6 +43,7 @@
             "packs/DME-r1.pck": "9180b82d2d99367d21dff028a78b8afc26b76efd26f6546f25c6a9457b217feb",
             "packs/DOM-r1.pck": "7bd212c4f33568ab2ad6c69dd79ce8a732473ad07e70446bdb4c07c27b510be8",
             "packs/FIN-r2.pck": "d06e0bc6d45aba213afd4148b40b9e0d74cc2199c3b0beebb133dfa79f7314c1",
+            "packs/FUJ-r1.pck": "6c1994affbc03ee4bd7081035319bf7438c4c28897e34533d7f404bd7fb4e0c5",
             "packs/GAI-r1.pck": "fc653ee593ae808d31489a2344c8177a30f3ecbe9e001765ef495606f81c04ef",
             "packs/GALE-r1.pck": "7dac370c1d09473222df6163b9c80a095a9e8f0d38989c2e0706ace8a3c89f3c",
             "packs/GHELI-r2.pck": "6facc962f558bd13a9a98477977ef8b219a29e05ac9941cfdd2acd697af4b424",
@@ -70,6 +71,7 @@
             "packs/QUAD-r5.pck": "743c8330d2047d7db8aae3ebc5ac893260b03714d5af77763fb97bc04d0e03f1",
             "packs/QUADTYPE2-r2.pck": "92d558e5db4c7e129ee4305d28d57ee88f1d02ca49671fe09e761fc0b336626c",
             "packs/R07-r3.pck": "50a277dab88640a65d313606ba5a439fca78eacd5758bfd081c121ac739adb38",
+            "packs/RAI-r1.pck": "54aa9400741ec3e1c9052363ca7e2203438d346a8c30750629483d285951d204",
             "packs/RAMPART-r1.pck": "f89c778b6fa7df124282b446b2b67adcd8290d1d6c96297d29c1010b77d0901c",
             "packs/RBA-r1.pck": "f4ff14ffb749c24ed26ff6f93dbfd76c5fba4e7cc8a3eea593fed4c218f52f93",
             "packs/RBC-r1.pck": "b783c9f64d2f0435dd6d48c9d20270a678d98aa7edadc5bb681b9d30d954fda1",
@@ -88,6 +90,7 @@
             "packs/SUI-r1.pck": "8e5d6d71a1518358322d615aa9908c74e48d7b0bd6495a159a041a5470a87094",
             "packs/SWF-r1.pck": "9ac7384ce9e6f9a44846accec7ec517620111b6b4689f05c59fd62260a887f71",
             "packs/TAL-r1.pck": "733e3c5b6c28e8d8751d3b50086821bd0fc77efa8e2139dd5ae8033018db8ca8",
+            "packs/TAR-r1.pck": "5c5b537669a758dce9a2e3060c6e4b7ea98fdb965eba7f70d0b2a019401cb557",
             "packs/TARGET-r1.pck": "df969697b9d36a19889cab8e89201507c92bc39ffe1019efbff20538b88206a2",
             "packs/TIN-r3.pck": "1cea74faa3b8e33eaa826dd97bb24b6337b61d2c0c7a9ce9404c4c872e5ac181",
             "packs/TUSKER-r2.pck": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",

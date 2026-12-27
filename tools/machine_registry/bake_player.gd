@@ -16,8 +16,10 @@ const LABELS := {"nexus": "ネクサス", "wait": "待機", "run_front": "前進
     "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3"}
 ## Arms that end in blades (TWN) strike with the same clips under a name of their own.
 const BLADES := ["TWN"]
-## Arms with a weapon and a chain of their own (KAM, MAK, BLD): combo set in the game -> name of its strikes.
-const OWN := {"KILN": "大槌", "WINCH": "吊り鉤", "SCYTHE": "長刃"}
+## Arms with a weapon and a chain of their own (KAM, MAK, BLD, RAI, TAR, FUJ): combo set in the game -> name of its strikes.
+const OWN := {"KILN": "大槌", "WINCH": "吊り鉤", "SCYTHE": "長刃", "TSUBOMI": "結晶拳", "TARU": "砲拳", "FUJIMAI": "花籠手"}
+## The first word of each strike in the game -> combo set. The rabbits' strikes are not named after their set.
+const STAGE := {"BUD": "TSUBOMI", "CASK": "TARU", "PETAL": "FUJIMAI"}
 var player: CharacterBody3D
 var rig: Node3D
 var gear: RefCounted
@@ -31,6 +33,9 @@ var boxes := {}
 var solo := []
 ## Meshes the game shows and hides during a clip: mesh -> {clip: one bool per frame}.
 var shown := {}
+## The energy round the fists of RAI, TAR and FUJ (sera_energy_fist.gd): its pieces swell, spin and brighten by themselves.
+## Every row ends with one entry of theirs: [place in the hand joint, brightness, seen] for each piece.
+var glow := []
 
 func _initialize() -> void:
     await process_frame
@@ -104,7 +109,7 @@ func _bake(out: String, id: String) -> void:
     for clip: String in clips:
         list.append({"id": clip, "label": _label(clip, id, LABELS), "loop": not _strikes(clip), "box": boxes[clip]})
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
-    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP" and not fists, "body": id, "hand": gear.current_for("weapon_r") if fists else hands[0], "shield": hands[1], "clips": list}))
+    file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP" and not fists and own == "", "body": id, "hand": gear.current_for("weapon_r") if fists else hands[0], "shield": hands[1], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))
@@ -132,6 +137,12 @@ func _new_rig(ids: Array) -> void:
     gear.select_part("weapon_l", hands[1], false)
     for i in 30:
         rig._process(1.0 / 60.0)
+    glow = []
+    var energy: Variant = rig.twin_arms.get("energy") if rig.get("twin_arms") != null else null
+    if energy != null and energy.worn != "":
+        for side: String in energy.built[energy.worn]:
+            for piece: MeshInstance3D in energy.built[energy.worn][side].parts:
+                glow.append(piece)
     unowned = {}
     for k in SLOTS.size():
         if ids[k] == "NONE":
@@ -165,9 +176,9 @@ func _nexus(legs: String) -> void:
     rig.position.y = -minf(float(soles["L"]), float(soles["R"]))
 
 func _label(clip: String, id: String, names: Dictionary) -> String:
-    for set_id: String in OWN:
-        if clip.begins_with("Claw_0_" + set_id):
-            return OWN[set_id] + clip.get_slice("_", 3)
+    if clip.begins_with("Claw_0_"):
+        var word := clip.get_slice("_", 2)
+        return OWN[STAGE.get(word, word)] + clip.get_slice("_", 3)
     return _named(names[clip], id)
 
 func _named(label: String, id: String) -> String:
@@ -208,17 +219,19 @@ func _cycle(nodes: Array, heading: Variant, boost: bool, skip: int, count: int, 
     print("CYCLE ", rig.current_clip, " ", heading, " boost ", boost, " frames ", period, " miss ", best)
     var loop := rows.slice(0, period)
     loop.append(rows[0])
+    _close_glow(loop, rows[period] if period < rows.size() else rows[-1])
     return [loop, period / 60.0]
 
 func _meshes() -> Array:
     return rig.find_children("*", "MeshInstance3D", true, false).filter(
-        func(m: MeshInstance3D) -> bool: return m.mesh != null and m.is_visible_in_tree() and not unowned.has(m))
+        func(m: MeshInstance3D) -> bool: return m.mesh != null and (m.is_visible_in_tree() or glow.has(m)) and not unowned.has(m))
 
 func _chain(meshes: Array) -> Array:
     var result := []
     for m: Node in meshes:
         var line := []
-        var at: Node = m.get_parent()
+        # The energy hangs on the hand itself: its own swelling is in the last entry of the row.
+        var at: Node = m.get_parent().get_parent() if glow.has(m) else m.get_parent()
         while at != rig:
             line.push_front(at)
             at = at.get_parent()
@@ -228,8 +241,59 @@ func _chain(meshes: Array) -> Array:
     return result
 
 func _row(nodes: Array) -> Array:
-    return nodes.map(func(n: Node3D) -> Transform3D:
+    var row := nodes.map(func(n: Node3D) -> Transform3D:
         return (rig.transform * n.transform) if n.get_parent() == rig else n.transform)
+    if not glow.is_empty():
+        row.append(glow.map(func(m: MeshInstance3D) -> Array:
+            return [(m.get_parent() as Node3D).transform * m.transform, float((m.material_override as ShaderMaterial).get_shader_parameter("power")), m.visible]))
+    return row
+
+## The energy spins on its own clock, so it is not back where it began when the gait is. Turn it a little faster or slower,
+## up to the next place that looks the same (every petal is alike), and spread any other difference over the whole loop.
+func _close_glow(loop: Array, after: Array) -> void:
+    for k in glow.size():
+        var petals := _petals(glow[k])
+        var turned := 0.0
+        var spun: Array = [0.0]
+        for f in range(1, loop.size()):
+            var row: Array = after if f == loop.size() - 1 else loop[f]
+            turned += wrapf(_spin(row[-1][k][0]) - _spin(loop[f - 1][-1][k][0]), -PI, PI)
+            spun.append(turned)
+        var step := TAU / maxi(1, petals)
+        var fix := (snappedf(turned, step) - turned) / maxi(1, loop.size() - 1)
+        var first: Array = loop[0][-1][k]
+        var drift: Vector3 = first[0].basis.get_scale() - after[-1][k][0].basis.get_scale()
+        for f in loop.size():
+            var row: Array = after if f == loop.size() - 1 else loop[f]
+            var at: Transform3D = row[-1][k][0]
+            var size := at.basis.get_scale() + drift * f / maxi(1, loop.size() - 1)
+            loop[f] = loop[f].duplicate(true)
+            loop[f][-1][k] = [Transform3D(Basis(Vector3.RIGHT, _spin(first[0]) + spun[f] + fix * f).scaled_local(size), at.origin), row[-1][k][1], row[-1][k][2]]
+
+func _spin(at: Transform3D) -> float:
+    return atan2(at.basis.y.z, at.basis.y.y)
+
+## How many equal petals a piece has round the arm: the smallest turn that brings every corner onto another one.
+func _petals(piece: MeshInstance3D) -> int:
+    var spots := {}
+    var corners: PackedVector3Array = piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+    for v in corners:
+        spots[Vector3i((v * 500.0).round())] = true
+    for n in range(24, 1, -1):
+        var same := true
+        for v in corners:
+            var at := Vector3i((Basis(Vector3.RIGHT, TAU / n) * v * 500.0).round())
+            var near := false
+            for x in [-1, 0, 1]:
+                for y in [-1, 0, 1]:
+                    for z in [-1, 0, 1]:
+                        near = near or spots.has(at + Vector3i(x, y, z))
+            if not near:
+                same = false
+                break
+        if same:
+            return n
+    return 1
 
 ## MOVES_ONLY=1: only the pose of each clip (every third frame, metres and quaternions), to compare two versions of the calculation.
 func _save_moves(path: String, nodes: Array, clips: Dictionary) -> void:
@@ -239,7 +303,7 @@ func _save_moves(path: String, nodes: Array, clips: Dictionary) -> void:
         var lines := []
         for f in range(0, rows.size(), 3):
             var line := []
-            for one: Transform3D in rows[f]:
+            for one: Transform3D in rows[f].slice(0, nodes.size()):
                 var turn := one.basis.get_rotation_quaternion()
                 for value: float in [one.origin.x, one.origin.y, one.origin.z, turn.x, turn.y, turn.z, turn.w]:
                     line.append(snappedf(value, 0.00001))
@@ -268,6 +332,7 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
     var made := {}
     for item: Array in meshes.map(func(one: Node) -> Array: return [one, null]) + solo:
         var m: MeshInstance3D = item[0]
+        var at_glow := glow.find(m)
         var part := MeshInstance3D.new()
         part.name = String(m.name).replace("@", "") if item[1] == null else "Solo_" + String(m.name).replace("@", "")
         part.transform = m.transform if item[1] == null else item[1]
@@ -285,8 +350,18 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                         var value: Variant = source.get_shader_parameter(u["name"])
                         if value is Texture2D and value.resource_path != "":
                             needs[value.resource_path] = true
-            part.mesh.surface_set_material(s, materials.get(source))
-        (copy[m.get_parent()] if item[1] == null else top).add_child(part)
+            if at_glow >= 0:
+                part.material_override = materials[source]      # as in the game: no outline, and its brightness is animated
+            else:
+                part.mesh.surface_set_material(s, materials.get(source))
+        if at_glow >= 0:
+            part.name = "Energy_%d" % at_glow
+            part.transform = (m.get_parent() as Node3D).transform * m.transform
+            part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            part.set_meta("slot", "arms")
+            copy[m.get_parent().get_parent()].add_child(part)
+        else:
+            (copy[m.get_parent()] if item[1] == null else top).add_child(part)
         part.owner = top
         if item[1] == null:
             made[m] = part
@@ -316,6 +391,8 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                     motion.position_track_insert_key(place, time, rows[f][k].origin)
                     motion.rotation_track_insert_key(turn, time, rows[f][k].basis.get_rotation_quaternion())
             motion.optimize(0.0004, 0.002)
+            for k in glow.size():
+                _glow_tracks(motion, top.get_path_to(made[glow[k]]), rows.map(func(row: Array) -> Array: return row[-1][k]))
             for m: Node in shown:
                 if not shown[m].has(clip):
                     continue
@@ -340,6 +417,30 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
     print("SAVE ", path.get_file(), " ", error_string(ResourceSaver.save(packed, path, ResourceSaver.FLAG_COMPRESS)), " meshes ", meshes.size(), " nodes ", nodes.size())
     top.free()
 
+## Size, spin, brightness and "seen" of one piece of energy.
+func _glow_tracks(motion: Animation, where: NodePath, rows: Array) -> void:
+    var place := motion.add_track(Animation.TYPE_POSITION_3D)
+    var turn := motion.add_track(Animation.TYPE_ROTATION_3D)
+    var size := motion.add_track(Animation.TYPE_SCALE_3D)
+    for track: int in [place, turn, size]:
+        motion.track_set_path(track, where)
+    var power := motion.add_track(Animation.TYPE_VALUE)
+    motion.track_set_path(power, NodePath(str(where) + ":material_override:shader_parameter/power"))
+    var seen := motion.add_track(Animation.TYPE_VALUE)
+    motion.track_set_path(seen, NodePath(str(where) + ":visible"))
+    motion.value_track_set_update_mode(seen, Animation.UPDATE_DISCRETE)
+    for f in rows.size():
+        var time := minf(f * motion.length / maxf(rows.size() - 1, 1), motion.length)
+        var at: Transform3D = rows[f][0]
+        var bulk := at.basis.get_scale()
+        var level := snappedf(rows[f][1], 0.002)
+        motion.position_track_insert_key(place, time, at.origin)
+        motion.rotation_track_insert_key(turn, time, at.basis.get_rotation_quaternion())
+        motion.scale_track_insert_key(size, time, bulk)
+        motion.track_insert_key(power, time, level)
+        if f == 0 or rows[f][2] != rows[f - 1][2]:
+            motion.track_insert_key(seen, time, rows[f][2])
+
 func _note(code: String) -> void:
     var find := RegEx.create_from_string("#include \"(res://[^\"]+)\"")
     for hit in find.search_all(code):
@@ -359,6 +460,10 @@ func _box(meshes: Array, nodes: Array, rows: Array) -> Array:
             var above: Node = nodes[k].get_parent()
             world[nodes[k]] = (world[above] if world.has(above) else Transform3D.IDENTITY) * rows[f][k]
         for m: MeshInstance3D in meshes:
-            var box: AABB = (world.get(m.get_parent(), Transform3D.IDENTITY) * m.transform) * m.mesh.get_aabb()
+            var lit := glow.find(m)
+            if lit >= 0 and (not rows[f][-1][lit][2] or rows[f][-1][lit][1] < 0.3):
+                continue
+            var held: Transform3D = m.transform if lit < 0 else rows[f][-1][lit][0]
+            var box: AABB = (world.get(m.get_parent() if lit < 0 else m.get_parent().get_parent(), Transform3D.IDENTITY) * held) * m.mesh.get_aabb()
             all = box if all.size == Vector3.ZERO else all.merge(box)
     return [all.position.x, all.position.y, all.position.z, all.end.x, all.end.y, all.end.z]

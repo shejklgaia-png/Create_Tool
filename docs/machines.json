@@ -1324,6 +1324,87 @@
    }
   },
   {
+   "id": "RAI",
+   "name": "サクラバニー",
+   "kind": "player",
+   "state": "done",
+   "game_name": "サクラバニー",
+   "parts": {
+    "head": "H51",
+    "torso": "T49",
+    "arms": "A49",
+    "legs": "L50"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白と黒の細身のうさぎ型。片方だけ折れた長い耳、桃色の丸い目、こぶしの先に桃色の結晶、ふくらはぎに桃色の羽。両腕は、結晶から伸びる桃色のエネルギーで突く特殊武器腕で、武器と盾は持てない。攻撃は専用の3段（結晶拳1〜3）。専用の背部はない。更新227で配信。",
+   "studio": {
+    "machine": "sakura",
+    "parts": true
+   },
+   "search": "RAI Sakura さくら 桜 うさぎ 兎 rabbit バニー 蕾 つぼみ 結晶 クリスタル 桃 ピンク 白 黒 細身 耳 格闘 拳 エネルギー 特殊武器腕 結晶拳 つぼみの結晶拳 蕾兎機",
+   "pack": {
+    "file": "RAI-r1.pck",
+    "bytes": 2019924,
+    "sha256": "54aa9400741ec3e1c9052363ca7e2203438d346a8c30750629483d285951d204",
+    "model_sha256": "f35f5849d5bf75170a2c881ee1a87a9aaca79026313a1916235f4beac7744f48",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "TAR",
+   "name": "タルトバニー",
+   "kind": "player",
+   "state": "done",
+   "game_name": "タルトバニー",
+   "parts": {
+    "head": "H52",
+    "torso": "T50",
+    "arms": "A50",
+    "legs": "L51"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白いうさぎ型。玉を連ねた耳、水色のひさしと丸い目、たる形の大きなこぶしとすね。両腕は、砲口から出る水色のエネルギーで殴る特殊武器腕で、武器と盾は持てない。攻撃は専用の3段（砲拳1〜3）。専用の背部はない。更新227で配信。",
+   "studio": {
+    "machine": "taruto",
+    "parts": true
+   },
+   "search": "TAR Taruto たると うさぎ 兎 rabbit バニー 樽 たる 砲口 水色 白 丸い 耳 格闘 拳 噴射 エネルギー 特殊武器腕 砲拳 たるの砲拳 樽兎機",
+   "pack": {
+    "file": "TAR-r1.pck",
+    "bytes": 2196308,
+    "sha256": "5c5b537669a758dce9a2e3060c6e4b7ea98fdb965eba7f70d0b2a019401cb557",
+    "model_sha256": "1b6c49d5fa8dc88c14dc350f69c55178af98834a082f3f0586521fc07f732cf7",
+    "built_from": "SERA v707"
+   }
+  },
+  {
+   "id": "FUJ",
+   "name": "フジバニー",
+   "kind": "player",
+   "state": "done",
+   "game_name": "フジバニー",
+   "parts": {
+    "head": "H53",
+    "torso": "T51",
+    "arms": "A51",
+    "legs": "L52"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "薄紫のうさぎ型。葉のような大きな耳、しずく形の紫の目、花のつぼみのようなこぶし、ふくらはぎに桃色の羽。両腕は、花びらの形に開く紫のエネルギーで打つ特殊武器腕で、武器と盾は持てない。攻撃は専用の3段（花籠手1〜3）。専用の背部はない。更新227で配信。",
+   "studio": {
+    "machine": "fuji",
+    "parts": true
+   },
+   "search": "FUJ Fuji ふじ 藤 うさぎ 兎 rabbit バニー 花 花びら 花芯 紫 薄紫 耳 格闘 拳 エネルギー 特殊武器腕 花籠手 花の籠手 藤兎機",
+   "pack": {
+    "file": "FUJ-r1.pck",
+    "bytes": 2041492,
+    "sha256": "6c1994affbc03ee4bd7081035319bf7438c4c28897e34533d7f404bd7fb4e0c5",
+    "model_sha256": "a52f53e01cdab90d1156525b60b9f02a3068ff42d447d96ff6c08964cff4597d",
+    "built_from": "SERA v707"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",

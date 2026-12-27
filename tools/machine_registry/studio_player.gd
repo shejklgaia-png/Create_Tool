@@ -46,7 +46,8 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
         above["BOOSTER"] = "Waist"
     var holds := {}
     for mesh: Node in meshes:
-        holds[carrier[mesh.get_parent()]] = true
+        if not glow.has(mesh):
+            holds[carrier[mesh.get_parent()]] = true
     if not holds.has(called["Torso"]) and not above.values().has("Torso"):
         called.erase("Torso")
     var order: Array[String] = []
@@ -101,6 +102,14 @@ func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dicti
     for m: MeshInstance3D in meshes:
         if m.layers == 0:
             continue # NEON's hidden original: its layers are drawn instead.
+        # The energy of RAI, TAR and FUJ: Motion Studio turns joints only, so it stays on the hand as it looks while they wait.
+        var lit := glow.find(m)
+        if lit >= 0:
+            var held: Array = clips["wait"][0][0][-1][lit]
+            var hand: Node = m.get_parent().get_parent()
+            if held[2]:
+                parts.append({"node": order.find(called.find_key(carrier[hand])), "at": fixed[hand] * (held[0] as Transform3D), "mesh": m.mesh, "materials": [m.material_override]})
+            continue
         var word: String = called.find_key(carrier[m.get_parent()])
         var at: Transform3D = fixed[m.get_parent()] * m.transform
         var materials := []
