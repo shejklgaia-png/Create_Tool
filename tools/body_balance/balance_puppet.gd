@@ -187,7 +187,7 @@ func _plates() -> void:
 	for group: Dictionary in kits[_worn[1]]:
 		var paint: Material = null
 		for copy: MeshInstance3D in _copy:
-			if copy != null and String(copy.name).contains("_torso__Chest__" + str(group.mesh)):
+			if copy != null and (String(copy.name).ends_with("_torso__Chest__" + str(group.mesh)) or String(copy.name) == str(group.mesh)):
 				paint = copy.material_override if copy.material_override != null else copy.get_active_material(0)
 		var data: Array = group.v
 		var at := PackedVector3Array()

@@ -6,22 +6,23 @@ SETS is the published version of body-balance whose per-type packs are used agai
 import datetime, hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image
-here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"; sys.path[:0] = [str(here.parent), str(here)]; import shared_engine, export
+here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"; sys.path[:0] = [str(here.parent), str(here)]; import shared_engine
 out, pics, version = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]; base = docs/"previews/modeling/body-balance"/(sys.argv[4] if len(sys.argv) > 4 else "r1")
 site = docs/"previews/modeling/shoulder-relay"/version; engine = shared_engine.engine(docs); sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert not site.exists(), f"{site} は公開済み。新しい版にする"
 receipt = json.loads((out/"receipt.json").read_text()); shared = json.loads((base/"receipt.json").read_text()); facts = json.loads((here/"facts.json").read_text()); reach = json.loads((here/"reach.json").read_text())
 assert receipt["game_commit"] == shared["game_commit"] and receipt["sets"].keys() == shared["sets"].keys(), "型ごとの pack と本編の版が違う"
-for name, now in receipt["viewer_sha256"].items(): assert sha(next(p for p in (here/name, here.parent/"body_balance"/name) if p.exists())) == now, f"{name} が pack を作った後に変わっている"
+mine = json.loads((here/"viewer.json").read_text())["files"]
+for name, now in receipt["viewer_sha256"].items(): assert sha((here if name in mine else here.parent/"body_balance")/name) == now, f"{name} が pack を作った後に変わっている"
 (site/"img").mkdir(parents=True); shutil.copy2(out/"base.pck", site/"base.pck"); receipt["sets"] = f"../../body-balance/{base.name}/sets"
 (site/"receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1)+"\n")
 for name in ("index.js", "index.audio.worklet.js", "index.audio.position.worklet.js", "index.icon.png", "index.apple-touch-icon.png"): shutil.copy2(engine/name, site/name)
 for f in sorted(pics.glob("*-*.png")): Image.open(f).convert("RGB").save(site/"img"/(f.stem+".webp"), quality=82, method=6)
-info = export.make()[1]
-for k in facts["kinds"].values(): k.update(parts=info[k["torso"]]["parts"], tris=info[k["torso"]]["tris"])
-data = {**facts, "reach": {t: {a: v[1:] for a, v in b["arms"].items()} for t, b in reach.items()}, "sets": {k: [v["bytes"], v["sha256"][:8]] for k, v in shared["sets"].items()}, "from": receipt["sets"]+"/", "game": receipt["game_version"].split()[-1],
-    "headnote": "頭は、49種を全部の動きで調べました。中継ぎに食い込む深さが、もとの胴に食い込む深さより1cm以上大きくなる頭はありません。"}
+rows = [v for b in reach.values() for v in b["arms"].values() if v[1]]
+data = {**facts, "reach": {t: {a: v[1:] for a, v in b["arms"].items()} for t, b in reach.items()}, "sets": {k: [v["bytes"], v["sha256"][:8]] for k, v in shared["sets"].items()}, "from": receipt["sets"]+"/", "game": receipt["game_version"].split()[-1], "count": dict(need=len(rows), over=sum(v[4] > 50 for v in rows), same=sum(v[3] > 50 and not v[1] for b in reach.values() for v in b["arms"].values())),
+    "headnote": "頭は、49種を49種の胴と全部の動きで調べました。中継ぎに食い込む深さが、もとの胴に食い込む深さより1cm以上大きくなる頭はありません。"}
 for t, arms in data["reach"].items():
+    assert all((site/"img"/f"{t}-{n}.webp").exists() for n in ("on", "off")) and t in facts["note"] and t in facts["pick"], t
     for a, v in arms.items(): assert not v[0] or (site/"img"/f"{t}-{a}.webp").exists(), (t, a)
 html = (engine/"index.html").read_text(encoding="utf-8")
 def swap(pattern, new):

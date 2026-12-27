@@ -1,11 +1,11 @@
-"""形の検査: 開いた辺、裏返り、つぶれた面、数でない値、四角以外の面。伸び縮みの4つの端でも見る。check/shape.py"""
+"""形の検査: 開いた辺、裏返り、つぶれた面、数でない値、四角以外の面。伸び縮みの4つの端でも見る。check/shape.py [胴...]"""
 import json, sys, numpy as np
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); import design, export
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); import export
 from collections import Counter
 bad = 0; RE = json.loads((ROOT/'reach.json').read_text())
-for t, fn in export.B.items():
-    k = getattr(design, fn)(); lo, hi = RE[t]['least'], RE[t]['most']
+for t in sys.argv[1:] or [*export.B, *export.MORE]:
+    k = export.shape(t); lo, hi = RE[t]['least'], RE[t]['most']
     for q in k.parts:
         E = Counter((f[i], f[(i+1) % len(f)]) for f in q['f'] for i in range(len(f))); opened = sum(1 for a, b in E if E[(b, a)] != 1) + sum(c > 1 for c in E.values()); four = sum(len(f) != 4 for f in q['f'])
         if opened or four or not np.isfinite(q['v']).all() or not (0 <= q['w'].min() and q['w'].max() <= 1): print(t, q['name'], 'open', opened, 'notquad', four); bad += 1

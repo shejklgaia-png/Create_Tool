@@ -56,7 +56,9 @@ button:focus-visible,select:focus-visible,a:focus-visible,.list:focus-visible{ou
 #canvas{width:calc(100% - 430px)!important;height:calc(100% - 126px)!important}#busy{left:calc(50% - 215px)}
 #stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(4,1fr);overflow:auto;align-content:start}.stand img{flex:none}#seg{max-width:460px}#size{max-width:460px}}
 @media(max-height:680px) and (max-width:859px){#panel{height:calc(236px + var(--foot))}}
-.kind[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-3px;background:#22343f;color:var(--ink);font-weight:400}.kind p{line-height:1.5}
+.torso{flex:0 0 104px}.torso img{aspect-ratio:1;object-position:50% 50%}.torso span{white-space:normal;padding:3px 6px 4px;line-height:1.3}
+#kind #stands{padding-top:4px}#note{margin:0;padding:7px 12px 3px;line-height:1.5;min-height:3em;flex:none}#note i{font-style:normal;color:var(--go)}.big #note{min-height:0;padding-bottom:7px}
+@media(max-height:680px) and (max-width:859px){#panel:not(.big) .torso small{display:none}}
 #arms h2{font-size:14px;margin:14px 0 6px;color:var(--go)}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .armcard{flex:none}.armcard img{flex:none;aspect-ratio:1;object-position:50% 50%}
 #size i{font-size:12px}#size b{font-size:14px}#size span{overflow:hidden;text-overflow:ellipsis}#size span+span{flex:none}
@@ -68,8 +70,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,.list:focus-visible{ou
 <div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="30">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><u></u><button id="alone" aria-pressed="false">胴だけ</button></div>
 <div id="tags" hidden aria-hidden="true"><span><em>なし</em></span><span><em>あり</em></span></div>
 <section id="panel" aria-label="操作">
- <div id="tabs" role="tablist"><button role="tab" data-tab="kind">4種類</button><button role="tab" data-tab="arm">腕をかえる</button><button role="tab" data-tab="long">長さ</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
- <div class="page" id="kind"><div class="list" id="kinds" tabindex="0"></div></div>
+ <div id="tabs" role="tablist"><button role="tab" data-tab="kind">胴をえらぶ</button><button role="tab" data-tab="arm">腕をかえる</button><button role="tab" data-tab="long">長さ</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
+ <div class="page" id="kind"><div id="sorts" role="group" aria-label="胴の種類"></div><p class="sum" id="note"></p><div class="list" id="stands" tabindex="0"></div></div>
  <div class="page" id="arm" hidden><div class="list" id="arms" tabindex="0"><p class="sum" id="armsum"></p><div id="grid"></div><h2>ほかの組み換え</h2><div id="fields"></div></div></div>
  <div class="page" id="long" hidden><div class="list" tabindex="0">
   <div class="grid two"><button id="auto" aria-pressed="true">腕に合わせる（自動）</button><button id="near" aria-pressed="true">上半身に寄る</button></div>
@@ -87,18 +89,20 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  const D=/*DATA*/;
  const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),ask=new URLSearchParams(location.search);
  const SLOTS={head:'頭',torso:'胴',arms:'腕',legs:'脚',booster:'背部'},KEYS=Object.keys(SLOTS),name=id=>D.names[id]||(id==='NONE'?'なし':id);
- const KIND=Object.fromEntries(Object.entries(D.kinds).map(([k,v])=>[v.torso,{...v,id:k}])),row=(t,a)=>(D.reach[t]&&D.reach[t][a])||[0,0,0,0];
+ const KIND=Object.fromEntries(Object.entries(D.kinds).flatMap(([k,v])=>v.members.map(m=>[m[0],{...v,id:k}]))),row=(t,a)=>(D.reach[t]&&D.reach[t][a])||[0,0,0,0];
  const CLIPS=[['nexus','立ち姿'],['wait','待機'],['front','前進'],['boost','ブースト'],['back','後退'],['left','左へ'],['right','右へ'],['guard','ガード'],['strike1','攻撃1'],['strike2','攻撃2'],['strike3','攻撃3']];
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
- const set=(t,a)=>[t,t,a,t,D.booster[t],'AMB','AMB'];
- let ready=false,worn=set('TAR','SOH'),mode='new',state={},speed=1,got=new Set(),work=null,next=null,hold=null,alone=false,near=true,grid='';
+ const lone=(s,t)=>D.options[s].includes(t)?t:'WHT',set=(t,a)=>[lone('head',t),t,a,lone('legs',t),D.booster[t]||'NONE','AMB','AMB'];
+ let ready=false,worn=set('TAR',D.pick.TAR),mode='new',state={},speed=1,got=new Set(),work=null,next=null,hold=null,alone=false,near=true,grid='';
  const send=(...a)=>{if(ready)window.balanceCommand(...a)},say=t=>{$('busy').hidden=!t;if(t)$('busy').textContent=t};
  // Godot は canvas の実画素を読む。表示の大きさは CSS が持つ。
  const canvas=$('canvas'),fit=()=>{if(innerWidth<860&&!$('panel').classList.contains('big'))document.documentElement.style.setProperty('--panel',Math.ceil($('panel').getBoundingClientRect().height)+'px');
   const r=canvas.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2.5),w=Math.max(1,Math.floor(r.width*k)),h=Math.max(1,Math.floor(r.height*k));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h};
  fit();const watch=new ResizeObserver(()=>requestAnimationFrame(fit));watch.observe($('panel'));watch.observe(canvas);addEventListener('resize',fit);
- const grow=on=>{$('panel').classList.toggle('big',on);$('grow').textContent=on?'たたむ':'広げる';$('grow').setAttribute('aria-expanded',on)};
- const page=id=>{all('#panel>.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)))};
+ const grow=on=>{$('panel').classList.toggle('big',on);$('grow').textContent=on?'たたむ':'広げる';$('grow').setAttribute('aria-expanded',on);seek()};
+ // 選んだ胴を、一覧の見える所へ
+ const seek=()=>{const b=document.querySelector('.torso[aria-pressed=true]');if(b&&!b.hidden)b.scrollIntoView({block:'center',inline:'center'})};
+ const page=id=>{all('#panel>.page').forEach(p=>p.hidden=p.id!==id);all('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));if(id==='kind')seek()};
  all('[role=tab]').forEach(b=>b.onclick=()=>page(b.dataset.tab));$('grow').onclick=()=>grow(!$('panel').classList.contains('big'));
 
  // 選ばれた型のデータだけを受け取る。続けて選んだ時は、最後の1つだけを着せる。
@@ -132,21 +136,24 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('tags').hidden=mode!=='both';
   const left=el('span'),right=el('span');left.append(el('b',name(t)),el('i',' の胴に '),el('b',name(a)),el('i',' の腕'));
   right.append(o?el('i','肩 外へ '):el('i',a===t?'もとの腕':'中継ぎは要らない腕'));if(o){right.append(el('b',cm(o)));if(d)right.append(el('i','・下へ '),el('b',cm(d)))}$('size').replaceChildren(left,right);
-  all('.kind').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===t)));
+  all('.torso').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===t)));$('note').replaceChildren(el('i',name(t)+'（'+KIND[t].name.replace('の胴','')+'）'),' '+D.note[t]);
   if(grid!==t){grid=t;arms(t)}all('.armcard').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===a)));
   KEYS.forEach((s,k)=>{const f=$('f-'+s);if(f)f.value=worn[k]});
   $('auto').setAttribute('aria-pressed',String(!hold));$('near').setAttribute('aria-pressed',String(near));$('alone').setAttribute('aria-pressed',String(alone));
   $('out').value=o*100;$('down').value=d*100;$('outv').textContent=o?cm(o):'なし';$('downv').textContent=cm(d);
  }
- // 4種類
- for(const t in KIND){const k=KIND[t],b=el('button',null,'clash kind'),two=el('span',null,'two'),p=el('p');b.dataset.id=t;for(const v of['off','on']){const i=el('img');i.src=`img/${t}-${v}.webp`;i.alt='';i.decoding='async';two.append(i)}two.append(el('i','なし'),el('i','あり'));
-  p.append(el('b',k.name),el('small',`${name(t)}の胴`),k.lead);b.append(two,p);b.onclick=()=>{grow(false);if(mode==='now')setMode('new');wear(set(t,k.arms))};$('kinds').append(b)}
+ // 胴
+ const LIST=Object.values(D.kinds).flatMap(k=>k.members.map(m=>m[0]));let sort='';
+ for(const [id,label] of [['','すべて '+LIST.length],...Object.entries(D.kinds).map(([k,v])=>[k,v.name.replace('の胴','')+' '+v.members.length])]){const b=el('button',label);b.dataset.sort=id;b.onclick=()=>pick(id);$('sorts').append(b)}
+ for(const t of LIST){const b=el('button',null,'stand torso'),i=el('img'),n=el('span',name(t));b.dataset.id=t;i.src=`img/${t}-on.webp`;i.alt='';i.loading='lazy';i.decoding='async';n.append(el('small',KIND[t].name.replace('の胴','')));b.append(i,n);b.onclick=()=>{if(mode==='now')setMode('new');wear(set(t,D.pick[t]))};$('stands').append(b)}
+ function pick(id){sort=id;all('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===id)));all('.torso').forEach(b=>b.hidden=Boolean(id)&&KIND[b.dataset.id].id!==id);$('stands').scrollTo(0,0);seek()}
+ pick('');
  // 腕
  function arms(t){const list=Object.keys(D.reach[t]).filter(a=>D.reach[t][a][0]).sort((x,y)=>D.reach[t][y][2]-D.reach[t][x][2]),s=$('armsum');
   s.replaceChildren(`${name(t)}の胴で、中継ぎが要る腕は `,el('b',list.length+'種'),'。数字は、動きの中でいちばん深い食い込みの計算値（なし → あり）です。');
   $('grid').replaceChildren(...list.map(a=>{const b=el('button',null,'stand armcard'),i=el('img'),x=D.reach[t][a],n=el('span',name(a));b.dataset.id=a;i.src=`img/${t}-${a}.webp`;i.alt='';i.loading='lazy';i.decoding='async';n.append(el('small',`${x[2]} → ${x[3]}mm`));b.append(i,n);b.onclick=()=>{if(mode==='now')setMode('new');change(2,a)};return b}))}
  function field(s,k,ids){const l=el('label',SLOTS[s]),f=el('select');f.id='f-'+s;for(const i of ids){const o=el('option',name(i));o.value=i;f.append(o)}if(s==='booster'){const o=el('option','（付かない）');o.value='NONE';o.hidden=true;f.append(o)}f.onchange=()=>change(k,f.value);l.append(f);$('fields').append(l)}
- KEYS.forEach((s,k)=>field(s,k,s==='torso'?Object.keys(KIND):D.options[s]));
+ KEYS.forEach((s,k)=>field(s,k,s==='torso'?LIST:D.options[s]));
  // 長さ
  const push=()=>{send('reach',JSON.stringify(hold||[-1,0]));if(hold&&mode==='now')setMode('new');paint()};
  $('out').oninput=$('down').oninput=()=>{hold=[$('out').value/100,$('down').value/100];push()};$('auto').onclick=()=>{hold=null;push()};
@@ -158,17 +165,17 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view)));
  // 説明
  {const add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x));
-  add('この試作','頭身をそろえた試作の体で、小さな胴に大きな肩の腕を付けると、肩が胴や頭に食い込みます。胴と肩の間に部品を入れて、肩を外へ出すのが中継ぎです。横へ棒を伸ばすのではなく、胴の形に合わせて間を立体で詰めました。','胴を形で4種類に分け、1つずつ試作しています。');
-  for(const t in KIND){const k=KIND[t],u=el('ul');k.points.forEach(x=>u.append(el('li',x)));add(`${k.name}: ${name(t)}`,u,`片側 部品${k.parts}個・三角${k.tris.toLocaleString()}枚。中継ぎが要る腕は${Object.values(D.reach[t]).filter(x=>x[0]).length}種。`)}
-  const tb=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));tb.append(x)};r('th','種類','胴','組');for(const k of Object.values(D.kinds))r('td',k.name,k.members.length+'種',k.members.reduce((n,m)=>n+m[1],0)+'組');
-  add('胴の分け方',tb,...Object.values(D.kinds).map(k=>`${k.name}: ${k.members.map(m=>name(m[0])).join('、')}`));
+  add('この試作','頭身をそろえた試作の体で、小さな胴に大きな肩の腕を付けると、肩が胴や頭に食い込みます。胴と肩の間に部品を入れて、肩を外へ出すのが中継ぎです。横へ棒を伸ばすのではなく、胴の形に合わせて間を立体で詰めました。',`最初の4種（タルトバニー、セラホワイト、サーベル、ウインチ）と同じ考え方で、残り${LIST.length-4}種も作りました。中継ぎは胴ごとに1つで、${LIST.length}種すべてあります。`);
+  for(const k of Object.values(D.kinds)){const u=el('ul');k.points.forEach(x=>u.append(el('li',x)));add(k.name,k.lead+'。',u,`${k.members.length}種: ${k.members.map(m=>name(m[0])).join('、')}`)}
+  const tb=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));tb.append(x)};r('th','種類','胴','要る組');for(const k of Object.values(D.kinds))r('td',k.name,k.members.length+'種',k.members.reduce((n,m)=>n+m[1],0)+'組');r('td','合計',LIST.length+'種',D.count.need+'組');
+  add('中継ぎが要る組',`胴と腕の全部の組のうち、食い込みが5cmを超え、中継ぎで浅くなる${D.count.need}組に付けます。`,tb,`このうち${D.count.need-D.count.over}組は、食い込みが5cm以下になりました。残る${D.count.over}組は浅くなりますが、まだ5cmを超えます。`,`別に、食い込みが5cmを超えていても、肩を外へ出しただけでは浅くならない組が${D.count.same}組あります。ここには中継ぎを付けていません。`);
   add('食い込みの数え方','待機、前進、ブースト、攻撃、ガードの全部のコマで、腕と頭・胴・脚・武器の重なりを計算し、もとの機体のままでも重なる分を引いた、いちばん深い所です。計算による目安です。中継ぎの部品と腕の装甲の重なりは数えていません。大きく腕を振る時は、触れる組が残ります。',D.headnote);
   add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画を使っています。中継ぎの色と模様は、胴の材質をそのまま使いました。ゲームにも配信中のアプリにも入っていません。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。')}
  page('kind');paint();
  window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='中継ぎの試作 | SERA')document.title='中継ぎの試作 | SERA';
   all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));$('play').textContent=state.playing?'停止':'再生';$('step').disabled=$('play').disabled=state.clip==='nexus';
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
- window.balanceReady=()=>{ready=true;fit();const t=KIND[ask.get('t')]?ask.get('t'):'TAR',a=D.options.arms.includes(ask.get('a'))?ask.get('a'):KIND[t].arms;send('lines',false);send('weapon',false);setMode('new');put(set(t,a))};
+ window.balanceReady=()=>{ready=true;fit();const t=KIND[ask.get('t')]?ask.get('t'):'TAR',a=D.options.arms.includes(ask.get('a'))?ask.get('a'):D.pick[t];send('lines',false);send('weapon',false);setMode('new');put(set(t,a))};
  window.seraBoot={progress:(a,b)=>{if(!ready&&b)say('読み込んでいます… '+Math.round(a/b*100)+'%')},started:()=>{},fail:e=>{say('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.balanceErrors.push(String(e))}};
 })();
 </script>

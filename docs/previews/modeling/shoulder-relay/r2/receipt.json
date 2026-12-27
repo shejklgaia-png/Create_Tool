@@ -1,0 +1,18 @@
+{
+ "game_version": "SERA v721",
+ "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
+ "game_sources": 222,
+ "viewer_sha256": {
+  "balance_viewer.gd": "497adf4846f1d53452bb3c9cad29f4ba05435447f26896026c4fe135e833951a",
+  "balance_puppet.gd": "f843c059609dc1c439f26ea0ed64a51c74b11c5b0831197d2c0974af2493d233",
+  "fit.json": "78046452f9808843b552ac71f48158b8b35489cdf415235ba391e0123df38959",
+  "relay_viewer.gd": "42bd3195dd5f0b502451ba7bfc57900603ede92de9da4516c81817bac3912e7c",
+  "relay.bin": "ffe865d5e23e9d75554bb2f2e7b5ac530c483512b04f279e692b686dcf10cbac",
+  "reach.json": "b2ef3ed7e28f62516e2a16246bd2dae77fbe04f8118cccc65270f496c7fe9c7d"
+ },
+ "base": {
+  "bytes": 12907692,
+  "sha256": "f1519e83f28181de04448ea0e9f9c7f8306c618c9e948df36fb414e2058c4cc0"
+ },
+ "sets": "../../body-balance/r1/sets"
+}

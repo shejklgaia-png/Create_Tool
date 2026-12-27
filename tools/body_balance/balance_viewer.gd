@@ -543,7 +543,7 @@ func _still(asked: PackedStringArray) -> void:
 		zoom = 1.0
 		for i in 2:
 			_show()
-			centre = float(job.centre) if job.has("centre") else mark.global_position.y
+			centre = float(job.centre) if job.has("centre") else dolls[0].place(rig.get_node("Waist/Torso/Chest")).origin.y + float(job.rise) if job.has("rise") else mark.global_position.y
 			_view()
 		for i in 4:
 			await get_tree().process_frame
