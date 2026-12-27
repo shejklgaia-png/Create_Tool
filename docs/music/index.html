@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>SERA BGMライブラリ</title>
-<link rel="stylesheet" href="music.css">
-<script src="music.js" defer></script>
+<link rel="stylesheet" href="music.css?v=20261228-groups">
+<script src="music.js?v=20261228-groups" defer></script>
 </head>
 <body>
 <header class="top"><a href="../" aria-label="SERAポータルに戻る">← SERA ポータル</a><span>SOUND ARCHIVE</span></header>
 <main>
 <section class="intro" aria-labelledby="title">
 <p class="tag">SERA / AUDIO</p><h1 id="title">BGMライブラリ</h1>
-<p>ゲーム内の音楽と、制作中に作ったオリジナル曲。曲名をタップして試聴できます。</p>
+<p>エリアやボスを選び、曲名をタップして試聴できます。</p>
 <p>BREAK CIRCUIT 全10曲は <a href="https://github.com/shejklgaia-png/-/blob/main/BGM/break_circuit/stems/README_ja.md">演出用分離音源・Godotでの使い方</a>（ドラム・ベース・シンセ・アンビエント）も利用できます。</p>
 </section>
 <div id="player" class="player" hidden>
-<span class="tag">再生中</span><p id="current" aria-live="polite"></p>
+<div class="player-head">
+<span id="context" class="tag">試聴</span>
+<label class="continuous"><input type="checkbox" id="continuous">連続再生</label>
+</div>
+<p id="current" aria-live="polite"></p>
 <audio id="audio" controls preload="none" aria-label="SERA BGMプレイヤー"></audio>
 <p id="audio-message" role="status"></p>
 </div>
-<div class="toolbar"><label for="filter">曲名で絞り込む</label><input id="filter" type="search" placeholder="例：NEXUS" autocomplete="off"></div>
+<div class="toolbar">
+<div class="modes" role="group" aria-label="曲の分類">
+<button type="button" data-mode="all" aria-pressed="true">すべて</button>
+<button type="button" data-mode="area" aria-pressed="false">エリア別</button>
+<button type="button" data-mode="boss" aria-pressed="false">ボス別</button>
+</div>
+<div class="filters">
+<div id="group-picker" hidden><label id="group-label" for="group"></label><select id="group"></select></div>
+<div><label for="filter">曲名・エリア名・ボス名で検索</label><input id="filter" type="search" placeholder="例：NEXUS" autocomplete="off"></div>
+</div>
+</div>
 <p id="status" role="status">曲目を読み込んでいます。</p>
 <div id="catalog"></div>
 <noscript><p>試聴リストの表示にはJavaScriptが必要です。</p></noscript>

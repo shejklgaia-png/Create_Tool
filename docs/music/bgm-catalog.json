@@ -379,16 +379,647 @@
       "category": "制作曲：戦闘・BREAK CIRCUIT",
       "src": "media/bgm/break-circuit-10-last-relay.mp3"
     },
-    {"id":"steel-riot-01-piledriver","title":"STEEL RIOT 01 · Piledriver（杭打ち機の咆哮 / 160 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-01-piledriver.mp3"},
-    {"id":"steel-riot-02-tread-riot","title":"STEEL RIOT 02 · Tread Riot（履帯暴走 / 144 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-02-tread-riot.mp3"},
-    {"id":"steel-riot-03-bore-rush","title":"STEEL RIOT 03 · Bore Rush（地底突破 / 174 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-03-bore-rush.mp3"},
-    {"id":"steel-riot-04-dead-press","title":"STEEL RIOT 04 · Dead Press（圧壊寸前 / 120 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-04-dead-press.mp3"},
-    {"id":"steel-riot-05-chain-swing","title":"STEEL RIOT 05 · Chain Swing（磁力の罠 / 150 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-05-chain-swing.mp3"},
-    {"id":"steel-riot-06-wrecking-arc","title":"STEEL RIOT 06 · Wrecking Arc（鉄球の軌道 / 135 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-06-wrecking-arc.mp3"},
-    {"id":"steel-riot-07-twin-saws","title":"STEEL RIOT 07 · Twin Saws（火花の中へ / 180 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-07-twin-saws.mp3"},
-    {"id":"steel-riot-08-rail-jack","title":"STEEL RIOT 08 · Rail Jack（鋼の大脱線 / 156 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-08-rail-jack.mp3"},
-    {"id":"steel-riot-09-redline","title":"STEEL RIOT 09 · Redline（炉心臨界 / 132 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-09-redline.mp3"},
-    {"id":"steel-riot-10-still-standing","title":"STEEL RIOT 10 · Still Standing（それでも、立ち上がる / 168 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-10-still-standing.mp3"},
-    {"id":"steel-riot-digest","title":"STEEL RIOT（全10曲・100秒比較試聴）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-digest.mp3"}
+    {
+      "id": "steel-riot-01-piledriver",
+      "title": "STEEL RIOT 01 · Piledriver（杭打ち機の咆哮 / 160 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-01-piledriver.mp3"
+    },
+    {
+      "id": "steel-riot-02-tread-riot",
+      "title": "STEEL RIOT 02 · Tread Riot（履帯暴走 / 144 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-02-tread-riot.mp3"
+    },
+    {
+      "id": "steel-riot-03-bore-rush",
+      "title": "STEEL RIOT 03 · Bore Rush（地底突破 / 174 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-03-bore-rush.mp3"
+    },
+    {
+      "id": "steel-riot-04-dead-press",
+      "title": "STEEL RIOT 04 · Dead Press（圧壊寸前 / 120 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-04-dead-press.mp3"
+    },
+    {
+      "id": "steel-riot-05-chain-swing",
+      "title": "STEEL RIOT 05 · Chain Swing（磁力の罠 / 150 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-05-chain-swing.mp3"
+    },
+    {
+      "id": "steel-riot-06-wrecking-arc",
+      "title": "STEEL RIOT 06 · Wrecking Arc（鉄球の軌道 / 135 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-06-wrecking-arc.mp3"
+    },
+    {
+      "id": "steel-riot-07-twin-saws",
+      "title": "STEEL RIOT 07 · Twin Saws（火花の中へ / 180 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-07-twin-saws.mp3"
+    },
+    {
+      "id": "steel-riot-08-rail-jack",
+      "title": "STEEL RIOT 08 · Rail Jack（鋼の大脱線 / 156 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-08-rail-jack.mp3"
+    },
+    {
+      "id": "steel-riot-09-redline",
+      "title": "STEEL RIOT 09 · Redline（炉心臨界 / 132 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-09-redline.mp3"
+    },
+    {
+      "id": "steel-riot-10-still-standing",
+      "title": "STEEL RIOT 10 · Still Standing（それでも、立ち上がる / 168 BPM）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-10-still-standing.mp3"
+    },
+    {
+      "id": "steel-riot-digest",
+      "title": "STEEL RIOT（全10曲・100秒比較試聴）",
+      "category": "制作曲：重機戦・STEEL RIOT",
+      "src": "media/bgm/steel-riot-digest.mp3"
+    },
+    {
+      "id": "atlas-scrap-01",
+      "title": "01  錆色の朝焼け　1:24",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-01.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-02",
+      "title": "02  解体屋のステップ　1:18",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-02.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-03",
+      "title": "03  埋もれた巨輪　1:28",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-03.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-04",
+      "title": "04  吊り荷の影　1:22",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-04.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-05",
+      "title": "05  鉄屑のロデオ　0:59",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-05.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-06",
+      "title": "06  赤錆の雨　1:30",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-06.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-07",
+      "title": "07  切断火花　1:16",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-07.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-08",
+      "title": "08  空の燃料缶　1:20",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-08.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-09",
+      "title": "09  煙突の向こうへ　1:32",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-09.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-scrap-10",
+      "title": "10  まだ動く心臓　1:34",
+      "category": "エリア曲｜廃材平原",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/scrap/scrap-10.mp3",
+      "areaId": "scrap",
+      "areaName": "廃材平原"
+    },
+    {
+      "id": "atlas-front-01",
+      "title": "01  無人の哨戒線　1:24",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-01.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-02",
+      "title": "02  傾いた電探　1:22",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-02.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-03",
+      "title": "03  要塞砲は眠らない　1:30",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-03.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-04",
+      "title": "04  鉄条の疾走　1:18",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-04.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-05",
+      "title": "05  防塁の影絵　1:26",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-05.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-06",
+      "title": "06  弾道予測　1:20",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-06.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-07",
+      "title": "07  砕けた門　1:28",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-07.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-08",
+      "title": "08  援軍なき行進　1:34",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-08.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-09",
+      "title": "09  逆光の照準器　1:20",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-09.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-front-10",
+      "title": "10  最後の防壁　1:38",
+      "category": "エリア曲｜旧防衛線",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/front/front-10.mp3",
+      "areaId": "front",
+      "areaName": "旧防衛線"
+    },
+    {
+      "id": "atlas-works-01",
+      "title": "01  組立塔の目覚め　1:24",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-01.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-02",
+      "title": "02  陶製の外殻　1:28",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-02.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-03",
+      "title": "03  零番ライン　1:16",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-03.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-04",
+      "title": "04  二枚刃のワルツ　1:26",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-04.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-05",
+      "title": "05  純白の圧力　1:30",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-05.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-06",
+      "title": "06  配線の迷路　1:20",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-06.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-07",
+      "title": "07  送風区画　1:22",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-07.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-08",
+      "title": "08  規格外の鼓動　1:30",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-08.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-09",
+      "title": "09  検査灯の下で　1:26",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-09.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-works-10",
+      "title": "10  殻を破る光　1:36",
+      "category": "エリア曲｜白色工廠",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/works/works-10.mp3",
+      "areaId": "works",
+      "areaName": "白色工廠"
+    },
+    {
+      "id": "atlas-skyway-01",
+      "title": "01  雲海への合流　1:26",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-01.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-02",
+      "title": "02  斜張橋の弦　1:20",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-02.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-03",
+      "title": "03  風車列を抜けて　1:22",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-03.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-04",
+      "title": "04  路面消失　1:16",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-04.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-05",
+      "title": "05  高速分岐　1:22",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-05.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-06",
+      "title": "06  逆風の旋回　1:30",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-06.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-07",
+      "title": "07  標識のない空　1:23",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-07.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-08",
+      "title": "08  乱気流警報　1:18",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-08.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-09",
+      "title": "09  残照を追って　1:30",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-09.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-skyway-10",
+      "title": "10  地平線を越えろ　1:36",
+      "category": "エリア曲｜高架空路",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/skyway/skyway-10.mp3",
+      "areaId": "skyway",
+      "areaName": "高架空路"
+    },
+    {
+      "id": "atlas-cathedral-01",
+      "title": "01  円窓の残光　1:30",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-01.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-02",
+      "title": "02  傾いた鐘楼　1:26",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-02.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-03",
+      "title": "03  瓦礫の舞踏会　1:22",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-03.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-04",
+      "title": "04  天井のない聖歌　1:34",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-04.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-05",
+      "title": "05  銀糸の操演　1:18",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-05.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-06",
+      "title": "06  折れた尖塔　0:58",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-06.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-07",
+      "title": "07  金色の塵　1:02",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-07.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-08",
+      "title": "08  石床に刻む剣　1:22",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-08.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-09",
+      "title": "09  西日と黒い翼　1:32",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-09.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-cathedral-10",
+      "title": "10  日没のレクイエム　1:38",
+      "category": "エリア曲｜大聖堂跡",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/cathedral/cathedral-10.mp3",
+      "areaId": "cathedral",
+      "areaName": "大聖堂跡"
+    },
+    {
+      "id": "atlas-mist-01",
+      "title": "01  霧中の通電　1:17",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-01.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-02",
+      "title": "02  鉄塔の梢　1:28",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-02.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-03",
+      "title": "03  足音は三つ　1:18",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-03.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-04",
+      "title": "04  露を弾く光輪　1:22",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-04.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-05",
+      "title": "05  誘導電流　1:20",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-05.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-06",
+      "title": "06  夜行性の翼　1:30",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-06.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-07",
+      "title": "07  切れた導線　1:26",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-07.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-08",
+      "title": "08  薄明の獣道　1:30",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-08.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-09",
+      "title": "09  鉄の森が鳴る　1:28",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-09.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-mist-10",
+      "title": "10  霧が晴れるまで　1:38",
+      "category": "エリア曲｜霧の森",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/areas/mist/mist-10.mp3",
+      "areaId": "mist",
+      "areaName": "霧の森"
+    },
+    {
+      "id": "atlas-bittaran",
+      "title": "四脚の地鳴り　1:48",
+      "category": "ボス専用曲｜ビットタラン（廃材平原）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/bittaran/bittaran.mp3",
+      "bossId": "bittaran",
+      "bossName": "ビットタラン"
+    },
+    {
+      "id": "atlas-smasher-v",
+      "title": "鉄拳五番勝負　1:42",
+      "category": "ボス専用曲｜スマッシャーV（廃材平原）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/smasher-v/smasher-v.mp3",
+      "bossId": "smasher-v",
+      "bossName": "スマッシャーV"
+    },
+    {
+      "id": "atlas-arsenal",
+      "title": "全砲門、開放　1:50",
+      "category": "ボス専用曲｜ビットタラン・アーセナル（旧防衛線）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/arsenal/arsenal.mp3",
+      "bossId": "arsenal",
+      "bossName": "ビットタラン・アーセナル"
+    },
+    {
+      "id": "atlas-longbow",
+      "title": "射線の果て　1:39",
+      "category": "ボス専用曲｜ロングボウ（旧防衛線）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/longbow/longbow.mp3",
+      "bossId": "longbow",
+      "bossName": "ロングボウ"
+    },
+    {
+      "id": "atlas-orblance",
+      "title": "白熱する槍　1:46",
+      "category": "ボス専用曲｜オーブランス（白色工廠）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/orblance/orblance.mp3",
+      "bossId": "orblance",
+      "bossName": "オーブランス"
+    },
+    {
+      "id": "atlas-satellite",
+      "title": "衛星砲の輪舞　1:40",
+      "category": "ボス専用曲｜サテライト（白色工廠）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/satellite/satellite.mp3",
+      "bossId": "satellite",
+      "bossName": "サテライト"
+    },
+    {
+      "id": "atlas-kite",
+      "title": "天鉤、雲を裂く　1:48",
+      "category": "ボス専用曲｜カイト（高架空路）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/kite/kite.mp3",
+      "bossId": "kite",
+      "bossName": "カイト"
+    },
+    {
+      "id": "atlas-gale",
+      "title": "急降下限界　1:40",
+      "category": "ボス専用曲｜ゲイル（高架空路）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/gale/gale.mp3",
+      "bossId": "gale",
+      "bossName": "ゲイル"
+    },
+    {
+      "id": "atlas-silvestein",
+      "title": "落日の教皇　2:04",
+      "category": "ボス専用曲｜教皇シルベスタイン（大聖堂跡）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/silvestein/silvestein.mp3",
+      "bossId": "silvestein",
+      "bossName": "教皇シルベスタイン"
+    },
+    {
+      "id": "atlas-aries",
+      "title": "四蹄の誓い　1:48",
+      "category": "ボス専用曲｜アリエス（大聖堂跡）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/aries/aries.mp3",
+      "bossId": "aries",
+      "bossName": "アリエス"
+    },
+    {
+      "id": "atlas-basilisk",
+      "title": "蛇行剣舞　1:48",
+      "category": "ボス専用曲｜バジリスク（霧の森）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/basilisk/basilisk.mp3",
+      "bossId": "basilisk",
+      "bossName": "バジリスク"
+    },
+    {
+      "id": "atlas-serpent",
+      "title": "毒霧の背骨　1:42",
+      "category": "ボス専用曲｜ビットタラン・セルペント（霧の森）",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/c87fca23c3f2695b248df872d278f1650606fa85/battle-atlas/bosses/serpent/serpent.mp3",
+      "bossId": "serpent",
+      "bossName": "ビットタラン・セルペント"
+    }
   ]
 }
