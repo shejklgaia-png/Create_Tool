@@ -280,7 +280,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  // 説明
  {const t=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));t.append(x)},pc=v=>Math.round(Math.sqrt(v[0]*v[1])*100)+'%';r('th','機体','胸','腹','腰','腿','すね');for(const i of D.order){if(i==='PAK')continue;const g=D.girth[i];r('td',name(i),pc(g.core[2]),pc(g.core[1]),pc(g.core[0]),pc(g.leg[1]),pc(g.leg[0]))}
   const add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x)),link=(t,u)=>Object.assign(el('a',t),{href:u,style:'color:var(--go);display:inline-block;padding:12px 14px 0 0'});
-  add('そろえたもの','3機の体を、スカベンジャーのバランスへ寄せました。首、肩、腰、膝、足首の高さはスカベンジャーと同じです。胸、腹、腰、腿、すね、腕の太さは、同じ高さどうしを比べて寄せています。',link('前の版（6機）','../r5/index.html'),link('前の版（首を伸ばす前）','../r4/index.html'),link('前の版（ネオン入り・5頭身が中心）','../r3/index.html'),link('前の版（6頭身・一律の倍率）','../r2/index.html'),link('前の版（6.3頭身）','../r1/index.html'));
+  add('そろえたもの','3機の体を、スカベンジャーのバランスへ寄せました。首、肩、腰、膝、足首の高さはスカベンジャーと同じです。胸、腹、腰、腿、すね、腕の太さは、同じ高さどうしを比べて寄せています。');
   add('太さの変化（今を100%とした、幅と厚みの平均）',t);
   add('首の長さ','あごの高さがスカベンジャーと同じになるように、首を伸ばしました。約6頭身では、セラホワイトが3.7cm、ミリタリーが4.1cm、アリアが4.8cmです。');
   add('残した個性','ほかの機体は、個性を残すため今の体型のままです。装甲の形、肩の張り出し、大きな手や足は、寄せ方を弱めて特徴を残しました。武器と盾は、もとの大きさのままです。');
