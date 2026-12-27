@@ -24,7 +24,8 @@ else:
     for f in (out/"sets").glob("*.pck"): shutil.copy2(f, site/"sets"/f.name)
 (site/"receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1)+"\n")
 for name in ("index.js", "index.audio.worklet.js", "index.audio.position.worklet.js", "index.icon.png", "index.apple-touch-icon.png"): shutil.copy2(engine/name, site/name)
-examples = json.loads((here/"examples.json").read_text())
+examples = [] # r3 は食い込みを測っていない(r2 までの例は examples.json)
+body = json.loads((here/"body.json").read_text())["types"]; facts.update(group={k: v["group"] for k, v in body.items()}, girth={k: v["girth"] for k, v in body.items()})
 for folder, names in (("stand", facts["order"]), ("clash", [e["id"] for e in examples])):
     for n in names:
         for when in ("now", "new"): Image.open(pics/folder/f"{n}-{when}.png").convert("RGB").save(site/"img"/f"{n}-{when}.webp", quality=82, method=6)
@@ -35,7 +36,7 @@ def swap(pattern, new):
     html, n = re.subn(pattern, lambda _: new, html, flags=re.S); assert n == 1, (pattern, n)
 a = html.index("<style>", html.index("</noscript>")); b = html.index('<script src="index.js"></script>')
 html = html[:a]+(here/"controls.html").read_text(encoding="utf-8").replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))+html[b:]
-swap(r"<title>.*?</title>", "<title>頭身をそろえる試作 | SERA</title>")
+swap(r"<title>.*?</title>", "<title>体のバランスをそろえる試作 | SERA</title>")
 swap(r"user-scalable=no, initial-scale=1\.0", "initial-scale=1.0, viewport-fit=cover")
 html = html.replace('src="index.png"', 'src="index.icon.png"')
 swap(r'"index\.pck":\d+', f'"base.pck":{receipt["base"]["bytes"]}'); html = re.sub(r'"mainPack":"[^"]*",?', "", html)

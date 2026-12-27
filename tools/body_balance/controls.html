@@ -57,17 +57,18 @@ button:focus-visible,select:focus-visible,a:focus-visible,.list:focus-visible{ou
 #stands{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(4,1fr);overflow:auto;align-content:start}.stand img{flex:none}#seg{max-width:460px}#size{max-width:460px}}
 @media(max-height:680px) and (max-width:859px){#panel{height:calc(236px + var(--foot))}}
 </style>
-<header id="head"><a href="../../../../index.html">← 一覧</a><h1>頭身をそろえる試作</h1><span>試作・本編には未反映</span></header>
+<header id="head"><a href="../../../../index.html">← 一覧</a><h1>体のバランスをそろえる試作</h1><span>試作・本編には未反映</span></header>
 <section id="mode" aria-label="見くらべ"><div id="seg" role="group"><button data-mode="now">今の本編</button><button data-mode="new">試作</button><button data-mode="both">並べる</button></div><div id="size"></div></section>
 <div id="views" role="group" aria-label="向き"><button data-view="0">正面</button><button data-view="30">斜め</button><button data-view="90">側面</button><button data-view="180">背面</button><u></u><button id="reset">全体</button></div>
 <div id="tags" hidden aria-hidden="true"><span><em>今の本編</em></span><span><em>試作</em></span></div>
 <section id="panel" aria-label="操作">
- <div id="tabs" role="tablist"><button role="tab" data-tab="unit">機体</button><button role="tab" data-tab="clash">干渉の例</button><button role="tab" data-tab="swap">組み換え</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
+ <div id="tabs" role="tablist"><button role="tab" data-tab="unit">機体</button><button role="tab" data-tab="clash" hidden>干渉の例</button><button role="tab" data-tab="face">頭</button><button role="tab" data-tab="swap">組み換え</button><button role="tab" data-tab="move">動き</button><button role="tab" data-tab="info">説明</button><button id="grow" aria-expanded="false">広げる</button></div>
  <div class="page" id="unit"><div class="list" id="stands" tabindex="0"></div></div>
  <div class="page" id="clash" hidden>
   <div class="page" id="all"><div id="sorts" role="group" aria-label="絞り込み"></div><div class="list" id="cards" tabindex="0"></div></div>
   <div class="page" id="single" hidden><div class="list" id="one" tabindex="0"></div><div class="foot"><button id="back">一覧へ</button><button id="prev">前の例</button><button id="next">次の例</button><button id="run">動かす</button></div></div>
  </div>
+ <div class="page" id="face" hidden><div class="list" tabindex="0"><div class="grid"><button data-heads="0">おすすめ</button><button data-heads="5">5頭身</button><button data-heads="6">6頭身</button></div><p id="faces" style="margin:12px 2px;font-size:13px;line-height:1.7"></p></div></div>
  <div class="page" id="swap" hidden><div class="list" id="fields" tabindex="0"></div><div class="foot"><button id="undo">1つ戻す</button><button id="dice">おまかせで組む</button></div></div>
  <div class="page" id="move" hidden><div class="list" tabindex="0"><div class="grid" id="clips"></div><div class="grid"><button id="play">停止</button><button id="step">1コマ送る</button><button id="speed">速さ 1×</button></div><div class="grid"><button data-toggle="lines" aria-pressed="true">目安線</button><button data-toggle="weapon" aria-pressed="true">剣と盾</button><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="floor" aria-pressed="true">床</button></div></div></div>
  <div class="page" id="info" hidden><div class="list" id="about" tabindex="0"></div></div>
@@ -83,7 +84,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  const CLIPS=[['nexus','立ち姿'],['wait','待機'],['front','前進'],['boost','ブースト'],['back','後退'],['left','左へ'],['right','右へ'],['guard','ガード'],['strike1','攻撃1'],['strike2','攻撃2'],['strike3','攻撃3']];
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
  const own=id=>[id,id,id,id,D.booster[id],'AMB','AMB'];
- let ready=false,worn=own('TAR'),shown=null,mode='both',state={},size=null,example=null,speed=1,past=[],got=new Set(),work=null,next=null;
+ let ready=false,worn=own('WHT'),shown=null,mode='both',state={},size=null,example=null,speed=1,heads=0,past=[],got=new Set(),work=null,next=null;
  const send=(...a)=>{if(ready)window.balanceCommand(...a)},say=t=>{$('busy').hidden=!t;if(t)$('busy').textContent=t};
  // Godot は canvas の実画素を読む。表示の大きさは CSS が持つ。
  const canvas=$('canvas'),fit=()=>{if(innerWidth<860&&!$('panel').classList.contains('big'))document.documentElement.style.setProperty('--panel',Math.ceil($('panel').getBoundingClientRect().height)+'px');
@@ -125,7 +126,7 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('tags').hidden=mode!=='both';
   if(size){const f=(raw,label,on)=>{const s=raw.map(v=>Math.round(v*1000)/1000+1e-6);const n=el('span',null,on?'on':'');n.append(el('i',label+' '),el('b',`${s[0].toFixed(2)}m・${(s[0]/(s[0]-s[1])).toFixed(1)}頭身`));return n};$('size').replaceChildren(f(size[0],'今',mode!=='new'),f(size[1],'試作',mode!=='now'))}
   all('.stand').forEach(b=>{const id=b.dataset.id,v=mode==='now'?'now':'new',src=`img/${id}-${v}.webp`,img=b.querySelector('img');if(img.getAttribute('src')!==src)img.src=src;b.setAttribute('aria-pressed',String(!example&&KEYS.slice(0,4).every((s,k)=>worn[k]===id)));
-   const[h,m]=D.body[id];b.querySelector('small').textContent=v==='now'?`${h.toFixed(1)}頭身 ${m.toFixed(2)}m`:`${id==='PAK'?'6.3':'6.0'}頭身 1.93m`});
+   const[h,m]=D.body[id],n=D.after[id][heads||D.group[id]];b.querySelector('small').textContent=v==='now'?`${h.toFixed(1)}頭身 ${m.toFixed(2)}m`:`${n[0].toFixed(1)}頭身 ${n[1].toFixed(2)}m`});
   KEYS.forEach((s,k)=>{const f=$('f-'+s);if(f)f.value=worn[k]});
   const full=KEYS.slice(0,4).every((s,k)=>worn[k]===worn[0])&&D.options.legs.includes(worn[0]);$('f-all').value=full?worn[0]:'';
   $('undo').disabled=!past.length;$('single').hidden=!example;$('all').hidden=!!example;if(example)detail();
@@ -156,25 +157,28 @@ window.balanceErrors=[];addEventListener('error',e=>window.balanceErrors.push(St
  KEYS.forEach((s,k)=>field(s,SLOTS[s],D.options[s]).onchange=e=>{const n=worn.slice();n[k]=e.target.value;n[5]=n[6]='AMB';wear(n)});
  $('undo').onclick=()=>{const p=past.pop();if(p)put([...p.slice(0,5),'AMB','AMB'])};
  $('dice').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)],few=D.order;wear([...KEYS.slice(0,4).map(()=>pick(few)),D.booster[pick(few)],'AMB','AMB'])};
+ // 頭
+ {const five=D.order.filter(i=>i!=='PAK'&&D.group[i]===5).map(name).join('、'),six=D.order.filter(i=>i!=='PAK'&&D.group[i]===6).map(name).join('、');$('faces').textContent=`「おすすめ」は、${five}が5頭身、${six}が6頭身です。スカベンジャーは変えません。「機体」の一覧の絵は「おすすめ」の大きさです。`}
+ const face=n=>{heads=n;all('[data-heads]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.heads===n)));send('heads',n);paint()};
+ all('[data-heads]').forEach(b=>b.onclick=()=>{window.balanceWorn=json=>{const t=JSON.parse(json);size=t.size;paint()};face(+b.dataset.heads)});all('[data-heads]')[0].setAttribute('aria-pressed','true');
  // 動き
  for(const[id,t]of CLIPS){const b=el('button',t);b.dataset.clip=id;b.onclick=()=>{if(example){example=null;paint()}send('clip',id)};$('clips').append(b)}
  $('play').onclick=()=>send('play',!state.playing);$('step').onclick=()=>send('step',1);$('speed').onclick=()=>{speed={1:.5,.5:.25,.25:1}[speed];$('speed').textContent=`速さ ${speed}×`;send('speed',speed)};
  all('[data-toggle]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));send(b.dataset.toggle,on)});
  all('[data-view]').forEach(b=>b.onclick=()=>send('view',Number(b.dataset.view)));$('reset').onclick=()=>send('reset');
  // 説明
- {const t=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));t.append(x)};r('th','機体','今の頭身','今の身長','体','頭');for(const i of D.order){const[h,m,b,k]=D.body[i];r('td',name(i),h.toFixed(1),m.toFixed(2)+'m',Math.round(b*100)+'%',Math.round(k*100)+'%')}
-  const c=D.count,add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x));
-  add('そろえたもの','スカベンジャーより頭身の低い14機を、6.0頭身・1.93mにそろえました。身長はスカベンジャーと同じです。スカベンジャー（6.3頭身）は比べるために入れてあり、大きさは変えていません。耳、角、アンテナは高さに数えません。',Object.assign(el('a','前の版（6.3頭身にそろえた試作）を開く'),{href:'../r1/index.html',style:'color:var(--go);display:inline-block;padding:12px 0'}));
-  add('残した個性','脚の長さの割合、肩幅、太さ、装甲の形は変えていません。武器と盾は、もとの大きさのままです。');
-  add('変えた大きさ',t);
-  add('混ぜて組んだ時','脚の長さの違いが残るため、身長と頭身は少しずれます。この15機どうしなら、今は4.1〜7.8頭身・1.66〜2.49m、試作は5.0〜7.3頭身・1.59〜2.23mの間です。');
-  add('食い込みの数え方',`1か所だけ替えた${c.sets.toLocaleString()}組を、待機、前進、ブースト、攻撃、ガードで計算しました。もとの機体のままでも重なっている分を差し引いて、2cm以上深く食い込む組は、今${c.deep[0].toLocaleString()}組、試作${c.deep[1].toLocaleString()}組。5cm以上は、今${c.deeper[0].toLocaleString()}組、試作${c.deeper[1].toLocaleString()}組です。全体の数は計算による目安で、「干渉の例」の${D.examples.length}組は、1組ずつ動かして測りました。2か所以上替えた組は数えていません。`,'試作で2cm以上深くなる134組のうち38組は、体を85%に縮めたボルトがらみです。');
-  add('この画面について',`ゲーム本編 ${D.game} の機体、動き、描画をそのまま使い、大きさだけを変えて見せています。その後に本編へ入った、肩の「中継ぎ」は付いていません。試作の大きさは、ゲームにも配信中のアプリにも入っていません。剣と盾は標準の1組だけです。実際のAndroidのスマホではまだ確かめていません。`,'1本指で回転、2本指で移動と拡大。目安線は、試作の14機でそろえた頭のてっぺん（赤）とあご（青）の高さです。')}
+ {const t=el('table'),r=(c,...v)=>{const x=el('tr');v.forEach(s=>x.append(el(c,s)));t.append(x)},pc=v=>Math.round(Math.sqrt(v[0]*v[1])*100)+'%';r('th','機体','胸','腹','腰','腿','すね');for(const i of D.order){if(i==='PAK')continue;const g=D.girth[i];r('td',name(i),pc(g.core[2]),pc(g.core[1]),pc(g.core[0]),pc(g.leg[1]),pc(g.leg[0]))}
+  const add=(h,...p)=>$('about').append(el('h2',h),...p.map(x=>typeof x==='string'?el('p',x):x)),link=(t,u)=>Object.assign(el('a',t),{href:u,style:'color:var(--go);display:inline-block;padding:12px 14px 0 0'});
+  add('そろえたもの','7機の体を、スカベンジャーのバランスへ寄せました。首、肩、腰、膝、足首の高さはスカベンジャーと同じです。胸、腹、腰、腿、すね、腕の太さは、同じ高さどうしを比べて寄せています。',link('前の版（6頭身・一律の倍率）','../r2/index.html'),link('前の版（6.3頭身）','../r1/index.html'));
+  add('太さの変化（今を100%とした、幅と厚みの平均）',t);
+  add('残した個性','バニー系（タルトバニー、ボクサーバニー、フジバニー、サクラバニー）と錆系（ティン、ウインチ、ボルト）は、個性を残すため今の体型のままです。ネオンは、肩と股の幅を少し狭くしています。装甲の形、肩の張り出し、大きな手や足は、寄せ方を弱めて特徴を残しました。武器と盾は、もとの大きさのままです。');
+  add('組み換え','7機とスカベンジャーのパーツは、混ぜても関節の高さが同じです。ほかの機体のパーツは今の大きさのままなので、混ぜると背の高さや体つきがそろわないことがあります。');
+  add('この画面について',`ゲーム本編 ${D.game} の機体と動きを使い、見える形だけを変えています。その後に本編へ入った、肩の「中継ぎ」は付いていません。試作の体は、ゲームにも配信中のアプリにも入っていません。パーツどうしの食い込みは、この版ではまだ測っていません。実際のAndroidのスマホでも確かめていません。`,'1本指で回転、2本指で移動と拡大。目安線は、スカベンジャーのあご（赤）と股（青）の高さです。')}
  cards();page('unit');paint();
- window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='頭身をそろえる試作 | SERA')document.title='頭身をそろえる試作 | SERA';
+ window.balanceState=json=>{state=window.balanceLast=JSON.parse(json);if(document.title!=='体のバランスをそろえる試作 | SERA')document.title='体のバランスをそろえる試作 | SERA';
   all('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===state.clip)));$('play').textContent=state.playing?'停止':'再生';if(example)$('run').textContent=state.playing?'止める':'動かす';$('step').disabled=$('play').disabled=state.clip==='nexus';
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(state.yaw-b.dataset.view)<1)))};
- window.balanceReady=()=>{ready=true;fit();const ex=D.examples.find(e=>e.id===ask.get('ex')),m=ask.get('m');setMode(ex?'new':'both');if(ex)open(ex);else put(own(D.order.includes(m)||D.options.legs.includes(m)?m:'TAR'))};
+ window.balanceReady=()=>{ready=true;fit();const ex=D.examples.find(e=>e.id===ask.get('ex')),m=ask.get('m');setMode(ex?'new':'both');if(ex)open(ex);else put(own(D.order.includes(m)||D.options.legs.includes(m)?m:'WHT'))};
  window.seraBoot={progress:(a,b)=>{if(!ready&&b)say('読み込んでいます… '+Math.round(a/b*100)+'%')},started:()=>{},fail:e=>{say('起動できませんでした。ページを開き直してください。（'+String(e).slice(0,140)+'）');window.balanceErrors.push(String(e))}};
 })();
 </script>

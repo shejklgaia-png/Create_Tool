@@ -4,9 +4,9 @@ const {chromium}=require('playwright');(async()=>{
  const p=await b.newPage({viewport:{width:300,height:640},deviceScaleFactor:.6});const log=[];p.on('console',m=>{if(['error','warning'].includes(m.type()))log.push(m.text().slice(0,200))});p.on('pageerror',e=>log.push('PAGE '+e.message));p.on('crash',()=>console.log('CRASH',lane));p.on('framenavigated',f=>log.push('NAV '+f.url()));p.on('requestfailed',r=>log.push('FAIL '+r.url()));
  const idle=async()=>{await p.waitForFunction(()=>window.balanceLast&&document.getElementById('busy').hidden,null,{timeout:40000})};
  const values=()=>p.$$eval('#fields select',s=>s.slice(1).map(x=>x.value).join('/'));
- await p.goto('http://localhost:8765/previews/modeling/body-balance/r2/index.html?m=PAK');await idle();let done=0,bad=[];
- const cards=await p.$$eval('.clash',c=>c.length);await p.click('[data-tab=clash]');
- const E=JSON.parse(require('fs').readFileSync(''+__dirname+'/../examples.json'));if(cards!==E.length)bad.push('例の数 '+cards);
+ await p.goto('http://localhost:8765/previews/modeling/body-balance/r3/index.html?m=PAK');await idle();let done=0,bad=[];
+ 
+ const E=JSON.parse(require('fs').readFileSync(''+__dirname+'/../examples.json'));
  if(what==='ex')for(let i=lane;i<E.length;i+=n){await p.evaluate(k=>document.querySelectorAll('.clash')[k].click(),i);await p.waitForTimeout(60);await idle();const v=await values(),h=await p.textContent('#one h2'),s=await p.evaluate(()=>window.balanceLast);if(v!==E[i].ids.slice(0,5).map((x,k)=>k===4&&(E[i].ids[0]==='NEON'||E[i].ids[1]==='S04')?'NONE':x).join('/'))bad.push(E[i].id+' '+v);done++}
  const F=JSON.parse(require('fs').readFileSync(''+__dirname+'/../facts.json')),jobs=[];for(const s of['head','torso','arms','legs','booster'])for(const v of F.options[s])jobs.push([s,v]);
  await p.click('[data-tab=swap]');p.setDefaultTimeout(15000);let worn=0;if(what==='part')for(let i=lane;i<jobs.length;i+=n){const[s,v]=jobs[i];if(s==='booster')await p.selectOption('#f-all',F.options.legs.includes(v)&&F.booster[v]===v?v:'PAK').then(()=>p.waitForTimeout(60)).then(idle);await p.selectOption('#f-'+s,v);await p.waitForTimeout(60);await idle();const got=await p.$eval('#f-'+s,x=>x.value);if(got!==v)bad.push(s+' '+v+' → '+got);worn++;if(worn%15===0)console.log(lane,worn,Math.round((Date.now()-t0)/1000)+'s',await p.evaluate(()=>Math.round((performance.memory||{}).usedJSHeapSize/1e6)))}

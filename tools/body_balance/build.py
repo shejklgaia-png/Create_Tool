@@ -11,7 +11,7 @@ root, stage, godot, out = [Path(a).resolve() for a in sys.argv[1:5]]; here = Pat
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 stage.mkdir(parents=True); (out/"sets").mkdir(parents=True)
 extra = Path(sys.argv[5]).resolve() if len(sys.argv) > 5 else None; more = json.loads((extra/"viewer.json").read_text()) if extra else dict(scene="balance_viewer.gd", files=[])
-MINE = {n: here/n for n in ("balance_viewer.gd", "balance_puppet.gd", "fit.json")} | {n: extra/n for n in more["files"]}
+MINE = {n: here/n for n in ("balance_viewer.gd", "balance_puppet.gd", "fit.json", "body.json")} | {n: extra/n for n in more["files"]}
 for name, src in (*MINE.items(), ("set_packs.gd", here/"set_packs.gd")): shutil.copy2(src, stage/name)
 refs = lambda p: re.findall(r'res://([^"\'\s]+)', p.read_text(encoding="utf-8"))
 todo, seen = [r for n in MINE if n.endswith(".gd") for r in refs(stage/n)]+["models/modular/SERA_Sword_1000T.glb", "models/modular/SERA_Shield_1000T.glb"], {}

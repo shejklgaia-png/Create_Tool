@@ -62,6 +62,10 @@ func _ready() -> void:
 	heads = data.heads
 	goal = data.goal
 	soles = data.soles
+	var body := {}
+	if FileAccess.file_exists("res://body.json"): # 体のバランスを部位ごとに寄せる版(r3)
+		body = JSON.parse_string(FileAccess.get_file_as_string("res://body.json"))
+		goal = [1.619, 1.046]
 	Lighting.install(self)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -83,6 +87,7 @@ func _ready() -> void:
 		var doll: Node3D = Puppet.new()
 		doll.name = ["Trial", "Now"][k]
 		doll.fit = fit
+		doll.shape = body
 		doll.mix = 1.0 - k
 		stage.add_child(doll)
 		dolls.append(doll)
@@ -190,7 +195,7 @@ func _tell(ids: Array) -> void:
 	for m in 2:
 		doll.mix = m
 		doll.sync()
-		var stand: float = sole + (Puppet.FLOOR - sole) * (1.0 - doll.factor("legs")) # 足の裏も脚と一緒に縮む
+		var stand: float = sole + (Puppet.FLOOR - sole) * (1.0 - (doll.factor("legs") if doll.shape.is_empty() else 1.0)) # 足の裏も脚と一緒に縮む
 		var at: float = doll.place(head).origin.y - stand
 		if heads.has(id):
 			var k: float = doll.factor("head")
@@ -365,6 +370,11 @@ func _command(args: Array) -> void:
 			speed = clampf(float(value), 0.1, 1.0)
 		"trial":
 			dolls[0].mix = 1.0 if bool(value) else 0.0
+		"heads":
+			for doll in dolls:
+				doll.heads = int(value)
+			_tell([])
+			_play(clip)
 		"beside":
 			beside = bool(value)
 			dolls[1].visible = beside
@@ -529,6 +539,7 @@ func _still(asked: PackedStringArray) -> void:
 			_show()
 			load("res://dump.gd").write(dolls[0], job.dump)
 		dolls[0].mix = float(job.get("mix", 1.0))
+		dolls[0].heads = int(job.get("heads", 0))
 		for line in lines:
 			line.visible = bool(job.get("lines", false))
 		floor_grid.visible = bool(job.get("floor", false))

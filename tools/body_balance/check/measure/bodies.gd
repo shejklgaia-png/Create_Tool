@@ -32,6 +32,10 @@ func _initialize() -> void:
 		for b: Node3D in rig.bones.values():
 			var p := inv * b.global_position
 			joints[String(b.name)] = [p.x, p.y, p.z]
+		for b: Node3D in rig.get_node("Waist").find_children("*", "Node3D", true, false):
+			if not b is MeshInstance3D and not joints.has(String(b.name)):
+				var p := inv * b.global_position
+				joints[String(b.name)] = [p.x, p.y, p.z]
 		var head := JSON.stringify({"id": id, "worn": SLOTS.map(func(s: String) -> String: return gear.current_for(s)), "lift": lift, "parts": shown, "joints": joints}).to_utf8_buffer()
 		file.store_32(head.size()); file.store_buffer(head)
 		for c: PackedByteArray in chunks:

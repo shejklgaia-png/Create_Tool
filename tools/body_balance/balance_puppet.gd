@@ -22,6 +22,14 @@ var kits := {}
 ## 腕ごとの伸び(reach.json)。{胴の型式: {face, least, most, arms: {腕の型式: [外装の始まり, 外, 下]}}}
 var reach := {}
 var plates: Array[MeshInstance3D] = []
+## 体のバランスを部位ごとに寄せる値(body.json)。空なら fit の一律の倍率だけを使う。
+var shape := {}
+## 頭の大きさ。0 = 機体ごとのおすすめ、5 か 6 = その頭身
+var heads := 0
+var _bone: Array[int] = [] # 付いている骨の番号(部品に重ねた半透明の殻は、部品の親の骨までたどる)
+var _palms := {} # 手の骨の番号 → 手のひらの点
+var _soles: Array = [] # [足の骨の番号, 元の足裏の点, 変えた後の点]
+static var _bent := {} # 変形したメッシュの控え
 var _src: Array[Node3D] = []
 var _up: PackedInt32Array = []
 var _edge: PackedStringArray = [] # 親からの長さに掛ける部位
@@ -38,6 +46,11 @@ func follow(target: Node3D) -> void:
 func factor(slot: String) -> float:
 	if not slot in ["head", "torso", "arms", "legs", "booster"]:
 		return 1.0
+	if not shape.is_empty():
+		var type: Dictionary = shape.types.get(gear.current_for(slot), {})
+		if type.is_empty() or not slot in ["head", "booster"]:
+			return 1.0
+		return lerpf(1.0, float(type.head[str(heads if heads > 0 else int(type.group))]) if slot == "head" else _pack(type), mix)
 	var pair: Array = fit.get(gear.current_for(slot), [1.0, 1.0])
 	return lerpf(1.0, float(pair[1 if slot == "head" else 0]), mix)
 
@@ -53,6 +66,12 @@ func rebuild() -> void:
 	_walk(rig.get_node("Waist"), -1, "legs")
 	_plates()
 	_at.resize(_src.size())
+	_bone.clear()
+	for i in _src.size():
+		var b := _up[i]
+		while b >= 0 and _src[b] is MeshInstance3D: b = _up[b]
+		_bone.append(b)
+	_feet()
 	for i in _src.size():
 		if _side[i] is String:
 			_side[i] = _src.find(rig.get_node("Waist/Torso/Chest/" + _side[i]))
@@ -122,6 +141,9 @@ func sync() -> void:
 		if not is_instance_valid(node) or not node.is_inside_tree():
 			rebuild()
 			return
+	if not shape.is_empty() and mix > 0.5:
+		_sync_shape()
+		return
 	var k := {"weapon": 1.0}
 	for slot in ["head", "torso", "arms", "legs", "booster"]:
 		k[slot] = factor(slot)
@@ -156,6 +178,240 @@ func sync() -> void:
 	for plate in plates:
 		plate.transform = on
 		plate.visible = only.is_empty() or "relay" in only
+
+## ---- 体のバランスを寄せる ----
+## 背負い物は、胸の太さの変化に合わせて一律に。
+static func _pack(type: Dictionary) -> float:
+	var row: Array = type.core[8]
+	return clampf(sqrt(float(row[0]) * float(row[1])), 0.7, 1.25)
+
+const CHAINS := {"core": ["Waist", "Torso", "Chest", "Neck"], "leg": ["Thigh_R", "LowerLeg_R", "Foot_R"], "arm": ["UpperArm_R", "Forearm_R", "Hand_R"]}
+
+func _type(slot: String) -> String:
+	var at := ["head", "torso", "arms", "legs", "booster"].find(slot)
+	var id: String = _worn[at] if at >= 0 else ""
+	return id if shape.types.has(id) and slot in ["torso", "arms", "legs"] else ""
+
+## 寄せる先の関節の位置。ふつうはスカベンジャーと同じ。機体ごとに変える所だけ goal に書いてある。
+func _goal(id: String, name_: String) -> Vector3:
+	return _v(shape.types[id].get("goal", {}).get(name_, shape.types.PAK.joints[name_]))
+
+static func _v(a: Array) -> Vector3:
+	return Vector3(a[0], a[1], a[2])
+
+## 基準姿勢の点 p(床から)が、寄せた後にどこへ行くか。[位置, その場の倍率]
+## at は付いている骨の位置。左右はこれで決める(すねの内側は中心線を越えるので、点の位置では決めない)。
+func _warp(id: String, chain: String, p: Vector3, at: Vector3) -> Array:
+	var type: Dictionary = shape.types[id]
+	var side := -1.0 if chain != "core" and at.x < 0.0 else 1.0
+	p.x *= side
+	var along := 0 if chain == "arm" else 1
+	var wide := 1 if chain == "arm" else 0
+	var names: Array = CHAINS[chain]
+	var a: Array[Vector3] = []
+	var b: Array[Vector3] = []
+	for n: String in names:
+		a.append(_v(type.joints[n])); b.append(_goal(id, n))
+	if a[0][along] > a[-1][along]:
+		a.reverse(); b.reverse()
+	var t: float = p[along]
+	var last := a.size() - 1
+	var g := 0
+	while g < last - 1 and t > a[g + 1][along]:
+		g += 1
+	var slope: float = (b[g + 1][along] - b[g][along]) / (a[g + 1][along] - a[g][along])
+	var w := clampf((t - a[g][along]) / (a[g + 1][along] - a[g][along]), 0.0, 1.0)
+	var from := a[g].lerp(a[g + 1], w)
+	var to := b[g].lerp(b[g + 1], w)
+	var out := Vector3.ZERO
+	if t < a[0][along]:
+		slope = clampf(slope, 0.6, 1.05 if chain == "core" else 1.6)
+		out[along] = b[0][along] + (t - a[0][along]) * slope
+	elif t > a[last][along]:
+		slope = clampf(slope, 0.6, 1.05 if chain == "core" else 1.6)
+		out[along] = b[last][along] + (t - a[last][along]) * slope
+	else:
+		out[along] = to[along]
+	var knots: Array = shape.knots[chain]
+	var rows: Array = type[chain]
+	var u := clampf((out[along] - float(knots[0])) / (float(knots[1]) - float(knots[0])), 0.0, rows.size() - 1.0)
+	var r := mini(int(u), rows.size() - 2)
+	var size := Vector3.ONE * slope
+	size[wide] = lerpf(rows[r][0], rows[r + 1][0], u - r)
+	size.z = lerpf(rows[r][1], rows[r + 1][1], u - r)
+	if chain == "core":
+		from.x = 0.0; to.x = 0.0
+	for c: int in [wide, 2]:
+		out[c] = to[c] + (p[c] - from[c]) * size[c]
+	out.x *= side
+	return [out, size]
+
+## 骨の名前と部位から、どの連なりで測るか。手と足は1つの倍率なので別。
+static func _chain(bone: String, slot: String) -> String:
+	if slot == "arms" and bone != "Chest": return "arm"
+	if slot == "legs" and bone != "Waist": return "leg"
+	return "core"
+
+func _block(id: String, bone: String) -> Vector3:
+	return _v(shape.types[id].foot) if bone.begins_with("Foot") else Vector3.ONE * float(shape.types[id].hand)
+
+static func _tip(bone: String) -> bool:
+	return bone.begins_with("Foot") or bone.begins_with("Hand") or bone.contains("Digit") or bone.contains("Thumb") or bone.contains("Toe")
+
+## 親の骨から見た off が、寄せた後にどうなるか。
+func _step(i: int, off: Vector3) -> Vector3:
+	var name_ := String(_src[i].name)
+	var bone := String(_src[_up[i]].name)
+	var slot := _edge[i]
+	var id := _type(slot)
+	if slot in ["head", "booster"]:
+		return off * factor(slot)
+	if id == "":
+		return off
+	var here: Dictionary = shape.types[id].joints
+	var pak: Dictionary = shape.types.PAK.joints
+	if _palms.has(_up[i]) and _own[i] == "weapon": # 武器は大きさを変えず、手のひらが動いた分だけ動かす
+		var palm: Vector3 = _palms[_up[i]]
+		return off + palm * (_block(id, "Hand") - Vector3.ONE)
+	if _tip(bone):
+		return off * _block(id, "Foot" if slot == "legs" else "Hand")
+	if name_.get_slice("_", 0) in ["Waist", "Torso", "Chest", "Neck", "Shoulder", "UpperArm", "Forearm", "Hand", "Thigh", "LowerLeg", "Foot"] and pak.has(bone):
+		var plain := _goal(id, name_) - _goal(id, bone)
+		plain.x *= float(shape.types[id].narrow.get(name_.get_slice("_", 0), 1.0))
+		var other := _worn[0 if name_ == "Neck" else 2] as String
+		if name_ in ["Neck", "Shoulder_L", "Shoulder_R"] and shape.types.has(other):
+			return plain
+		var size: Vector3 = _warp(id, _chain(bone, slot), _v(here[bone]), _v(here[bone]))[1]
+		return plain + size * (off - _v(here[name_]) + _v(here[bone]))
+	if not here.has(bone):
+		return off
+	var chain := _chain(bone, slot)
+	var root_: Vector3 = _v(here[bone])
+	if here.has(name_):
+		var q := _warp(id, chain, _v(here[name_]), root_)
+		return q[0] - _warp(id, chain, root_, root_)[0] + q[1] * (off - _v(here[name_]) + root_)
+	return _warp(id, chain, root_ + off, root_)[0] - _warp(id, chain, root_, root_)[0]
+
+func _bend(node: MeshInstance3D, bone: Node3D, slot: String) -> Mesh:
+	var id := _type(slot)
+	var joint := String(bone.name)
+	var on := bone.global_transform.affine_inverse() * node.global_transform
+	var key := "%d/%s/%s" % [node.mesh.get_instance_id(), id, joint]
+	if _bent.has(key):
+		return _bent[key]
+	var tip := _tip(joint)
+	var chain := _chain(joint, slot)
+	var root_ := Vector3.ZERO if tip else _v(shape.types[id].joints[joint])
+	var new_root: Vector3 = Vector3.ZERO if tip else _warp(id, chain, root_, root_)[0]
+	var made := ArrayMesh.new()
+	for s in node.mesh.get_surface_count():
+		var data := node.mesh.surface_get_arrays(s)
+		var at: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var up: PackedVector3Array = data[Mesh.ARRAY_NORMAL] if data[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
+		for i in at.size():
+			var p := on * at[i]
+			var size := Vector3.ONE
+			if tip:
+				size = _block(id, "Foot" if slot == "legs" else "Hand")
+				p *= size
+			else:
+				var q := _warp(id, chain, root_ + p, root_)
+				p = q[0] - new_root
+				size = q[1]
+			at[i] = p
+			if i < up.size():
+				up[i] = ((on.basis * up[i]) / size).normalized()
+		data[Mesh.ARRAY_VERTEX] = at
+		if not up.is_empty(): data[Mesh.ARRAY_NORMAL] = up
+		var kept: int = node.mesh.surface_get_format(s) & (0xfff << Mesh.ARRAY_FORMAT_CUSTOM_BASE)
+		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data, [], {}, kept)
+		made.surface_set_material(s, node.mesh.surface_get_material(s))
+	for key_ in node.mesh.get_meta_list(): made.set_meta(key_, node.mesh.get_meta(key_))
+	_bent[key] = made
+	return made
+
+## 足裏の点。寄せた後も、元と同じ高さで床に付くように使う。
+func _feet() -> void:
+	_soles.clear()
+	_palms.clear()
+	if not shape.is_empty() and _type("arms") != "":
+		for i in _src.size():
+			if not String(_src[i].name) in ["Hand_L", "Hand_R"]: continue
+			var box := AABB()
+			var found := false
+			for m in _src[i].find_children("*", "MeshInstance3D", true, false):
+				if m.mesh == null or not m.visible or str(m.get_meta("sera_equipment_slot", "")) != "arms" or str(m.get_meta("sera_equipment_set", "")) != _worn[2]: continue
+				var here: AABB = (_src[i].global_transform.affine_inverse() * m.global_transform) * m.get_aabb()
+				box = box.merge(here) if found else here
+				found = true
+			if found: _palms[i] = box.get_center()
+	if shape.is_empty() or _type("legs") == "":
+		return
+	var size := _v(shape.types[_type("legs")].foot)
+	for i in _src.size():
+		if not String(_src[i].name) in ["Foot_L", "Foot_R"]: continue
+		var pts := PackedVector3Array()
+		for m in rig.find_children("*", "MeshInstance3D", true, false):
+			if m.mesh == null or not m.is_visible_in_tree() and rig.is_visible_in_tree() or not _src[i].is_ancestor_of(m) or str(m.get_meta("sera_equipment_set", "")) != _worn[3]: continue
+			var on: Transform3D = _src[i].global_transform.affine_inverse() * m.global_transform
+			var all_: PackedVector3Array = m.mesh.get_faces()
+			for dir: Vector3 in [Vector3(0, -1, 0), Vector3(0, -1, 1), Vector3(0, -1, -1), Vector3(1, -1, 0), Vector3(-1, -1, 0), Vector3(1, -1, 1), Vector3(-1, -1, 1), Vector3(1, -1, -1), Vector3(-1, -1, -1), Vector3(0, -0.4, 1), Vector3(0, -0.4, -1)]:
+				var most := -INF
+				var best := Vector3.ZERO
+				for p in all_:
+					var d := (on * p).dot(dir)
+					if d > most: most = d; best = on * p
+				if most > -INF: pts.append(best)
+		var after := PackedVector3Array()
+		for p in pts: after.append(p * size)
+		_soles.append([i, pts, after])
+
+func _sync_shape() -> void:
+	var seen: Array[bool] = []
+	seen.resize(_src.size())
+	for i in _src.size():
+		var node := _src[i]
+		var up := _up[i]
+		seen[i] = node.visible and (up < 0 or seen[up])
+		if up < 0:
+			_at[i] = node.global_position
+			continue
+		var turn := _src[up].global_transform.basis.orthonormalized()
+		var off := turn.inverse() * (node.global_position - _src[up].global_position)
+		if _copy[i] != null and _type(_own[i]) != "" and _bendable(i):
+			_at[i] = _at[_bone[i]]
+		else:
+			_at[i] = _at[up] + turn * _step(i, off)
+	var was := INF
+	var now := INF
+	for foot: Array in _soles:
+		var turn := _src[foot[0]].global_transform.basis.orthonormalized()
+		for p: Vector3 in foot[1]: was = minf(was, _src[foot[0]].global_position.y + (turn * p).y)
+		for p: Vector3 in foot[2]: now = minf(now, _at[foot[0]].y + (turn * p).y)
+	var lift := Vector3.UP * (was - now) if was < INF else Vector3.ZERO
+	for i in _src.size():
+		_at[i] += lift
+	for i in _src.size():
+		var copy: MeshInstance3D = _copy[i]
+		if copy == null: continue
+		var node: MeshInstance3D = _src[i]
+		copy.visible = seen[i] and node.mesh != null and not (bare and _own[i] == "weapon") and (only.is_empty() or _own[i] in only)
+		if not copy.visible: continue
+		if copy.material_override != node.material_override: copy.material_override = node.material_override
+		if _type(_own[i]) != "" and _bendable(i):
+			var mesh := _bend(node, _src[_bone[i]], _own[i])
+			if copy.mesh != mesh: copy.mesh = mesh
+			copy.transform = Transform3D(_src[_bone[i]].global_transform.basis.orthonormalized(), _at[i])
+		else:
+			if copy.mesh != node.mesh: copy.mesh = node.mesh
+			var size := factor(_own[i])
+			var turn := node.global_transform.basis
+			copy.transform = Transform3D(Basis(turn.x * size, turn.y * size, turn.z * size), _at[i])
+
+func _bendable(i: int) -> bool:
+	if _bone[i] < 0: return false
+	var bone := String(_src[_bone[i]].name)
+	return _tip(bone) or shape.types[_type(_own[i])].joints.has(bone)
 
 ## この写しは武器か
 func holds(copy: MeshInstance3D) -> bool:
