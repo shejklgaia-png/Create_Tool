@@ -378,6 +378,17 @@
       "title": "Last Relay（174 BPM）",
       "category": "制作曲：戦闘・BREAK CIRCUIT",
       "src": "media/bgm/break-circuit-10-last-relay.mp3"
-    }
+    },
+    {"id":"steel-riot-01-piledriver","title":"STEEL RIOT 01 · Piledriver（杭打ち機の咆哮 / 160 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-01-piledriver.mp3"},
+    {"id":"steel-riot-02-tread-riot","title":"STEEL RIOT 02 · Tread Riot（履帯暴走 / 144 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-02-tread-riot.mp3"},
+    {"id":"steel-riot-03-bore-rush","title":"STEEL RIOT 03 · Bore Rush（地底突破 / 174 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-03-bore-rush.mp3"},
+    {"id":"steel-riot-04-dead-press","title":"STEEL RIOT 04 · Dead Press（圧壊寸前 / 120 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-04-dead-press.mp3"},
+    {"id":"steel-riot-05-chain-swing","title":"STEEL RIOT 05 · Chain Swing（磁力の罠 / 150 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-05-chain-swing.mp3"},
+    {"id":"steel-riot-06-wrecking-arc","title":"STEEL RIOT 06 · Wrecking Arc（鉄球の軌道 / 135 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-06-wrecking-arc.mp3"},
+    {"id":"steel-riot-07-twin-saws","title":"STEEL RIOT 07 · Twin Saws（火花の中へ / 180 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-07-twin-saws.mp3"},
+    {"id":"steel-riot-08-rail-jack","title":"STEEL RIOT 08 · Rail Jack（鋼の大脱線 / 156 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-08-rail-jack.mp3"},
+    {"id":"steel-riot-09-redline","title":"STEEL RIOT 09 · Redline（炉心臨界 / 132 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-09-redline.mp3"},
+    {"id":"steel-riot-10-still-standing","title":"STEEL RIOT 10 · Still Standing（それでも、立ち上がる / 168 BPM）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-10-still-standing.mp3"},
+    {"id":"steel-riot-digest","title":"STEEL RIOT（全10曲・100秒比較試聴）","category":"制作曲：重機戦・STEEL RIOT","src":"media/bgm/steel-riot-digest.mp3"}
   ]
 }
