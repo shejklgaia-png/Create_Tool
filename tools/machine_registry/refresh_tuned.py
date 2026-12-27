@@ -2,7 +2,7 @@
 """Bring the recordings of the machine lists up to the tuning that arrived in Motion Studio (user rule, 2026-12-26).
 usage: refresh_tuned.py GAME_ROOT STUDIO_ROOT GODOT WORK [ID ...]     no ID: every machine and weapon that is out of date
        refresh_tuned.py --since GAME_COMMIT GAME_ROOT STUDIO_ROOT GODOT WORK
-                                                                     the game's own scripts changed the moves: compare with the game at that commit
+                                                                     the game's own scripts changed the moves: compare every machine and weapon with the game at that commit
        refresh_tuned.py --check STUDIO_ROOT                          only list what is out of date; exit 1 if anything is
 A recording is out of date when its values changed, or when the calculation behind them did (sera_part_tuning.gd, patch.py).
 In that second case every machine is played with the old and the new calculation, and only the clips that move differently
@@ -173,7 +173,7 @@ def main(game, studio, godot, work, only, since=None):
     ready = [(copy, (studio/T.CODE).read_bytes(), (studio/T.PATCH).read_bytes())]+([(work/"before", *calc_before(studio), since or "HEAD")] if moved else [])
     with ThreadPoolExecutor(2) as pool: list(pool.map(lambda job: prepare(*job), ready))
     if moved:
-        book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); weapons = [m["id"] for m in book["weapons"] if m.get("pack", {}).get("tuning")]
+        book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); weapons = [m["id"] for m in book["weapons"] if m.get("pack", {}).get("tuning") or since and m.get("pack")]      # the values only shape some weapons, the game's own scripts all of them
         def play(job): i, to = job; run(f"moves-{to.name}-{i}", godot, "--headless", "--path", to, "-s", f"res://machine_registry/bake_{'weapon' if i in weapons else 'player'}.gd", "--", work/f"moves-{to.name}", i, MOVES_ONLY="1")
         ids = [m["id"] for m in book["machines"] if m["kind"] == "player" and m["state"] == "done" and m.get("pack")]+weapons; print("動きの計算が変わったので、前と後を比べる", len(ids), "件")
         with ThreadPoolExecutor(4) as pool: list(pool.map(play, [(i, to) for i in ids for to in (work/"before", copy)]))
