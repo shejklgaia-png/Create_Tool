@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a21">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data: 'self';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>ビットタラン戦のテストで分かったこと | SERA</title>
+<style>
+:root{--ink:#f3f6f6;--dim:#adc1c9;--dark:#0d171f;--pane:#172933;--thin:#304853;--a:#ffd063;--blue:#85dcde;--mark:#338ced;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--dark);scroll-padding-top:14px}
+body{margin:0;color:var(--ink);background:linear-gradient(176deg,#142630 0,#0d171f 600px);min-height:100vh;font:16px/1.7 system-ui,"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{max-width:820px;margin:auto;padding:env(safe-area-inset-top) clamp(14px,3.5vw,30px) calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+a{color:var(--blue)}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:4px}
+.back{display:inline-flex;align-items:center;min-height:56px;color:#d4e4e9;text-decoration:none;font-weight:650;font-size:14px}
+.hero{position:relative;overflow:hidden;border:1px solid #3f5662;border-radius:18px;background:linear-gradient(122deg,#182c36 0%,#29444e 63%,#53717a 100%);padding:24px clamp(18px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:8px 14px;align-items:center}
+.hero img{width:100%;height:auto;max-height:230px;object-fit:contain;filter:drop-shadow(4px 9px 15px #06111754)}
+h1{font-size:clamp(23px,5.4vw,34px);line-height:1.35;letter-spacing:-.03em;text-wrap:balance}
+.hero .wide{grid-column:1/-1;margin-top:0;font-size:15px;color:#d9e5e7}
+.hero .ver{font-size:13px;color:#c2d3d8}
+section{margin-top:44px}
+h1 span,h2 span{display:inline-block}
+svg.chart:focus:not(:focus-visible){outline:none}
+h2,h3{word-break:auto-phrase;text-wrap:balance}
+h2{font-size:21px;line-height:1.4;margin-bottom:8px}
+h3{font-size:16px;line-height:1.5}
+section>p{color:#dbe5e8;max-width:44em}
+section>p+p{margin-top:8px}
+strong{color:#fff}
+.finds{list-style:none;display:grid;gap:18px;margin-top:14px}
+.finds li{padding-left:16px;border-left:3px solid var(--a)}
+.finds p{color:#d3dfe3;font-size:15px}
+.panel{margin-top:18px;background:var(--pane);border:1px solid #283f4c;border-radius:14px;padding:16px clamp(12px,3vw,20px)}
+.panel h3+.note{margin-top:2px}
+.note{font-size:13px;line-height:1.6;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--dim);margin:8px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--mark)}.dot.lose{background:none;border:2px solid #a9bac1}
+.dash{width:18px;height:0;border-top:2px dashed var(--dim)}
+svg.chart{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+svg text{font-family:system-ui,"Noto Sans JP",sans-serif}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 12px;align-items:center;margin-top:10px;font-size:14px}
+.bars .group{grid-column:1/-1;font-weight:650;margin-top:8px}.bars .group:first-child{margin-top:0}
+.bars .group small{font-weight:400;font-size:13px;color:var(--dim);margin-left:6px}
+.bar{display:flex;align-items:center;gap:8px;min-height:24px;border-left:1px solid #48616d;padding-right:44px}
+.bar i{display:block;height:18px;background:var(--mark);border-radius:0 4px 4px 0;width:var(--w)}
+.bar b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:-44px}
+.bars .k{color:#d6e1e5}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid #2a404b}
+th{color:var(--dim);font-weight:600;font-size:13px;white-space:nowrap}
+tbody th{color:var(--ink);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child th,tr:last-child td{border-bottom:0}
+details{margin-top:10px;font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";width:1.4em}details[open] summary::before{content:"−"}
+.styles{display:grid;gap:14px;margin-top:16px}
+.styles article{background:var(--pane);border:1px solid #283f4c;border-radius:14px;padding:16px 18px}
+.styles .who{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.styles .who span{font-size:13px;color:var(--dim)}
+.styles p,.styles li{font-size:15px;color:#d3dfe3}
+.styles ul{padding-left:1.2em;margin-top:6px}
+.styles .try{margin-top:8px;padding-top:8px;border-top:1px solid #2a404b}
+.plain{padding-left:1.2em;margin-top:8px;color:#d3dfe3;font-size:15px}.plain li+li{margin-top:5px}
+#tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:#f3f6f6;color:#13222a;border-radius:9px;padding:7px 11px;font-size:13px;line-height:1.5;max-width:220px;box-shadow:0 6px 18px #0009;visibility:hidden}
+#tip b{display:block;font-size:14px}
+footer{margin-top:48px;border-top:1px solid var(--thin);padding-top:14px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:22px;font-size:14px}
+@media(max-width:620px){
+.hero{grid-template-columns:minmax(0,1fr) 34%;padding:18px 14px 18px 16px}.pair{grid-template-columns:minmax(0,1fr)}
+section{margin-top:38px}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:block;padding:12px 0;border-bottom:1px solid #2a404b}table.stack tr:first-child{padding-top:0}table.stack tr:last-child{border-bottom:0;padding-bottom:0}
+table.stack th,table.stack td{display:block;border:0;padding:0}
+table.stack tbody th{font-size:15px;margin-bottom:3px;white-space:normal}
+table.stack td{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;white-space:normal}
+table.stack td::before{content:attr(data-l);color:var(--dim);font-size:13px;line-height:1.75}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← SERA ポータル</a>
+<div class="hero">
+<h1><span>ビットタラン戦の</span><span>テストで</span><span>分かったこと</span></h1>
+<img src="../machines/BITTARAN.webp" alt="ビットタランの3Dモデル">
+<p class="wide">腕前の違う5種類の自動操作を、PCで決着まで戦わせました。<strong>人が遊んだ結果ではなく、Android実機の結果でもありません。</strong></p>
+<p class="wide ver">2026年12月27日／本編 v726（更新243）の初期値、装備は標準</p>
+</div>
+
+<section aria-labelledby="s1">
+<h2 id="s1">まとめ</h2>
+<ol class="finds">
+<li><h3>腕前で勝ち負けが分かれるようになった</h3><p>上手い人は8戦全部、慣れた人は24戦中18戦、慣れていない人は24戦中9戦で勝ち。連打だけでは18戦して1度も勝てません。</p></li>
+<li><h3>差をつけるのは、火力より「まともに受けない事」</h3><p>連打だけでも、1秒あたりに与えるダメージは上手い人と同じくらいあります。負けるのは、避けも守りもせず、約40発受けて倒れるからです。</p></li>
+<li><h3>いちばん効くつまみは「合図から当たるまでの間」</h3><p>0.06秒短くしただけで、慣れた人は16戦13勝から5勝に落ちました。上手い人は変わりません。</p></li>
+<li><h3>避けると、斬り返しが4倍効く</h3><p>攻撃を避けると、空を切った脚が橙色に灯り、斬ると4倍のダメージになります。体や盾で受けた時は灯りません。</p></li>
+<li><h3>倒れた時は、頭がいちばん効くようになった</h3><p>前は、倒れた胴のほうが頭より約1.6倍効く不具合がありました。今は直してあります。</p></li>
+</ol>
+</section>
+
+<section aria-labelledby="s2">
+<h2 id="s2">腕前ごとの勝ち負けと時間</h2>
+<p>丸1つが1戦です。</p>
+<div class="panel">
+<div class="legend"><span><i class="dot"></i>勝ち</span><span><i class="dot lose"></i>負け</span><span><i class="dash"></i>目標の時間</span></div>
+<svg id="fights" class="chart" role="img" tabindex="0" aria-label="腕前ごとの、決着までの時間と勝ち負け。左右の矢印キーで1戦ずつ読めます"></svg>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>腕前</th><th>目標</th><th>勝ち</th><th>勝った時の平均</th><th>勝った時の残り体力</th></tr></thead>
+<tbody>
+<tr><th scope="row">上手い人</th><td class="n" data-l="目標">95%・3分</td><td class="n" data-l="勝ち">8戦中8（100%）</td><td class="n" data-l="勝った時の平均">3分42秒</td><td class="n" data-l="残り体力">75%</td></tr>
+<tr><th scope="row">慣れた人</th><td class="n" data-l="目標">70%・6分</td><td class="n" data-l="勝ち">24戦中18（75%）</td><td class="n" data-l="勝った時の平均">5分53秒</td><td class="n" data-l="残り体力">33%</td></tr>
+<tr><th scope="row">慣れていない人</th><td class="n" data-l="目標">40%・8分</td><td class="n" data-l="勝ち">24戦中9（38%）</td><td class="n" data-l="勝った時の平均">7分45秒</td><td class="n" data-l="残り体力">5%</td></tr>
+<tr><th scope="row">連打だけ</th><td class="n" data-l="目標">勝てない</td><td class="n" data-l="勝ち">18戦中0</td><td class="n" data-l="勝った時の平均">なし（平均3分08秒で負け）</td><td class="n" data-l="残り体力">なし</td></tr>
+<tr><th scope="row">盾だけ</th><td class="n" data-l="目標">決めていない</td><td class="n" data-l="勝ち">2戦中1</td><td class="n" data-l="勝った時の平均">7分24秒</td><td class="n" data-l="残り体力">23%</td></tr>
+</tbody></table></div>
+<details><summary>1戦ごとの記録（76戦）</summary><div class="scroll"><table id="all"><thead><tr><th>腕前</th><th>結果</th><th>時間</th><th>残り体力</th><th>ボスの残り</th><th>まともに受けた数</th></tr></thead><tbody></tbody></table></div></details>
+<p class="note" style="margin-top:10px">戦数が少ないので、本当の勝率には幅があります（上手い人68〜100%、慣れた人55〜88%、慣れていない人21〜57%）。上手い人は、目標の3分より約40秒長くかかっています。</p>
+</section>
+
+<section aria-labelledby="s3">
+<h2 id="s3"><span>連打の火力は、</span><span>上手い人と変わらない</span></h2>
+<p>違うのは受けた数です。セラの体力780では、脚の攻撃を35〜40発ほどまともに受けると倒れます。</p>
+<div class="panel pair">
+<div><h3>1秒あたりに与えるダメージ</h3><div class="bars" data-max="26" data-rows='[["上手い人",21.6],["慣れた人",12.9],["慣れていない人",9.8],["連打だけ",22.6]]'></div></div>
+<div><h3>1戦でまともに受けた脚の攻撃（発）</h3><div class="bars" data-max="45" data-rows='[["上手い人",6.5],["慣れた人",25.3],["慣れていない人",35.1],["連打だけ",39.3]]'></div></div>
+</div>
+<p style="margin-top:14px">上手い人は、与えたダメージの33%を灯った脚から取っています。慣れた人は28%、慣れていない人は6%、連打だけは0%です。</p>
+</section>
+
+<section aria-labelledby="s4">
+<h2 id="s4"><span>避けは、</span><span>目が光ってから0.48秒まで</span></h2>
+<p>ボスの目が光ると、約0.62秒後に当たります。指をはじき終えるのが約0.48秒までなら、踏みつけはどの向きでも避けられます。</p>
+<div class="panel">
+<h3>はじき終えるまでの平均の時間</h3>
+<svg id="react" class="chart" role="img" aria-label="上手い人0.34秒、慣れた人0.42秒、慣れていない人0.55秒。避けられるのは0.48秒まで、当たるのは0.62秒"></svg>
+<p class="note">踏みつけの場合。慣れた人は間に合い、慣れていない人は間に合わないので、「合図から当たるまでの間」が勝率に大きく効きます。</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>攻撃</th><th>避ける向き</th><th>間に合う時間</th><th>避けにくい向き</th></tr></thead>
+<tbody>
+<tr><th scope="row">踏みつけ</th><td data-l="避ける向き">どの向きでもよい</td><td data-l="間に合う時間">0.48秒まで</td><td data-l="避けにくい向き">なし</td></tr>
+<tr><th scope="row">突き</th><td data-l="避ける向き">横、または斜め後ろ</td><td data-l="間に合う時間">0.54秒まで</td><td data-l="避けにくい向き">まっすぐ後ろ（近いと0.48秒まで）</td></tr>
+<tr><th scope="row">なぎ払い</th><td data-l="避ける向き">ボスからまっすぐ離れる</td><td data-l="間に合う時間">0.50秒まで</td><td data-l="避けにくい向き">横（測った4か所で全部当たった）。間に合わない時は盾で受ける</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="s5">
+<h2 id="s5">腕前ごとの戦い方と、手加減のしかた</h2>
+<div class="styles">
+<article><div class="who"><h3>上手い人</h3><span>体力を7割以上残して勝つ</span></div>
+<ul><li>光ってから約0.34秒ではじく</li><li>ボスが脚を上げたら2段目で斬るのを止め、避けた直後に灯った脚へ3段入れる</li><li>なぎ払いは盾で受けて、離れない</li><li>脚が折れて倒れたら、頭を斬る</li></ul></article>
+<article><div class="who"><h3>慣れた人</h3><span>残り体力3割ほどで勝つ</span></div>
+<ul><li>約0.42秒ではじき、攻撃の半分ほどを避ける</li><li>3段斬るたびに、1〜2秒ようすを見る</li><li>灯った脚を斬るのは、4回に3回</li></ul>
+<p class="try"><strong>このつもりで試すなら：</strong>光ってからひと呼吸おいてはじき、3段ごとに1〜2秒手を止めます。</p></article>
+<article><div class="who"><h3>慣れていない人</h3><span>残り体力1割以下のぎりぎりで勝つ</span></div>
+<ul><li>はじくまで約0.55秒かかり、避けはほとんど間に合わない</li><li>3段斬る、盾を構える、1発受ける、のくり返し</li></ul>
+<p class="try"><strong>このつもりで試すなら：</strong>避けずに「3回タップ、長押し、1発受けたら離す」だけで戦います。</p></article>
+</div>
+</section>
+
+<section aria-labelledby="s6">
+<h2 id="s6">つまみの効き方</h2>
+<p>難しさを変えたい時は、まず「合図から当たるまでの間」を動かしてください。今の初期値は0.50秒です。</p>
+<div class="panel">
+<h3>「合図から当たるまでの間」と勝率</h3>
+<p class="note">同じ条件の戦いどうしを比べた結果。0.50秒に決める前の値（ボスの体力4500、盾の消耗0.8倍、セラの体力760）で測りました。</p>
+<div class="bars" id="gap"></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>つまみ</th><th>動かし方</th><th>変わる事</th></tr></thead>
+<tbody>
+<tr><th scope="row">脚の攻撃の威力</th><td data-l="動かし方">0.7 → 0.6倍</td><td data-l="変わる事">慣れていない人が16戦7勝から12勝に</td></tr>
+<tr><th scope="row">脚の攻撃の威力</th><td data-l="動かし方">0.7 → 1.0倍</td><td data-l="変わる事">慣れた人の勝率が約20ポイント下がる</td></tr>
+<tr><th scope="row">セラの体力</th><td data-l="動かし方">760 → 560</td><td data-l="変わる事">慣れた人の勝率が約20ポイント下がる</td></tr>
+<tr><th scope="row">ボスの体力</th><td data-l="動かし方">300減らす</td><td data-l="変わる事">決着が10〜15秒早くなる</td></tr>
+<tr><th scope="row">盾の消耗</th><td data-l="動かし方">1.3 → 1.5倍</td><td data-l="変わる事">慣れていない人が16戦8勝から3勝に（別々の16戦を比べた目安）</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">この表は、戦わせた記録からの計算です。盾の消耗だけは、値を変えて戦わせた記録を使っています。</p>
+</section>
+
+<section aria-labelledby="s7">
+<h2 id="s7">テストで見つけて直したこと</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>見つかった事</th><th>直す前</th><th>今</th></tr></thead>
+<tbody>
+<tr><th scope="row">横に走るだけで、全部避けられた</th><td data-l="直す前">横に走る相手に43回中0回しか当たらない</td><td data-l="今">71回中57回当たる（脚が伸び、動きも速くなった。v713）</td></tr>
+<tr><th scope="row">倒れても、狙いが頭へ移らない</th><td data-l="直す前">横や後ろにいると約4秒かかる。連打中は移らない</td><td data-l="今">どこにいても約0.7秒。連打中は、その連撃が終わると移る（v726）</td></tr>
+<tr><th scope="row">倒れた後、脚に引っかかって斬れない</th><td data-l="直す前">横から連打すると、長剣・双剣・拳は1発も当たらない</td><td data-l="今">脚をよけて頭の前へ回り込む。224通りの位置で、全部頭に当たった（v726）</td></tr>
+<tr><th scope="row">倒れた胴が、頭より効いた</th><td data-l="直す前">胴に41・41・88、頭に25・25・53</td><td data-l="今">胴に10・10・22、頭はそのまま（v726）</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">倒れてから頭に最初の1発が当たるまでは、正面で約1.5〜1.7秒、横で1.5〜3.8秒、後ろからだと3.3〜4.7秒です。正面へ寄っておくほど、多く斬れます。</p>
+</section>
+
+<section aria-labelledby="s8">
+<h2 id="s8">測り方と、まだ分からないこと</h2>
+<ul class="plain">
+<li>自動操作は、反応の遅れ・見間違い・欲張りを腕前ごとに変えてあります。画面をタップし、はじき、長押しする操作で、最初から決着まで戦います。</li>
+<li>画面と指の遅れは約0.07秒と仮定しています。実機では測っていません。</li>
+<li>標準の剣以外での勝率は測っていません。</li>
+<li>人が遊ぶと、勝率も時間も変わります。実機で「避けが間に合わない」と感じたら、「合図から当たるまでの間」を0.02〜0.06秒増やしてください。</li>
+<li>「調整」で「元の値」を選んだ時の戦いは、この結果とは別です。</li>
+</ul>
+</section>
+
+<footer><a href="../previews/modeling/machine-viewer/r01/index.html?m=BITTARAN">ビットタランを3Dで見る</a><a href="../index.html">SERA ポータルへ戻る</a></footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+'use strict';
+// 1戦 = [勝ち1/負け0, 秒, セラの残り体力%, ボスの残り体力, まともに受けた脚の攻撃の数]
+const FIGHTS={"pro":[[1,196,83,0,4],[1,209,81,0,4],[1,210,73,0,7],[1,216,77,0,5],[1,221,64,0,11],[1,226,78,0,5],[1,246,69,0,9],[1,250,72,0,7]],"mid":[[1,270,55,0,14],[1,274,52,0,16],[0,305,0,1707,39],[0,306,0,1534,38],[1,309,50,0,16],[1,329,39,0,19],[0,333,0,1465,38],[1,340,22,0,26],[1,347,40,0,19],[1,347,63,0,7],[1,348,28,0,23],[1,354,48,0,14],[1,356,25,0,25],[1,356,44,0,18],[1,364,18,0,29],[0,365,0,889,36],[1,371,8,0,32],[0,381,0,785,36],[1,382,28,0,22],[1,386,26,0,23],[0,386,0,233,36],[1,390,31,0,20],[1,418,13,0,28],[1,422,0,0,33]],"new":[[0,358,0,1230,37],[0,359,0,841,35],[0,368,0,1263,39],[0,379,0,1204,38],[0,393,0,702,34],[0,404,0,1051,37],[0,406,0,408,35],[0,409,0,891,37],[0,411,0,737,38],[0,416,0,702,34],[1,440,9,0,31],[1,444,6,0,33],[1,451,6,0,34],[0,456,0,1290,38],[0,458,0,804,33],[1,459,0,0,38],[0,462,0,1024,38],[1,462,2,0,32],[0,469,0,695,36],[1,472,1,0,32],[1,476,4,0,35],[1,478,5,0,35],[1,501,13,0,29],[0,536,0,87,34]],"mash":[[0,164,0,1364,41],[0,174,0,1126,40],[0,176,0,1303,40],[0,176,0,981,39],[0,180,0,1102,39],[0,185,0,1190,39],[0,186,0,263,39],[0,186,0,153,39],[0,189,0,288,39],[0,191,0,523,39],[0,192,0,423,39],[0,192,0,550,39],[0,195,0,151,40],[0,196,0,114,39],[0,196,0,159,39],[0,199,0,72,40],[0,199,0,169,39],[0,202,0,15,39]],"turtle":[[1,444,23,0,24],[0,608,0,597,28]]};
+const NAMES={pro:'上手い人',mid:'慣れた人',new:'慣れていない人',mash:'連打だけ',turtle:'盾だけ'};
+const GOAL={pro:180,mid:360,new:480};
+const GAP=[['上手い人','8戦ずつ',[['0.42秒',8,8],['0.48秒',8,8]]],['慣れた人','16戦ずつ',[['0.42秒',5,16],['0.48秒',13,16],['0.54秒',13,16]]],['慣れていない人','8戦ずつ',[['0.42秒',1,8],['0.48秒',5,8],['0.54秒',7,8]]]];
+const INK='#f3f6f6',DIM='#adc1c9',GRID='#2a404b',MARK='#338ced',PANE='#172933';
+const $=id=>document.getElementById(id);
+const clock=s=>Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';
+const node=(tag,at,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);if(text!==undefined)e.textContent=text;return e};
+const tip=$('tip');
+function showTip(x,y,lead,lines){
+ tip.replaceChildren();
+ const b=document.createElement('b');b.textContent=lead;tip.append(b);
+ for(const t of lines){const d=document.createElement('div');d.textContent=t;tip.append(d)}
+ const w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';
+ tip.style.top=(y-h-14<8?y+18:y-h-14)+'px';
+ tip.style.visibility='visible';
+}
+const hideTip=()=>{tip.style.visibility='hidden'};
+let dots=[],picked=-1;
+function drawFights(){
+ const svg=$('fights'),W=svg.clientWidth,L=6,R=10,max=640,R0=4.5,STEP=10,x=s=>L+(W-L-R)*s/max;
+ svg.replaceChildren();dots=[];picked=-1;
+ let y=0;const grid=node('g',{}),marks=node('g',{}),words=node('g',{});
+ for(const who in FIGHTS){
+  // 近い時間の丸は、重ならないように上下へずらす
+  const placed=[];
+  for(const f of FIGHTS[who]){
+   const cx=x(f[1]);let level=0;
+   for(let k=0;k<40;k++){const v=(k%2?1:-1)*Math.ceil(k/2);if(placed.every(p=>Math.hypot(p.cx-cx,(p.v-v)*STEP)>=STEP)){level=v;break}}
+   placed.push({cx,v:level,f,who});
+  }
+  const up=Math.max(1,...placed.map(p=>-p.v)),down=Math.max(1,...placed.map(p=>p.v));
+  const wins=FIGHTS[who].filter(f=>f[0]).length;
+  const name=node('text',{x:L,y:y+17,fill:INK,'font-size':14,'font-weight':650},NAMES[who]);
+  const count=node('text',{x:L,y:y+17,fill:DIM,'font-size':13},FIGHTS[who].length+'戦中'+wins+'勝');
+  words.append(name,count);
+  const top=y+28,mid=top+up*STEP+2,bottom=mid+down*STEP+9;
+  if(GOAL[who]){const gx=x(GOAL[who]);grid.append(node('line',{x1:gx,x2:gx,y1:top-4,y2:bottom,stroke:DIM,'stroke-width':1.5,'stroke-dasharray':'6 4'}))}
+  for(const p of placed){
+   p.cy=mid+p.v*STEP;dots.push(p);
+   p.el=node('circle',{cx:p.cx,cy:p.cy,r:p.f[0]?R0:R0-1,fill:p.f[0]?MARK:PANE,stroke:p.f[0]?PANE:'#a9bac1','stroke-width':p.f[0]?1:2});marks.append(p.el);
+  }
+  grid.append(node('line',{x1:0,x2:W,y1:bottom+5,y2:bottom+5,stroke:GRID}));
+  y=bottom+10;
+ }
+ for(let m=0;m<=10;m+=2){
+  const gx=x(m*60);grid.prepend(node('line',{x1:gx,x2:gx,y1:24,y2:y-5,stroke:GRID}));
+  words.append(node('text',{x:gx,y:y+13,fill:DIM,'font-size':12,'text-anchor':m?'middle':'start'},m?m+'分':'0'));
+ }
+ svg.append(grid,marks,words);svg.setAttribute('viewBox','0 0 '+W+' '+(y+20));svg.style.height=(y+20)+'px';
+ for(let i=0;i<words.children.length-1;i++){const a=words.children[i],b=words.children[i+1];if(a.getAttribute('font-weight')&&!b.getAttribute('font-weight'))b.setAttribute('x',L+a.getComputedTextLength()+9)}
+}
+function pick(i){
+ if(dots[picked])dots[picked].el.setAttribute('r',dots[picked].f[0]?4.5:3.5);
+ picked=i;const p=dots[i];if(!p){hideTip();return}
+ p.el.setAttribute('r',7);const b=$('fights').getBoundingClientRect();
+ showTip(b.left+p.cx,b.top+p.cy,clock(p.f[1])+'で'+(p.f[0]?'勝ち':'負け'),[NAMES[p.who],p.f[0]?'残り体力 '+(p.f[2]||'1未満')+'%':'ボスの残り '+p.f[3],'まともに受けた数 '+p.f[4]+'発']);
+}
+function near(e){
+ const b=$('fights').getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let best=-1,far=26;
+ dots.forEach((p,i)=>{const d=Math.hypot(p.cx-px,p.cy-py);if(d<far){far=d;best=i}});pick(best);
+}
+$('fights').addEventListener('pointermove',near);$('fights').addEventListener('pointerdown',near);
+$('fights').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pick(-1)});
+$('fights').addEventListener('blur',()=>pick(-1));
+$('fights').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();pick((picked+d+dots.length)%dots.length)});
+addEventListener('scroll',()=>pick(-1),{passive:true});
+
+function drawReact(){
+ const svg=$('react'),W=svg.clientWidth,L=104,R=62,x=s=>L+(W-L-R)*s/0.7,top=48,step=34,rows=[['上手い人',0.34],['慣れた人',0.42],['慣れていない人',0.55]],end=top+step*3;
+ svg.replaceChildren();
+ svg.append(node('rect',{x:x(0),y:top-6,width:x(0.48)-x(0),height:end-top+4,fill:MARK,opacity:.12}));
+ for(const [s,name,ly] of [[0.48,'0.48秒まで避けられる',34],[0.62,'0.62秒で当たる',14]]){
+  svg.append(node('line',{x1:x(s),x2:x(s),y1:ly+6,y2:end-2,stroke:DIM,'stroke-width':1.5,'stroke-dasharray':'6 4'}));
+  svg.append(node('text',{x:x(s)+(s<0.5?4:R-6),y:ly,fill:INK,'font-size':12.5,'text-anchor':'end'},name));
+ }
+ svg.append(node('line',{x1:x(0),x2:x(0),y1:top-6,y2:end-2,stroke:'#48616d'}));
+ rows.forEach(([name,s],i)=>{
+  const y=top+step*i+12;
+  svg.append(node('text',{x:0,y:y+5,fill:'#d6e1e5','font-size':13.5},name));
+  svg.append(node('line',{x1:x(0),x2:x(s),y1:y,y2:y,stroke:MARK,'stroke-width':2}));
+  svg.append(node('circle',{cx:x(s),cy:y,r:6,fill:MARK,stroke:PANE,'stroke-width':2}));
+  svg.append(node('text',{x:W,y:y+5,fill:INK,'font-size':13.5,'font-weight':650,'text-anchor':'end'},s.toFixed(2)+'秒'));
+ });
+ svg.append(node('text',{x:x(0),y:end+14,fill:DIM,'font-size':12},'目が光る'));
+ svg.setAttribute('viewBox','0 0 '+W+' '+(end+20));svg.style.height=(end+20)+'px';
+}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+function bar(share,text){const b=el('div','bar'),i=el('i');b.style.setProperty('--w',(share*100).toFixed(1)+'%');b.append(i,el('b','',text));return b}
+for(const box of document.querySelectorAll('.bars[data-rows]'))for(const [name,v] of JSON.parse(box.dataset.rows))box.append(el('span','k',name),bar(v/box.dataset.max,v.toFixed(1)));
+for(const [who,n,rows] of GAP){
+ const g=el('div','group',who);g.append(el('small','',n));$('gap').append(g);
+ for(const [at,w,all] of rows)$('gap').append(el('span','k',at),bar(w/all,w+'勝'));
+}
+const body=document.querySelector('#all tbody');
+for(const who in FIGHTS)for(const f of FIGHTS[who]){const r=el('tr');for(const t of [NAMES[who],f[0]?'勝ち':'負け',clock(f[1]),f[0]?(f[2]||'1未満')+'%':'0%',f[0]?'0':f[3],f[4]+'発'])r.append(el('td','n',t));body.append(r)}
+const draw=()=>{hideTip();drawFights();drawReact()};
+let lastW=0;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;draw()}});lastW=innerWidth;draw();
+</script>
+</body>
+</html>
