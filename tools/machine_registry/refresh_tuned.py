@@ -97,6 +97,7 @@ def splice(path, raw, clips, stamps, prefix):
     a, b = world(mats(now("ネクサス")[:1]), parents)[0], world(mats(game("ネクサス")[:1]), parents)[0]
     turned = np.degrees(np.arccos(np.clip((np.einsum("kij,kij->k", a[:, :3, :3], b[:, :3, :3])-1)/2, -1, 1))).max()
     assert turned < 0.1, f"{path}: the still stand differs by {turned:.2f} degrees, make the whole model again"
+    a[:, :3, 3] -= a[0, :3, 3]; b[:, :3, 3] -= b[0, :3, 3]      # where the hips stood does not matter
     shift = np.einsum("kji,kj->ki", b[:, :3, :3], a[:, :3, 3]-b[:, :3, 3]); shift[np.linalg.norm(shift, axis=1) < 5e-4] = 0
     slides = {c["target"]["node"] for x in j["animations"] if x["name"] in T.STUDIO for c in x["channels"] if c["target"]["path"] == "translation"}
     def put(v):

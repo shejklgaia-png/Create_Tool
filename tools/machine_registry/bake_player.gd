@@ -158,6 +158,9 @@ func _nexus(legs: String) -> void:
     gear.split_joints.restore()
     # The same leg substitutes as command_nexus.gd.
     var turns: Dictionary = NexusPose.LEGS["WHT" if legs in ["D02", "VSP", "NEON"] else legs]["rotations"]
+    # The idle may stand with its hips off centre (TWN); command_nexus.gd puts every joint back as well.
+    var middle: Vector3 = rig.bind_positions[rig.RUN_ROOT_BONE_UUID]
+    rig.bones[rig.RUN_ROOT_BONE_UUID].position = middle
     for bone: Node3D in rig.bones.values():
         var joint := String(bone.name)
         if turns.has(joint):
@@ -208,7 +211,7 @@ func _cycle(nodes: Array, heading: Variant, boost: bool, skip: int, count: int, 
     # One period: the later frame closest to the first one.
     var best := INF
     var period := shortest
-    for p in range(shortest, mini(rows.size(), 300)):
+    for p in range(shortest, mini(rows.size(), 420 if heading == null else 300)):
         var miss := 0.0
         for k in nodes.size():
             miss += 1.0 - absf((rows[0][k].basis.get_rotation_quaternion() as Quaternion).dot(rows[p][k].basis.get_rotation_quaternion()))
