@@ -1,0 +1,16 @@
+{
+ "game_version": "SERA v721",
+ "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
+ "game_sources": 222,
+ "viewer_sha256": {
+  "balance_viewer.gd": "8196c2f1dd8ec1a3c7040304d6a48af471fd96402aa0f11d941fc8d4731a2726",
+  "balance_puppet.gd": "3c1ccd8984b902c39ad0176f789fc9aa1bf5d7670f029ff71d5ea9168e6d4533",
+  "fit.json": "fe55f4d7480f4350fa54a5b926561f783284777afa23b84e9f2dbe5536175489",
+  "body.json": "c5987185fae16c344eb7fe70a5ae91d4a20843effd697f09e60ac3120a85c71f"
+ },
+ "base": {
+  "bytes": 8993780,
+  "sha256": "0d39c0d6af1c60c8f23615e81ae8a161255a7d7033e91a0f438812998257c2b8"
+ },
+ "sets": "../r1/sets/"
+}

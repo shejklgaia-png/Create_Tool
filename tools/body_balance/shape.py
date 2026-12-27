@@ -68,6 +68,10 @@ for i in ORD:
     if i=='NEON': e['foot'][0]=e['foot'][2]=1.25
     if i=='TIN': e['goal']={k:[(.115 if k[-1]=='R' else -.115)*np.sign(JP['Thigh_R'][0])*1.3,.965,JP[k][2]] for k in('Thigh_L','Thigh_R')} # 股の輪がベルトの横へ出ない高さ
     t,cn=heads[i];n=J['Head'][1]-J['Neck'][1];e['group']=6;e['head']={str(R):round(JP['Neck'][1]/(R*(t-cn)-(n+t)),4) for R in(5,6)} if i!='PAK' else {'5':1.0,'6':1.0}
+    if i in('WHT','D02'): # あごの高さをスカベンジャーと同じ1.619mにして、首の長さを合わせる(ユーザー指示)。頭身は保つ
+        c=n+cn;e['neck']={}
+        for R in(5,6): k=1.619/(R-1)/(t-cn);e['head'][str(R)]=round(k,4);e['neck'][str(R)]=round(float(1.619-JP['Neck'][1]-k*c),4)
+        print(i,'首を伸ばす',e['neck'],e['head'])
     out[i]=e;print(i,'腰/腹/胸',e['girth']['core'],'すね/腿',e['girth']['leg'],'上腕/前腕',e['girth']['arm'])
 for k in 'TAR RBD FUJ RAI MAK TIN GAI NEON'.split(): out.pop(k) # バニー系と錆系とネオンは個性を残すため対象外(ユーザー指示)
 json.dump(dict(knots={c:[round(float(v),4) for v in KN[c]] for c in KN},types=out),open(os.path.dirname(os.path.abspath(__file__))+'/body.json','w'),default=float)

@@ -180,6 +180,11 @@ func sync() -> void:
 		plate.visible = only.is_empty() or "relay" in only
 
 ## ---- 体のバランスを寄せる ----
+## 首を伸ばす長さ(m)。頭の型で決まる。
+func neck() -> float:
+	var type: Dictionary = shape.types.get(gear.current_for("head"), {}) if not shape.is_empty() else {}
+	return float(type.neck[str(heads if heads > 0 else int(type.group))]) * mix if type.has("neck") else 0.0
+
 ## 背負い物は、胸の太さの変化に合わせて一律に。
 static func _pack(type: Dictionary) -> float:
 	var row: Array = type.core[8]
@@ -264,6 +269,8 @@ func _step(i: int, off: Vector3) -> Vector3:
 	var bone := String(_src[_up[i]].name)
 	var slot := _edge[i]
 	var id := _type(slot)
+	if slot == "head" and name_ == "Head":
+		return off * factor(slot) + Vector3.UP * neck()
 	if slot in ["head", "booster"]:
 		return off * factor(slot)
 	if id == "":
@@ -407,6 +414,14 @@ func _sync_shape() -> void:
 			var size := factor(_own[i])
 			var turn := node.global_transform.basis
 			copy.transform = Transform3D(Basis(turn.x * size, turn.y * size, turn.z * size), _at[i])
+			if _own[i] == "head" and neck() > 0.0 and _bone[i] >= 0 and _src[_bone[i]].name == "Neck": # 首の部品は、上の端が頭に付いていくように伸ばす
+				var up := _src[_bone[i]].global_transform.basis.y.normalized()
+				var top: float = (_src[_bone[i]].global_transform.affine_inverse() * node.global_transform * node.get_aabb()).end.y * size
+				var more := 1.0 + neck() / maxf(top, 0.02)
+				var pull := Basis(up * up.x, up * up.y, up * up.z) * (more - 1.0) # 首の向きにだけ伸ばす
+				var grow := Basis(Vector3.RIGHT + pull.x, Vector3.UP + pull.y, Vector3.BACK + pull.z)
+				var from := _at[_bone[i]]
+				copy.transform = Transform3D(grow * copy.transform.basis, from + grow * (copy.transform.origin - from))
 
 func _bendable(i: int) -> bool:
 	if _bone[i] < 0: return false
