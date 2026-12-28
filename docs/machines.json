@@ -2092,11 +2092,11 @@
    },
    "search": "両手剣 heavy greatsword フロウ flow",
    "pack": {
-    "file": "WR05-r4.pck",
-    "bytes": 1131812,
-    "sha256": "e2e674ec330e1402dcb03cbc23b157a0f1756cfd4a04644aed8ab55146d1c934",
-    "model_sha256": "cf71a8b82fa39440a2aae852c9d7b00d3be482475808ab7d563262f1537f9261",
-    "built_from": "SERA v756",
+    "file": "WR05-r5.pck",
+    "bytes": 1118228,
+    "sha256": "85f9f0d59a3b057aa6276d2a895776170b4581986f8c37ac80838c5cee5fb652",
+    "model_sha256": "62ce29108a8df63da6772de17450d32126d16400ec0249797ce84088c5dbec94",
+    "built_from": "SERA v768",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2298,11 +2298,11 @@
    },
    "search": "両手斧 両手武器 斧 axe greataxe heavy ソウコウ soukou 両刃 紫 double 大型 フロウ flow",
    "pack": {
-    "file": "WR15-r5.pck",
-    "bytes": 1104764,
-    "sha256": "00b2d98483594659e50ac2b94c4c0e1695908971260f25b1e7b1762bf664b88b",
-    "model_sha256": "4dc8ba5f23800105aee3dbc2f1b765ff3f29d84e2c6730fe5a6ee405913479a8",
-    "built_from": "SERA v756",
+    "file": "WR15-r6.pck",
+    "bytes": 1092476,
+    "sha256": "9b3ab2be89cd67f375df7e1086b1c7f509943d32632738c34c4572f79de487c0",
+    "model_sha256": "587a4aa797229778eb917b3328a00ee6af2404eb795e332db7ee62fae7adac0f",
+    "built_from": "SERA v768",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2824,11 +2824,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ホウコウ houkou 鵬 翼 舵輪 機械 大型 フロウ flow",
    "pack": {
-    "file": "WR41-r4.pck",
-    "bytes": 1181972,
-    "sha256": "74c19a93b814a5d8462100415be313e35a8951ac2f699817834c74a4d36efec7",
-    "model_sha256": "ff32ba7db880d19213c5006dbe3c82c299e6df8d86a6d7921b9e1d15c8b8b4a8",
-    "built_from": "SERA v756",
+    "file": "WR41-r5.pck",
+    "bytes": 1169316,
+    "sha256": "9e76e1af34e4c7ae60287c5fee7b4103b4087521810eb0e07bd24b0057be8dba",
+    "model_sha256": "6c5b784d52f8536c590f1c80cf9a9a7f199fd0bbcea3486773d3200819ee16c5",
+    "built_from": "SERA v768",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2850,11 +2850,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ロコウ rokou 炉 火 四角 大型 フロウ flow",
    "pack": {
-    "file": "WR42-r4.pck",
-    "bytes": 1255876,
-    "sha256": "ead404cf105362b4058f125fb6fa8483bfd7d52994df63860a59b0b668585239",
-    "model_sha256": "f238605074cbddf58e603e69c4dbcd4c702af2a61e7746b250c5b4b35afbdf0d",
-    "built_from": "SERA v756",
+    "file": "WR42-r5.pck",
+    "bytes": 1243588,
+    "sha256": "8b712df18a399b95709a797d5c45bcd69008d1317def4a95469a79ab238921cc",
+    "model_sha256": "8388275edfd75c6558dc8023da1f2b399194d52eea8a9e056805cc536fb0b137",
+    "built_from": "SERA v768",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2876,11 +2876,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ショコウ shokou 曙 光 銀 金 装甲 大型 フロウ flow",
    "pack": {
-    "file": "WR43-r4.pck",
-    "bytes": 1180948,
-    "sha256": "3ad114a874780500e7d1b549bc7ee885fdcd0b3ed42ff18fc02e66c83aaef9b0",
-    "model_sha256": "7259d5cb7b48a9904c3e57910afdd0fb8aab520954c6482416bad3c9b3ada6d7",
-    "built_from": "SERA v756",
+    "file": "WR43-r5.pck",
+    "bytes": 1168724,
+    "sha256": "0cf8e4e09cb8296dfa1df73eaa43f96b24d8d64083eef1afbcffe616b954f081",
+    "model_sha256": "43b2efb032f3e87e565e9f704fc33911ff5231d561333d1b5ddd699d150ef703",
+    "built_from": "SERA v768",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -3626,11 +3626,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSA sapphire 青 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR61-r3.pck",
-    "bytes": 1234548,
-    "sha256": "0bb3f25fefd4df8fce52776037a4eb808c6ae033286dbe3162dbed82c420fa82",
-    "model_sha256": "3033e9dfea56907f3ee40805f7ce264b8c901dd72482000c4b9eb59149621c77",
-    "built_from": "SERA v756"
+    "file": "WR61-r4.pck",
+    "bytes": 1219588,
+    "sha256": "5bf1969e7611bfcff223961fe56d524142dc8876af39dd7ec8e36d29cdf6273a",
+    "model_sha256": "b32ebf94bb53564f585a66c4eba29f10d9bf5fa5011bdc5ee6f8abfa80350c92",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3646,11 +3646,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSB crescent 三日月 赤 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR62-r3.pck",
-    "bytes": 1213572,
-    "sha256": "a5f5423a0cfc5a7d7a61f017fe06bfa7440e7e2ace488146364804411d9b10d8",
-    "model_sha256": "95efbdf7155be1dd3ad1d56ae7951b2a56589df76b3c9329ea0a17acd69735a0",
-    "built_from": "SERA v756"
+    "file": "WR62-r4.pck",
+    "bytes": 1198260,
+    "sha256": "4f19b6b7d435b5a09c7895f04f96fa91b924cc6e34e6e3ec97b30eaee9313258",
+    "model_sha256": "26e10a5b4127487ca516739219c36cef0c728c04393fe3bd54617e2264c4ea3a",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3666,11 +3666,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSC wing 翼 橙 幅広 両刃 フロウ flow",
    "pack": {
-    "file": "WR63-r3.pck",
-    "bytes": 1276468,
-    "sha256": "e40e86aeaa001016de70d686620919cf83418624a7f58c9ebe4a33eaec4eafb5",
-    "model_sha256": "b0f048f874e47bcd594c44bf6a6bfa7e64acb8d24cc38e6b6c288c23749f3112",
-    "built_from": "SERA v756"
+    "file": "WR63-r4.pck",
+    "bytes": 1261412,
+    "sha256": "9012b1eea9d22d6c7f024fa94b392e41bc45e01d05f480d9ac3b23392115de95",
+    "model_sha256": "0e40c18dd0bda128c48cd2594063cd5f46e728e8a090dd912a04e02cb716d56d",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3686,11 +3686,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSD knight 騎士 十字 金 両刃 フロウ flow",
    "pack": {
-    "file": "WR64-r3.pck",
-    "bytes": 1201700,
-    "sha256": "63535dde22ad724f036bbc59ce78c0eed8d68e18616437388ff67f295dc42e06",
-    "model_sha256": "558b9eb88c73a6bd99fbc029a46448442cb104d8696a6073787c529767f81bb8",
-    "built_from": "SERA v756"
+    "file": "WR64-r4.pck",
+    "bytes": 1185492,
+    "sha256": "4a5d3ed09937f31f9bcfa5a0e1f9d818135f677fec54f07706cc003a9b923216",
+    "model_sha256": "5f4f57c81e34d8c2df228a3c7e2704356bbbe9354af7262122ec6d057d7cfd36",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3706,11 +3706,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSE flamberge 炎 波 紫 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR65-r3.pck",
-    "bytes": 1273108,
-    "sha256": "844a4cda5b0c10c06c0ed3efa4134f37f0ecf3a05dffc79a1e00738d4acea0a9",
-    "model_sha256": "85037c480aee25175dd27c68019ed2e3e19d1ee6752f93e696cfd3f2084f15e0",
-    "built_from": "SERA v756"
+    "file": "WR65-r4.pck",
+    "bytes": 1257700,
+    "sha256": "d822893d4f4938cbaa82665362f18ca418800922ad99dbaeca90f3ab5292074c",
+    "model_sha256": "20a5643633f9320cf2ac87bf4a365bdcb56625826797f145c3774519d7d3487c",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3726,11 +3726,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSF curved 反り 片刃 黒 フロウ flow",
    "pack": {
-    "file": "WR66-r3.pck",
-    "bytes": 1247988,
-    "sha256": "ea6bd1bd6f40c8e9f96a4916ae50e1ea899ef902035161959b8bedd42f01f749",
-    "model_sha256": "6a18c017ecc196aa89ba805ae21564ad15e9bfdc6b75bd4442a96bd8529f90aa",
-    "built_from": "SERA v756"
+    "file": "WR66-r4.pck",
+    "bytes": 1232356,
+    "sha256": "e30debe954adef416ec1a1f7a7eb1b5590da511b17822a9394b9d05ba12c05eb",
+    "model_sha256": "df5b7bf80303584d13ac34bcf86a9bbc534982bb07c54741c5ba41d1d963e56b",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3746,11 +3746,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSG piston 機械 白 装甲 片刃 フロウ flow",
    "pack": {
-    "file": "WR67-r3.pck",
-    "bytes": 1247844,
-    "sha256": "f229f0fe69ee97f5159a2abc14ffea7e0443ffe540297b3f33553ef4003991eb",
-    "model_sha256": "f063a81c50f9693bc2f4e39a3a6fa5d1ae85c2413e8b23154272cea475315b0a",
-    "built_from": "SERA v756"
+    "file": "WR67-r4.pck",
+    "bytes": 1232212,
+    "sha256": "5d78c9f3ca11e6120fe9ddbeecd8b41dae5678a193287493793980cdf1513cd0",
+    "model_sha256": "9c94062850829f8effcbdce7b282b5a5bfdeba5b54bc6301a4bc5804b5c4b4dc",
+    "built_from": "SERA v768"
    }
   },
   {
@@ -3766,11 +3766,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSH leaf 葉 橙 両刃 フロウ flow",
    "pack": {
-    "file": "WR68-r3.pck",
-    "bytes": 1225780,
-    "sha256": "b1963da130597057a38f91b00286a39306039adb3b116de112d5fd85fcbf382f",
-    "model_sha256": "63f6c24e3002befb878c3f61b734c1289078f31a38093956f3bd88ce4fa9a15d",
-    "built_from": "SERA v756"
+    "file": "WR68-r4.pck",
+    "bytes": 1209924,
+    "sha256": "e769cb5f0b8f9bb49ab8fcd615fce8a2900cf6b53dc5f1571b73f31848592b42",
+    "model_sha256": "47050f3f13aad42dee5b4862222a23f907a0cd8603f35da8175d820101b16bf7",
+    "built_from": "SERA v768"
    }
   },
   {

@@ -149,7 +149,9 @@ def stale(studio):
 def add(studio, work, parts, folder, sets):
     set_id = parts["set"]
     tuned = stamp_.entries(studio/stamp_.DATA)
-    path = folder/"model.glb"; g = Glb(path); forget(g); N = g.N
+    path = folder/"model.glb"; g = Glb(path); seat = lambda n: mats(np.array([[*n.get("translation", [0, 0, 0]), *n.get("rotation", [0, 0, 0, 1])]], float))[0]
+    listed = {a["name"]: i for i, a in enumerate(g.j["animations"])}; seats = {n["name"]: [seat(g.N[c]) for c in n.get("children", [])] for n in g.N if n.get("extras", {}).get("weapon")}
+    forget(g); N = g.N; worn_by_own = {name for _, name in g.loose}
     index = {n["name"]: i for i, n in enumerate(N) if n.get("name")}; above = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
     found = [k for k in KITS if (work/f"{set_id}_{k}/clips.json").is_file()]; info = {k: json.loads((work/f"{set_id}_{k}/clips.json").read_text()) for k in found}
     names = info["BODY"]["joints"]; assert names == [n["name"] for n in N if n.get("name")], f"{path}: the joints changed since the recording"
@@ -192,7 +194,10 @@ def add(studio, work, parts, folder, sets):
             per = {}
             for q in groups:
                 side = names[q["h"]][-2:] if kit in ("CLAW", "TWIN", "FIST") else ""; per[side] = per.get(side, 0)+1; many = sum(names[x["h"]][-2:] == side for x in groups) if side else len(groups)
-                nth = f"_{per[side]}" if many > 1 else ""; q["node"] = len(N); label = one["title"]+(f" {per[side]}" if many > 1 else "")
+                nth = f"_{per[side]}" if many > 1 else ""; q["node"] = len(N); sat = seats.get(f"Weapon_{kit}{nth}{side}", []) if f"Weapon_{kit}{nth}{side}" in worn_by_own else []
+                if sat and len(sat) == len(q["parts"]):      # a motion the user finished moves this joint: the weapon stays where it sat in it
+                    turned = q["parts"][0][1]@inv(sat[0]); q["step"] = q["step"]@turned; q["parts"] = [(m, inv(turned)@p, z) for m, p, z in q["parts"]]
+                label = one["title"]+(f" {per[side]}" if many > 1 else "")
                 N.append(dict(name=f"Weapon_{kit}{nth}{side}", scale=[TINY]*3, children=[], extras=dict(weapon=kit, label_ja=label))); N[at[q["h"]]].setdefault("children", []).append(q["node"])
                 for mesh, place, scale in q["parts"]:
                     r = quat(place[None, :3, :3])[0]; N[q["node"]]["children"].append(len(N)); N.append(dict(mesh=mesh, translation=place[:3, 3].tolist(), rotation=r.tolist(), scale=scale.tolist()))
@@ -242,6 +247,7 @@ def add(studio, work, parts, folder, sets):
             g.j["animations"].append(a); used.add(label); made += 1
     where = {n["name"]: i for i, n in enumerate(N) if n.get("name")}
     for target, name in g.loose: assert name in where, f"{path}: a finished motion of the user holds {name}, which is gone"; target["node"] = where[name]
+    g.j["animations"].sort(key=lambda a: listed.get(a["name"], len(listed)))      # the list of the app keeps its order
     g.j["asset"].setdefault("extras", {})["attacks"] = stamp_.calc_now(studio)      # how the values became these poses
     for n in N:
         if n.get("children") == []: del n["children"]
