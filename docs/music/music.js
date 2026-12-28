@@ -1,7 +1,7 @@
 'use strict';
 const official=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/-\/[0-9a-f]{40}\/(?:BGM\/[a-z0-9_]+\.ogg|assets\/neural_flow_loop\.ogg|opening\/audio\/phase_lock_r03\/phase_(?:op|battle)\.ogg)$/;
 const atlas=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/battle-atlas\/(?:areas|bosses)\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.mp3$/;
-const hubPath=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/(?:home-lights(?:-watch)?|sanctuary|weathered)\/(starter|base|nexus)\/\1-0[1-3]\.mp3$/;
+const hubPath=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/(?:home-lights(?:-watch)?|sanctuary|weathered|plain)\/(starter|base|nexus)\/\1-0[1-3]\.mp3$/;
 function checkedMusicPath(value){
  if(typeof value!=='string')return null;
  if(official.test(value)||atlas.test(value)||hubPath.test(value))return value;
@@ -9,9 +9,12 @@ function checkedMusicPath(value){
 }
 const modes={area:'エリア',boss:'ボス',hub:'拠点'};
 const hubKeywords={starter:'初期拠点',base:'BASE ベース',nexus:'NEXUS ネクサス'};
-const mixLabels={weathered:'風の通る拠点',sanctuary:'再構成版',game:'現行曲',watch:'静かな警戒',original:'通常版',both:'旧版を比較'};
-const pairs={pair:['weathered','sanctuary'],both:['watch','original']};
-const latestMix=tracks=>tracks.some(t=>t.mix==='weathered')?'weathered':'sanctuary';
+const mixLabels={plain:'淡白版',weathered:'風の通る拠点',sanctuary:'再構成版',game:'現行曲',watch:'静かな警戒',original:'通常版',
+ weatheredcompare:'風の通る拠点と現行曲',pair:'風の通る拠点と再構成版',both:'静かな警戒と通常版'};
+const editions=['plain','weathered','sanctuary','watch','original'];
+const pairs={plainpair:['plain','weathered'],pair:['weathered','sanctuary'],both:['watch','original']};
+const latestMix=tracks=>editions.find(key=>tracks.some(t=>t.hubId&&(t.mix||'original')===key));
+const gameMix=(tracks,mix)=>mix==='compare'?latestMix(tracks):mix==='weatheredcompare'?'weathered':null;
 const mixName=track=>mixLabels[track.mix||'original'];
 const gameReference=track=>['base','nexus'].includes(track.id)&&official.test(track.src);
 function tracksFromCatalog(catalog){
@@ -27,7 +30,7 @@ function tracksFromCatalog(catalog){
     song[mode+'Id']=id.trim();song[mode+'Name']=name.trim();
    }
   }
-  if(song.hubId&&['watch','sanctuary','weathered'].includes(track.mix))song.mix=track.mix;
+  if(song.hubId&&track.mix!=='original'&&editions.includes(track.mix))song.mix=track.mix;
   seen.add(track.id);songs.push(song);
  }
  return songs;
@@ -35,12 +38,13 @@ function tracksFromCatalog(catalog){
 function hubTracks(songs,mix){
  const tracks=songs.filter(t=>t.hubId);
  if(pairs[mix])return tracks.filter(t=>pairs[mix].includes(t.mix||'original'));
- if(mix!=='compare')return tracks.filter(t=>(t.mix||'original')===mix);
+ const edition=gameMix(tracks,mix);
+ if(!edition)return tracks.filter(t=>(t.mix||'original')===mix);
  // 比較時だけゲーム内音源を各拠点の先頭に置く。全曲リストの登録は一曲一件。
  const references=new Map(songs.filter(gameReference).map(t=>[t.id,t]));
- const result=[],latest=latestMix(tracks);
+ const result=[];
  for(const track of tracks){
-  if(track.mix!==latest)continue;
+  if((track.mix||'original')!==edition)continue;
   const {hubId,hubName}=track;
   if(references.has(hubId)){
    result.push({...references.get(hubId),hubId,hubName,mix:'game'});
@@ -63,7 +67,7 @@ function run(){
  const by=id=>document.getElementById(id),input=by('filter'),audio=by('audio'),player=by('player'),status=by('status'),list=by('catalog');
  const buttons=document.querySelectorAll('[data-mode]'),picker=by('group'),mixButtons=document.querySelectorAll('[data-mix]');
  const past=by('past-mixes');
- let songs=[],active='',mode='all',mix='weathered',queue=[];
+ let songs=[],active='',mode='all',mix=editions[0],queue=[];
  function select(track){
   player.hidden=false;active=track.id;
   by('context').textContent=gameReference(track)?track.id.toUpperCase()+' · 現行曲':
@@ -97,12 +101,12 @@ function run(){
     b.type='button';b.className='track';b.dataset.id=track.id;b.setAttribute('aria-pressed',String(track.id===active));
     mark.className='mark';mark.setAttribute('aria-hidden','true');mark.textContent='▶';
     b.append(mark);
-    if(mode==='hub'&&(mix==='compare'||mix==='pair')){
+    if(mode==='hub'&&(pair||mix==='compare'||mix==='weatheredcompare')){
      const badge=document.createElement('span');
-     badge.className=track.mix===(mix==='pair'?'weathered':'game')?'edition live':'edition';badge.textContent=mixName(track);
+     badge.className=track.mix===(pair?pair[0]:'game')?'edition live':'edition';badge.textContent=mixName(track);
      b.append(badge);
     }
-    label.className='title';label.textContent=(pair&&!track.mix?'通常版 · ':'')+track.title;b.append(label);
+    label.className='title';label.textContent=track.title;b.append(label);
     b.addEventListener('click',()=>select(track));li.append(b);ul.append(li);queue.push(track);
    }
   }
@@ -113,16 +117,19 @@ function run(){
   const selection=selectionFromURL(location.search),requested=new URLSearchParams(location.search).get('mix');
   mode=selection.mode;
   const available=new Set(songs.filter(t=>t.hubId).map(t=>t.mix||'original'));
-  if(available.has(latestMix(songs))&&songs.some(gameReference))available.add('compare');
+  const preferred=latestMix(songs);
+  if(preferred&&songs.some(gameReference)){
+   available.add('compare');
+   if(available.has('weathered'))available.add('weatheredcompare');
+  }
   for(const [key,editions] of Object.entries(pairs))if(editions.every(value=>available.has(value)))available.add(key);
-  const preferred=['weathered','sanctuary','watch','original'].find(key=>available.has(key));
   mix=mode==='hub'&&available.has(requested)?requested:preferred;
   by('hub-mixes').hidden=mode!=='hub'||available.size<2;
   for(const button of mixButtons){
    button.hidden=!available.has(button.dataset.mix);
    button.setAttribute('aria-pressed',String(button.dataset.mix===mix));
   }
-  const pastKeys=['sanctuary','watch','original','both'].filter(key=>available.has(key));
+  const pastKeys=[...editions.slice(1),'weatheredcompare','pair','both'].filter(key=>available.has(key));
   past.hidden=!pastKeys.length;
   past.replaceChildren();
   const placeholder=new Option('旧版を選択','');
@@ -145,10 +152,10 @@ function run(){
    for(const [id,name] of names)picker.add(new Option(name,id));
    if(names.has(selection.id))picker.value=selection.id;
   }
-  const note=by('mix-note');
-  note.hidden=mode!=='hub'||(!pairs[mix]&&mix!=='compare');
+  const note=by('mix-note'),compared=gameMix(songs,mix);
+  note.hidden=mode!=='hub'||(!pairs[mix]&&!compared);
   if(!note.hidden){
-   const latest=mixLabels[latestMix(songs)];
+   const latest=mixLabels[compared];
    note.textContent=pairs[mix]?pairs[mix].map(key=>'「'+mixLabels[key]+'」').join('と')+'を曲ごとに並べています。':
     picker.value==='starter'?'初期拠点には比較用の現行曲がないため、ここでは「'+latest+'」のみ表示します。':
     'BASEとNEXUSでは、ゲーム内の現行曲に続けて「'+latest+'」を聴けます。';
@@ -161,7 +168,7 @@ function run(){
   for(const key of [...Object.keys(modes),'group','mix'])url.searchParams.delete(key);
   if(id)url.searchParams.set(next,id);
   else if(next!=='all')url.searchParams.set('group',next);
-  if(next==='hub'&&nextMix&&nextMix!=='weathered')url.searchParams.set('mix',nextMix);
+  if(next==='hub'&&nextMix&&nextMix!==editions[0])url.searchParams.set('mix',nextMix);
   if(url.href!==location.href)history.pushState(null,'',url);
   loadView(resetSearch);
  }
@@ -177,7 +184,7 @@ function run(){
   if(index>=0&&index+1<queue.length)select(queue[index+1]);
  });
  audio.addEventListener('error',()=>{by('audio-message').textContent='この音源を読み込めませんでした。';});
- fetch('bgm-catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(c=>{songs=tracksFromCatalog(c);loadView(false);}).catch(()=>{status.textContent='曲目を読み込めませんでした。ページを再読み込みしてください。';});
+ fetch('bgm-catalog.json?v=20261228-plain',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(c=>{songs=tracksFromCatalog(c);loadView(false);}).catch(()=>{status.textContent='曲目を読み込めませんでした。ページを再読み込みしてください。';});
 }
 if(typeof document!=='undefined')run();
 if(typeof module!=='undefined')module.exports={checkedMusicPath,tracksFromCatalog,selectionFromURL};
