@@ -50,6 +50,8 @@ func _kit(kit: Dictionary, item: String, ids: Array, id: String, out: String) ->
     if String(kit.get("group", "")) != "":
         HandRules.combo_slots[kit.group] = kit.clips[0][1]
     await _new_rig(ids)
+    if kit.name == "SWORD": # _new_rig gives the long blade arms (BLD) their own blades when the plain sword is asked for
+        gear.select_part("weapon_r", item, false)
     for i in 60:
         rig._process(1.0 / 60.0)
         if i < 6:
