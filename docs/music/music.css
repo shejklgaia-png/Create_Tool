@@ -13,9 +13,11 @@ main{max-width:56rem;margin:auto;padding:1rem 1rem calc(2rem + env(safe-area-ins
 .modes button[aria-pressed=true]{color:var(--base);background:var(--accent);border-color:var(--accent);font-weight:700}
 .mixes[hidden]{display:none}
 .mixes{display:flex;flex-wrap:wrap;gap:.25rem;padding:.2rem;background:var(--base);border-radius:10px}
-.mixes button{flex:1 1 28%;border-color:transparent;color:var(--muted);font-size:.92rem}
-.mixes [data-mix=sanctuary],.mixes [data-mix=compare]{flex-basis:45%}
-.mixes button[aria-pressed=true]{background:var(--panel2);color:var(--accent);border-color:var(--accent)}
+.mixes button,.mixes select{flex:1 1 45%;min-width:0;border-color:transparent;color:var(--muted);font-size:.92rem}
+.mixes select{padding:.35rem .15rem;text-align:center;cursor:pointer}
+.mixes select[hidden]{display:none}
+.mixes button[aria-pressed=true],.mixes select.active{background:var(--panel2);color:var(--accent);border-color:var(--accent)}
+@media(min-width:38rem){.mixes button,.mixes select{flex-basis:22%}}
 #mix-note{color:var(--muted);font-size:.9rem;margin:.3rem 0 .8rem}
 .track .edition{flex-shrink:0;font-size:.77rem;padding:.12rem .32rem;background:var(--base);color:var(--muted);border-radius:4px}
 .track .edition.live{background:var(--accent);color:var(--base);font-weight:700}

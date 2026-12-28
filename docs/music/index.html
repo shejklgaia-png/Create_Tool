@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>SERA BGMライブラリ</title>
-<link rel="stylesheet" href="music.css?v=20261228-sanctuary">
-<script src="music.js?v=20261228-sanctuary" defer></script>
+<link rel="stylesheet" href="music.css?v=20261228-weathered">
+<script src="music.js?v=20261228-weathered" defer></script>
 </head>
 <body>
 <header class="top"><a href="../" aria-label="SERAポータルに戻る">← SERA ポータル</a><span>SOUND ARCHIVE</span></header>
@@ -33,11 +33,10 @@
 <button type="button" data-mode="hub" aria-pressed="false">拠点別</button>
 </div>
 <div id="hub-mixes" class="modes mixes" role="group" aria-label="拠点曲のアレンジ" hidden>
-<button type="button" data-mix="sanctuary" aria-pressed="true">再構成版</button>
+<button type="button" data-mix="weathered" aria-pressed="true">風の通る拠点</button>
 <button type="button" data-mix="compare" aria-pressed="false">現行曲と比較</button>
-<button type="button" data-mix="watch" aria-pressed="false">静かな警戒</button>
-<button type="button" data-mix="original" aria-pressed="false">通常版</button>
-<button type="button" data-mix="both" aria-pressed="false">旧版を比較</button>
+<button type="button" data-mix="pair" aria-pressed="false">前作と比較</button>
+<select id="past-mixes" aria-label="旧版を選択"></select>
 </div>
 <p id="mix-note" hidden></p>
 <div class="filters">

@@ -1254,6 +1254,87 @@
       "hubId": "nexus",
       "hubName": "NEXUS",
       "mix": "sanctuary"
+    },
+    {
+      "id": "weathered-starter-01",
+      "title": "01  トタン屋根の夜　1:49",
+      "category": "拠点曲｜初期拠点・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/starter/starter-01.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-starter-02",
+      "title": "02  ふたりぶんの工具　1:39",
+      "category": "拠点曲｜初期拠点・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/starter/starter-02.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-starter-03",
+      "title": "03  灯りを消さずに　1:47",
+      "category": "拠点曲｜初期拠点・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/starter/starter-03.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-base-01",
+      "title": "01  クレートの朝仕事　2:12",
+      "category": "拠点曲｜BASE・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/base/base-01.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-base-02",
+      "title": "02  炉のそばで　1:50",
+      "category": "拠点曲｜BASE・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/base/base-02.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-base-03",
+      "title": "03  三本の作業腕　1:39",
+      "category": "拠点曲｜BASE・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/base/base-03.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-nexus-01",
+      "title": "01  検査リングの青　1:25",
+      "category": "拠点曲｜NEXUS・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/nexus/nexus-01.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-nexus-02",
+      "title": "02  換装シーケンス　1:36",
+      "category": "拠点曲｜NEXUS・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/nexus/nexus-02.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "weathered"
+    },
+    {
+      "id": "weathered-nexus-03",
+      "title": "03  ゲートが開く前に　1:47",
+      "category": "拠点曲｜NEXUS・風の通る拠点",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/b9eb3712aa2d9926b1a7fd4cba1f070806064f77/weathered/nexus/nexus-03.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "weathered"
     }
   ]
 }
