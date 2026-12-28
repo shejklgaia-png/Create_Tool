@@ -3247,11 +3247,11 @@
    },
    "search": "盾 mechanical shield",
    "pack": {
-    "file": "WL03-r2.pck",
-    "bytes": 514388,
-    "sha256": "89d68452c9df092589757fabc714441ecc39dcea731bc94f6d2c6c3a2858ee9c",
-    "model_sha256": "b08f54fd70dbfb1c8886e6af888a63d9433bc948fe0f3cc57f38a5fa40c63c8a",
-    "built_from": "SERA v755"
+    "file": "WL03-r3.pck",
+    "bytes": 2483660,
+    "sha256": "18c34d4483e0690d73963738d562487ca6f1a4c9b7d745775752b0aea29c0baf",
+    "model_sha256": "18ee79cbc280dfaeed5321dea62ef364bee464e0746a962bf59f42d1b77feb1b",
+    "built_from": "SERA v772"
    }
   },
   {
