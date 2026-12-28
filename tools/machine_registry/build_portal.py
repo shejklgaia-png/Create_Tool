@@ -20,8 +20,9 @@ def card(cls, state, search, href, label, image, code, name, badge):
     return (f'<{tag} class="{cls}" data-state="{state}" data-search="{esc(search)}"{link} aria-label="{esc(label)}"><span class="pic">{mark}'
         f'<img alt="" loading="lazy" decoding="async" src="{esc(image)}"></span><span class="meta"><span>{esc(code)}</span>{tail}</span><b>{esc(name)}</b></{tag}>')
 # Parts the user had removed from the game, the portal and Motion Studio: bird legs and heavy legs D (2026-12-24),
-# the R24-M2 torso, the F1 arms, the BST-S01 booster and the IRIS / GRAVE heads (2026-12-27).
-GONE = {"L03", "L04", "T03", "A03", "B03", "H02", "H05"}
+# the R24-M2 torso, the F1 arms, the BST-S01 booster and the IRIS / GRAVE heads (2026-12-27),
+# and all of セラワン / S01, whose place was taken by ラピス / LPS (2026-12-28).
+GONE = {"L03", "L04", "T03", "A03", "B03", "H02", "H05", "H14", "T12", "A12", "L13", "B10"}
 racks = {}
 order = lambda m: list(STATES).index(m["state"])
 for kind, title in KINDS.items():

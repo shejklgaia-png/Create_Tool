@@ -1053,7 +1053,7 @@ async function start(){
  sun(3,4,-3,0xfff4df,2.18);sun(-3,2,2,0xc5eaff,1.51);
  let wanted={...defaultSet},active,playing=false,auto=false,shade=true,lines=true,dirty=true,cur=0,clip='NEXUS_pose',duration=0,marked=false;
  let yaw=0,pitch=.035,zoom=1,panX=0,panY=0,w=0,h=0,cameraSpan=2.4;
- const GONE=new Set(['H10','T08','A08','L09','B06','L03','L04','WR01','WR02','WL01','WL02','T03','A03','B03','H02','H05']); // taken off the portal (user request, 2026-12-24): R07 Fit, bird legs, legs D, standard and heavy blades, standard and reinforced shields; (2026-12-27) R24-M2 torso, F1 arms, BST-S01 booster, IRIS and GRAVE heads
+ const GONE=new Set(['H10','T08','A08','L09','B06','L03','L04','WR01','WR02','WL01','WL02','T03','A03','B03','H02','H05','H14','T12','A12','L13','B10']); // taken off the portal (user request, 2026-12-24): R07 Fit, bird legs, legs D, standard and heavy blades, standard and reinforced shields; (2026-12-27) R24-M2 torso, F1 arms, BST-S01 booster, IRIS and GRAVE heads; (2026-12-28) S01, whole machine
  for(const id of ['H12','T10','A10','L11'])if(D.catalog[id])D.catalog[id].n='ネオン（前の形）'; // this page carries the shape before SERA v656; the new one is in the shared viewer
  const entryParams=new URLSearchParams(location.search);
  const entrySet=entryParams.get('set')||(!entryParams.has('part')&&!entryParams.has('clip')?'S13':''), entryPart=entryParams.get('part'), entryClip=entryParams.get('clip');

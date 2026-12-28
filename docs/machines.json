@@ -225,33 +225,6 @@
    }
   },
   {
-   "id": "S01",
-   "name": "セラワン",
-   "kind": "player",
-   "state": "done",
-   "game_name": "セラワン",
-   "parts": {
-    "head": "H14",
-    "torso": "T12",
-    "arms": "A12",
-    "legs": "L13",
-    "booster": "B10"
-   },
-   "game": "登録済み（装備して遊べます）",
-   "studio": {
-    "parts": true,
-    "machine": "sera-01"
-   },
-   "search": "SERA01 セラ01",
-   "pack": {
-    "file": "S01-r3.pck",
-    "bytes": 582548,
-    "sha256": "6c031bf072f5e47ebe41d2e397f3dcd080db7764ec769f28d3fcc3c650c42805",
-    "model_sha256": "4eca939c0741fa11df35535916a2e2b34da770d004208b77afe2af49453e7944",
-    "built_from": "SERA v759"
-   }
-  },
-  {
    "id": "FIN",
    "name": "ミリタリー",
    "kind": "player",

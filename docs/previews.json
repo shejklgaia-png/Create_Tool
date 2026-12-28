@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-28T03:30:41Z",
+      "updated_at": "2026-12-28T07:55:12Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -85,7 +85,6 @@
             "packs/RIN-r4.pck": "f3a767d82a8e45f6fe2ffd82f33a0990b22d0aff23bb7b782a0a1d7449896031",
             "packs/RNG-r4.pck": "a6df4b33ed98714aa60b08c021c7de41cf45be4674f20ec7e039d2f06f151696",
             "packs/RUSTAPE-r2.pck": "164243f8a466678023fb7a249f832ac63509549d8f3d8d704fb48af0a76d8c7a",
-            "packs/S01-r3.pck": "6c031bf072f5e47ebe41d2e397f3dcd080db7764ec769f28d3fcc3c650c42805",
             "packs/S04-r6.pck": "c18bd07acc0b3b67991c614cadc494a9d82b2f1405261c2c282214a3150c14f7",
             "packs/S13-r7.pck": "b954a35a274d62c3403ee764c5642cc8cf30c9d66c70c2f97ee1d3e4840ebd74",
             "packs/SHR-r2.pck": "a38b9c1f57ad946396e6e23b1c53f283077bfe34fad550c6d6fcab043694625e",
@@ -325,7 +324,7 @@
       "tool": "modeling",
       "title": "セラ13 連結スタビライザー",
       "latest": "R4",
-      "updated_at": "2026-12-27T14:32:18Z",
+      "updated_at": "2026-12-28T07:55:12Z",
       "updated_for": "R4:4",
       "versions": [
         {
@@ -334,7 +333,7 @@
           "status": "ゲーム本編採用済み",
           "description": "R1の形状を基に装甲を面取り。肩とブースター、膝と太ももなどの干渉を軽減し、修正した親指と低い頭部を維持しました。5部位・6,000三角形。「肩」「膝」で拡大し、「R1と比較」で同じ姿勢を見比べられます。 本編へ実装済み（H13/T11/A11/L12/B08）。このページの動作は公開時のプレビューです。",
           "source_glb_sha256": "5120004da92c286f53fc412515caea383ce9e3d56bfb494932d82423268b3a5a",
-          "git_blob_sha": "a5667ae3374c52348dc920d91d164c3ac7477714",
+          "git_blob_sha": "3bbb45c54143bbe3bd5facedaf1b185f41c91620",
           "glb": "previews/modeling/sera-13/r4.glb",
           "sha256": "ac4869b2ac02b0a48d4838c17f2cdda5ddb4fd27efb88638dcef6ed3c8e0d436",
           "catalogue": "assembly-30ce68d.html",
@@ -411,7 +410,7 @@
       "tool": "modeling",
       "title": "Fin mech 可動ビューワー",
       "latest": "R13-N1",
-      "updated_at": "2026-12-23T06:18:29Z",
+      "updated_at": "2026-12-28T07:55:12Z",
       "updated_for": "R13-N1:3",
       "versions": [
         {
@@ -419,7 +418,7 @@
           "path": "previews/modeling/fin-mech/r13-n1/index.html",
           "status": "本編装備として登録準備済み（専用ブランチ）・本編未反映 / Godotネイティブ描画 / 実Android未確認",
           "description": "Fin mech R13。ゲーム用に5,893三角形（R12は25,348）とテクスチャ1枚へ軽量化し、頭・胴・腕・脚・背部を既存機体と組み換え可能にした版。膝と肘は二重関節、腹部は2段で曲がり、膝当ては向きを膝の半分に保ったまま曲げに応じて引き込まれる。正規のネクサス姿勢、待機、前後左右の移動、ブースト、斬撃は、本編のリグにフィンを装備させて記録したもの。関節タブは本編の関節処理をそのまま使用。組み換え例4種を収録。",
-          "git_blob_sha": "aaf02ca5db1feae7363e19ab5abc63234ac761d3",
+          "git_blob_sha": "2a264734187dfc5ce5fe849e0729d366df745bb7",
           "source_glb_sha256": "ce8df4094848fd3b6c32d8329c488e2d71243a51683063dcbcb49ac1db56b307",
           "viewer_model_sha256": "d514de6bcec54c06d4fb6d6f471a6360a98116d89804dfe5516ff45507a00b64",
           "delivery_files_sha256": {
@@ -427,11 +426,11 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "bbfdcc9d6d7bb6109255a491f4dd5731cb08d116f3326f01052d50b650ca1dfe",
+            "index.html": "0f6fac01740a3a92e79bf6a9b5cc467bec4249fbc65c163b3a281077fce1afbf",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
-            "index.pck": "6254b3b0d1a9d530201035bd662940fb0f3e6e622e79e308471a7b9549b7f3c9",
-            "preview_receipt.json": "ccb18635f989ababc819c8ce754d3f57a54a3a13d34a1dc5afd65b1be179be17"
+            "index.pck": "54ca12c68600ff55bcec631b87f6b3535c08cf77bb72a212c40216c33f371b33",
+            "preview_receipt.json": "ef39ab92e9aba8a6446611f83ff5385145647d236a5b43986656b3e0be856204"
           }
         },
         {
@@ -541,7 +540,7 @@
       "tool": "modeling",
       "title": "頭身をそろえる試作",
       "latest": "r6",
-      "updated_at": "2026-12-27T18:16:37Z",
+      "updated_at": "2026-12-28T07:55:12Z",
       "updated_for": "r6:1",
       "versions": [
         {
@@ -549,7 +548,7 @@
           "path": "previews/modeling/body-balance/r6/index.html",
           "status": "採用・本編v755に反映 / 試作は本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
           "description": "セラホワイト、ミリタリー、アリアの3機の体を、スカベンジャーのバランスへ寄せた試作（2026-12-27 ユーザー依頼）。関節の高さを同じにし、胸・腹・腰・腿・すね・腕の太さを寄せ、首を伸ばしてあごの高さも合わせた。頭は約6頭身が初期値で、5頭身にも切り替えられる。並べ見、自由な組み換え、動きを収録。食い込みは未測定。ほかの機体は個性を残すため対象外。3機とも採用し、本編v755に反映済み。",
-          "git_blob_sha": "91edef07fb89ec294856dc2a3b9b17073c39d3d6",
+          "git_blob_sha": "20f16f3c202f10f36fbba45a1acafe17a99564df",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../sera-weapons/r3-native/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -585,7 +584,6 @@
             "../r1/sets/RBH.pck": "c06f3db6b9abdc0e7bafe812e13e90015e02f2a94e062ad3879eaa53d7d85c7e",
             "../r1/sets/RIN.pck": "a3725835cdb9389b0911481b2db97a51b3640f32e6b237eec9881dd17b072274",
             "../r1/sets/RNG.pck": "b2559b8dc12149f9b9f1a6f7f04a1b0ebf3264cb1a44512e6c09e1fbf9c55f8e",
-            "../r1/sets/S01.pck": "4193348887ad886b03aad9ab131df0b23caa8a21cd49c2d5ffb9084420fe47c7",
             "../r1/sets/S04.pck": "0c3873e4d76162e53aaefe42e7473d7ac7c3078100b53ec47146e8e2a69e474d",
             "../r1/sets/S13.pck": "d1072f7c4d66b8199c4f6957bd7c2ba99ff24ed12963ae0e93e628eff3544f84",
             "../r1/sets/SND.pck": "5b6669f5c751a95109eaac6f7284c2cab4ed7728019ee05c343489f81f10129d",
@@ -613,7 +611,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "07296a0416a4269c820c29659c6142920b1ad7758cd301162ac3e964c862c749",
+            "index.html": "7c604c205541a83e999d7c1d37dc5241c3b7c9c81fd2ba47a6490b16c567fef6",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "28c4e34f4648b114f7c3016085d82bc53c6636058504009f001f1dbea5c97f78"
@@ -626,15 +624,15 @@
       "tool": "modeling",
       "title": "中継ぎの試作",
       "latest": "r2",
-      "updated_at": "2026-12-27T14:32:18Z",
+      "updated_at": "2026-12-28T07:55:12Z",
       "updated_for": "r2:1",
       "versions": [
         {
           "version": "r2",
           "path": "previews/modeling/shoulder-relay/r2/index.html",
           "status": "本編v738に反映 / 本編v721の機体と動き / Godotネイティブ描画 / 実Android未確認",
-          "description": "頭身をそろえた試作の体で、小さな胴と大きな肩の間を埋める「中継ぎ」の試作。r1の4種と同じ考え方で残りも作り、今の胴49種すべてにそろえた。胴を種類（曲面18・角面12・刃の面15・機械むき出し4）で絞って選べる。中継ぎの有無の切り替えと並べ見、中継ぎが要る腕469組の絵の一覧、頭・腕・脚・背部の自由な組み換え、長さの調整、動きの確認ができる。 2026-12-27 に本編v738へ反映（寸法は、頭身をそろえる前の今の本編の体格で計算し直した549組）。",
-          "git_blob_sha": "7821eaed4070867b8d0ef3bee9579627bf87698b",
+          "description": "頭身をそろえた試作の体で、小さな胴と大きな肩の間を埋める「中継ぎ」の試作。r1の4種と同じ考え方で残りも作り、今の胴48種すべてにそろえた。胴を種類（曲面18・角面12・刃の面14・機械むき出し4）で絞って選べる。中継ぎの有無の切り替えと並べ見、中継ぎが要る腕459組の絵の一覧、頭・腕・脚・背部の自由な組み換え、長さの調整、動きの確認ができる。 2026-12-27 に本編v738へ反映（寸法は、頭身をそろえる前の今の本編の体格で計算し直した549組）。",
+          "git_blob_sha": "6d50b6f4a7b13e2a0e7b327b9d150b0aed001118",
           "game_commit": "e1084fbac6f67807146f738e240f3b99a6fb0926",
           "delivery_files_sha256": {
             "../../body-balance/r1/sets/ARIA.pck": "7fbcd14df3011dc7f78506507032a96a195f6aaa0d86ea7408f3f6c649113f72",
@@ -669,7 +667,6 @@
             "../../body-balance/r1/sets/RBH.pck": "c06f3db6b9abdc0e7bafe812e13e90015e02f2a94e062ad3879eaa53d7d85c7e",
             "../../body-balance/r1/sets/RIN.pck": "a3725835cdb9389b0911481b2db97a51b3640f32e6b237eec9881dd17b072274",
             "../../body-balance/r1/sets/RNG.pck": "b2559b8dc12149f9b9f1a6f7f04a1b0ebf3264cb1a44512e6c09e1fbf9c55f8e",
-            "../../body-balance/r1/sets/S01.pck": "4193348887ad886b03aad9ab131df0b23caa8a21cd49c2d5ffb9084420fe47c7",
             "../../body-balance/r1/sets/S04.pck": "0c3873e4d76162e53aaefe42e7473d7ac7c3078100b53ec47146e8e2a69e474d",
             "../../body-balance/r1/sets/S13.pck": "d1072f7c4d66b8199c4f6957bd7c2ba99ff24ed12963ae0e93e628eff3544f84",
             "../../body-balance/r1/sets/SND.pck": "5b6669f5c751a95109eaac6f7284c2cab4ed7728019ee05c343489f81f10129d",
@@ -792,7 +789,6 @@
             "img/FUJ-RBD.webp": "482acfef363086c33e212f4220752d10ee32a504153b5618ea955fd858ff4cd8",
             "img/FUJ-RBG.webp": "f98db12d0e0a263a5794627787efb5b3e0722401a4e88ed2a41f91ea7b540b01",
             "img/FUJ-RNG.webp": "66b05019a808384e68dcad7d42b7c08f70da7577dda2dd0c3407a1242d4bbd85",
-            "img/FUJ-S01.webp": "d78c6e028a7f5adef199dc46b5eb0beb07cdba5d91de45cfbf68de483715cfe8",
             "img/FUJ-S04.webp": "c77ed7f9657e3e3ec1fe30db3314c6099ce3f73c58c78d21b32a4fdaff56a748",
             "img/FUJ-SND.webp": "d88b6f74db3bbb04a75aff64bb7e87ffe9ab7bf1c14cf153a1a4ddd52fc1f26b",
             "img/FUJ-SOH.webp": "c082eb7e7bf3b53062f5bc9dbb92bc40d601648abb6cb58b7ef23301c5bad24a",
@@ -862,7 +858,6 @@
             "img/LPS-MAK.webp": "ebff7d0bcdfcc15b91e43211d0154fcee0a71fff640c04d93c6f7b5343c0d63e",
             "img/LPS-MAR.webp": "809c431e07d49c1a868e75e320da80d6c68955b425200940803a0ce5238d2fb7",
             "img/LPS-RBD.webp": "23d3f33b625480382d1111258cfa40b913187d88bc511fe25f27c289233219ce",
-            "img/LPS-S01.webp": "d33960cb6093f18ae9243e2bbca0f271abc8d408eab8438c7f109125164c327b",
             "img/LPS-S13.webp": "0bef4f63e45a1a5a3e9cc090115588dcc377307c3fef80023477283daeb2f3c9",
             "img/LPS-off.webp": "ad93b6672f6d3edcd81df4236e8bcb9ea84aa05c0a39f4a4e377f4a00d5a3e64",
             "img/LPS-on.webp": "3abbb2468a5d3d6080932c5964b0683d81aed29b50be9d75c358a4e709b7e74f",
@@ -954,7 +949,6 @@
             "img/RAI-RBG.webp": "cfae409fae273bf0aaa9a16f3a4c59c4e340ec3ad6af8ae80d5bbb6943faa356",
             "img/RAI-RIN.webp": "9f4111b3c30269041ce260a244bdf248c485b0624af7ff5d17f51f9e0414d0bd",
             "img/RAI-RNG.webp": "08f4995fcbebded06d635cad44f9c464982cdebd5132a550d4b5321346a4577f",
-            "img/RAI-S01.webp": "2766e53d4062e14f00df1e38a399293ba41ad3fba3b528342a1bf0bcf0703ca1",
             "img/RAI-SND.webp": "8d11644fc368e5827759c6608866dde576e8383b4f6c2940886fe9ee8aa8d72d",
             "img/RAI-SOH.webp": "ccc1e66ba869534a20e42107d695d2cc2f416534567817e5b6565ce1a63d8b6f",
             "img/RAI-SPK.webp": "f766f51c85def70167a17ba621b016839fb65087a3b93f0ce12930aad4cad87c",
@@ -1021,7 +1015,6 @@
             "img/RBG-R07.webp": "8fa3179dbc5d489aa87a7a8b552448c911d272722875fa6c98371810bbeed354",
             "img/RBG-RAI.webp": "8e52dff8740f441eb08adc1a6e283f7dfcfe69e4552bce32114cb163bb50c8a6",
             "img/RBG-RBD.webp": "d267f6a3b1d6dcd92b2ad58e7b18ae4a2b886a3138468e5c3ffc94e58b34f7b0",
-            "img/RBG-S01.webp": "1937c7bb0faf61d8bbd436ccdb11a953245d5ab30d2d22cadeb17d77684c4395",
             "img/RBG-SWF.webp": "0dfd2b5a30449616ce283603b78c42f18d2aefa40b5a872f4f7dedecf0690b13",
             "img/RBG-TIN.webp": "c66db625f6a28f0b8856d481d35ffefb773f0f02b2245b95d8faf2f8d11df6de",
             "img/RBG-VSP.webp": "98c7f3cbe83f8d29afc16c195d7fa06cd5e59df853c27c28fa517208c9c949bd",
@@ -1067,12 +1060,6 @@
             "img/RNG-WHT.webp": "ae9447b67ca89388eaf4e7f9075668aedd0d19a412dc6417fda9fc1ff3f60d67",
             "img/RNG-off.webp": "5fff7b7ae414960dda4f9ba8a13ab86aebc51a68446981021403a12ff1be5205",
             "img/RNG-on.webp": "082a2060ea33ba46138a1c4c6ede6574a722c69b1a1f58f9715708806b2d97a2",
-            "img/S01-KAM.webp": "55f11b6f6e4bc02ef9b855f75bd22b99bbec6541ca47e0f19b69f939ce0b91ba",
-            "img/S01-MAK.webp": "294c685cfd30eb5069493360335f513436ed2c1361991dbb6db52763d15fe5d1",
-            "img/S01-RBD.webp": "a1e78efd3f8ef8344bc9f205756eccc3e8509e3082a099fce5cf3d829454ad70",
-            "img/S01-S13.webp": "956a5d3db16605653d5a12cd0005f4193fb61ed2a2519f9e1c9e2079379264e7",
-            "img/S01-off.webp": "49fc8c55340dd00ce3a1017b3db7fd81c800e749f0a59056c8ac746fd9508882",
-            "img/S01-on.webp": "8ee75609b759dcf99a9006565285e2ba843cbcf67c505eefdf41b5a40e93bfb2",
             "img/S04-ARIA.webp": "ef6906d74f4a70a2442a3d0c2596ed132449ea511ecdfc1336df4f6468a8116b",
             "img/S04-AST.webp": "1edfd2e54f44006cc316d3bc277e3a89e9988880f093fb1caa79753fb7c7fd46",
             "img/S04-D02.webp": "8516f04d0bf3c1f41aeb0eb351d129875322d3004be6b0d811b04b2316cff2d4",
@@ -1084,7 +1071,6 @@
             "img/S04-RAI.webp": "132c1bee93989c71f18dfc03a6ac13b3c6da298b804b76adc9861786801c2e55",
             "img/S04-RBD.webp": "eb4513ca3dea5606a283c6cc967b31e2071c06035634f90700c0455f73b0769a",
             "img/S04-RIN.webp": "2dfc022021e96bd9da27cd70ef84ac41422d068426ed2961c9075c4c03eecf4f",
-            "img/S04-S01.webp": "81e71d416ff0fa033a2d2b40f0245a340d25f67e222837beefe89fff69ea0658",
             "img/S04-S13.webp": "4157062d44aac9ab7a563119d2948c9d441732e03d57f7e41b003538eca4038e",
             "img/S04-SND.webp": "7bb9275e3f572c9f8206325de8121ecb4fad7e8e3a6ab356f3dd1a241b767df0",
             "img/S04-SWF.webp": "4ab9adfde96a2119d6a88b8bab8b95e114cf41f126ea172407108358da787437",
@@ -1192,7 +1178,6 @@
             "img/TAR-RBG.webp": "7cd08e74e24d2ace43cb8b37fab8f860db02aff71b4473d684200e6b6ae0ca1b",
             "img/TAR-RIN.webp": "b4a711c459d2778c4751207241a30daf0a87d6e0142576ab51c25f2be2f719e4",
             "img/TAR-RNG.webp": "51effc209e7f6c0c0fcbccfd98f99747c682dd6a294e3bcb7d0e538e6fa3f0b5",
-            "img/TAR-S01.webp": "aba7ab0f210f8025e538ff897c1beaa3918769eebc64d2fd3af1afaa89c2c341",
             "img/TAR-S04.webp": "6ada69201c614d5e78abba2ddbe983cabb623d493d59fa8f7c5e047f30baac0b",
             "img/TAR-S13.webp": "35473f72d0ae745178b26f10561f639e284e5118122c27e574f71fd45051ca24",
             "img/TAR-SND.webp": "500bfe7e06095af2df0f34c1fe757f8daef0c1038c2a6d9c906bfe45b3d850b9",
@@ -1257,7 +1242,7 @@
             "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
             "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
             "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-            "index.html": "1d438aec7c115b19389151176a39b605b02353ad2104a3235f01ade2b540654b",
+            "index.html": "e5ed031a9f97d026253560f3e07bad81fef8ea249ce5c2dbfe4bde39de8a6e34",
             "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
             "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
             "receipt.json": "f6562f812157b623a72cbc08a5bd30303d2e3b1b3e8e959b4f08513df8c02a31"
