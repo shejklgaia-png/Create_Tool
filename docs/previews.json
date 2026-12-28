@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-28T11:00:37Z",
+      "updated_at": "2026-12-28T11:04:53Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -100,7 +100,7 @@
             "packs/TUSKER-r2.pck": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",
             "packs/TWN-r4.pck": "e45b6e7bb2df3b5b2ca751195c53784741eb7d1b8f70bbf6451fff46e73572de",
             "packs/VAL-r4.pck": "23d02ba78e48828c0b2ef3a263b5c98caec6de114c1c2bcd836fd9afb48ac9f3",
-            "packs/VSP-r4.pck": "2df2fffd2e258db544a5b8426769efa0328b9706189b666e5592e80f1ee182ab",
+            "packs/VSP-r5.pck": "9daeb654fcb9d7618b57feebfe53fa1d4489f991b7519f84a52814372cf529dc",
             "packs/WHL-r5.pck": "41f9681237cf60dfce43653c23a728ae8cb92198543c046f393492de484b548e",
             "packs/WHT-r5.pck": "11a048c1743861158c0a5864f487dd38b250dcd2caf00708d18745523cba846e",
             "packs/WL03-r3.pck": "18c34d4483e0690d73963738d562487ca6f1a4c9b7d745775752b0aea29c0baf",

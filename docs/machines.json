@@ -153,11 +153,11 @@
    "assembly": "VSP",
    "search": "Vespa",
    "pack": {
-    "file": "VSP-r4.pck",
-    "bytes": 1501500,
-    "sha256": "2df2fffd2e258db544a5b8426769efa0328b9706189b666e5592e80f1ee182ab",
-    "model_sha256": "2296fb4f541235097fc3f9b58235c21fdc542abc1b385a7256c778eaa8a83046",
-    "built_from": "SERA v714",
+    "file": "VSP-r5.pck",
+    "bytes": 1454572,
+    "sha256": "9daeb654fcb9d7618b57feebfe53fa1d4489f991b7519f84a52814372cf529dc",
+    "model_sha256": "3a73190424be072648e51c24a2d04194021bbe009f2c0cc3836b878ccfa2688d",
+    "built_from": "SERA v772",
     "tuning": {
      "run_front": "92ecad5ecf33",
      "run_back": "92ecad5ecf33",
