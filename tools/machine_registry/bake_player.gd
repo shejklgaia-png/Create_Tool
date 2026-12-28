@@ -225,9 +225,11 @@ func _cycle(nodes: Array, heading: Variant, boost: bool, skip: int, count: int, 
     _close_glow(loop, rows[period] if period < rows.size() else rows[-1])
     return [loop, period / 60.0]
 
+## While the sets change part by part, the game fits shoulder relays between parts of two machines and throws them away at the end of the frame:
+## what is already thrown away is not part of the machine.
 func _meshes() -> Array:
     return rig.find_children("*", "MeshInstance3D", true, false).filter(
-        func(m: MeshInstance3D) -> bool: return m.mesh != null and (m.is_visible_in_tree() or glow.has(m)) and not unowned.has(m))
+        func(m: MeshInstance3D) -> bool: return m.mesh != null and not m.is_queued_for_deletion() and (m.is_visible_in_tree() or glow.has(m)) and not unowned.has(m))
 
 func _chain(meshes: Array) -> Array:
     var result := []
