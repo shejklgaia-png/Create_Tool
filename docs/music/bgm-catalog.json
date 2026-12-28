@@ -1173,6 +1173,87 @@
       "hubId": "nexus",
       "hubName": "NEXUS",
       "mix": "watch"
+    },
+    {
+      "id": "sanctuary-starter-01",
+      "title": "01  トタン屋根の夜　1:49",
+      "category": "拠点曲｜初期拠点・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/starter/starter-01.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-starter-02",
+      "title": "02  ふたりぶんの工具　1:39",
+      "category": "拠点曲｜初期拠点・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/starter/starter-02.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-starter-03",
+      "title": "03  灯りを消さずに　1:47",
+      "category": "拠点曲｜初期拠点・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/starter/starter-03.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-base-01",
+      "title": "01  クレートの朝仕事　2:12",
+      "category": "拠点曲｜BASE・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/base/base-01.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-base-02",
+      "title": "02  炉のそばで　1:50",
+      "category": "拠点曲｜BASE・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/base/base-02.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-base-03",
+      "title": "03  三本の作業腕　1:39",
+      "category": "拠点曲｜BASE・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/base/base-03.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-nexus-01",
+      "title": "01  検査リングの青　1:25",
+      "category": "拠点曲｜NEXUS・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/nexus/nexus-01.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-nexus-02",
+      "title": "02  換装シーケンス　1:36",
+      "category": "拠点曲｜NEXUS・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/nexus/nexus-02.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "sanctuary"
+    },
+    {
+      "id": "sanctuary-nexus-03",
+      "title": "03  ゲートが開く前に　1:47",
+      "category": "拠点曲｜NEXUS・再構成版",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/ae6e2c3fcd0937935e537ee70255239d31c67dcb/sanctuary/nexus/nexus-03.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "sanctuary"
     }
   ]
 }

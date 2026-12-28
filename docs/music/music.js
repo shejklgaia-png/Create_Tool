@@ -1,15 +1,17 @@
 'use strict';
 const official=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/-\/[0-9a-f]{40}\/(?:BGM\/[a-z0-9_]+\.ogg|assets\/neural_flow_loop\.ogg|opening\/audio\/phase_lock_r03\/phase_(?:op|battle)\.ogg)$/;
 const atlas=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/battle-atlas\/(?:areas|bosses)\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.mp3$/;
-const homeLights=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/home-lights(?:-watch)?\/(starter|base|nexus)\/\1-0[1-3]\.mp3$/;
+const hubPath=/^https:\/\/raw\.githubusercontent\.com\/shejklgaia-png\/bgm\/[0-9a-f]{40}\/(?:home-lights(?:-watch)?|sanctuary)\/(starter|base|nexus)\/\1-0[1-3]\.mp3$/;
 function checkedMusicPath(value){
  if(typeof value!=='string')return null;
- if(official.test(value)||atlas.test(value)||homeLights.test(value))return value;
+ if(official.test(value)||atlas.test(value)||hubPath.test(value))return value;
  return /^media\/bgm\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(value)?value:null;
 }
 const modes={area:'エリア',boss:'ボス',hub:'拠点'};
 const hubKeywords={starter:'初期拠点',base:'BASE ベース',nexus:'NEXUS ネクサス'};
-const mixName=track=>track.mix==='watch'?'静かな警戒':'通常版';
+const mixLabels={sanctuary:'再構成版',game:'現行曲',watch:'静かな警戒',original:'通常版'};
+const mixName=track=>mixLabels[track.mix||'original'];
+const gameReference=track=>['base','nexus'].includes(track.id)&&official.test(track.src);
 function tracksFromCatalog(catalog){
  if(catalog?.schema!=='sera.portal.bgm.v1'||!Array.isArray(catalog.tracks))throw Error('bad catalogue');
  const seen=new Set(),songs=[];
@@ -23,10 +25,28 @@ function tracksFromCatalog(catalog){
     song[mode+'Id']=id.trim();song[mode+'Name']=name.trim();
    }
   }
-  if(song.hubId&&track.mix==='watch')song.mix='watch';
+  if(song.hubId&&['watch','sanctuary'].includes(track.mix))song.mix=track.mix;
   seen.add(track.id);songs.push(song);
  }
  return songs;
+}
+function hubTracks(songs,mix){
+ const tracks=songs.filter(t=>t.hubId);
+ if(mix==='both')return tracks.filter(t=>!t.mix||t.mix==='watch');
+ if(mix!=='compare')return tracks.filter(t=>(t.mix||'original')===mix);
+ // 比較時だけゲーム内音源を各拠点の先頭に置く。全曲リストの登録は一曲一件。
+ const references=new Map(songs.filter(gameReference).map(t=>[t.id,t]));
+ const result=[];
+ for(const track of tracks){
+  if(track.mix!=='sanctuary')continue;
+  const {hubId,hubName}=track;
+  if(references.has(hubId)){
+   result.push({...references.get(hubId),hubId,hubName,mix:'game'});
+   references.delete(hubId);
+  }
+  result.push(track);
+ }
+ return result;
 }
 function selectionFromURL(search){
  const params=new URLSearchParams(search);
@@ -40,10 +60,11 @@ const normalize=text=>text.normalize('NFKC').toLocaleLowerCase('ja').trim();
 function run(){
  const by=id=>document.getElementById(id),input=by('filter'),audio=by('audio'),player=by('player'),status=by('status'),list=by('catalog');
  const buttons=document.querySelectorAll('[data-mode]'),picker=by('group'),mixButtons=document.querySelectorAll('[data-mix]');
- let songs=[],active='',mode='all',mix='watch',queue=[];
+ let songs=[],active='',mode='all',mix='sanctuary',queue=[];
  function select(track){
   player.hidden=false;active=track.id;
-  by('context').textContent=track.hubId?track.hubName+' · '+mixName(track):track.bossName||track.areaName||'試聴';
+  by('context').textContent=gameReference(track)?track.id.toUpperCase()+' · 現行曲':
+   track.hubId?track.hubName+' · '+mixName(track):track.bossName||track.areaName||'試聴';
   by('current').textContent=track.title;by('audio-message').textContent='';
   for(const b of list.querySelectorAll('button.track'))b.setAttribute('aria-pressed',String(b.dataset.id===active));
   if(audio.getAttribute('src')!==track.src)audio.src=track.src;
@@ -52,10 +73,10 @@ function run(){
  function draw(){
   const filter=normalize(input.value),groups=new Map();
   list.replaceChildren();queue=[];
-  for(const track of songs){
+  const tracksForView=mode==='hub'?hubTracks(songs,mix):songs;
+  for(const track of tracksForView){
    const id=mode==='all'?(track.category||'制作曲'):track[mode+'Id'];
    if(!id||(picker.value&&picker.value!==id))continue;
-   if(mode==='hub'&&mix!=='both'&&(track.mix||'original')!==mix)continue;
    if(filter&&![track.title,track.category,track.areaName,track.bossName,track.hubName,hubKeywords[track.hubId],track.hubId&&mixName(track)].some(text=>typeof text==='string'&&normalize(text).includes(filter)))continue;
    if(!groups.has(id))groups.set(id,[]);
    groups.get(id).push(track);
@@ -72,7 +93,13 @@ function run(){
     const li=document.createElement('li'),b=document.createElement('button'),mark=document.createElement('span'),label=document.createElement('span');
     b.type='button';b.className='track';b.dataset.id=track.id;b.setAttribute('aria-pressed',String(track.id===active));
     mark.className='mark';mark.setAttribute('aria-hidden','true');mark.textContent='▶';
-    label.className='title';label.textContent=(comparing&&!track.mix?'通常版 · ':'')+track.title;b.append(mark,label);
+    b.append(mark);
+    if(mode==='hub'&&mix==='compare'){
+     const badge=document.createElement('span');
+     badge.className=track.mix==='game'?'edition live':'edition';badge.textContent=mixName(track);
+     b.append(badge);
+    }
+    label.className='title';label.textContent=(comparing&&!track.mix?'通常版 · ':'')+track.title;b.append(label);
     b.addEventListener('click',()=>select(track));li.append(b);ul.append(li);queue.push(track);
    }
   }
@@ -82,10 +109,16 @@ function run(){
  function loadView(resetSearch=true){
   const selection=selectionFromURL(location.search),requested=new URLSearchParams(location.search).get('mix');
   mode=selection.mode;
-  const hasWatch=songs.some(track=>track.mix==='watch');
-  mix=!hasWatch?'original':mode==='hub'&&['original','both'].includes(requested)?requested:'watch';
-  by('hub-mixes').hidden=mode!=='hub'||!hasWatch;
-  for(const button of mixButtons)button.setAttribute('aria-pressed',String(button.dataset.mix===mix));
+  const available=new Set(songs.filter(t=>t.hubId).map(t=>t.mix||'original'));
+  if(available.has('sanctuary')&&songs.some(gameReference))available.add('compare');
+  if(available.has('watch')&&available.has('original'))available.add('both');
+  const preferred=['sanctuary','watch','original'].find(key=>available.has(key));
+  mix=mode==='hub'&&available.has(requested)?requested:preferred;
+  by('hub-mixes').hidden=mode!=='hub'||available.size<2;
+  for(const button of mixButtons){
+   button.hidden=!available.has(button.dataset.mix);
+   button.setAttribute('aria-pressed',String(button.dataset.mix===mix));
+  }
   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
   by('group-picker').hidden=mode==='all';
   picker.replaceChildren();
@@ -100,6 +133,11 @@ function run(){
    for(const [id,name] of names)picker.add(new Option(name,id));
    if(names.has(selection.id))picker.value=selection.id;
   }
+  const note=by('mix-note');
+  note.hidden=mode!=='hub'||(mix!=='compare'&&mix!=='both');
+  if(!note.hidden)note.textContent=mix==='both'?'「静かな警戒」と「通常版」を曲ごとに並べています。':
+   picker.value==='starter'?'初期拠点には比較用の現行曲がないため、ここでは再構成版のみ表示します。':
+   'ゲーム内で流れる現行曲と再構成版を聴き比べられます。現行曲はBASEとNEXUSの2曲です。';
   if(resetSearch)input.value='';
   draw();
  }
@@ -108,7 +146,7 @@ function run(){
   for(const key of [...Object.keys(modes),'group','mix'])url.searchParams.delete(key);
   if(id)url.searchParams.set(next,id);
   else if(next!=='all')url.searchParams.set('group',next);
-  if(next==='hub'&&nextMix!=='watch')url.searchParams.set('mix',nextMix);
+  if(next==='hub'&&nextMix&&nextMix!=='sanctuary')url.searchParams.set('mix',nextMix);
   if(url.href!==location.href)history.pushState(null,'',url);
   loadView(resetSearch);
  }
