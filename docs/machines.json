@@ -1433,6 +1433,33 @@
    }
   },
   {
+   "id": "SHR",
+   "name": "百舌機",
+   "kind": "player",
+   "state": "done",
+   "game_name": "百舌機",
+   "parts": {
+    "head": "H55",
+    "torso": "T53",
+    "arms": "A53",
+    "legs": "L54"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "暗いガンメタルの細身の機体。二本の角と金色の目、翼のように張り出した胸の装甲。装甲のすき間から、束になった配線と骨組みが見える。前腕と膝の外側に刃の形の羽根がある（飾りで、斬ったりはできない）。専用の背部と武器はない。更新256で配信。",
+   "studio": {
+    "machine": "shrike",
+    "parts": true
+   },
+   "search": "SHR Shrike もずき 百舌 もず 流線 黒 ガンメタル 灰色 角 配線 骨組み 細身 鳥",
+   "pack": {
+    "file": "SHR-r1.pck",
+    "bytes": 2322116,
+    "sha256": "2db2562cfb6a3739878f7df44e894c111720a7b6266aefcace71c3294fcf8f11",
+    "model_sha256": "8d657d1c350c2080c7074f0a6f85ab6d780b130aa1ba7420f9900d3e8a46a5d3",
+    "built_from": "SERA v757"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",
