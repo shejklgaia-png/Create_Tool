@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>SERA BGMライブラリ</title>
-<link rel="stylesheet" href="music.css?v=20261228-hubs">
-<script src="music.js?v=20261228-hubs" defer></script>
+<link rel="stylesheet" href="music.css?v=20261228-watch">
+<script src="music.js?v=20261228-watch" defer></script>
 </head>
 <body>
 <header class="top"><a href="../" aria-label="SERAポータルに戻る">← SERA ポータル</a><span>SOUND ARCHIVE</span></header>
@@ -31,6 +31,11 @@
 <button type="button" data-mode="area" aria-pressed="false">エリア別</button>
 <button type="button" data-mode="boss" aria-pressed="false">ボス別</button>
 <button type="button" data-mode="hub" aria-pressed="false">拠点別</button>
+</div>
+<div id="hub-mixes" class="modes mixes" role="group" aria-label="拠点曲のアレンジ" hidden>
+<button type="button" data-mix="watch" aria-pressed="true">静かな警戒</button>
+<button type="button" data-mix="original" aria-pressed="false">通常版</button>
+<button type="button" data-mix="both" aria-pressed="false">両方</button>
 </div>
 <div class="filters">
 <div id="group-picker" hidden><label id="group-label" for="group"></label><select id="group"></select></div>

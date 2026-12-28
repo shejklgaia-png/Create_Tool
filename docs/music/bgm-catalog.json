@@ -1092,6 +1092,87 @@
       "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/eeabb92efee94b38b710686045b4ffe9c10db419/home-lights/nexus/nexus-03.mp3",
       "hubId": "nexus",
       "hubName": "NEXUS"
+    },
+    {
+      "id": "watch-starter-01",
+      "title": "01  トタン屋根の夜（警戒）　1:42",
+      "category": "拠点曲｜初期拠点・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/starter/starter-01.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-starter-02",
+      "title": "02  ふたりぶんの工具（警戒）　1:36",
+      "category": "拠点曲｜初期拠点・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/starter/starter-02.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-starter-03",
+      "title": "03  灯りを消さずに（警戒）　1:46",
+      "category": "拠点曲｜初期拠点・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/starter/starter-03.mp3",
+      "hubId": "starter",
+      "hubName": "初期拠点",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-base-01",
+      "title": "01  クレートの朝仕事（警戒）　1:37",
+      "category": "拠点曲｜BASE・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/base/base-01.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-base-02",
+      "title": "02  炉のそばで（警戒）　1:44",
+      "category": "拠点曲｜BASE・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/base/base-02.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-base-03",
+      "title": "03  三本の作業腕（警戒）　1:36",
+      "category": "拠点曲｜BASE・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/base/base-03.mp3",
+      "hubId": "base",
+      "hubName": "BASE",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-nexus-01",
+      "title": "01  検査リングの青（警戒）　1:48",
+      "category": "拠点曲｜NEXUS・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/nexus/nexus-01.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-nexus-02",
+      "title": "02  換装シーケンス（警戒）　1:38",
+      "category": "拠点曲｜NEXUS・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/nexus/nexus-02.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "watch"
+    },
+    {
+      "id": "watch-nexus-03",
+      "title": "03  ゲートが開く前に（警戒）　1:50",
+      "category": "拠点曲｜NEXUS・静かな警戒",
+      "src": "https://raw.githubusercontent.com/shejklgaia-png/bgm/41cb0922ef5e3dcadaf27d1b23f965c9a4bd8941/home-lights-watch/nexus/nexus-03.mp3",
+      "hubId": "nexus",
+      "hubName": "NEXUS",
+      "mix": "watch"
     }
   ]
 }

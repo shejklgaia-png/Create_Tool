@@ -11,6 +11,10 @@ main{max-width:56rem;margin:auto;padding:1rem 1rem calc(2rem + env(safe-area-ins
 .modes button{min-height:44px;padding:.4rem .15rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
 .modes button:hover{background:var(--panel2)}
 .modes button[aria-pressed=true]{color:var(--base);background:var(--accent);border-color:var(--accent);font-weight:700}
+.mixes[hidden]{display:none}
+.mixes{grid-template-columns:1.55fr 1fr 1fr;gap:.25rem;padding:.2rem;background:var(--base);border-radius:10px}
+.mixes button{border-color:transparent;color:var(--muted);font-size:.92rem}
+.mixes button[aria-pressed=true]{background:var(--panel2);color:var(--accent);border-color:var(--accent)}
 .filters{display:flex;gap:.7rem;flex-wrap:wrap}.filters>div{flex:1 1 18rem;min-width:0}
 .player-head,.continuous,.group h2{display:flex;align-items:center;gap:.6rem}
 .player-head{justify-content:space-between;margin-top:-.65rem}
