@@ -19,6 +19,10 @@ while todo:
     if rel in seen or rel in ("model.scn", "machine.json") or not src.is_file(): continue
     seen[rel] = sha(src); (stage/rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, stage/rel)
     if src.with_name(src.name+".import").is_file(): shutil.copy2(src.with_name(src.name+".import"), stage/(rel+".import"))
+    # The large drawing of セラホワイト is in every weapon pack. The source is a JPEG already: keep it as a lossy picture (49 dB against
+    # the source) instead of a lossless copy three times that size, or 91 packs would grow by 140 MB.
+    if src.name.startswith("white_") and src.suffix == ".jpg":
+        note = stage/(rel+".import"); note.write_text(note.read_text(encoding="utf-8").replace("compress/mode=0", "compress/mode=1").replace("compress/lossy_quality=0.7", "compress/lossy_quality=0.95"), encoding="utf-8")
     if src.suffix in (".gd", ".gdshader", ".gdshaderinc", ".tres", ".tscn"): todo += refs(src)
 need = {"scripts/sera_view_edges.gd", "scripts/sera_scene_id_outlines.gd", "scripts/sera_outline_standard.gd", "scripts/sera_part_preview_lighting.gd", "shaders/sera_visible_mesh_id_outline_core.gdshaderinc"}
 assert need <= seen.keys(), need-seen.keys()

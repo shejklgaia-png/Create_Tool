@@ -2,6 +2,7 @@ extends "res://machine_registry/bake_player.gd"
 ## Every attack of the game on the bodies of the player machines, for Motion Studio (studio_attacks.py adds them to model.glb).
 ## args: work folder, comma separated rig sets. Work folder: joints.json = {ID: {"joints": [names in model.glb], "r": weapon, "l": shield}}
 ## KITS=GREAT,LONG in the environment: only those rows of studio_attack_table.gd, to share the work between processes.
+## CLIPS=GHEAVY: of those kits, only the clips with this in their name (BODY is always whole), for studio_attacks.py swap.
 ## Writes ID_KIT/clips.json (what was recorded), ID_KIT/raw.json (the weapon) and ID_KIT/rows.bin: for each clip, frames x (joints x 7 + items x 11) little endian floats.
 ## joint: place and turn; item: place, turn, scale, seen (0 or 1). All in the space the machine stands in.
 const Table = preload("res://machine_registry/studio_attack_table.gd")
@@ -16,6 +17,7 @@ var joints := []
 var items := []
 var known := []
 var stray := {}
+var floating := false # a move that charges from tap to tap: the machine hovers until the player taps again
 
 func _bake(out: String, id: String) -> void:
     var work := out.get_base_dir()
@@ -36,7 +38,7 @@ func _bake(out: String, id: String) -> void:
             item = HandRules.built_in_weapon(chosen) if HandRules.arm_blade_choice(chosen) == "" else HandRules.arm_blade_choice(chosen)
             if item == "":
                 continue
-        elif kit.name != "BODY":
+        elif kit.name not in ["BODY", "HURT"]:
             if id == HandRules.VESPA_ARMS or HandRules.effective(chosen.merged({"weapon_r": item}), "weapon_r") != item:
                 continue
         await _kit(kit, item, ids, id, work + "/%s_%s" % [id, kit.name])
@@ -83,11 +85,14 @@ func _kit(kit: Dictionary, item: String, ids: Array, id: String, out: String) ->
         if gear.katana_drawn_meshes.has(m) or gear.katana_sheathed_blade_meshes.has(m):
             held = m.get_meta("sera_equipment_set", "") == item
         held = held or (rig.twin_arms != null and rig.twin_arms.get("_katana_drawn").get(item, []).has(m)) # the blade in the hand during the combo sets
-        if held and kit.name not in ["OWN", "BODY"] and m.mesh != null and m.mesh.get_surface_count() > 0 and not glow.has(m):
+        if held and kit.name not in ["OWN", "BODY", "HURT"] and m.mesh != null and m.mesh.get_surface_count() > 0 and not glow.has(m):
             items.append(m)
         elif body.has(m) and not glow.has(m):
             own.append([String(m.name), String(m.get_parent().name), _tris(m.mesh)])
+    var few := OS.get_environment("CLIPS")
     for clip: Array in kit.clips:
+        if few != "" and kit.name != "BODY" and not few in String(clip[0]):
+            continue
         if String(kit.get("group", "")) != "" and HandRules.combo_choice(kit.group) != clip[1]:
             HandRules.combo_slots[kit.group] = clip[1]
             gear._apply_part_visibility() # as when the player changes the set: the drawn blade moves to the hand
@@ -126,8 +131,16 @@ func _rows(count: int) -> int:
                 if not known.has(m) and not items.has(m) and not glow.has(m) and not "Exhaust" in String(rig.get_path_to(m)):
                     stray[String(rig.get_path_to(m)).right(60)] = true
         bin.store_buffer(_line().to_byte_array())
-        rig._process(1.0 / 60.0)
+        _step()
     return count
+
+## One frame of the game. main.gd tells the arms every frame whether they hover (fly), and the hover rises once a drawn frame.
+func _step() -> void:
+    if rig.twin_arms != null and rig.twin_arms.has_method("fly"):
+        rig.twin_arms.fly(Vector2.ZERO, 1.0 / 60.0, floating)
+        if floating:
+            rig.twin_arms.set("_lift_tick", -1)
+    rig._process(1.0 / 60.0)
 
 func _line() -> PackedFloat32Array:
     var row := PackedFloat32Array()
@@ -146,6 +159,17 @@ func _play(kit: Dictionary, clip: Array) -> void:
     var game: String = clip[0]
     var count := 0
     var start := bin.get_position()
+    if kit.name == "HURT":
+        for hurt: Array in _hurts(String(gear.current_for("arms"))):
+            if hurt[0] == game:
+                var seen := [0]
+                _hurt(hurt, func() -> void:
+                    bin.store_buffer(_line().to_byte_array())
+                    seen[0] += 1)
+                count = seen[0]
+                records.append({"game": game, "set": clip[1], "name": clip[2], "after": "", "start": start, "frames": count, "travel": _thrown(hurt, count / 60.0)})
+        _settle()
+        return
     if game in ["Guard", "Bash"] and kit.name == "SWORD" and not HandRules.left_hand_available({"arms": gear.current_for("arms")}):
         return # no hand for a shield
     if game == "Guard":
@@ -193,10 +217,16 @@ func _play(kit: Dictionary, clip: Array) -> void:
         if clip[3] != "":
             rig.start_strike(clip[3])
             var info: Dictionary = rig.claw_arms.clip_info(clip[3]) if clip[3].begins_with("Claw_0_") else {}
+            floating = str(info.get("charge", "")) == "tap"
             for i in int(info.get("cancel", _length(clip[3]))):
-                rig._process(1.0 / 60.0)
+                _step()
         rig.start_strike(game)
-        count = _rows(_length(game))
+        var move: Dictionary = rig.claw_arms.clip_info(game) if game.begins_with("Claw_0_") else {}
+        floating = str(move.get("charge", "")) == "tap"
+        # A charge from tap to tap is held until its last level is full, a little longer than that. The game never leaves it by itself.
+        var hover := floating
+        count = _rows(int(move.levels[-1]) + 12 if hover else _length(game))
+        floating = false
         rig.finish_attack(false, false, true)
         var back := 40
         if game in Hammer.STRIKES:
@@ -205,7 +235,7 @@ func _play(kit: Dictionary, clip: Array) -> void:
             back = _length(game.replace("Claw_0_", "Claw_Return_")) + 12
         elif String(rig.current_clip).begins_with("Katana_noto"):
             back = _length(rig.current_clip) + 20
-        count += _rows(back)
+        count += 0 if hover else _rows(back)
     _settle()
     assert(count > 0)
     records.append({"game": game, "set": clip[1], "name": clip[2], "after": clip[3], "start": start, "frames": count})

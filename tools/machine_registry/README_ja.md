@@ -26,6 +26,7 @@
    - プレイヤー機体：複製の中で `studio_player.gd -- 出力先 ID`、続けて `make_studio_glb.py data 出力先/ID model.glb Waist`（ひじ・膝・腹の中間関節を親にして、1か所ずつ動かせる形に直す）
    - プレイヤー機体の形だけが変わった時（動作や関節は同じ）：変更前と変更後の本編の複製で `studio_player.gd` をそれぞれ動かし、`reshape_studio.py 前/ID 後/ID 今のmodel.glb 新しいmodel.glb`。たまっている動作はそのまま残り、部品の形と、頭・首・背部・剣の位置だけが変わる（本編v755のセラホワイト、ミリタリー、アリア、D02で使った）
    - **剣（`AMB`）か盾（`AMB`）の形が変わった時**：ほとんどの機体が同じ物を持つので、モーションスタジオの `model.glb` の中の剣と盾も替える。新しい形の本編の複製で `studio_player.gd -- raw WHT AMB,AMB` を動かし、`swap_held.py raw/WHT モーションスタジオ`。替えるのは形だけで、動作、関節、ほかの部品は変えない。`refresh_tuned.py` と `studio_attacks.py` は動きしか入れ直さないので、録り直しても盾は古いまま残る。`--check` を付けると、まだ古い機体を並べる。約37機を書き換える（1機12MB前後）ので、ほかの録り直しがある時は、同じコミットにまとめる。機体と武装のパックは、録り直せば新しい形になる
+   - **1つか2つの部位の形だけが変わった時**（動作と関節は同じ）：新しい本編の複製で `studio_player.gd` → `make_studio_glb.py data` で作ったGLBから、`swap_joint.py 新.glb 今のmodel.glb 新しいmodel.glb Head` で、その関節に付く部品だけを移す。部品の数や材質が増えても取り違えない（本編v776の百舌機の頭で使った）
    - クアッド：本編の `quad_gate/QUAD.glb`（灰色）と `QUAD_TYPE2.glb`（タイプ2、緑）から、上と同じ `make_studio_glb.py game`
    - 訓練用ターゲット：`studio_model.gd -- 出力先 TARGET`、続けて同じく `data`
    - 設定の `kind`（`player`・`boss`・`npc`）で一覧のタブが決まる。`travel` は、ゲームがその動作に付けている移動。動作の中身はその場の動きなので、これがないとスタジオで進まない。本編v642からのボスは、GLBの `extras.travel` に同じ値が入っているので、それを設定へ写す（スタジオの `tools/boss_kit`）。GLBに入っていない機体だけ、複製の中で `record_travel.gd -- 出力先`（本編の技表を動かして記録）、続けてスタジオのフォルダで `travel_config.py 出力先/travel_raw.json` を使い、両方の表に足す。本編に移動の数値がない動作には書かない。
@@ -55,6 +56,9 @@
 2. `python3 studio_attacks.py ask モーションスタジオ 作業場所`。
 3. `KITS=GREAT godot --headless --path 複製 -s res://machine_registry/studio_attacks.gd -- 作業場所 ID`。`KITS` は武器の組で、省くと全部。1機を4つに分けて同時に動かすと約1分。ログにエラーがなく、`clips.json` の `stray`（記録から漏れた、見えている部品）が空なことを確かめる。
 4. `python3 studio_attacks.py add モーションスタジオ 作業場所 [ID ...]`。前に入れた攻撃と武器だけを外して入れ直す。ほかの動作は変わらない。
+   - **一部の動きだけが変わった時**は `python3 studio_attacks.py swap モーションスタジオ 作業場所 言葉 [ID ...]`。ゲームの名前がその言葉（正規表現）に合う動きだけを替え、ほかの動作は1つも触らない。記録は `KITS=BODY,GREAT CLIPS=GHEAVY` のように絞る（`BODY` は必ず要る）。全機でも、全部の録り直しの数分の一で済む（本編v772の両手剣ヘヴィで使った）。
+   - 両手剣ヘヴィの「溜め」は、最後の段まで溜めた姿で止める（戻る動きは入れない）。腕のない大剣は、浮かせたまま記録する。
+   - **被弾**（`HURT`：吹っ飛び、ノックダウン、ノックダウン 3回目。本編v775）も、攻撃と同じ形で入れる。ゲームは後ろへ運びながら足を地面に止めるので、記録でも同じだけ運び、その距離を `config.json` の `travel`（ポータルは `machine.json`）に書く。`swap` だけが `travel` を書く。盾で防げない機体（D02、VSP、BLD）は吹っ飛びだけ。
 5. モーションスタジオの `tools/preview.js` の `film` で見る。
 
 攻撃の一覧（名前、組、どの技から続くか）は `studio_attack_table.gd`。ゲームに攻撃が増えたら、ここに足す。

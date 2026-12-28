@@ -13,7 +13,12 @@ const SLOTS := ["head", "torso", "arms", "legs", "booster"]
 const KEPT_META := [&"sera_skip_common_id_outline", &"FX_NO_OUTLINE", &"sera_neon_optical_native_tint"]
 const LABELS := {"nexus": "ネクサス", "wait": "待機", "run_front": "前進", "run_back": "後退",
     "run_left": "左移動", "run_right": "右移動", "boost": "ブースト", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
-    "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3"}
+    "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3",
+    "Blowback": "吹っ飛び", "Knockdown": "ノックダウン", "Falldown": "ノックダウン 3回目"}
+## Blown away by a heavy hit, and down when the shield breaks (sera_blowback.gd, game v775). [clip, how far main.gd carries the machine (m)].
+const HURTS := [["Blowback", 3.4], ["Knockdown", 1.2], ["Falldown", 1.9]]
+## Without a guard there is no shield to break: these are only blown away.
+const NO_GUARD := ["D02", "VSP", "BLD"]
 ## Arms that end in blades (TWN) strike with the same clips under a name of their own.
 const BLADES := ["TWN"]
 ## Arms with a weapon and a chain of their own (KAM, MAK, BLD, RAI, TAR, FUJ): combo set in the game -> name of its strikes.
@@ -99,6 +104,11 @@ func _bake(out: String, id: String) -> void:
                 rig._process(1.0 / 60.0)
             clips[strike] = [rows, rows.size() / 60.0]
             _settle()
+    for hurt: Array in _hurts(id):
+        var rows := []
+        _hurt(hurt, func() -> void: rows.append(_row(nodes)))
+        clips[hurt[0]] = [rows, rows.size() / 60.0]
+        _settle()
     slot_of = {}
     for slot: String in owned:
         for mesh: Variant in gear.available[id].get(slot, []):
@@ -107,13 +117,44 @@ func _bake(out: String, id: String) -> void:
     _save(out + "/model.scn", meshes, nodes, rest, clips)
     var list := []
     for clip: String in clips:
-        list.append({"id": clip, "label": _label(clip, id, LABELS), "loop": not _strikes(clip), "box": boxes[clip]})
+        list.append({"id": clip, "label": _label(clip, id, LABELS), "loop": not _strikes(clip) and not HURTS.any(func(hurt: Array) -> bool: return hurt[0] == clip), "box": boxes[clip]})
+        for hurt: Array in HURTS:
+            if hurt[0] == clip:
+                list[-1]["travel"] = _thrown(hurt, clips[clip][1])
     var file := FileAccess.open(out + "/machine.json", FileAccess.WRITE)
     file.store_string(JSON.stringify({"id": id, "front": -1, "slots": owned, "weapon": id != "VSP" and not fists and own == "", "body": id, "hand": gear.current_for("weapon_r") if fists else hands[0], "shield": hands[1], "clips": list}))
     file.close()
     file = FileAccess.open(out + "/needs.json", FileAccess.WRITE)
     file.store_string(JSON.stringify(needs.keys()))
     file.close()
+
+## Which of the hurts this machine has; none in a game from before v775.
+func _hurts(id: String) -> Array:
+    return HURTS.filter(func(hurt: Array) -> bool: return rig.animations.has(hurt[0]) and (hurt[0] == "Blowback" or id not in NO_GUARD))
+
+## Hit from the front. The game carries the machine while the rig keeps the planted feet where they stood, so it has to be carried here too;
+## the rows are still in the space of the machine, and _thrown tells the viewers the way it went.
+func _hurt(hurt: Array, look: Callable) -> void:
+    var clip: String = hurt[0]
+    var span: float = rig.blowback.seconds(clip)
+    rig.blowback.view = 0.0      # the game's camera is behind the machine
+    rig.start_blowback(clip, 0.0, hurt[1])
+    var frames := roundi(span * 60.0)
+    for i in frames + 40:
+        look.call()
+        if i == frames:
+            rig.finish_damage(false)
+        player.position.z = float(hurt[1]) * rig.blowback.travelled(clip, minf(1.0, (i + 1.0) / frames))
+        rig._process(1.0 / 60.0)
+    player.position = Vector3.ZERO
+
+## [[seconds, left, up, ahead (m), left turn (deg)], ...]
+func _thrown(hurt: Array, length: float) -> Array:
+    var span: float = rig.blowback.seconds(hurt[0])
+    var out := []
+    for i in 21:
+        out.append([snappedf(span * i / 20.0, 0.0001), 0.0, 0.0, snappedf(-float(hurt[1]) * rig.blowback.travelled(hurt[0], i / 20.0), 0.001), 0.0])
+    return out + [[snappedf(length, 0.0001), 0.0, 0.0, -float(hurt[1]), 0.0]]
 
 func _new_rig(ids: Array) -> void:
     if player != null:

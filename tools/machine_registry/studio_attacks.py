@@ -2,13 +2,15 @@
 """Put every attack of the game into the player machines of Motion Studio (user request, 2026-12-27).
 usage: studio_attacks.py ask STUDIO_ROOT WORK                    write WORK/joints.json for studio_attacks.gd
        studio_attacks.py add STUDIO_ROOT WORK [ID ...]           add (or renew) the recorded attacks in machines/<id>/model.glb
+       studio_attacks.py swap STUDIO_ROOT WORK WORD [ID ...]     only the attacks with WORD in the game's name (GHEAVY): the old ones go, the ones in WORK come;
+                                                                 every other clip and weapon stays as it is. Record them with KITS=BODY,GREAT CLIPS=GHEAVY
        studio_attacks.py stale STUDIO_ROOT                       list the machines whose attacks were recorded with other tuning values
 Between the two, in a copy of the game that carries the studio's values (refresh_tuned.py shows how it is made):
        [KITS=GREAT,LONG] godot --headless --path COPY -s res://machine_registry/studio_attacks.gd -- WORK ID,ID
 What an attack added here looks like in the GLB: animation extras {"attack": {"weapon", "set", "game"}}. The motions that were there,
 the user's own ones too, are not touched. The weapons are joints named Weapon_…, shrunk to nothing; a clip gives the ones it uses
 their size back, and shrinks whatever it does not carry (plain sword, shield, the hands under a claw)."""
-import base64, io, json, re, sys
+import base64, io, json, re, shutil, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -17,7 +19,7 @@ from refresh_tuned import load, mats, pack, world
 from make_studio_glb import write
 import tuning_stamp as stamp_
 TINY = 0.001; FPS = 60.0; SPIN = np.sin(np.radians(0.5)/2); MOVE = 0.0015      # half a degree, 1.5 mm
-KITS = "BODY SWORD LANCE RAPIER GREAT LONG KATANA CLAW TWIN FIST POLE HAMMER OWN VESPA".split()
+KITS = "BODY SWORD LANCE RAPIER GREAT LONG KATANA CLAW TWIN FIST POLE HAMMER OWN VESPA HURT".split()
 
 def table():
     text = (Path(__file__).parent/"studio_attack_table.gd").read_text(encoding="utf-8")
@@ -146,7 +148,7 @@ def stale(studio):
         if old or not all_: out[p["set"]] = old or ["まだ入っていない"]
     return out
 
-def add(studio, work, parts, folder, sets):
+def add(studio, work, parts, folder, sets, quiet=False):
     set_id = parts["set"]
     tuned = stamp_.entries(studio/stamp_.DATA)
     path = folder/"model.glb"; g = Glb(path); seat = lambda n: mats(np.array([[*n.get("translation", [0, 0, 0]), *n.get("rotation", [0, 0, 0, 1])]], float))[0]
@@ -211,7 +213,7 @@ def add(studio, work, parts, folder, sets):
             fresh = {(a, b) for a, s in worn.items() for b in s}-{(a, b) for a, s in base.items() for b in s}
             if fresh: notes.append(f"{kit}: also wears {sorted(fresh)}")
             if "Shield" in index and "Shield" not in {bare(w) for w in worn}: away.append(index["Shield"])
-            if "Sword" in index and kit != "OWN": away.append(index["Sword"])
+            if "Sword" in index and kit not in ("OWN", "HURT"): away.append(index["Sword"])
         start = 0
         for c, w in zip(clips, W):
             n = len(w); word = sets.get(c["set"], c["set"]); label = " ".join([one["title"], *([word] if word and word not in c["name"] and word != one["title"] and c["game"] not in ("Guard", "Bash") else []), c["name"]]); span = slice(start, start+n); start += n
@@ -251,7 +253,51 @@ def add(studio, work, parts, folder, sets):
     g.j["asset"].setdefault("extras", {})["attacks"] = stamp_.calc_now(studio)      # how the values became these poses
     for n in N:
         if n.get("children") == []: del n["children"]
-    before = path.stat().st_size; write(path, *pack(g.j, g.d)); print(f"{set_id} {folder.name}: {made} attacks, {before//1024} -> {path.stat().st_size//1024} KB, missing {sorted(missing)}", *notes, sep="\n  " if notes else " ")
+    before = path.stat().st_size; write(path, *pack(g.j, g.d)); quiet or print(f"{set_id} {folder.name}: {made} attacks, {before//1024} -> {path.stat().st_size//1024} KB, missing {sorted(missing)}", *notes, sep="\n  " if notes else " ")
+
+def pose(g, name, times):
+    """-> function: joint number -> its place in the machine at every one of the times, and the tracks of that clip"""
+    a = next(x for x in g.j["animations"] if x["name"] == name); got = {}; up = {c: i for i, n in enumerate(g.N) for c in n.get("children", [])}; W = {}
+    for c in a["channels"]:
+        s = a["samplers"][c["sampler"]]; t = g.values(s["input"])[:, 0]; v = g.values(s["output"]); k = np.clip(np.searchsorted(t, times, "right")-1, 0, len(t)-1); n = np.minimum(k+1, len(t)-1)
+        u = np.where(n > k, (times-t[k])/np.maximum(t[n]-t[k], 1e-9), 0).clip(0, 1)[:, None]*(s.get("interpolation") != "STEP"); x, y = v[k], v[n]
+        if c["target"]["path"] == "rotation": y = np.where((x*y).sum(1, keepdims=True) < 0, -y, y)
+        x = x+(y-x)*u; got[c["target"]["node"], c["target"]["path"]] = x/np.linalg.norm(x, axis=1, keepdims=True) if c["target"]["path"] == "rotation" else x
+    def at(i):
+        if i not in W:
+            m = mats(np.concatenate([got[i, p] if (i, p) in got else np.tile(np.array(g.N[i].get(p, rest), float), (len(times), 1)) for p, rest in (("translation", [0, 0, 0]), ("rotation", [0, 0, 0, 1]))], 1))
+            W[i] = at(up[i])@m if i in up else m
+        return W[i]
+    return at, got, a
+
+def swap(studio, work, parts, folder, word, sets):
+    """Take the clips from a copy to which add() gave nothing but the new recording."""
+    path = folder/"model.glb"; g = Glb(path)
+    with tempfile.TemporaryDirectory() as tmp:
+        bare = Glb(path); bare.j["animations"] = [a for a in bare.j["animations"] if a.get("extras", {}).get("attack") or not any(bare.N[c["target"]["node"]].get("extras", {}).get("weapon") for c in a["channels"])]      # a motion the user finished holds a weapon this copy may not have
+        write(Path(tmp)/"model.glb", *pack(bare.j, bare.d)); add(studio, work, parts, Path(tmp), sets, quiet=True); f = Glb(Path(tmp)/"model.glb")
+    mine = lambda a: bool(re.search(word, a.get("extras", {}).get("attack", {}).get("game", ""))); index = {n["name"]: i for i, n in enumerate(g.N) if n.get("name")}; seat = lambda G, i: mats(np.array([[*G.N[c].get("translation", [0, 0, 0]), *G.N[c].get("rotation", [0, 0, 0, 1])] for c in G.N[i]["children"][:1]], float))[0]
+    clips = g.j["animations"]; first = next((k for k, a in enumerate(clips) if mine(a)), max((k+1 for k, a in enumerate(clips) if a.get("extras", {}).get("attack")), default=len(clips))); gone = [a["name"] for a in clips if mine(a)]; fresh = []
+    listed = [c["game"] for p in work.glob(f'{parts["set"]}_*/clips.json') for c in json.loads(p.read_text())["clips"]]
+    for a in sorted((a for a in f.j["animations"] if mine(a)), key=lambda a: listed.index(a["extras"]["attack"]["game"])):
+        b = dict(name=a["name"], samplers=[], channels=[], extras=a["extras"]); g.open(); last = max(f.values(s["input"])[-1, 0] for s in a["samplers"]); times = np.arange(round(last*FPS)+1)/FPS; at, got, _ = pose(f, a["name"], times)
+        def track(node, path_, inp, out, how="LINEAR"): b["samplers"].append(dict(input=inp, output=out, interpolation=how)); b["channels"].append(dict(sampler=len(b["samplers"])-1, target=dict(node=node, path=path_)))
+        for c in a["channels"]:
+            i = c["target"]["node"]; what = c["target"]["path"]; s = a["samplers"][c["sampler"]]; name = f.N[i]["name"]; assert name in index, f"{path}: no joint {name}"
+            if f.N[i].get("extras", {}).get("weapon") and what != "scale": continue
+            track(index[name], what, g.when(np.round(f.values(s["input"])[:, 0]*FPS, 3)), g.acc(f.values(s["output"]), short=what == "rotation"), s.get("interpolation", "LINEAR"))
+        for i in {c["target"]["node"] for c in a["channels"] if f.N[c["target"]["node"]].get("extras", {}).get("weapon")}:      # the weapon may sit in its joint a little differently, or in the other hand
+            k = index[f.N[i]["name"]]; up = next(n for n in range(len(g.N)) if k in g.N[n].get("children", [])); over = next(n for n in range(len(f.N)) if f.N[n].get("name") == g.N[up]["name"])
+            J = inv(at(over))@at(i)@seat(f, i)@inv(seat(g, k)); Q = quat(J[:, :3, :3]); P = J[:, :3, 3]; keep = thin(Q, True, SPIN); track(k, "rotation", g.when(keep), g.acc(Q[keep], short=True)); keep = thin(P, False, MOVE); track(k, "translation", g.when(keep), g.acc(P[keep]))
+        g.close(); fresh.append(b)
+    keep = [a for a in clips if not mine(a)]; at_ = sum(1 for a in clips[:first] if not mine(a)); g.j["animations"] = keep[:at_]+fresh+keep[at_:]
+    # How far the game carries the machine meanwhile goes to config.json, next to the other clips.
+    p = folder/"config.json"; t = p.read_text(encoding="utf-8"); told = [(f'{json.loads((d/"clips.json").read_text())["title"]} {c["name"]}', c["travel"]) for d in work.glob(f'{parts["set"]}_*') for c in json.loads((d/"clips.json").read_text())["clips"] if c.get("travel")]
+    for name, rows in told:
+        row = f'  "{name}": '+json.dumps([[round(v, 4)+0 for v in r] for r in rows], separators=(",", ":")); t, n = re.subn(rf'  "{re.escape(name)}": \[\[.*?\]\]', lambda _: row, t)
+        if not n: a = t.index('"travel"'); e = t.index("\n }", a); t = t[:e]+",\n"+row+t[e:]
+    if told: json.loads(t); p.write_text(t, encoding="utf-8")
+    before = path.stat().st_size; write(path, *pack(g.j, g.d)); print(f"{parts['set']} {folder.name}: {len(gone)} -> {len(fresh)} attacks, {before//1024} -> {path.stat().st_size//1024} KB")
 
 def main(mode, studio, work=None, *only):
     studio = Path(studio)
@@ -261,9 +307,13 @@ def main(mode, studio, work=None, *only):
     if mode == "ask":
         ask = {p["set"]: dict(joints=[n["name"] for n in load(f/"model.glb")[0]["nodes"] if n.get("name") and not n.get("extras", {}).get("weapon")], r=p.get("weapon_r", "AMB"), l=p.get("weapon_l", "AMB")) for p, f in all_}
         (work/"joints.json").write_text(json.dumps(ask, ensure_ascii=False), encoding="utf-8"); print(len(ask), "machines"); return
+    if mode == "swap":
+        for p, f in all_:
+            if (not only[1:] or p["set"] in only[1:]) and (work/f'{p["set"]}_BODY').is_dir(): swap(studio, work, p, f, only[0], table())
+        return
     for p, f in all_:
         if (only and p["set"] in only) or (not only and (work/f'{p["set"]}_BODY').is_dir()): add(studio, work, p, f, table())
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("ask", "add", "stale") or sys.argv[1] != "stale" and len(sys.argv) < 4: sys.exit(__doc__)
+    if len(sys.argv) < 3 or sys.argv[1] not in ("ask", "add", "swap", "stale") or sys.argv[1] != "stale" and len(sys.argv) < 4: sys.exit(__doc__)
     main(*sys.argv[1:])

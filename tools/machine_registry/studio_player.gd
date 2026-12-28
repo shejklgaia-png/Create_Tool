@@ -7,6 +7,10 @@ const NAMES := {"nexus": "ネクサス", "wait": "待機-loop", "run_front": "�
     "run_right": "右移動-loop", "boost": "ブースト-loop", "melee1": "斬撃1", "Melee2": "斬撃2", "Melee3": "斬撃3",
     "Claw_01": "拳撃1", "Claw_02": "拳撃2", "Claw_03": "拳撃3"}
 
+## studio_attacks.gd records these for Motion Studio, with the attacks.
+func _hurts(_id: String) -> Array:
+    return []
+
 func _save(path: String, meshes: Array, nodes: Array, _rest: Array, clips: Dictionary) -> void:
     var id := path.get_base_dir().get_file()
     # A fitting that never moves on its own (thruster nozzles, coloured shells) belongs to the joint that carries it.
