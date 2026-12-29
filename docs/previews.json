@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-29T18:54:02Z",
+      "updated_at": "2026-12-29T23:27:34Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -38,10 +38,6 @@
             "packs/BITTARAN_WORKS-r1.pck": "4580c5d9a1bd57524ece65ba985755ae323151800757eadf434ddf923fb33c12",
             "packs/BLADERABBIT-r1.pck": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
             "packs/BLD-r5.pck": "ec5cbb357c838258535fce88da24cc7247e48ab7f25396009ff06393eae75e2f",
-            "packs/BOSSB-r2.pck": "b3732c85e8c938f85e0bcc4650dbc8af8416871056e680cfaf751c3a799ff5e0",
-            "packs/BOSSG-r2.pck": "04e9112a836bbb1e577862c8e9f62def1df5e67b478a75df5fe54dd633a7835c",
-            "packs/BOSSH-r2.pck": "78371318811099e8385c439f2061d6bc73aee6b8f34e46440da03babf0a161b0",
-            "packs/BOSSI-r2.pck": "79145705347c7e76f5a5f91310bcbfdde384454c399d0daa9c7fae64bc2ee2f1",
             "packs/BULWARK-r1.pck": "d3fa71fc68d3d55e64e74881e3a63b48192b692f38de62ba7e8bec174cc7caaf",
             "packs/D02-r6.pck": "3ff5daae384bd10158e9090affa8483923b788a1e88e05c545dfe007cc2d07a7",
             "packs/DANSEUSE-r5.pck": "9566b334e7e0bf007959dd5382b1d250e5cf41c85e6400f5c60cafd1f3b7c169",
