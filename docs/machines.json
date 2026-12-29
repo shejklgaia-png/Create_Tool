@@ -1452,6 +1452,26 @@
    "note": "四脚の大型ボス。砲は旋回台と伸びる二本の柱に載り、向きと高さを変えて撃つ。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて19,928三角形。"
   },
   {
+   "id": "BITTARAN_WORKS",
+   "name": "ビットタラン 白色工廠",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ビットタラン 白色工廠",
+   "game": "登録済み（ゲートの「白色工廠」から戦えます）",
+   "note": "ビットタランを、1つの場面に20万三角形を使う試しのために形から作り直した物。骨組みと動きはビットタランと同じ。目は絞りとピント環を持つカメラの構造、砲口は加速の輪。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて60,000三角形。",
+   "studio": {
+    "machine": "bittaran-works"
+   },
+   "search": "Bittaran White Works 白色工廠 四脚 ミドルポリ 60000 絞り レールガン",
+   "pack": {
+    "file": "BITTARAN_WORKS-r1.pck",
+    "bytes": 4486124,
+    "sha256": "4580c5d9a1bd57524ece65ba985755ae323151800757eadf434ddf923fb33c12",
+    "model_sha256": "a38c9e646ccc4161bd52d1587fd5208568ec44801ce654b4439dfb34196981d8",
+    "built_from": "SERA v811"
+   }
+  },
+  {
    "id": "BITTARAN_ARSENAL",
    "name": "ビットタラン・アーセナル",
    "kind": "boss",

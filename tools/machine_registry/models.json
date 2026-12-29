@@ -50,6 +50,58 @@
    ]
   }
  },
+ "BITTARAN_WORKS": {
+  "model": "local://bittaran_works.glb",
+  "loops": [
+   "Wait",
+   "Idle",
+   "Approach"
+  ],
+  "clips": {
+   "Idle": "待機",
+   "Wait": "静止",
+   "Approach": "前進",
+   "Turn_R": "左旋回",
+   "Turn": "右旋回",
+   "踏みつけ_L": "踏みつけ 左",
+   "踏みつけ_R": "踏みつけ 右",
+   "弾き": "弾き 左",
+   "弾き_R": "弾き 右",
+   "なぎ払い": "なぎ払い 左",
+   "なぎ払い_R": "なぎ払い 右",
+   "後足踏みつけ_L": "後足踏みつけ 左",
+   "後足踏みつけ_R": "後足踏みつけ 右",
+   "後足なぎ払い_L": "後足なぎ払い 左",
+   "後足なぎ払い_R": "後足なぎ払い 右",
+   "R2_EyeSweep": "レーザーなぎ払い",
+   "前脚ダウン_L": "前脚ダウン 左",
+   "前脚ダウン_R": "前脚ダウン 右",
+   "後足ダウン_L": "後足ダウン 左",
+   "後足ダウン_R": "後足ダウン 右",
+   "機能停止": "機能停止"
+  },
+  "round": {
+   "Approach": [
+    0,
+    0,
+    1.5,
+    0
+   ],
+   "Turn_R": [
+    0,
+    0,
+    0,
+    36
+   ],
+   "Turn": [
+    0,
+    0,
+    0,
+    -36
+   ]
+  },
+  "dress": "res://works_gate/models/bittaran.res"
+ },
  "KITE": {
   "model": "res://kite_gate/KITE.glb",
   "bank": "res://kite_gate/kite_motion_bank.res",

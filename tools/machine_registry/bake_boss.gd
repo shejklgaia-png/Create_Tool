@@ -43,6 +43,8 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             player.root_node = NodePath("..")
             player.add_animation_library("", load(spec.bank))
             _bank_travel(load(spec.bank).get_meta("clips", {}))
+        if spec.has("dress"):
+            _dress_works(model, spec.dress)
         for pattern: String in spec.get("hide", []):
             for node in model.find_children(pattern, "Node3D", true, false):
                 node.visible = false
@@ -50,7 +52,8 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     for mesh: MeshInstance3D in top.find_children("*", "MeshInstance3D", true, false):
         if mesh.mesh == null or not mesh.is_visible_in_tree():
             continue
-        Cel.apply_imported_character_surfaces(mesh)
+        if not spec.has("dress"):
+            Cel.apply_imported_character_surfaces(mesh)
         if mesh.skin != null:
             mesh.set_meta(&"sera_outline_share_skin", true)
         meshes.append(mesh)
@@ -199,6 +202,35 @@ func _load(path: String) -> Node3D:
                     travel[entry.name] = rows
             return parser.generate_scene(state, 60, false, false) as Node3D
     return (load(path) as PackedScene).instantiate() as Node3D
+
+## The boss of the White Works battle: the same joints and clips, with the battle's own shapes and material
+## (works_gate/works_boss_skin.gd). Each shape is made in the space of its joint, so undo the rest offset of the old part.
+func _dress_works(model: Node3D, book_path: String) -> void:
+    var book: Resource = load(book_path)
+    var shader: Shader = load("res://works_gate/works_machine.gdshader")
+    var paints := {}
+    for i in book.meshes.size():
+        var joint: String = book.joints[i]
+        var name := joint
+        if joint.contains("__Telescope"):
+            name = "Telescope_" + joint.replace("__Telescope", "_")
+        var host := model.find_child(name, true, false) as MeshInstance3D
+        assert(host != null, "no part named " + name)
+        var kind := "eye" if joint == "EyePivot__Eye" else ("gun" if joint.get_slice("__", 0) in ["Dorsal", "R5_Cover"] else "body")
+        if not paints.has(kind):
+            var paint := ShaderMaterial.new()
+            paint.shader = shader
+            for row in [["world_key", 1.0], ["grain", 0.0055], ["led_gap", 0.030], ["optic", {"body": 0.0, "eye": 1.0, "gun": 2.0}[kind]]]:
+                paint.set_shader_parameter(row[0], row[1])
+            paints[kind] = paint
+        var drawn := MeshInstance3D.new()
+        drawn.name = "View_" + joint
+        drawn.mesh = book.meshes[i]
+        drawn.transform = host.transform.affine_inverse() if not joint.contains("__Telescope") else Transform3D.IDENTITY
+        drawn.material_override = paints[kind]
+        drawn.set_meta(&"sera_id_parts", book.parts[i])
+        host.mesh = null
+        host.add_child(drawn)
 
 ## The same red core and five modules as main.gd's training target, at rest.
 func _training_target(top: Node3D) -> void:
