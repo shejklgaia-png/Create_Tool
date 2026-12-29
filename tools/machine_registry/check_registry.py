@@ -60,6 +60,15 @@ for m in weapons.values():
     if f'machines/{m["id"]}.webp"' not in page: bad.append(f'武装 {m["id"]} が一覧ページにない(build_portal.py を実行)')
     if m["state"] == "done" and not m.get("release"): bad.append(f'武装 {m["id"]} は実装済みなのに配信の記録がない')
     if m["state"] == "done" and f'"{m["id"]}": {{' not in catalog: bad.append(f'武装 {m["id"]} は実装済みなのにゲームにない')
+# Models that exist only inside one test battle (the 200-thousand and 1-million-triangle scenes): not in the parts catalog, so the entry
+# itself names the game files its recording was made from. A file that has changed since then means: record the model again.
+for m in data["models"]:
+    f = docs/"previews/modeling/machine-viewer/r01/packs"/m["pack"]["file"] if m.get("pack") else None
+    if not f or not f.is_file() or sha(f) != m["pack"]["sha256"]: bad.append(f'試作 {m["id"]} の3Dデータがないか、台帳と違う')
+    if not (docs/f'machines/{m["id"]}.webp').is_file() or f'machines/{m["id"]}.webp"' not in page: bad.append(f'試作 {m["id"]} の画像かカードがない(build_portal.py を実行)')
+    for x, was in m["source"].items():
+        if not (game/x).is_file(): bad.append(f'試作 {m["id"]} の元の {x} が本編にない')
+        elif sha(game/x) != was: bad.append(f'試作 {m["id"]} の元の {x} が、記録した時と違う(bake_works_*.gd で記録し直す)')
 made = (studio/"web/motion.html").read_text(encoding="utf-8"); tabs = json.loads(re.search(r"window\.KIND=(\{.*?\})", made)[1])
 for x in sorted(folders):
     kind = json.loads((studio/"machines"/x/"config.json").read_text(encoding="utf-8")).get("kind")
@@ -75,5 +84,5 @@ for where, rows in (("モーションスタジオの機体一覧", in_studio), (
 if refresh_tuned.calc_changed(studio): bad.append("動きの計算(sera_part_tuning.gd・patch.py)が、機体一覧を記録した時と違う(refresh_tuned.py を ID なしで実行)")
 a, b = tuning_stamp.version(studio/tuning_stamp.DATA), tuning_stamp.version(game/"assets/sera_part_tuning_data.gd")
 if a != b: print(f"参考: 調整の版はモーションスタジオ {a}、ゲーム本体 {b}。ゲーム本体へ入れるのは、ユーザーが許した時だけ")
-print(len(machines), "機体と", len(weapons), "武装を確認"); [print("要対応:", x) for x in bad]
+print(len(machines), "機体と", len(weapons), "武装と", len(data["models"]), "点の試作を確認"); [print("要対応:", x) for x in bad]
 sys.exit(bool(bad))

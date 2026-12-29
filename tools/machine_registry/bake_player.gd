@@ -41,6 +41,8 @@ var shown := {}
 ## The energy round the fists of RAI, TAR and FUJ (sera_energy_fist.gd): its pieces swell, spin and brighten by themselves.
 ## Every row ends with one entry of theirs: [place in the hand joint, brightness, seen] for each piece.
 var glow := []
+## The shapes are already cut and packed for the viewer (bake_works_player.gd): take them, and everything written on them, as they are.
+var ready_made := false
 
 func _initialize() -> void:
     await process_frame
@@ -382,9 +384,10 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
         var part := MeshInstance3D.new()
         part.name = String(m.name).replace("@", "") if item[1] == null else "Solo_" + String(m.name).replace("@", "")
         part.transform = m.transform if item[1] == null else item[1]
-        part.mesh = ArrayMesh.new()
+        part.mesh = m.mesh if ready_made else ArrayMesh.new()
         for s in m.mesh.get_surface_count():
-            part.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, m.mesh.surface_get_arrays(s))
+            if not ready_made:
+                part.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, m.mesh.surface_get_arrays(s))
             var source := m.get_active_material(s)
             if source != null and not materials.has(source):
                 materials[source] = source.duplicate()
@@ -415,7 +418,7 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
             part.set_meta("solo", true)
         part.layers = m.layers
         for key in m.get_meta_list():
-            if key in KEPT_META:
+            if ready_made or key in KEPT_META:
                 part.set_meta(key, m.get_meta(key))
         for owner: Node in [m, m.get_parent()]:
             if slot_of.has(owner):

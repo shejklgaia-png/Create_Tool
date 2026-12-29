@@ -36,10 +36,22 @@ var report := 0.0
 var travel: Array = []
 var carried := Transform3D.IDENTITY
 var shown_at := 0.0
+## A stage is also seen from inside: where the eye stands (INF = from outside). Dragging then looks around.
+var eye := Vector3.INF
+## How far behind the machine the camera stands. It changes nothing in the picture; a stage only has to fit in front of it.
+var back := 60.0
+var sky: Environment
+var plain := Color.BLACK
+## Things that always face the camera (the spark of a blade): their own turn on the screen is in the meta "facing".
+var facing: Array[Node3D] = []
 
 func _ready() -> void:
     info = JSON.parse_string(FileAccess.get_file_as_string("res://machine.json"))
     PreviewLighting.install(self)
+    for node in find_children("*", "WorldEnvironment", true, false):
+        sky = node.environment
+        plain = sky.background_color
+    floor_on = info.get("floor", true)
     camera = Camera3D.new()
     camera.projection = Camera3D.PROJECTION_ORTHOGONAL
     camera.near = 0.01
@@ -68,7 +80,11 @@ func _ready() -> void:
         player = node
         # Moved from _process, so the pose, the turn and the floor change in the same frame.
         player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    for node: Node3D in model.find_children("*", "Node3D", true, false):
+        if node.has_meta("facing"):
+            facing.append(node)
     floor_grid = _grid()
+    floor_grid.visible = floor_on
     add_child(floor_grid)
     ink = ViewEdges.new()
     add_child(ink)
@@ -111,6 +127,11 @@ func _play(wanted: String) -> void:
             travel = entry.get("travel", [])
             var b: Array = entry.box
             box = model.transform * AABB(Vector3(b[0], b[1], b[2]), Vector3(b[3] - b[0], b[4] - b[1], b[5] - b[2]))
+            eye = Vector3(entry.eye[0], entry.eye[1], entry.eye[2]) if entry.has("eye") else Vector3.INF
+            back = entry.get("back", 60.0)
+            sky.background_color = Color(entry.sky) if entry.has("sky") else plain
+            if info.get("still", false) or entry.has("pitch"):
+                _start_view()
     if player != null and wanted != "":
         player.stop()
         player.play(wanted)
@@ -121,6 +142,16 @@ func _play(wanted: String) -> void:
     if part != "":
         _show_part(part)
     _view()
+
+## The first look at a clip.
+func _start_view() -> void:
+    yaw = 30.0
+    pitch = 6.0
+    zoom = 1.0
+    pan = Vector2.ZERO
+    for entry: Dictionary in info.clips:
+        if entry.id == clip:
+            pitch = entry.get("pitch", -4.0 if entry.has("eye") else pitch)
 
 func _front() -> float:
     return PI if int(info.front) < 0 else 0.0
@@ -199,13 +230,11 @@ func _command(args: Array) -> void:
             _view()
         "view":
             yaw = float(value)
-            pitch = 0.0
+            if not info.get("still", false):
+                pitch = 0.0
             _view()
         "reset":
-            yaw = 30.0
-            pitch = 6.0
-            zoom = 1.0
-            pan = Vector2.ZERO
+            _start_view()
             _view()
 
 ## Only the meshes of one equipment slot, framed on their own bounds. "" is the whole machine.
@@ -236,6 +265,21 @@ func _view() -> void:
     var turn := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0))
     var size := get_viewport().get_visible_rect().size
     var aspect := size.x / maxf(size.y, 1.0)
+    for node in facing:
+        node.global_basis = turn * (node.get_meta("facing") as Basis)
+    if eye != Vector3.INF:
+        camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+        camera.near = 0.05
+        camera.far = 400.0
+        # The field of view is the short side of the picture, so a phone held upright still sees some width.
+        camera.keep_aspect = Camera3D.KEEP_WIDTH if aspect < 1.0 else Camera3D.KEEP_HEIGHT
+        camera.fov = clampf(62.0 / zoom, 8.0, 95.0)
+        camera.transform = Transform3D(turn, eye)
+        return
+    camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+    camera.keep_aspect = Camera3D.KEEP_HEIGHT
+    camera.near = 0.01
+    camera.far = maxf(160.0, back * 2.0 + 40.0)
     var frame := _frame()
     var lo := Vector2.INF
     var hi := -Vector2.INF
@@ -245,7 +289,7 @@ func _view() -> void:
         lo = lo.min(flat)
         hi = hi.max(flat)
     camera.size = maxf(hi.y - lo.y, (hi.x - lo.x) / maxf(aspect, 0.1)) * 1.08 / zoom
-    camera.transform = Transform3D(turn, turn.x * ((lo.x + hi.x) * 0.5 + pan.x) + turn.y * ((lo.y + hi.y) * 0.5 + pan.y) + turn.z * 60.0)
+    camera.transform = Transform3D(turn, turn.x * ((lo.x + hi.x) * 0.5 + pan.x) + turn.y * ((lo.y + hi.y) * 0.5 + pan.y) + turn.z * back)
 
 func _grid() -> MeshInstance3D:
     # A see-through plane, so the outline pass leaves it alone.
@@ -339,12 +383,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _orbit(moved: Vector2) -> void:
     var size := get_viewport().get_visible_rect().size
-    var step := 220.0 / maxf(minf(size.x, size.y), 1.0)
+    # From inside, the picture follows the finger; from outside, the camera goes round.
+    var step := 220.0 / maxf(minf(size.x, size.y), 1.0) if eye == Vector3.INF else -camera.fov / maxf(minf(size.x, size.y), 1.0)
     yaw -= moved.x * step
     pitch = clampf(pitch + moved.y * step, -85.0, 85.0)
     _view()
 
 func _slide(moved: Vector2) -> void:
+    if eye != Vector3.INF:
+        return
     var unit := camera.size / maxf(get_viewport().get_visible_rect().size.y, 1.0)
     var limit := Vector2.ONE * _frame().size.length() * 0.5
     pan = (pan + Vector2(-moved.x, moved.y) * unit).clamp(-limit, limit)

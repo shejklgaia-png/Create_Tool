@@ -17,11 +17,12 @@
      - `models.json` は絶対パスで渡す（Godotは `--path` の場所を基準に読むため、相対パスでは止まる）。ボスの動きは毎秒60コマで記録する。
      - ビットタランの脚の伸縮（本編v713から）は、本編が戦闘中に付けるので、本編のGLBには入っていない。複製の中で `record_bittaran_telescope.gd -- 記録.json` を動かし、`bittaran_telescope_glb.py 本編のbittaran_r6.glb 記録.json 手元/bittaran_r6_telescope.glb` で表示用のGLBを作ってから、`手元` を「手元モデルのフォルダ」に渡す。モーションスタジオは今の `model.glb` を元に、最後に `_v2` を付けて足す（元の動作を残す）。伸びは相手との距離で変わるので、約9m先に立つ相手への動きを代表にしてある。
      - **ビットタラン 白色工廠（`BITTARAN_WORKS`、本編 v811 から）**は、骨組みと動きがビットタランのまま、形と材質だけが本編の `works_gate` の物。上の `bittaran_r6_telescope.glb` を作った後、複製の中で `dump_works_boss.gd -- 形.json`、続けて `works_boss_glb.py bittaran_r6_telescope.glb 形.json 手元/bittaran_works.glb`。`bake_boss.gd` は `models.json` の `dress` を見て、形と材質（目の絞り、映り込み）を本編の物に替える。本編は軽くするために部品をまとめていて、輪郭線用の形はボス1体で1枚（v813から）、見た目の形も塗りごとに1枚（v816から）。`works_book.gd` が関節ごとの形へ切り分けて戻す。塗りは「目と砲口」と「ほか」の2本。モーションスタジオの `model.glb` は、同じ `bittaran_works.glb` から `make_studio_glb.py game` で作る（スタジオの材質は決まった式なので、絞りと映り込みは出ず、目は3段の塗りになる）。ビットタランの動作を直したら、2つとも作り直す。
+     - **ビットタラン 100万版（`BITTARAN_MILLION`、本編 v820 から）**は、骨組みと動きが白色工廠と同じ。`models.json` の `dress` だけが違い、`手元/bittaran_works.glb` をそのまま使う。
      - **スティングレイ（`STINGRAY`、本編 v815 から）**の目は、本編が戦闘で付ける計算式のライト。`models.json` の `eyes` に本編の道具（`stingray_gate/stingray_eyes.gd`）を書くと、`bake_boss.gd` が同じ目を付ける。モーションスタジオは材質が決まった式なので、`make_studio_glb.py game` の後、目のガラス（`EyeGlass_L`・`EyeGlass_R`）の材質をこはく色の `Lamp` に替える（元の材質のままだと緑に光る）。
      - 動作に付く移動は、GLBの各動作の `extras.travel`（`[[秒, 左, 上, 前, 左回り(度)], …]`）から自動で入る。カイトは `bank`（動作データの場所）から読む。どちらにもない時だけ `travel` に表を、1周で進む量は `round` に `[左, 上, 前, 左回り]` を書く。
      - ビューワーでは機体が画面の中央に残り、床が後ろへ流れる。左下の停止とつまみで、どのコマでも見られる。
 3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。
-4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。背景は透けないので、作業場所の写しの `sera_part_preview_lighting.gd` で背景を黒と白に替えて2回撮り、差から透明度を出す。
+4. 画像を `docs/machines/ID.webp`、部位は `ID-head.webp` などに置く。`build_pack.py` の作業場所を `godot --path 作業場所 --rendering-driver opengl3 -- 出力%d.png 960 1200 0@0@30 part_head@30` で起動すると、同じ描画で撮れる（番号は3から）。背景は透けないので、背景を黒と白に替えて2回撮り、差から透明度を出す。これは `card_image.py 作業場所 godot docs/machines/ID.webp 0@0@30` が1回で行う（背景ごと残す舞台は、最後に `keep`）。
 5. `build_site.py パック置き場 [ID ...]`、続けて `build_portal.py`。公開済みのパックは上書きせず `ID-r2.pck` になり、置き換わった古いパックは自動でサイトから外れる（gitの履歴には残る）。最後にサイト全体の大きさが出る。上限は1GB。ビューワーのエンジンは `sera-weapons/r3-native` の1本を使う（`tools/shared_engine.py`）。`index.wasm` を足さない。
 6. モーションスタジオに出す `model.glb` を作り、`sera-motion/machines/<id>/` に置く。設定と顔写真は同リポジトリの `CLAUDE.md`。
    - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）
@@ -43,6 +44,17 @@
 4. `build_pack.py`、`build_site.py`、`build_portal.py` は機体と同じ。画像は本編の装備アイコンを余白だけ切り、`docs/machines/WR08.webp` に置く。
 5. モーションスタジオは `parts_src/icons.py`、`parts_src/build.sh`、`parts/parts.json` の `v`（同リポジトリの `CLAUDE.md`「武装の登録の義務」）。
 6. `check_registry.py 本編 モーションスタジオ` で漏れがないことを確かめ、公開ページで開く。
+
+## 1つの戦いだけで使う試作を足す・直す（20万・100万版。2026-12-30 ユーザー指示）
+装備のカタログにない機体・武器と、舞台・エフェクトは、`docs/machines.json` の `models` に書く。一覧では「20万・100万版」の棚に並ぶ。
+
+- 項目：`kind` は `player`・`weapon_r`・`weapon_l`・`stage`・`effect`。`budget`（20万版か100万版）、`triangles`（表示する三角形数）、`release`、`source`（記録の元にした本編のファイルと、そのSHA-256）。ボスは `machines` に書き、`budget` と `triangles` を付けると、この棚にも並ぶ（「すべて」では二重に出ない）。
+- 書き出し。どれも本編の複製（読み込み済み）の中で動かす。その後の `build_pack.py`、`card_image.py`、`build_site.py`、`build_portal.py` は機体と同じ。
+  - 自機：`bake_works_player.gd -- 出力先 WHT_WORKS`（100万版は `WHT_MILLION`）。セラホワイトのリグの部品を `works_gate/models/` の形に着せ替え（`works_dress.gd`）、ふだんのプレイヤー機体と同じ動作を記録する。腿に押されて跳ねる腰板も動く。
+  - 剣と盾：`bake_works_weapon.gd -- 出力先 SWORD_WORKS`（`SWORD_MILLION`・`SHIELD_WORKS`・`SHIELD_MILLION`）。1つずつ動かす。
+  - 舞台とエフェクト：`bake_works_scene.gd -- 出力先 STAGE_WORKS,FX_WORKS`（`STAGE_MILLION,FX_MILLION`）。絵を描かないと動かないので、`xvfb-run … --rendering-driver opengl3 --fixed-fps 60` で動かす。舞台は「見る場所」を切り替える（中から見回す、設備の近く、床、全体）。舞台の中の動く台車と腕は、ゲームと同じ塗りの計算で動く。エフェクトは、本編の台本を動かして、出た部品の置き場所と塗りの値を毎秒60コマで写し取る。回してから1方向だけ長くした物（光線）は、位置・回転・大きさに分けると向きが壊れるので、置き場所のまま記録する。
+- 本編の `works_gate` を直すと、`check_registry.py` が「記録した時と違う」と知らせる。書き出しからやり直し、`source` を新しいSHA-256にする。
+- `refresh_tuned.py` は `models` を見ない。動きは、書き出した時のもの。
 
 ## モーションスタジオの調整が届いた時（必須。2026-12-26 ユーザー指示）
 アプリの「調整を送る」で届いた値は、モーションスタジオの機体一覧（`model.glb`）と、このポータルの共通ビューワーの両方へ反映する。どちらも本編のリグの記録なので、記録し直すまで古い動きのまま残る。

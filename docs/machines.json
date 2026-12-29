@@ -1458,17 +1458,42 @@
    "state": "done",
    "game_name": "ビットタラン 白色工廠",
    "game": "登録済み（ゲートの「白色工廠」から戦えます）",
-   "note": "ビットタランを、1つの場面に20万三角形を使う試しのために形から作り直した物。骨組みと動きはビットタランと同じ。目は絞りとピント環を持つカメラの構造、砲口は加速の輪。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて60,000三角形。",
+   "note": "1つの場面に20万三角形を使う試し（ミドルポリ版）のために、ビットタランを形から作り直した物。骨組みと動きはビットタランと同じ。目は絞りとピント環を持つカメラの構造、砲口は加速の輪。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて51,266三角形（どこからも見えない面を外す前は60,000）。",
    "studio": {
     "machine": "bittaran-works"
    },
-   "search": "Bittaran White Works 白色工廠 四脚 ミドルポリ 60000 絞り レールガン",
+   "search": "Bittaran White Works 白色工廠 四脚 ミドルポリ 60000 絞り レールガン 20万版",
    "pack": {
-    "file": "BITTARAN_WORKS-r1.pck",
-    "bytes": 4486124,
-    "sha256": "4580c5d9a1bd57524ece65ba985755ae323151800757eadf434ddf923fb33c12",
-    "model_sha256": "a38c9e646ccc4161bd52d1587fd5208568ec44801ce654b4439dfb34196981d8",
-    "built_from": "SERA v811"
+    "file": "BITTARAN_WORKS-r2.pck",
+    "bytes": 4321752,
+    "sha256": "3c4740518238de48d070b2d39be89e2bd9cb3abc54d9b7be84da7435ac701dba",
+    "model_sha256": "f48d69d52ccadaedf87f77753d800256a2935b638e14633b3fc6f386af5cba81",
+    "built_from": "SERA v820"
+   },
+   "budget": "20万版",
+   "triangles": "51,266"
+  },
+  {
+   "id": "BITTARAN_MILLION",
+   "name": "ビットタラン 100万版",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ビットタラン 100万版",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」から戦えます）",
+   "release": "更新303で配信",
+   "note": "1つの場面に100万三角形を使う試し（ハイポリ版）の形。骨組み、動き、戦い方は「ビットタラン 白色工廠」と同じ。目の絞り羽根、砲の輪と管、足首のじゃばら、留め具まで立体で作った。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて287,573三角形。",
+   "studio": {
+    "machine": "bittaran-works"
+   },
+   "search": "Bittaran 1M polygons 白色工廠 四脚 ハイポリ 287573 絞り レールガン",
+   "budget": "100万版",
+   "triangles": "287,573",
+   "pack": {
+    "file": "BITTARAN_MILLION-r1.pck",
+    "bytes": 9946744,
+    "sha256": "001917b37b0b3991f4e95c91f0f9d6827724d18de9299300ad1954757f23817e",
+    "model_sha256": "3e57e1e3600b7c7fe0738a42111726e6dcfee43c445c56069d7b9cddfb640137",
+    "built_from": "SERA v820"
    }
   },
   {
@@ -3875,6 +3900,232 @@
     "sha256": "45fb9099eb1882953ed4e2f3c7ae63bbcc645ccc3a3114cbc696d3878359201d",
     "model_sha256": "1f4044c228d1792c9bb17cb4a756d07ece7546ffd21198c39c9e789667c58f05",
     "built_from": "SERA v782"
+   }
+  }
+ ],
+ "models": [
+  {
+   "id": "WHT_WORKS",
+   "name": "セラホワイト 20万版",
+   "kind": "player",
+   "state": "done",
+   "budget": "20万版",
+   "triangles": "18,637",
+   "game": "登録済み（ゲートの「ビットタラン 白色工廠」で使う。装備には選べません）",
+   "release": "更新297で配信（膝をすねへ深くした形は更新303）",
+   "note": "1つの場面に20万三角形を使う試しの自機。骨組みと動きは今のセラホワイトのまま、形から作り直した。三角形数は剣と盾を含む。換装用の関節のミドルポリ版（候補）を使う。",
+   "search": "Sera white ミドルポリ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white.res": "6c7cc8d55aedf536d7deb5354a945a2cbeb28f27dddaa9ef460b8eaee61a26d7"
+   },
+   "pack": {
+    "file": "WHT_WORKS-r1.pck",
+    "bytes": 996248,
+    "sha256": "26aceb7330168a2b4969a9661f220515f0c968fc118416f830e4af29723232c0",
+    "model_sha256": "c643ffd942fdd2cd1ec0d0a928fc84199e3fb814ad05ed5ff31186fa7eeaad14",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "SWORD_WORKS",
+   "name": "メカニカルソード 20万版",
+   "kind": "weapon_r",
+   "state": "done",
+   "budget": "20万版",
+   "triangles": "1,635",
+   "game": "登録済み（ゲートの「ビットタラン 白色工廠」で使う。装備には選べません）",
+   "release": "更新297で配信",
+   "note": "セラホワイト 20万版が持つ剣。長さと持つ所、動きは今のメカニカルソードと同じ。",
+   "search": "片手剣 mechanical sword ミドルポリ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white.res": "6c7cc8d55aedf536d7deb5354a945a2cbeb28f27dddaa9ef460b8eaee61a26d7"
+   },
+   "pack": {
+    "file": "SWORD_WORKS-r1.pck",
+    "bytes": 719656,
+    "sha256": "ccb1ef5492d37ccf653a5c79a34da4ee269aecd036389333bb125abc8fddb327",
+    "model_sha256": "cbbe2336417b8821913825db5189b42252816f33d1fd02cb513bbe79a57c8657",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "SHIELD_WORKS",
+   "name": "メカニカルシールド 20万版",
+   "kind": "weapon_l",
+   "state": "done",
+   "budget": "20万版",
+   "triangles": "1,588",
+   "game": "登録済み（ゲートの「ビットタラン 白色工廠」で使う。装備には選べません）",
+   "release": "更新297で配信",
+   "note": "セラホワイト 20万版が持つ盾。大きさと持つ所、動きは今のメカニカルシールドと同じ。",
+   "search": "盾 mechanical shield ミドルポリ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white.res": "6c7cc8d55aedf536d7deb5354a945a2cbeb28f27dddaa9ef460b8eaee61a26d7"
+   },
+   "pack": {
+    "file": "SHIELD_WORKS-r1.pck",
+    "bytes": 659448,
+    "sha256": "fb05409964928be5754e56474276385b703cf825ff4f4c2d51223d943c0ae837",
+    "model_sha256": "b7d2c8efbd1d028416f01ea4c14deffc7b570382a0b4094180bc10da523e46bb",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "STAGE_WORKS",
+   "name": "白色工廠 20万版",
+   "kind": "stage",
+   "state": "done",
+   "budget": "20万版",
+   "triangles": "1画面で最大 86,679",
+   "game": "登録済み（ゲートの「ビットタラン 白色工廠」で使う。装備には選べません）",
+   "release": "更新297で配信",
+   "note": "ビットタランと戦う、丸い組み立て工場。まわりを、組み立て中の部品を運ぶ台車が回る。全周の部品を全部数えると261,009三角形で、ゲームでは見えている区画だけを描く。「全体を上から」は、ゲームでは見ない向き。",
+   "search": "white works factory 工場 ミドルポリ 白色工廠",
+   "source": {
+    "works_gate/models/stage.res": "1d33b4b696d55c6656a295eaf97d6e3403475451038984314cbfbeaf876e670b"
+   },
+   "pack": {
+    "file": "STAGE_WORKS-r1.pck",
+    "bytes": 1910964,
+    "sha256": "d7caca5decdd3365ce0bef6c99304ccfbd9a9c4f1abbba2fb59953b45a7a33d6",
+    "model_sha256": "0381fd7634bae37765328d3afbe692e34d00d7d210a8598647d2f08c677c32f6",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "FX_WORKS",
+   "name": "エフェクト 20万版",
+   "kind": "effect",
+   "state": "done",
+   "budget": "20万版",
+   "triangles": "戦闘中に最大 25,362",
+   "game": "登録済み（ゲートの「ビットタラン 白色工廠」で使う。装備には選べません）",
+   "release": "更新297で配信",
+   "note": "着地の衝撃、蹴り上げ、剣の当たり、レールガン、背中の噴射の5つ。ゲームの中で動いている所を記録した。",
+   "search": "effects 煙 火花 光線 ミドルポリ 白色工廠",
+   "source": {
+    "works_gate/works_ground_fx.gd": "44976c23d995136f3469bab6d0874a3fbac5d4d3a831746871f636953ed33737",
+    "works_gate/works_hit_burst.gd": "bebeb1b0c784959ea5f925b8998e6c7142702a4779c13ab9f5baa41020125873",
+    "works_gate/works_railgun_look.gd": "298700b4668c6c9888ec9f4d409267e9e762a91bb1eeb4b479dc76cdc9774346"
+   },
+   "pack": {
+    "file": "FX_WORKS-r1.pck",
+    "bytes": 313260,
+    "sha256": "9dd8eeed3a0c2f5597ad18a0ed31affc279701ecf0d021ae24b53e7863834511",
+    "model_sha256": "de10e4f5ac2d0f1859496ffb68087beb4e4e738ef7ada107023a3a6e33b01fb4",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "WHT_MILLION",
+   "name": "セラホワイト 100万版",
+   "kind": "player",
+   "state": "done",
+   "budget": "100万版",
+   "triangles": "98,017",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」で使う。装備には選べません）",
+   "release": "更新303で配信",
+   "note": "1つの場面に100万三角形を使う試しの自機。骨組みと動きは今のセラホワイトと同じ。20万版の形をもとに、丸い所を細かくし、軸、管、留め具、放熱口の中まで立体で作った。三角形数は剣と盾を含む。",
+   "search": "Sera white ハイポリ 1M polygons 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_million.res": "a90dd939cd187bd7e031e6872ff291a93f52ec59b48b87f4f869449e475d839e"
+   },
+   "pack": {
+    "file": "WHT_MILLION-r1.pck",
+    "bytes": 2846632,
+    "sha256": "65bed5fed5e313d68ffb842042e07c2d8758a91ad39b03d857ceb3951e60e0aa",
+    "model_sha256": "0133807f08374d0f7ee1f7a34d30a46f976ae530276bb8df3237aeddcee784b6",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "SWORD_MILLION",
+   "name": "メカニカルソード 100万版",
+   "kind": "weapon_r",
+   "state": "done",
+   "budget": "100万版",
+   "triangles": "6,538",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」で使う。装備には選べません）",
+   "release": "更新303で配信",
+   "note": "セラホワイト 100万版が持つ剣。長さと持つ所、動きは今のメカニカルソードと同じ。",
+   "search": "片手剣 mechanical sword ハイポリ 1M polygons 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_million.res": "a90dd939cd187bd7e031e6872ff291a93f52ec59b48b87f4f869449e475d839e"
+   },
+   "pack": {
+    "file": "SWORD_MILLION-r1.pck",
+    "bytes": 2570104,
+    "sha256": "07597abdf9ccf913ce2e14b09cef77630f5f532bbe21d935c3853415a4b9ea44",
+    "model_sha256": "855ae419b9dba716f6d6df25f4a9554e8504c454c224735ff53c04fa183ed8c6",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "SHIELD_MILLION",
+   "name": "メカニカルシールド 100万版",
+   "kind": "weapon_l",
+   "state": "done",
+   "budget": "100万版",
+   "triangles": "8,371",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」で使う。装備には選べません）",
+   "release": "更新303で配信",
+   "note": "セラホワイト 100万版が持つ盾。大きさと持つ所、動きは今のメカニカルシールドと同じ。",
+   "search": "盾 mechanical shield ハイポリ 1M polygons 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_million.res": "a90dd939cd187bd7e031e6872ff291a93f52ec59b48b87f4f869449e475d839e"
+   },
+   "pack": {
+    "file": "SHIELD_MILLION-r1.pck",
+    "bytes": 2510712,
+    "sha256": "91f3c62dd5c0ff60bc2b81aa1929ae3bc1e95c462bdf080423cc7be706cdafb7",
+    "model_sha256": "8164b7e9fc4ea3c1732e468a3f24145ce8a512f09caf26391cfc786f8c47f2c7",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "STAGE_MILLION",
+   "name": "白色工廠 100万版",
+   "kind": "stage",
+   "state": "done",
+   "budget": "100万版",
+   "triangles": "1画面で最大 394,584",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」で使う。装備には選べません）",
+   "release": "更新303で配信",
+   "note": "ビットタランと戦う、丸い組み立て工場。まわりを、組み立て中の部品を運ぶ台車が回る。全周の部品を全部数えると1,183,422三角形で、ゲームでは見えている区画だけを描く。「全体を上から」は、ゲームでは見ない向き。",
+   "search": "white works factory 工場 ハイポリ 1M polygons 白色工廠",
+   "source": {
+    "works_gate/models/stage_million.res": "bdd31322033150043d589f19b6e3efdbb5ff39dffe522df70205cc92ced92450"
+   },
+   "pack": {
+    "file": "STAGE_MILLION-r1.pck",
+    "bytes": 8737076,
+    "sha256": "2a9927c27d2ce980a5a945034a33f0d8e437c122ee6477536881eae3a2a7cdd9",
+    "model_sha256": "e6d5bdc6b950da8102773a6bc946fbde5270ebb8f364fd8d07f8d046aa0ab03b",
+    "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "FX_MILLION",
+   "name": "エフェクト 100万版",
+   "kind": "effect",
+   "state": "done",
+   "budget": "100万版",
+   "triangles": "戦闘中に最大 146,500",
+   "game": "登録済み（ゲートの「ビットタラン 100万版」で使う。装備には選べません）",
+   "release": "更新303で配信",
+   "note": "着地の衝撃、蹴り上げ、剣の当たり、レールガン、背中の噴射の5つ。ゲームの中で動いている所を記録した。見た目の作りは20万版と同じで、煙の粒、破片、稲妻、噴射の炎を細かい形にした。",
+   "search": "effects 煙 火花 光線 ハイポリ 1M polygons 白色工廠",
+   "source": {
+    "works_gate/works_million_ground_fx.gd": "d862c1ca582d0e147d5f6f2f44c596eb37553ed31027ba56c59496d8eb86dbc4",
+    "works_gate/works_million_hit_burst.gd": "16ceb14d306710e20b41ef0f8c76fb1d705eff4d08caaf1f15f76ed06501932f",
+    "works_gate/works_million_railgun_look.gd": "f4af2baa4a01bc5cda322faecb4ce654bd72d56e1d5d5bbac0c857cc72ed4286"
+   },
+   "pack": {
+    "file": "FX_MILLION-r1.pck",
+    "bytes": 539868,
+    "sha256": "4588094353e61ab53acce2110e56c418dffc3e511c0d1a4cf6adb59cce25dc5e",
+    "model_sha256": "fc6ec92229d6bcbb839b7658679bf0be9a52370d885c1fb6afa1322a7b718d6f",
+    "built_from": "SERA v820"
    }
   }
  ]
