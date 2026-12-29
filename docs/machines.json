@@ -1960,6 +1960,26 @@
    }
   },
   {
+   "id": "BULWARK",
+   "name": "ブルワーク",
+   "kind": "boss",
+   "state": "ready",
+   "game_name": "ブルワーク",
+   "game": "本編に登録済み。アプリへはこれから届きます",
+   "note": "肩に四連ミサイルのポッド2つ、顎の下に4連装砲2門を持つ、重い二足のボス。砲撃、掃射、ミサイル斉射、踏みつけで攻める。旋回が遅く背中が弱点だが、背後へもミサイルが飛ぶ。高さ7m、動きは12種類、ゲーム用モデルは19,855三角形。",
+   "studio": {
+    "machine": "bulwark"
+   },
+   "search": "Bulwark 重装 二足 ミサイル ポッド ガトリング 砲 砦 オリーブ",
+   "pack": {
+    "file": "BULWARK-r1.pck",
+    "bytes": 1232492,
+    "sha256": "d3fa71fc68d3d55e64e74881e3a63b48192b692f38de62ba7e8bec174cc7caaf",
+    "model_sha256": "81a7eb23f04536cd219d7de14d6dbc3fc3882c023dd8bf8204f844443ba1110a",
+    "built_from": "SERA v800"
+   }
+  },
+  {
    "id": "MARION",
    "name": "マリオン",
    "kind": "boss",
