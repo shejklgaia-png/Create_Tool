@@ -17,6 +17,7 @@
      - `models.json` は絶対パスで渡す（Godotは `--path` の場所を基準に読むため、相対パスでは止まる）。ボスの動きは毎秒60コマで記録する。
      - ビットタランの脚の伸縮（本編v713から）は、本編が戦闘中に付けるので、本編のGLBには入っていない。複製の中で `record_bittaran_telescope.gd -- 記録.json` を動かし、`bittaran_telescope_glb.py 本編のbittaran_r6.glb 記録.json 手元/bittaran_r6_telescope.glb` で表示用のGLBを作ってから、`手元` を「手元モデルのフォルダ」に渡す。モーションスタジオは今の `model.glb` を元に、最後に `_v2` を付けて足す（元の動作を残す）。伸びは相手との距離で変わるので、約9m先に立つ相手への動きを代表にしてある。
      - **ビットタラン 白色工廠（`BITTARAN_WORKS`、本編 v811 から）**は、骨組みと動きがビットタランのまま、形と材質だけが本編の `works_gate` の物。上の `bittaran_r6_telescope.glb` を作った後、複製の中で `dump_works_boss.gd -- 形.json`、続けて `works_boss_glb.py bittaran_r6_telescope.glb 形.json 手元/bittaran_works.glb`。`bake_boss.gd` は `models.json` の `dress` を見て、形と材質（目の絞り、映り込み）を本編の物に替える。本編v813から、輪郭線用の形はボス1体で1枚（`book.ink`）なので、関節ごとに切り分けて使う。塗りは「目と砲口」と「ほか」の2本。モーションスタジオの `model.glb` は、同じ `bittaran_works.glb` から `make_studio_glb.py game` で作る（スタジオの材質は決まった式なので、絞りと映り込みは出ず、目は3段の塗りになる）。ビットタランの動作を直したら、2つとも作り直す。
+     - **スティングレイ（`STINGRAY`、本編 v815 から）**の目は、本編が戦闘で付ける計算式のライト。`models.json` の `eyes` に本編の道具（`stingray_gate/stingray_eyes.gd`）を書くと、`bake_boss.gd` が同じ目を付ける。モーションスタジオは材質が決まった式なので、`make_studio_glb.py game` の後、目のガラス（`EyeGlass_L`・`EyeGlass_R`）の材質をこはく色の `Lamp` に替える（元の材質のままだと緑に光る）。
      - 動作に付く移動は、GLBの各動作の `extras.travel`（`[[秒, 左, 上, 前, 左回り(度)], …]`）から自動で入る。カイトは `bank`（動作データの場所）から読む。どちらにもない時だけ `travel` に表を、1周で進む量は `round` に `[左, 上, 前, 左回り]` を書く。
      - ビューワーでは機体が画面の中央に残り、床が後ろへ流れる。左下の停止とつまみで、どのコマでも見られる。
 3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。

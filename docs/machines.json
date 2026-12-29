@@ -2000,6 +2000,26 @@
    }
   },
   {
+   "id": "STINGRAY",
+   "name": "スティングレイ",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "スティングレイ",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "高架空路を飛ぶ、エイ型のボス。滑空突進、尾の槍、反転尾落とし、旋回尾払い、口の砲の照射、とげの斉射、急降下の7つの技を使う。尾が床に刺さっている間が攻め時。動きは15種類、ゲーム用モデルは16,382三角形。",
+   "studio": {
+    "machine": "stingray"
+   },
+   "search": "Stingray エイ 飛行 尾 槍 とげ 高架空路 青",
+   "pack": {
+    "file": "STINGRAY-r1.pck",
+    "bytes": 1788212,
+    "sha256": "a2bc4045343c844a16aab47b05c60d4f3b8d10219720944ca7e3244f3c723447",
+    "model_sha256": "8fe694226fa658dab757c18c3952a62fe4794775a5137fb7efc938dc8d682c82",
+    "built_from": "SERA v815"
+   }
+  },
+  {
    "id": "MARION",
    "name": "マリオン",
    "kind": "boss",

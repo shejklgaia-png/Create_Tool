@@ -885,5 +885,26 @@
    "Orbit_Beam_L": "横流れの照射・左",
    "Orbit_Beam_B": "横流れの照射・後ろ"
   }
+ },
+ "STINGRAY": {
+  "model": "res://stingray_gate/STINGRAY.glb",
+  "eyes": "res://stingray_gate/stingray_eyes.gd",
+  "clips": {
+   "Idle-loop": "待機",
+   "Walk-loop": "前進",
+   "Back-loop": "後退",
+   "TurnL-loop": "左旋回",
+   "TurnR-loop": "右旋回",
+   "Glide_Ram": "滑空突進",
+   "Tail_Thrust": "尾の槍・二段突き",
+   "Tail_Slam": "反転尾落とし",
+   "Tail_Spin": "旋回尾払い",
+   "Mouth_Beam": "口の砲・照射",
+   "Spike_Volley": "とげの斉射",
+   "Dive_Press": "急降下",
+   "Intro_Boot": "登場",
+   "Hit": "よろけ",
+   "Defeat": "撃破"
+  }
  }
 }

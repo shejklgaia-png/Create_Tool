@@ -45,6 +45,9 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             _bank_travel(load(spec.bank).get_meta("clips", {}))
         if spec.has("dress"):
             _dress_works(model, spec.dress)
+        if spec.has("eyes"):
+            # The battle's own lamp eyes (a computed glass pane and a weak glow around it), at rest brightness.
+            load(spec.eyes).attach(model)
         for pattern: String in spec.get("hide", []):
             for node in model.find_children(pattern, "Node3D", true, false):
                 node.visible = false
@@ -52,7 +55,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     for mesh: MeshInstance3D in top.find_children("*", "MeshInstance3D", true, false):
         if mesh.mesh == null or not mesh.is_visible_in_tree():
             continue
-        if not spec.has("dress"):
+        if not spec.has("dress") and not (spec.has("eyes") and mesh.material_override != null):
             Cel.apply_imported_character_surfaces(mesh)
         if mesh.skin != null:
             mesh.set_meta(&"sera_outline_share_skin", true)
