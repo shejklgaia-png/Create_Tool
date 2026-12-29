@@ -3901,6 +3901,106 @@
     "model_sha256": "1f4044c228d1792c9bb17cb4a756d07ece7546ffd21198c39c9e789667c58f05",
     "built_from": "SERA v782"
    }
+  },
+  {
+   "id": "WR76",
+   "name": "スライドバンカー",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新304で配信",
+   "note": "右の前腕に載せる、白い装甲のパイルバンカー。火薬で杭を撃つ。撃つと、反動で白い遊底が下がり、左右の装甲が開いてガスを逃がす。攻撃はコンボ「ブリーチ」。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "パイルバンカー pile bunker 杭 両手武器 白 PBB slide 遊底 火薬 排気",
+   "pack": {
+    "file": "WR76-r1.pck",
+    "bytes": 500916,
+    "sha256": "d3953a2b4f3eeb79845538c5393bd527bbdfb2891d260fe9ae4ee34ede020798",
+    "model_sha256": "0f9edfb9422361a3d9afffc62c90efb4d52222c61360c45478d6fe047197f744",
+    "built_from": "SERA v822"
+   }
+  },
+  {
+   "id": "WR77",
+   "name": "ゲートバンカー",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新304で配信",
+   "note": "右の前腕に載せる、白い装甲のパイルバンカー。3つの電磁コイルで杭を加速する。撃つ時だけ横の装甲が下がり、コイルが見える。攻撃はコンボ「ブリーチ」。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "パイルバンカー pile bunker 杭 両手武器 白 PBC gate 電磁 コイル",
+   "pack": {
+    "file": "WR77-r1.pck",
+    "bytes": 520996,
+    "sha256": "9ae6262dc7f8fead7dacde25cb81094a38a2b947579073a711aa7f5bf071913f",
+    "model_sha256": "8fac711127fbd26b3e4402e3d1fd5bc8be7481feba947990e0a7e2a45fe306c6",
+    "built_from": "SERA v822"
+   }
+  },
+  {
+   "id": "WR78",
+   "name": "シールドバンカー",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新304で配信",
+   "note": "右の前腕に載せる、盾の形の白いパイルバンカー。撃つ時に盾が左右に割れて杭の道が開き、2本の牙が前へ出る。盾は持たない。攻撃はコンボ「ブリーチ」。",
+   "studio": {
+    "parts": true
+   },
+   "search": "パイルバンカー pile bunker 杭 両手武器 白 PBD shield 盾 牙",
+   "pack": {
+    "file": "WR78-r1.pck",
+    "bytes": 514260,
+    "sha256": "7afd2fa2edbd801fc4057bde9635063719b53a3b7a698d2de9c639ba49894909",
+    "model_sha256": "c3eba7c883c1027fe632725d86e71421f77b7998fdc0e1d91e6ffb27146b05cd",
+    "built_from": "SERA v822"
+   }
+  },
+  {
+   "id": "WR79",
+   "name": "トリプルバンカー",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新304で配信",
+   "note": "右の前腕に載せる、白い装甲のパイルバンカー。3本の杭の回転体が120度ずつ回り、0.2秒おきに3発撃つ。攻撃はコンボ「ブリーチ」。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "パイルバンカー pile bunker 杭 両手武器 白 PBE triple 3連発 回転 三連",
+   "pack": {
+    "file": "WR79-r1.pck",
+    "bytes": 534148,
+    "sha256": "82d4fa62dc7b9e3ade8106e1bcce3772ff2a1eb48f708c932ac365b67321f2b7",
+    "model_sha256": "9f74a0fbab0855f7081441e8d0c291e5fcbbca778c592db59c274645e0553453",
+    "built_from": "SERA v822"
+   }
+  },
+  {
+   "id": "WR80",
+   "name": "レールバンカー",
+   "kind": "weapon_r",
+   "state": "done",
+   "game": "登録済み（装備して遊べます）",
+   "release": "更新304で配信",
+   "note": "右の前腕に載せる、細長い白いパイルバンカー。刃が上下に開いてレールになり、杭を遠くへ押し出す。攻撃はコンボ「ブリーチ」。盾は持たない。",
+   "studio": {
+    "parts": true
+   },
+   "search": "パイルバンカー pile bunker 杭 両手武器 白 PBF rail レール 刃",
+   "pack": {
+    "file": "WR80-r1.pck",
+    "bytes": 553124,
+    "sha256": "98566eb308b492e1012934f246e8e6a4409a09e5d81f7bf535f1ff81a4b449c1",
+    "model_sha256": "757cf3b427e41c4730fe6413dabaeddc824720b07c5bde063b063a3e5811871f",
+    "built_from": "SERA v822"
+   }
   }
  ],
  "models": [

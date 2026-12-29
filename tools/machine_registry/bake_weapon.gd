@@ -23,6 +23,8 @@ const COMBOS := {
     "POLE": {"SENBU": [["SENBU_1", "旋武1"], ["SENBU_2", "旋武2"], ["SENBU_3", "旋武3"]],
         "THRUST": [["THRUST_1", "スラスト1"], ["THRUST_2", "スラスト2"], ["THRUST_3", "スラスト3"], ["THRUST_4", "スラスト4"]]},
     "LONG": {"ROYAL": [["ROYAL_1", "ロイヤル1"], ["ROYAL_2", "ロイヤル2"], ["ROYAL_3", "ロイヤル3"]]}}
+## Pile bunkers (WR75-WR80) have one combo set of one thrust; the white ones (WR76-WR80) use a row of their own for it (sera_pile_set.gd).
+const PileSet = preload("res://scripts/sera_pile_set.gd")
 ## "Flow", the free combo set of the great swords and long swords. Every move of it follows the first cut, so each clip plays the
 ## chain from the first cut on, linked at the moment the game takes the next input: [clip id, label, chain].
 const FLOWS := [["Claw_0_FLOW_1", "フロウ 袈裟斬り", ["FLOW_1"]], ["Claw_0_FLOW_M", "フロウ 溜め斬り", ["FLOW_1", "FLOW_V_K", "FLOW_H", "FLOW_M"]],
@@ -71,8 +73,9 @@ func _bake(out: String, id: String) -> void:
         var group := "LONG" if long else String(gear.HandRules.ARMS.get(item, ""))
         if group != "":
             strikes = []
-            for set_id: String in COMBOS[group]:
-                for one: Array in COMBOS[group][set_id]:
+            var sets: Dictionary = {"BREACH": [[PileSet.CLIP.get(item, "BREACH_1"), "ブリーチ"]]} if group == "PILE" else COMBOS[group]
+            for set_id: String in sets:
+                for one: Array in sets[set_id]:
                     strikes.append("Claw_0_" + one[0])
                     combo_of["Claw_0_" + one[0]] = [set_id, one[1]]
         var flowing: String = gear.HandRules.weapon_class(item)

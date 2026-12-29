@@ -38,7 +38,9 @@ COMBOS = {"TB": ["RUSH_1", "RUSH_2", *(f"QUICK_{k}" for k in range(1, 6))], "NK"
     "PL": [*(f"SENBU_{k}" for k in range(1, 4)), *(f"THRUST_{k}" for k in range(1, 5))], "LS": [f"ROYAL_{k}" for k in range(1, 4)]}
 # "Flow" (great swords, the two-handed axe and long swords, SERA v754): no arm values either, the stance after it included. The ids of FLOWS in bake_weapon.gd
 FLOWS = [f"Claw_0_FLOW_{k}" for k in ("1", "M", "U_K", "SR_K", "SL_K")]; GREAT = ("GS", "AXH", "GSA", "GSB", "GSC")
-def combo(item): return bool(re.fullmatch(r"(TB|NK|PL)[A-E]|LS[A-H]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
+# pile bunkers (WR75-WR80): one thrust each. The clips are those of CLIP in the game's sera_pile_set.gd
+PILES = {"PBA": "BREACH_1", "PBB": "SPIKE_1", "PBC": "SPIKE_1", "PBD": "SPIKE_1", "PBE": "TRIPLE_1", "PBF": "SPIKE_1"}
+def combo(item): return item in PILES or bool(re.fullmatch(r"(TB|NK|PL)[A-E]|LS[A-H]", item)) or item in [name[0] for name in ARM_COMBOS.values()]
 
 def total(rows, slot, body, weapon, move, shield="AMB"):
     if slot == "arms" and combo(weapon): return {}
@@ -67,6 +69,7 @@ def stamps(rows, body, clips, weapon="AMB", shield="AMB"):
 
 def weapon_clips(kind, item):
     if kind == "weapon_l": return ["wait", "guard", "Bash"]
+    if item in PILES: return ["wait", "Claw_0_"+PILES[item], "guard", "Bash"]
     if combo(item): return ["wait", *("Claw_0_"+c for c in COMBOS[item[:2]]), *(FLOWS if item.startswith("LS") else ("guard", "Bash"))]
     if claw(item): return ["wait", "Claw_01", "Claw_02", "Claw_03", "guard", "Bash"]
     if item in HAMMERS: return ["wait", "Hammer_01", "Hammer_02", "Hammer_03"]
