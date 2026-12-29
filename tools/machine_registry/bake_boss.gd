@@ -208,7 +208,9 @@ func _load(path: String) -> Node3D:
 func _dress_works(model: Node3D, book_path: String) -> void:
     var book: Resource = load(book_path)
     var shader: Shader = load("res://works_gate/works_machine.gdshader")
+    var optic: Shader = load("res://works_gate/works_machine_optic.gdshader")      # eye and gun only
     var paints := {}
+    var inks := _split_ink(book)
     for i in book.meshes.size():
         var joint: String = book.joints[i]
         var name := joint
@@ -219,7 +221,7 @@ func _dress_works(model: Node3D, book_path: String) -> void:
         var kind := "eye" if joint == "EyePivot__Eye" else ("gun" if joint.get_slice("__", 0) in ["Dorsal", "R5_Cover"] else "body")
         if not paints.has(kind):
             var paint := ShaderMaterial.new()
-            paint.shader = shader
+            paint.shader = shader if kind == "body" else optic
             for row in [["world_key", 1.0], ["grain", 0.0055], ["led_gap", 0.030], ["optic", {"body": 0.0, "eye": 1.0, "gun": 2.0}[kind]]]:
                 paint.set_shader_parameter(row[0], row[1])
             paints[kind] = paint
@@ -229,8 +231,45 @@ func _dress_works(model: Node3D, book_path: String) -> void:
         drawn.transform = host.transform.affine_inverse() if not joint.contains("__Telescope") else Transform3D.IDENTITY
         drawn.material_override = paints[kind]
         drawn.set_meta(&"sera_id_parts", book.parts[i])
+        drawn.mesh.set_meta(&"sera_id_mesh", inks[i])
         host.mesh = null
         host.add_child(drawn)
+
+## The battle draws its outline numbers as one mesh for the whole boss (works_ink.gd: UV = part number, joint number).
+## The viewer moves each joint as its own node, so cut that mesh back into one per joint, numbered from 0.
+func _split_ink(book: Resource) -> Array[ArrayMesh]:
+    var whole: Array = book.ink.surface_get_arrays(0)
+    var spots: PackedVector3Array = whole[Mesh.ARRAY_VERTEX]
+    var marks: PackedVector2Array = whole[Mesh.ARRAY_TEX_UV]
+    var start := PackedInt32Array()      # the vertices of a joint are next to each other, in the order of book.meshes
+    start.resize(book.meshes.size() + 1)
+    start.fill(-1)
+    for v in marks.size():
+        var joint := int(marks[v].y + 0.5)
+        if start[joint] < 0:
+            start[joint] = v
+    start[book.meshes.size()] = marks.size()
+    var orders: Array[PackedInt32Array] = []
+    orders.resize(book.meshes.size())
+    for v: int in whole[Mesh.ARRAY_INDEX]:
+        var joint := int(marks[v].y + 0.5)
+        orders[joint].append(v - start[joint])
+    var result: Array[ArrayMesh] = []
+    var first := 0
+    for i in book.meshes.size():
+        var uv := marks.slice(start[i], start[i + 1])
+        for v in uv.size():
+            uv[v] = Vector2(uv[v].x - first, 0.0)
+        first += int(book.parts[i])
+        var arrays := []
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[Mesh.ARRAY_VERTEX] = spots.slice(start[i], start[i + 1])
+        arrays[Mesh.ARRAY_TEX_UV] = uv
+        arrays[Mesh.ARRAY_INDEX] = orders[i]
+        var ids := ArrayMesh.new()
+        ids.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+        result.append(ids)
+    return result
 
 ## The same red core and five modules as main.gd's training target, at rest.
 func _training_target(top: Node3D) -> void:
