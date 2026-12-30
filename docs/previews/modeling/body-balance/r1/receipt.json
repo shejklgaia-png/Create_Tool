@@ -12,10 +12,6 @@
   "sha256": "c123cd4aed060f557988af7efddf9a9753dd5fdf4a159e88cd5dfc6512a69fb2"
  },
  "sets": {
-  "ARIA": {
-   "bytes": 4185160,
-   "sha256": "7fbcd14df3011dc7f78506507032a96a195f6aaa0d86ea7408f3f6c649113f72"
-  },
   "AST": {
    "bytes": 3010368,
    "sha256": "0bd0cb7192a3a0ebcf85c7b551441eb51a1b4cae75dc6c241d4836ee6f5c2ec1"

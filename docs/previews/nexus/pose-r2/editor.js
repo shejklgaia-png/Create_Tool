@@ -14,11 +14,11 @@ const groups = [
     ["左脚", [["Thigh_L", "左股関節"], ["LowerLeg_L", "左膝"], ["Foot_L", "左足首"]]],
 ];
 const allowed = {
-    head: ["A", "WHT", "ARIA"], torso: ["A", "WHT", "ARIA"],
-    arms: ["A", "WHT", "ARIA"], legs: ["A", "WHT", "ARIA"],
-    booster: ["A", "B", "ARIA"], weapon_r: ["A", "B", "AMB"], weapon_l: ["A", "B", "AMB"],
+    head: ["A", "WHT"], torso: ["A", "WHT"],
+    arms: ["A", "WHT"], legs: ["A", "WHT"],
+    booster: ["A", "B"], weapon_r: ["A", "B", "AMB"], weapon_l: ["A", "B", "AMB"],
 };
-const presetNames = {WHT: "セラホワイト", ARIA: "ARIA", A: "標準A"};
+const presetNames = {WHT: "セラホワイト", A: "標準A"};
 const cameraStart = {yaw: 24, pitch: 8, zoom: 1, panX: 0, panY: 0};
 const camera = {...cameraStart};
 const pointers = new Map();
@@ -267,8 +267,8 @@ function buildControls() {
 function readyEditor(data) {
     if (ready) return;
     clearTimeout(loadTimer);
-    // BST-S01 was removed (2026-12-27). The pack still starts with it.
-    defaults = {...data.parts, booster: data.parts.booster === "C" ? "ARIA" : data.parts.booster};
+    // BST-S01 (2026-12-27) and ARIA (2026-12-30) were removed. The pack still starts with them.
+    defaults = {...data.parts, booster: allowed.booster.includes(data.parts.booster) ? data.parts.booster : "A"};
     options = data.options;
     jointIds = data.joints;
     rotationAxes = data.axes;
@@ -356,7 +356,7 @@ for (const button of document.querySelectorAll("[data-preset]")) {
         for (const slot of ["head", "torso", "arms", "legs"]) {
             if (eligible(slot).includes(value)) state.parts[slot] = value;
         }
-        const booster = {WHT: "C", ARIA: "ARIA", A: "A"}[value];
+        const booster = {WHT: "A", A: "A"}[value];
         if (eligible("booster").includes(booster)) state.parts.booster = booster;
     }));
 }

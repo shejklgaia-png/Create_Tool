@@ -75,34 +75,6 @@
    }
   },
   {
-   "id": "ARIA",
-   "name": "アリア",
-   "kind": "player",
-   "state": "done",
-   "game_name": "アリア",
-   "parts": {
-    "head": "H07",
-    "torso": "T05",
-    "arms": "A05",
-    "legs": "L06",
-    "booster": "B04"
-   },
-   "game": "登録済み（装備して遊べます）",
-   "studio": {
-    "parts": true,
-    "machine": "aria"
-   },
-   "assembly": "ARIA",
-   "search": "アリア ARIA",
-   "pack": {
-    "file": "ARIA-r6.pck",
-    "bytes": 5056604,
-    "sha256": "3365e2e334e8ca6ae19ae1d0989864dc2f94526213595d98009e13a7cca4325a",
-    "model_sha256": "50930a48afe5dd23b47cee7c8ff77c2e04df9dcf6f6edc85dd0899699e51e7dc",
-    "built_from": "SERA v827"
-   }
-  },
-  {
    "id": "D02",
    "name": "破損シタホワイト外装",
    "kind": "player",
