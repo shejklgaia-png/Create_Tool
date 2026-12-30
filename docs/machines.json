@@ -1503,20 +1503,20 @@
    "state": "done",
    "game_name": "ビットタラン 100万最適化版",
    "game": "登録済み（ゲートの「ビットタラン 100万最適化版」から戦えます）",
-   "release": "更新309で配信",
-   "note": "100万版の見た目を保って軽くした形。骨組み、動き、戦い方は100万版と同じ。画面で1画素に満たない細部を外し、溝、ねじ、ボルトをノーマルマップへ移した。装甲の分割線は、部品を貫く折れ曲がった線に増やした。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて122,756三角形（100万版は287,573）。",
+   "release": "更新311で配信",
+   "note": "100万版の見た目を保って軽くした形。骨組み、動き、戦い方は100万版と同じ。画面で1画素に満たない細部を外し、溝、ねじ、ボルトをノーマルマップへ移した。装甲の分割線は、部品を貫く折れ曲がった線に増やした。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて120,760三角形（100万版は287,573）。ボルトとねじは、装甲の分割線に合わせて板ごとに並べ直した（本編 v829）。",
    "studio": {
     "machine": "bittaran-works"
    },
-   "search": "Bittaran slim optimized normal map 白色工廠 四脚 軽量 ノーマルマップ 分割線 122756 絞り レールガン",
+   "search": "Bittaran slim optimized normal map 白色工廠 四脚 軽量 ノーマルマップ 分割線 120760 ボルト 絞り レールガン",
    "budget": "100万最適化版",
-   "triangles": "122,756",
+   "triangles": "120,760",
    "pack": {
-    "file": "BITTARAN_SLIM-r1.pck",
-    "bytes": 5934192,
-    "sha256": "cd115a8eb40982c27a2cbfabb206872b3222b1fea6d2907e7dcf73e3fd7778e0",
-    "model_sha256": "3302ee07edd3ce4daa034e81940272a0d8254a2014318caa6f174ab2cf6b8d22",
-    "built_from": "SERA v827"
+    "file": "BITTARAN_SLIM-r2.pck",
+    "bytes": 5882864,
+    "sha256": "6993272f7eb1822f6c5b6b371733250e4ce2ea552592fcd9ffbd6cf6deff7864",
+    "model_sha256": "0e081e29adbdb90dd63625cc465f61ed98f8e3f26b1e83e27775477868357ef6",
+    "built_from": "SERA v829"
    }
   },
   {
@@ -4257,21 +4257,21 @@
    "kind": "player",
    "state": "done",
    "budget": "100万最適化版",
-   "triangles": "44,430",
+   "triangles": "44,161",
    "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
-   "release": "更新309で配信",
-   "note": "100万版の見た目を保って軽くした自機。骨組みと動きは今のセラホワイトと同じ。溝とねじはノーマルマップで描く。三角形数は剣と盾を含む（100万版は98,017）。",
+   "release": "更新311で配信",
+   "note": "100万版の見た目を保って軽くした自機。骨組みと動きは今のセラホワイトと同じ。溝とねじはノーマルマップで描く。三角形数は剣と盾を含む（100万版は98,017）。ボルトとねじは、装甲の分割線に合わせて板ごとに並べ直した（本編 v829）。",
    "search": "Sera white slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
-    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
     "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
    },
    "pack": {
-    "file": "WHT_SLIM-r1.pck",
-    "bytes": 1705584,
-    "sha256": "45230f6bb76ddc83f4dff8b522f71c0ef8ba22fdbf6020812e9a068780c109ea",
-    "model_sha256": "f45fdbc02368d461c3cffaec9f76e89bcad1124d9ab8f08f1ccaad2212d10cde",
-    "built_from": "SERA v827"
+    "file": "WHT_SLIM-r2.pck",
+    "bytes": 1696304,
+    "sha256": "81d0b119ea7747f5f0ba025902068bb128852b0bc0ee334611e1030e647d0ef5",
+    "model_sha256": "3e2320155a4c0d111e9a7619f0148e3d1ddadb9ce68f192aeac90d1b82e250e7",
+    "built_from": "SERA v829"
    }
   },
   {
@@ -4280,21 +4280,21 @@
    "kind": "weapon_r",
    "state": "done",
    "budget": "100万最適化版",
-   "triangles": "2,695",
+   "triangles": "2,676",
    "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
-   "release": "更新309で配信",
-   "note": "セラホワイト 100万最適化版が持つ剣。長さと持つ所、動きは今のメカニカルソードと同じ（100万版は6,538三角形）。",
+   "release": "更新311で配信",
+   "note": "セラホワイト 100万最適化版が持つ剣。長さと持つ所、動きは今のメカニカルソードと同じ（100万版は6,538三角形）。ボルトとねじは、装甲の分割線に合わせて板ごとに並べ直した（本編 v829）。",
    "search": "片手剣 mechanical sword slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
-    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
     "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
    },
    "pack": {
-    "file": "SWORD_SLIM-r1.pck",
-    "bytes": 1424576,
-    "sha256": "a873489e26445bb5612044b834658fa13f89d37f98b480c960de941b5ebe5da5",
-    "model_sha256": "1bd50ec9778db4185b45efcca631c0de8f909fb0f7995e08927d9f44692e4c64",
-    "built_from": "SERA v827"
+    "file": "SWORD_SLIM-r2.pck",
+    "bytes": 1416992,
+    "sha256": "e23823c8bbf9640e4aaf84a3da164cb24060fc74e9711053033e6dd0af8ba8b8",
+    "model_sha256": "1c30855475bc00cd49a334c3c2601ab223e807bcd10e38e6bdb272c6455ad92a",
+    "built_from": "SERA v829"
    }
   },
   {
@@ -4303,21 +4303,21 @@
    "kind": "weapon_l",
    "state": "done",
    "budget": "100万最適化版",
-   "triangles": "3,861",
+   "triangles": "3,872",
    "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
-   "release": "更新309で配信",
-   "note": "セラホワイト 100万最適化版が持つ盾。大きさと持つ所、動きは今のメカニカルシールドと同じ（100万版は8,371三角形）。",
+   "release": "更新311で配信",
+   "note": "セラホワイト 100万最適化版が持つ盾。大きさと持つ所、動きは今のメカニカルシールドと同じ（100万版は8,371三角形）。ボルトとねじは、装甲の分割線に合わせて板ごとに並べ直した（本編 v829）。",
    "search": "盾 mechanical shield slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
-    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
     "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
    },
    "pack": {
-    "file": "SHIELD_SLIM-r1.pck",
-    "bytes": 1364224,
-    "sha256": "0066363d48c2e1f284a10a2d0879abe5243bb62e625c062358f261472fd680f3",
-    "model_sha256": "11d363ba0c8b6445913726bce28ff01d1b8f7acd211c9b7aa0db545f42858d31",
-    "built_from": "SERA v827"
+    "file": "SHIELD_SLIM-r2.pck",
+    "bytes": 1356336,
+    "sha256": "cdc268076c7afc862e44bbc83650aac317243c711eb654b6968fe3e0a7c01acb",
+    "model_sha256": "698869b7eb78ada244ac63409c6d285e4e94b5e881d4f0e61be7ec30d3c48909",
+    "built_from": "SERA v829"
    }
   },
   {
