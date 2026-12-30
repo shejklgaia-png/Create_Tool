@@ -20,7 +20,7 @@
      - **ビットタラン 100万版（`BITTARAN_MILLION`、本編 v820 から）**は、骨組みと動きが白色工廠と同じ。`models.json` の `dress` だけが違い、`手元/bittaran_works.glb` をそのまま使う。**100万最適化版（`BITTARAN_SLIM`、本編 v826 から）**も同じ。溝とねじを1枚の絵（`trim_sheet.res`）で描く塗りは、`works_book.gd` の `paint` が、形に絵の座標（UV）があるかを見て選ぶ。
      - **スティングレイ（`STINGRAY`、本編 v815 から）**の目は、本編が戦闘で付ける計算式のライト。`models.json` の `eyes` に本編の道具（`stingray_gate/stingray_eyes.gd`）を書くと、`bake_boss.gd` が同じ目を付ける。モーションスタジオは材質が決まった式なので、`make_studio_glb.py game` の後、目のガラス（`EyeGlass_L`・`EyeGlass_R`）の材質をこはく色の `Lamp` に替える（元の材質のままだと緑に光る）。
      - **トラッキー（`TUSKER`、本編 v840 から）**は、形も輪郭線も1枚にまとめてある。`models.json` の `weld` に本編の `tusker_look.gd` を書くと、`bake_boss.gd` が関節ごとの形に切り分けて戻す。モーションスタジオは `unweld_glb.py 本編のTUSKER.glb 分けた.glb`、続けて `make_studio_glb.py game 分けた.glb model.glb`（塗りは頂点の色、灯りと窓は光る材質になる）。
-     - **超巨大重機（`MEGA`）とガーディアン（`MEGA_GUARDIAN`、本編 `mega/`）**は、GLBの動作が無く、本編のスクリプトが部品を毎コマ計算して置く。`bake_mega.gd` が、本編の部品を動かして部品ごとの置き場所を毎秒30コマで写す（絵を描かないと動かないので `xvfb-run … --rendering-driver opengl3`）。モーションスタジオには載せない（直しても本編の計算へ戻せないため）。
+     - **超巨大重機（`MEGA`）とガーディアン（`MEGA_GUARDIAN`、本編 `mega/`）**は、GLBの動作が無く、本編のスクリプトが部品を毎コマ計算して置く。`bake_mega.gd` が、本編の部品を動かして部品ごとの置き場所を毎秒30コマで写す（絵を描かないと動かないので `xvfb-run … --rendering-driver opengl3`）。重機の、戦いで映らない反対側は本編で面が抜いてあるので、映る側の形で埋める（`_far_side`。2026-12-31）。モーションスタジオには載せない（直しても本編の計算へ戻せないため）。
      - 動作に付く移動は、GLBの各動作の `extras.travel`（`[[秒, 左, 上, 前, 左回り(度)], …]`）から自動で入る。カイトは `bank`（動作データの場所）から読む。どちらにもない時だけ `travel` に表を、1周で進む量は `round` に `[左, 上, 前, 左回り]` を書く。
      - ビューワーでは機体が画面の中央に残り、床が後ろへ流れる。左下の停止とつまみで、どのコマでも見られる。
 3. `build_pack.py 複製 出力先/ID 作業場所 godot パック置き場/ID.pck`。結果の1行は `パック置き場/ID.json` に保存する。

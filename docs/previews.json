@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-30T13:23:23Z",
+      "updated_at": "2026-12-30T23:52:29Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -69,8 +69,8 @@
             "packs/MAK-r6.pck": "1d5b12f64a735f5d47e9d525cb928137bf18cccf9ebc993ddda77bf9b53455d0",
             "packs/MAR-r6.pck": "71858ea457cbfdd4dc542642f2977071df850e16d231fddba5d36669ba4117dd",
             "packs/MARION-r3.pck": "c5decf1fd46b4d7996f2aa991293a7663f8abc6210b0bb9684e1046aaf14f681",
-            "packs/MEGA-r1.pck": "633971da2ed5d0bd982ae90c4c9c1be40c25199566d27117762ac66392994695",
-            "packs/MEGA_GUARDIAN-r1.pck": "b1238e8df6caed809e5f5e574aaa6a02b1950576842b64fc5c7e60336fd248b5",
+            "packs/MEGA-r2.pck": "db83eadcd7148408530253b37a87d5be7c4e0f7ffe9e8c5d24381cccb88fd61f",
+            "packs/MEGA_GUARDIAN-r2.pck": "b841bd9d7c8bc62e4b561c0574b2ccf7bd82edf6b6b87a90a464a26c58f9db6a",
             "packs/MNO-r7.pck": "3d6c32cb520f33feaf16bbc31f7c2bf179da382741dee15399bbf226cf59a129",
             "packs/NEON-r8.pck": "93b8937dcd4d55f84455aa12b47217b339a75ed97768ccbe0b762aa3524811f5",
             "packs/NOX-r1.pck": "dd8a2494964ff3d56e5f393570ceeb9d28e32eb5ac8535a8bf6a3c34be10b8fe",

@@ -52,6 +52,7 @@ func _machine() -> Dictionary:
     root.add_child(fx)
     show.setup()
     show.aim_at = Vector3(14, 0, 60)
+    _far_side(show.parts)
     for i in 60:
         show.advance(1.0 / 60.0)
     var step := func(_t: float) -> void:
@@ -78,6 +79,21 @@ func _machine() -> Dictionary:
     show.free()
     fx.free()
     return info
+
+## 戦いで一度も映らない反対側(R)は、本編では面が抜いてある。ここでは周りを回して見るので、映る側(L)の形で埋める
+## 板や履帯は左右を返し、向きを変えて置いてある砲(mt, pod)は、同じ形をそのまま使う
+var _twins := {}
+func _far_side(parts: Dictionary) -> void:
+    _twins.clear()
+    var side := RegEx.create_from_string("L(\\d?)(_b)?$")
+    for k: String in parts:
+        var other := side.sub(k, "R$1$2")
+        if other == k or k.begins_with("in_") or not parts.has(other) or not parts[k] is MeshInstance3D:
+            continue
+        var near: Mesh = parts[k].mesh
+        var far: Mesh = parts[other].mesh
+        if maxi(far.surface_get_array_index_len(0), 0) < near.surface_get_array_index_len(0) * 0.8:
+            _twins[far] = [near, not k.begins_with("mt_") and not k.begins_with("pod_")]
 
 func _guardian() -> Dictionary:
     var room := Node3D.new()
@@ -236,7 +252,8 @@ func _track(motion: Animation, path: String, rows: Array) -> void:
         var at: Transform3D = rows[f]
         var scale := at.basis.get_scale()
         motion.position_track_insert_key(place, f / FPS, at.origin)
-        motion.rotation_track_insert_key(turn, f / FPS, at.basis.orthonormalized().get_rotation_quaternion())
+        if absf(at.basis.determinant()) > 1e-12:      # しまわれている間は大きさ0で置かれ、向きが無い
+            motion.rotation_track_insert_key(turn, f / FPS, at.basis.orthonormalized().get_rotation_quaternion())
         if f == 0 or not scale.is_equal_approx(rows[f - 1].basis.get_scale()) or f == rows.size() - 1:
             motion.scale_track_insert_key(size, f / FPS, scale)
     motion.optimize(0.002, 0.002, 3)
@@ -267,6 +284,10 @@ func _copy(node: GeometryInstance3D, single := false) -> GeometryInstance3D:
 ## 1つの段だけを残し、使わない頂点を捨てる
 func _shape(mesh: Mesh) -> Mesh:
     if _shapes.has(mesh):
+        return _shapes[mesh]
+    if _twins.has(mesh):
+        var near := _shape(_twins[mesh][0])
+        _shapes[mesh] = Show.mirror(near) if _twins[mesh][1] else near
         return _shapes[mesh]
     var arrays: Array = mesh.surface_get_arrays(0)
     var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
@@ -335,13 +356,13 @@ const QUIET := [["mega_me", Vector4(0, -999, 0, 0)], ["mega_face", Vector4(0, -9
 
 func _sheet(from: Texture2DArray) -> Texture2DArray:
     if not _sheets.has(from):
+        # 本編の肌の絵(mega_skin)は、スマホのGPU用に縮めたまま入っている。パソコンのブラウザーでは読めないことがあるので、開いてから半分の大きさにする
         var list: Array[Image] = []
-        var whole := Image.new()
-        whole.load_png_from_buffer(Kit.raw("res://mega/mega_tex.png" if from == Kit.plates else "res://mega/mega_bump.png"))
-        whole.convert(Image.FORMAT_RGB8)
-        var wide := whole.get_width()
-        for i in whole.get_height() / wide:
-            var one := whole.get_region(Rect2i(0, wide * i, wide, wide))
+        for i in from.get_layers():
+            var one := from.get_layer_data(i)
+            if one.is_compressed():
+                one.decompress()
+            one.clear_mipmaps()
             one.resize(512, 512, Image.INTERPOLATE_LANCZOS)
             one.generate_mipmaps()
             list.append(one)
