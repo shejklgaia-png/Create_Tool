@@ -11,6 +11,7 @@ game, studio = map(Path, sys.argv[1:3]); docs = Path(__file__).resolve().parents
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 data = json.loads((docs/"machines.json").read_text(encoding="utf-8")); machines = data["machines"]; by = {m["id"]: m for m in machines}
 page = (docs/"index.html").read_text(encoding="utf-8"); bad = []
+COMPUTED = {"MEGA", "MEGA_GUARDIAN"}   # the game places every part by a calculation each frame: no clips to edit in Motion Studio (portal only, told as a note)
 TAKEN_OFF = set()   # rig sets kept in the game but taken off the portal and Motion Studio at the user's request (R07: replaced by 重装ホワイト in v621)
 # Game -> portal
 armor = (game/"scripts/sera_modular_armor.gd").read_text(encoding="utf-8"); neon = (game/"scripts/sera_neon_profile.gd").read_text(encoding="utf-8")
@@ -39,7 +40,8 @@ for m in machines:
         if where["machine"] not in folders: bad.append(f'{m["id"]} のスタジオ登録先 {where["machine"]} がない')
     if m["state"] == "done" and not (pack or m.get("href")): bad.append(f'{m["id"]} は実装済みなのに3Dで見られない')
     # The parts screen alone does not count: the user looks for every machine in the studio's own list.
-    if m["state"] == "done" and "machine" not in where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオのキャラ一覧にない')
+    if m["id"] in COMPUTED and "machine" not in where: print(f'参考: {m["name"]} は、動きを本編のプログラムが毎コマ計算するので、ポータルだけに載せている')
+    elif m["state"] == "done" and "machine" not in where: bad.append(f'{m["id"]} {m["name"]} がモーションスタジオのキャラ一覧にない')
 # Weapons: game catalog -> delivered -> portal rack -> Motion Studio parts screen (user rule, 2026-12-24)
 catalog = (game/"scripts/sera_prototype_catalog.gd").read_text(encoding="utf-8"); weapons = {m["id"]: m for m in data["weapons"]}
 icons = json.loads((studio/"parts/icons.json").read_text(encoding="utf-8")); parts = (studio/"parts/parts.pck").read_bytes()

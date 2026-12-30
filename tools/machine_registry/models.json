@@ -274,7 +274,7 @@
   }
  },
  "TUSKER": {
-  "model": "res://tusker_gate/TUSKER.glb",
+  "model": "res://tusker_gate/TUSKER.glb", "weld": "res://tusker_gate/tusker_look.gd",
   "clips": {
    "Idle-loop": "待機",
    "TurnL-loop": "足踏み（左旋回）",

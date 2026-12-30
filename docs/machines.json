@@ -158,18 +158,19 @@
    "assembly": "S04",
    "search": "旧式重装備04 旧式重装機04",
    "pack": {
-    "file": "S04-r9.pck",
-    "bytes": 3127796,
-    "sha256": "b64c5564adee7b98136ba08d38ea519868e0139b3a29fb1b6a121906e1a7af06",
-    "model_sha256": "b27f26165479bea1d3f24287c552620cc98c34fce469e34a95c7349ae83339f5",
-    "built_from": "SERA v827",
+    "file": "S04-r10.pck",
+    "bytes": 3631264,
+    "sha256": "f2e6b550c90b3a4d0aa06a88e8cebf5707514ef87b22544fb737634e550ce9c1",
+    "model_sha256": "315acc1ab65b2ae9f341540404f7eb8bbd32c01c028a93d262f8af073ba50526",
+    "built_from": "SERA v853",
     "tuning": {
      "run_front": "0853636c2d46",
      "run_back": "0853636c2d46",
      "run_right": "0853636c2d46",
      "run_left": "0853636c2d46"
     }
-   }
+   },
+   "note": "歴戦の野戦改造の形に作り直した（本編 v831）。深いひさしの兜、左肩の短い砲、弾倉と無線機、後付けの盾板。"
   },
   {
    "id": "NEON",
@@ -279,18 +280,19 @@
    },
    "search": "Backpack バックパック機",
    "pack": {
-    "file": "PAK-r7.pck",
-    "bytes": 2862964,
-    "sha256": "ceadf3a082e89d72db84995d43fa9bf9a55e742ba8d0914022c473a868eb0b6f",
-    "model_sha256": "3de0afd48b01038926183a46fb996cfba2874b13a3027200819b1807ed22c94e",
-    "built_from": "SERA v827",
+    "file": "PAK-r8.pck",
+    "bytes": 1667536,
+    "sha256": "7ce86854fdf071405c222eebb7f512ff304ee405010fca067a6ea961e662b8cd",
+    "model_sha256": "d454b7385c75df6f8f2b01e21f4e59c3fa130f76a58bf439ceeb2bef0f490281",
+    "built_from": "SERA v853",
     "tuning": {
      "run_front": "ae7b9507be52",
      "run_back": "ae7b9507be52",
      "run_right": "ae7b9507be52",
      "run_left": "ae7b9507be52"
     }
-   }
+   },
+   "note": "原画から作り直した形（本編 v839）。"
   },
   {
    "id": "ORG",
@@ -311,18 +313,19 @@
    },
    "search": "Orange オレンジ機",
    "pack": {
-    "file": "ORG-r6.pck",
-    "bytes": 1534372,
-    "sha256": "aa4e2a84c4334d646c27e8834d8c78a3698616358361e6b3a98d9a44ca1923b7",
-    "model_sha256": "5ad5f83e1a18ad9d106523370dfeee2b03e91ecf196be6f81df96aa629d3de3b",
-    "built_from": "SERA v827",
+    "file": "ORG-r7.pck",
+    "bytes": 3508100,
+    "sha256": "c6d9bd1023c65cc8e514039e04e98f2702af83931f56e89be50a62350301c1ac",
+    "model_sha256": "3b0c216e71059e71fcb8ee4ea6db1461bed00c831a01313a5981983be9baa802",
+    "built_from": "SERA v853",
     "tuning": {
      "run_front": "11477e3b551d",
      "run_back": "11477e3b551d",
      "run_right": "11477e3b551d",
      "run_left": "11477e3b551d"
     }
-   }
+   },
+   "note": "原画から作り直した形（本編 v838）。橙のガラスのバイザーの奥で目が光る。"
   },
   {
    "id": "R07",
@@ -374,11 +377,11 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane 黒鋼機",
    "pack": {
-    "file": "KRG-r10.pck",
-    "bytes": 3640540,
-    "sha256": "24542588bfcfa220b687e75bcf3db9df24fcbacd543459579d8b7e2b09a026de",
-    "model_sha256": "181f7057a3336edf5e191003355a122e44885d3882d89be0d05b1ebdfb1806c7",
-    "built_from": "SERA v827",
+    "file": "KRG-r11.pck",
+    "bytes": 1977368,
+    "sha256": "151c84bcfb20cd84e54b641f021327f2b0ec3418cc8bffea211492e0b088fc80",
+    "model_sha256": "ae2cef75844864b5f922d1d2023fb1e9bc6e3de836ea3af50fb8b59c4f9be634",
+    "built_from": "SERA v853",
     "tuning": {
      "run_front": "d427327cda67",
      "run_back": "d427327cda67",
@@ -388,7 +391,8 @@
    },
    "studio": {
     "machine": "krg"
-   }
+   },
+   "note": "原画から作り直した形（本編 v833）。"
   },
   {
    "id": "AST",
@@ -850,11 +854,11 @@
    },
    "search": "HKG Hakuga 白牙 はくが 白 黒 重装 角張った 装甲 青い目 白牙機",
    "pack": {
-    "file": "HKG-r6.pck",
-    "bytes": 1939972,
-    "sha256": "856e571373f45cdc76fe3bb8863715e3687bd051d312a9f15093ab00ad8b1745",
-    "model_sha256": "7dd89f46211f59738784128035731c23f1fc0545d6c6c1bad5e95e3fd2c0c1b4",
-    "built_from": "SERA v827"
+    "file": "HKG-r7.pck",
+    "bytes": 3376496,
+    "sha256": "62d910c309466dc7ec9743c19ee0eee10c076f98d69a04d7f98c67458ec6a005",
+    "model_sha256": "703b521e663263da7110960c8dfab0d681a730ab06edc618a8857489ab69e6d3",
+    "built_from": "SERA v853"
    }
   },
   {
@@ -1405,6 +1409,89 @@
    }
   },
   {
+   "id": "LNX",
+   "name": "リンクス",
+   "kind": "player",
+   "state": "done",
+   "game_name": "リンクス",
+   "parts": {
+    "head": "H56",
+    "torso": "T54",
+    "arms": "A54",
+    "legs": "L55",
+    "booster": "B33"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白い細身の機体。背中の片側4枚の翼、頭から後ろへ伸びる角、細く光る青い目。腕と足先の刃は飾りで、当たり判定はない。専用の武器は付かない。アプリ706で配信。",
+   "studio": {
+    "machine": "lynx",
+    "parts": true
+   },
+   "search": "LNX Lynx りんくす 山猫 白 細身 流線 翼 角 青い目",
+   "pack": {
+    "file": "LNX-r2.pck",
+    "bytes": 3572328,
+    "sha256": "b7cbf54623e9b0586e1fd6ece3483daa587389dbb076ed2018fd78142085c618",
+    "model_sha256": "b7cad8d5160907d126c5a12bf7248bb0d20625966bf7eefd2319de8a8de9617c",
+    "built_from": "SERA v864"
+   }
+  },
+  {
+   "id": "GRN",
+   "name": "グラナイト",
+   "kind": "player",
+   "state": "done",
+   "game_name": "グラナイト",
+   "parts": {
+    "head": "H57",
+    "torso": "T55",
+    "arms": "A55",
+    "legs": "L56"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "岩のような厚い装甲の重装の機体。大きな肩と前腕、二つに割れた爪の足、橙に光る細い目。背中の装備は付かない。アプリ706で配信。",
+   "studio": {
+    "machine": "granite",
+    "parts": true
+   },
+   "search": "GRN Granite ぐらないと 花崗岩 重装 厚い 灰色 橙の目",
+   "pack": {
+    "file": "GRN-r1.pck",
+    "bytes": 2112280,
+    "sha256": "4adbfbcf51a96f65bce06476efdad595c8603084731f46f349d2704a61b04e22",
+    "model_sha256": "1abd4d6f6403a56d24bc6df38d493d9c8a8380bcfcac33b2aead773382e99383",
+    "built_from": "SERA v853"
+   }
+  },
+  {
+   "id": "CRW",
+   "name": "ヤタ",
+   "kind": "player",
+   "state": "done",
+   "game_name": "ヤタ",
+   "parts": {
+    "head": "H59",
+    "torso": "T57",
+    "arms": "A57",
+    "legs": "L58",
+    "booster": "B34"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "黒い羽のマントをまとう機体。上へ立つ二本の角、縦に割れた胸の灯り、かぎ爪の足。マントは片側5つの扇に分かれ、走ると後ろへ流れ、攻撃で開く。羽と刃は飾りで、当たり判定はない。アプリ706で配信。",
+   "studio": {
+    "machine": "yata",
+    "parts": true
+   },
+   "search": "CRW Crow Yata やた 八咫烏 からす 烏 黒 羽 マント 緑の目 角",
+   "pack": {
+    "file": "CRW-r2.pck",
+    "bytes": 2056332,
+    "sha256": "2deda2a95f55820f98d9e267a0b691077ca780addde526319154ad2632b3150a",
+    "model_sha256": "9829f83366be6de86d3d7af27aa71b22e77ac2a4e4b44ff2728f16feb41a8efb",
+    "built_from": "SERA v864"
+   }
+  },
+  {
    "id": "BITTARAN",
    "name": "ビットタラン",
    "kind": "boss",
@@ -1618,13 +1705,48 @@
     "machine": "tusker"
    },
    "pack": {
-    "file": "TUSKER-r2.pck",
-    "bytes": 1713900,
-    "sha256": "d0d51f9c577143ad21957b69361b052cbffadea933aec9876c023de085987c73",
-    "model_sha256": "5a8b6b57dbe8e5966b7b5c42248316c5e3baa76c1bcbe9a46517c3f6f46c81a0",
-    "built_from": "SERA v642"
+    "file": "TUSKER-r3.pck",
+    "bytes": 4228396,
+    "sha256": "5bca2841b62f8b108a2049e4e7aef4669d27827b43dc104ce7930c1192d044cd",
+    "model_sha256": "3d31a9e23c579dfd287150400c0f2d45a08e9c9e1fe74bb6cbb56399eaab959b",
+    "built_from": "SERA v853"
    },
-   "search": "六輪牙獣 TUSKER"
+   "search": "六輪牙獣 TUSKER",
+   "note": "原画から作り直した形（本編 v840）。両腕を大きくし、ライトとバイザーを奥行きのあるガラスにした。"
+  },
+  {
+   "id": "MEGA",
+   "name": "超巨大重機",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "超巨大重機",
+   "game": "登録済み（ゲートの「超巨大重機」で戦えます）",
+   "note": "履帯で進む、全長およそ80mの重機。よじ登り、砲台と頭を壊し、荷台から内部へ入って、奥の核を壊す。厚い鋼板の傷、くぼみの汚れ、雨だれ、泥はねまで描いた新しい形（本編 v837・v853）。ここでは、ゲームで離れて見る時の段の細かさで表示する。アプリ706で配信。",
+   "search": "MEGA MACHINE mega めが 巨大 重機 履帯 ダンプ 黄色 登る 核",
+   "pack": {
+    "file": "MEGA-r1.pck",
+    "bytes": 27272312,
+    "sha256": "633971da2ed5d0bd982ae90c4c9c1be40c25199566d27117762ac66392994695",
+    "model_sha256": "f821f249411c2fc40e132d23e6a8566c1b4bd26db82fd0e45aa2185b9bdbc65d",
+    "built_from": "SERA v853"
+   }
+  },
+  {
+   "id": "MEGA_GUARDIAN",
+   "name": "ガーディアン",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ガーディアン",
+   "game": "登録済み（ゲートの「超巨大重機」で戦えます）",
+   "note": "超巨大重機の奥で待つ、6枚の盾を背負った番人。盾を手に持って振り回し、投げ、拳でも打つ。背中の太い背骨は、ここでは表示しない。アプリ706で配信。",
+   "search": "Guardian がーでぃあん 盾 番人 重機 灰色 白",
+   "pack": {
+    "file": "MEGA_GUARDIAN-r1.pck",
+    "bytes": 15493720,
+    "sha256": "b1238e8df6caed809e5f5e574aaa6a02b1950576842b64fc5c7e60336fd248b5",
+    "model_sha256": "1f0392a4f0f711d0c4c0f40dd1bf27a593aa0b0bf3e3b21c7e473265aac682e8",
+    "built_from": "SERA v853"
+   }
   },
   {
    "id": "ORBLANCE",

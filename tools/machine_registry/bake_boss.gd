@@ -46,6 +46,8 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             _bank_travel(load(spec.bank).get_meta("clips", {}))
         if spec.has("dress"):
             _dress_works(model, spec.dress)
+        if spec.has("weld"):
+            _unweld(model, spec.weld)
         if spec.has("eyes"):
             # The battle's own lamp eyes (a computed glass pane and a weak glow around it), at rest brightness.
             load(spec.eyes).attach(model)
@@ -56,7 +58,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     for mesh: MeshInstance3D in top.find_children("*", "MeshInstance3D", true, false):
         if mesh.mesh == null or not mesh.is_visible_in_tree():
             continue
-        if not spec.has("dress") and not (spec.has("eyes") and mesh.material_override != null):
+        if not spec.has("dress") and not spec.has("weld") and not (spec.has("eyes") and mesh.material_override != null):
             Cel.apply_imported_character_surfaces(mesh)
         if mesh.skin != null:
             mesh.set_meta(&"sera_outline_share_skin", true)
@@ -237,6 +239,80 @@ func _dress_works(model: Node3D, book_path: String) -> void:
         drawn.mesh.set_meta(&"sera_id_mesh", inks[i])
         host.mesh = null
         host.add_child(drawn)
+
+## A boss drawn as one welded mesh with a table of joints (TUSKER, game v840: tusker_look.gd): cut it back into one shape per joint,
+## since the viewer moves every joint as its own node. The paint is the game's own; its table then holds nothing but "stay where you are".
+func _unweld(model: Node3D, look: String) -> void:
+    var code: GDScript = load(look)
+    var whole := model.find_child("Joined", true, false) as MeshInstance3D
+    var ink := model.find_child("Ink", true, false) as MeshInstance3D
+    var info: Dictionary = JSON.parse_string(whole.get_meta("extras").join)
+    var paint := ShaderMaterial.new()
+    paint.shader = code.PAINT
+    paint.set_shader_parameter("wear_map", code.WEAR)
+    paint.set_shader_parameter("groove_map", code.GROOVE)
+    var rows := PackedVector4Array()
+    for i in code.ROWS:
+        rows.append([Vector4(1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 0, 1, 0)][i % 3])
+    paint.set_shader_parameter("joint_rows", rows)
+    var shapes := _by_joint(whole.mesh, false, info.joints.size())
+    var inks := _by_joint(ink.mesh, true, info.joints.size())
+    for i in info.joints.size():
+        if shapes[i] == null:
+            continue
+        var drawn := MeshInstance3D.new()
+        drawn.name = "View_" + info.joints[i]
+        drawn.mesh = shapes[i]
+        drawn.material_override = paint
+        if inks[i] != null:
+            var marks: PackedVector2Array = inks[i].surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+            var most := 0
+            for mark in marks:
+                most = maxi(most, int(mark.x + 0.5))
+            drawn.set_meta(&"sera_id_parts", most + 1)
+            drawn.mesh.set_meta(&"sera_id_mesh", inks[i])
+        model.find_child(info.joints[i], true, false).add_child(drawn)
+    whole.free()
+    ink.free()
+
+## The triangles of each joint. The joint is UV.x of the shape, UV.y of the outline's shape (whose UV.x counts the parts: start at 0 again).
+func _by_joint(mesh: Mesh, outline: bool, count: int) -> Array:
+    var all := mesh.surface_get_arrays(0)
+    var uv: PackedVector2Array = all[Mesh.ARRAY_TEX_UV]
+    var order: PackedInt32Array = all[Mesh.ARRAY_INDEX]
+    var out := []
+    out.resize(count)
+    for joint in count:
+        var to := {}
+        var mine := PackedInt32Array()
+        for v in order:
+            if int((uv[v].y if outline else uv[v].x) + 0.5) == joint:
+                if not to.has(v):
+                    to[v] = to.size()
+                mine.append(to[v])
+        if mine.is_empty():
+            continue
+        assert(mine.size() % 3 == 0)
+        var arrays := []
+        arrays.resize(Mesh.ARRAY_MAX)
+        for kind in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR, Mesh.ARRAY_TEX_UV]:
+            if all[kind] == null:
+                continue
+            var row = all[kind].duplicate()
+            row.resize(to.size())
+            for v: int in to:
+                row[to[v]] = all[kind][v]
+            arrays[kind] = row
+        if outline:
+            var low := INF
+            for mark: Vector2 in arrays[Mesh.ARRAY_TEX_UV]:
+                low = minf(low, mark.x)
+            for k in arrays[Mesh.ARRAY_TEX_UV].size():
+                arrays[Mesh.ARRAY_TEX_UV][k] = Vector2(arrays[Mesh.ARRAY_TEX_UV][k].x - low, 0.0)
+        arrays[Mesh.ARRAY_INDEX] = mine
+        out[joint] = ArrayMesh.new()
+        out[joint].add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+    return out
 
 ## The same red core and five modules as main.gd's training target, at rest.
 func _training_target(top: Node3D) -> void:
