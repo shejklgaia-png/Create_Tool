@@ -50,7 +50,7 @@ func _kit(kit: Dictionary, item: String, ids: Array, id: String, out: String) ->
     HandRules.combo_slots = {}
     hands = [item, String(ask.l)]
     if String(kit.get("group", "")) != "":
-        HandRules.combo_slots[kit.group] = kit.clips[0][1]
+        HandRules.combo_slots = {kit.group: kit.clips[0][1]} # a new dictionary each time: the game keeps the answers until it is replaced
     await _new_rig(ids)
     if kit.name == "SWORD": # _new_rig gives the long blade arms (BLD) their own blades when the plain sword is asked for
         gear.select_part("weapon_r", item, false)
@@ -94,7 +94,7 @@ func _kit(kit: Dictionary, item: String, ids: Array, id: String, out: String) ->
         if few != "" and kit.name != "BODY" and not few in String(clip[0]):
             continue
         if String(kit.get("group", "")) != "" and HandRules.combo_choice(kit.group) != clip[1]:
-            HandRules.combo_slots[kit.group] = clip[1]
+            HandRules.combo_slots = {kit.group: clip[1]}
             gear._apply_part_visibility() # as when the player changes the set: the drawn blade moves to the hand
             _settle()
         _play(kit, clip)

@@ -88,7 +88,7 @@ func _bake(out: String, id: String) -> void:
                 chains[one[0]] = one[2]
         for strike: String in strikes:
             if combo_of.has(strike) and gear.HandRules.combo_choice(group) != combo_of[strike][0]:
-                gear.HandRules.combo_slots[group] = combo_of[strike][0]
+                gear.HandRules.combo_slots = {group: combo_of[strike][0]} # a new dictionary: the game keeps its answers until it is replaced
                 _settle()
             for m: Node in shown:
                 shown[m][strike] = []

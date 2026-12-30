@@ -2,7 +2,7 @@ extends RefCounted
 ## The attacks of the game that Motion Studio lists, weapon by weapon (studio_attacks.gd plays them, studio_attacks.py names them).
 ## item: the weapon that shows them ("" = the machine's own hands). clips: [clip in the game, combo set, name, the move it follows].
 ## A long sword also has the plain cuts and the FLOW of the great swords, move for move; they are listed once, with the great swords.
-const SETS := {"GHEAVY": "ヘヴィ", "FLOW": "フロウ", "ROYAL": "ロイヤル", "IAI": "イアイ", "KHEAVY": "ヘビィ", "RIPPER": "リッパー", "RUSH": "ラッシュ", "QUICK": "クイック", "STRIKE": "ストライク", "SENBU": "旋武", "THRUST": "スラスト", "NORMAL": "ノーマル"}
+const SETS := {"GHEAVY": "ヘヴィ", "FLOW": "フロウ", "ROYAL": "ロイヤル", "IAI": "イアイ", "KHEAVY": "ヘビィ", "RIPPER": "リッパー", "RUSH": "ラッシュ", "QUICK": "クイック", "STRIKE": "ストライク", "SENBU": "旋武", "THRUST": "スラスト", "NORMAL": "ノーマル", "BREACH": "ブリーチ"}
 const KITS := [
     {"name": "BODY", "item": "", "title": "体術", "group": "", "clips": [
         ["Kick_r", "体術", "右キック", ""],
@@ -154,6 +154,11 @@ const KITS := [
         ["Hammer_01", "ハンマー", "振り下ろし", ""],
         ["Hammer_02", "ハンマー", "かち上げ", ""],
         ["Hammer_03", "ハンマー", "叩きつけ", ""],
+    ]},
+    {"name": "PILE", "item": "PBA", "title": "パイルバンカー", "group": "PILE", "clips": [
+        ["Claw_0_BREACH_1", "BREACH", "ブリーチ", ""],
+        ["Guard", "BREACH", "両腕ガード", ""],
+        ["Bash", "BREACH", "体当たり", ""],
     ]},
     {"name": "OWN", "item": "", "title": "腕の武器", "group": "", "clips": [
         ["Guard", "", "両腕ガード", ""],

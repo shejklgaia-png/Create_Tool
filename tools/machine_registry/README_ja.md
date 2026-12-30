@@ -28,6 +28,7 @@
    - 本編に元のGLBがあるもの：`make_studio_glb.py game 元.glb model.glb [動作名,...]`（関節でない部品の名前だけを消す。形と動きは同じ）
    - プレイヤー機体：複製の中で `studio_player.gd -- 出力先 ID`、続けて `make_studio_glb.py data 出力先/ID model.glb Waist`（ひじ・膝・腹の中間関節を親にして、1か所ずつ動かせる形に直す）
    - プレイヤー機体の形だけが変わった時（動作や関節は同じ）：変更前と変更後の本編の複製で `studio_player.gd` をそれぞれ動かし、`reshape_studio.py 前/ID 後/ID 今のmodel.glb 新しいmodel.glb`。たまっている動作はそのまま残り、部品の形と、頭・首・背部・剣の位置だけが変わる（本編v755のセラホワイト、ミリタリー、アリア、D02で使った）
+   - プレイヤー機体の部品の分け方（メッシュの数や、分割した装甲の数）まで変わった時：新しい本編の複製で `studio_player.gd` を動かし、`make_studio_glb.py data 出力先/ID 新.glb Waist`、続けて `renew_studio.py 新.glb 今のmodel.glb 出力.glb`。形とゲームの10動作は新しい物になり、ユーザーが作った動作は、持っている武器ごと、そのまま移る。攻撃は入っていないので、置き換えた後に `studio_attacks.gd` で全部の組を録り直して `studio_attacks.py add` で入れる（並び順も前に戻る）。関節の名前か並びが変わった時は止まる（本編v796のセラホワイト、v799の破損シタホワイト外装で使った）
    - **剣（`AMB`）か盾（`AMB`）の形が変わった時**：ほとんどの機体が同じ物を持つので、モーションスタジオの `model.glb` の中の剣と盾も替える。新しい形の本編の複製で `studio_player.gd -- raw WHT AMB,AMB` を動かし、`swap_held.py raw/WHT モーションスタジオ`。替えるのは形だけで、動作、関節、ほかの部品は変えない。`refresh_tuned.py` と `studio_attacks.py` は動きしか入れ直さないので、録り直しても盾は古いまま残る。`--check` を付けると、まだ古い機体を並べる。約37機を書き換える（1機12MB前後）ので、ほかの録り直しがある時は、同じコミットにまとめる。機体と武装のパックは、録り直せば新しい形になる
    - **1つか2つの部位の形だけが変わった時**（動作と関節は同じ）：新しい本編の複製で `studio_player.gd` → `make_studio_glb.py data` で作ったGLBから、`swap_joint.py 新.glb 今のmodel.glb 新しいmodel.glb Head` で、その関節に付く部品だけを移す。部品の数や材質が増えても取り違えない（本編v776の百舌機の頭で使った）
    - クアッド：本編の `quad_gate/QUAD.glb`（灰色）と `QUAD_TYPE2.glb`（タイプ2、緑）から、上と同じ `make_studio_glb.py game`

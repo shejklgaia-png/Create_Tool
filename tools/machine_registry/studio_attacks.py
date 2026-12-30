@@ -19,7 +19,7 @@ from refresh_tuned import load, mats, pack, world
 from make_studio_glb import write
 import tuning_stamp as stamp_
 TINY = 0.001; FPS = 60.0; SPIN = np.sin(np.radians(0.5)/2); MOVE = 0.0015      # half a degree, 1.5 mm
-KITS = "BODY SWORD LANCE RAPIER GREAT LONG KATANA CLAW TWIN FIST POLE HAMMER OWN VESPA HURT".split()
+KITS = "BODY SWORD LANCE RAPIER GREAT LONG KATANA CLAW TWIN FIST POLE HAMMER PILE OWN VESPA HURT".split()
 
 def table():
     text = (Path(__file__).parent/"studio_attack_table.gd").read_text(encoding="utf-8")
@@ -152,7 +152,7 @@ def add(studio, work, parts, folder, sets, quiet=False):
     set_id = parts["set"]
     tuned = stamp_.entries(studio/stamp_.DATA)
     path = folder/"model.glb"; g = Glb(path); seat = lambda n: mats(np.array([[*n.get("translation", [0, 0, 0]), *n.get("rotation", [0, 0, 0, 1])]], float))[0]
-    listed = {a["name"]: i for i, a in enumerate(g.j["animations"])}; seats = {n["name"]: [seat(g.N[c]) for c in n.get("children", [])] for n in g.N if n.get("extras", {}).get("weapon")}
+    listed = {n: i for i, n in enumerate(g.j["asset"].get("extras", {}).pop("order", None) or [a["name"] for a in g.j["animations"]])}; seats = {n["name"]: [seat(g.N[c]) for c in n.get("children", [])] for n in g.N if n.get("extras", {}).get("weapon")}
     forget(g); N = g.N; worn_by_own = {name for _, name in g.loose}
     index = {n["name"]: i for i, n in enumerate(N) if n.get("name")}; above = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
     found = [k for k in KITS if (work/f"{set_id}_{k}/clips.json").is_file()]; info = {k: json.loads((work/f"{set_id}_{k}/clips.json").read_text()) for k in found}
@@ -249,10 +249,14 @@ def add(studio, work, parts, folder, sets, quiet=False):
             g.j["animations"].append(a); used.add(label); made += 1
     where = {n["name"]: i for i, n in enumerate(N) if n.get("name")}
     for target, name in g.loose: assert name in where, f"{path}: a finished motion of the user holds {name}, which is gone"; target["node"] = where[name]
-    g.j["animations"].sort(key=lambda a: listed.get(a["name"], len(listed)))      # the list of the app keeps its order
+    spot, last = {}, len(listed)      # the list of the app keeps its order; a weapon that is new goes behind the one before it in KITS
+    for k, a in enumerate(g.j["animations"]):
+        spot[a["name"]] = (listed.get(a["name"], last), k); last = spot[a["name"]][0] if a.get("extras", {}).get("attack") else last
+    g.j["animations"].sort(key=lambda a: spot[a["name"]])
     g.j["asset"].setdefault("extras", {})["attacks"] = stamp_.calc_now(studio)      # how the values became these poses
     for n in N:
         if n.get("children") == []: del n["children"]
+    if not quiet: carried(work, parts, folder)
     before = path.stat().st_size; write(path, *pack(g.j, g.d)); quiet or print(f"{set_id} {folder.name}: {made} attacks, {before//1024} -> {path.stat().st_size//1024} KB, missing {sorted(missing)}", *notes, sep="\n  " if notes else " ")
 
 def pose(g, name, times):
@@ -269,6 +273,14 @@ def pose(g, name, times):
             W[i] = at(up[i])@m if i in up else m
         return W[i]
     return at, got, a
+
+def carried(work, parts, folder):
+    """How far the game carries the machine meanwhile goes to config.json, next to the other clips."""
+    p = folder/"config.json"; t = p.read_text(encoding="utf-8"); told = [(f'{json.loads((d/"clips.json").read_text())["title"]} {c["name"]}', c["travel"]) for d in work.glob(f'{parts["set"]}_*') for c in json.loads((d/"clips.json").read_text())["clips"] if c.get("travel")]
+    for name, rows in told:
+        row = f'  "{name}": '+json.dumps([[round(v, 4)+0 for v in r] for r in rows], separators=(",", ":")); t, n = re.subn(rf'  "{re.escape(name)}": \[\[.*?\]\]', lambda _: row, t)
+        if not n: a = t.index('"travel"'); e = t.index("\n }", a); t = t[:e]+",\n"+row+t[e:]
+    if told: json.loads(t); p.write_text(t, encoding="utf-8")
 
 def swap(studio, work, parts, folder, word, sets):
     """Take the clips from a copy to which add() gave nothing but the new recording."""
@@ -291,12 +303,7 @@ def swap(studio, work, parts, folder, word, sets):
             J = inv(at(over))@at(i)@seat(f, i)@inv(seat(g, k)); Q = quat(J[:, :3, :3]); P = J[:, :3, 3]; keep = thin(Q, True, SPIN); track(k, "rotation", g.when(keep), g.acc(Q[keep], short=True)); keep = thin(P, False, MOVE); track(k, "translation", g.when(keep), g.acc(P[keep]))
         g.close(); fresh.append(b)
     keep = [a for a in clips if not mine(a)]; at_ = sum(1 for a in clips[:first] if not mine(a)); g.j["animations"] = keep[:at_]+fresh+keep[at_:]
-    # How far the game carries the machine meanwhile goes to config.json, next to the other clips.
-    p = folder/"config.json"; t = p.read_text(encoding="utf-8"); told = [(f'{json.loads((d/"clips.json").read_text())["title"]} {c["name"]}', c["travel"]) for d in work.glob(f'{parts["set"]}_*') for c in json.loads((d/"clips.json").read_text())["clips"] if c.get("travel")]
-    for name, rows in told:
-        row = f'  "{name}": '+json.dumps([[round(v, 4)+0 for v in r] for r in rows], separators=(",", ":")); t, n = re.subn(rf'  "{re.escape(name)}": \[\[.*?\]\]', lambda _: row, t)
-        if not n: a = t.index('"travel"'); e = t.index("\n }", a); t = t[:e]+",\n"+row+t[e:]
-    if told: json.loads(t); p.write_text(t, encoding="utf-8")
+    carried(work, parts, folder)
     before = path.stat().st_size; write(path, *pack(g.j, g.d)); print(f"{parts['set']} {folder.name}: {len(gone)} -> {len(fresh)} attacks, {before//1024} -> {path.stat().st_size//1024} KB")
 
 def main(mode, studio, work=None, *only):
