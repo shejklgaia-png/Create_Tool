@@ -8,7 +8,7 @@ const EYE := Vector3(0.0, 2.6, 0.0)      # 「中から」の目の位置。か�
 const FPS := 60.0
 const HORIZON: Color = preload("res://works_gate/works_stage.gd").HORIZON      # 戦闘の時の、奥の空気の色
 ## 版 -> 本編のファイル名の頭
-const TIERS := {"WORKS": "works", "MILLION": "works_million"}
+const TIERS := {"WORKS": "works", "MILLION": "works_million", "SLIM": "works_slim"}
 var _top: Node3D
 var _library: AnimationLibrary
 var _groups: Array[Node3D] = []
@@ -99,6 +99,8 @@ func _effects(tier: String) -> Dictionary:
     clips.append(await _ground(tier, "stomp", "踏みつけ", 2.4, func(fx: Node3D) -> void: fx.emit_stomp(Transform3D.IDENTITY), [-3.2, 0, -3.2, 3.2, 2.6, 3.2]))
     clips.append(await _ground(tier, "kick", "蹴り", 1.3, func(fx: Node3D) -> void: fx.emit_kick(Vector3(0, 0, 3.5), Vector3.FORWARD), [-3.4, 0, -4.5, 3.4, 2.8, 4.5]))
     clips.append(await _hit(tier))
+    if tier == "works_slim":
+        clips.append(await _slash())
     clips.append(await _beam(tier))
     clips.append(await _flame(tier))
     var animator := AnimationPlayer.new()
@@ -253,7 +255,8 @@ func _hit(tier: String) -> Dictionary:
     root.add_child(camera)
     camera.position = Vector3(0.0, 1.2, 6.0)
     camera.make_current()
-    var fx: Node3D = load("res://works_gate/%s_hit_burst.gd" % tier).new()
+    var own := "res://works_gate/%s_hit_burst.gd" % tier
+    var fx: Node3D = load(own if ResourceLoader.exists(own) else "res://works_gate/works_million_hit_burst.gd").new()      # 最適化版は、100万版の物を使う
     fx.view_camera = camera
     root.add_child(fx)
     fx._dice.seed = 4
@@ -265,6 +268,26 @@ func _hit(tier: String) -> Dictionary:
     copy.set_meta("facing", copy.basis)
     fx.free()
     camera.free()
+    return made
+
+
+## 透ける刃の斬撃(100万最適化版)。弧の時刻は scripts/sword_trail.gd のもの。毎コマ作り直す細かい粒は載せない。
+func _slash() -> Dictionary:
+    var trail: Node3D = load("res://scripts/sword_trail.gd").new()
+    trail.effect_root = Node3D.new()
+    trail.flat_mesh = MeshInstance3D.new()
+    root.add_child(trail.effect_root)
+    trail.effect_root.position = Vector3(0.0, 1.1, 0.0)
+    trail.effect_root.rotation_degrees = Vector3(58.0, 0.0, -18.0)
+    var blade: Node3D = load("res://works_gate/works_slim_slash.gd").attach(trail)
+    blade.set_process(false)
+    var made: Dictionary = await _record("slash", "剣の斬撃（透ける刃）", 0.5, 10.0, [-0.75, 0.45, -0.75, 0.75, 1.75, 0.75], _shown(trail.effect_root), func(f: int) -> void:
+        trail.last_clip_time = trail.START_TIME + f / FPS
+        trail.effect_root.visible = trail.last_clip_time < trail.END_TIME
+        blade._process(0.0))
+    trail.effect_root.free()
+    trail.flat_mesh.free()
+    trail.free()
     return made
 
 

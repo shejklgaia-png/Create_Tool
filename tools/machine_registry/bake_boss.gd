@@ -211,8 +211,6 @@ func _load(path: String) -> Node3D:
 ## (works_gate/works_boss_skin.gd). Each shape is made in the space of its joint, so undo the rest offset of the old part.
 func _dress_works(model: Node3D, book_path: String) -> void:
     var book: Resource = load(book_path)
-    var shader: Shader = load("res://works_gate/works_machine.gdshader")
-    var optic: Shader = load("res://works_gate/works_machine_optic.gdshader")      # eye and gun only
     var paints := {}
     # The battle joins parts to draw them in one go. The viewer moves each joint as its own node, so cut them apart again.
     var shapes := WorksBook.shapes(book)
@@ -226,8 +224,7 @@ func _dress_works(model: Node3D, book_path: String) -> void:
         assert(host != null, "no part named " + name)
         var kind := "eye" if joint == "EyePivot__Eye" else ("gun" if joint.get_slice("__", 0) in ["Dorsal", "R5_Cover"] else "body")
         if not paints.has(kind):
-            var paint := ShaderMaterial.new()
-            paint.shader = shader if kind == "body" else optic
+            var paint := WorksBook.paint(book, kind != "body")      # the deep glass: eye and gun only
             for row in [["world_key", 1.0], ["grain", 0.0055], ["led_gap", 0.030], ["optic", {"body": 0.0, "eye": 1.0, "gun": 2.0}[kind]]]:
                 paint.set_shader_parameter(row[0], row[1])
             paints[kind] = paint

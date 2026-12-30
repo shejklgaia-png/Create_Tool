@@ -6,6 +6,21 @@ const FLAGS := Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES | (Mesh.ARRAY_CUSTOM_R_FLOAT 
 const STEP := 2048.0
 
 
+## 機体の塗り。optic = 目、砲口、バイザー。100万最適化版の形には絵の座標(UV)があり、溝とねじを1枚の絵(トリムシート)の向きと濃さで描く
+static func paint(book: Resource, optic: bool) -> ShaderMaterial:
+    var out := ShaderMaterial.new()
+    if (book.groups[0] as ArrayMesh).surface_get_format(0) & Mesh.ARRAY_FORMAT_TEX_UV == 0:
+        out.shader = load("res://works_gate/works_machine_optic.gdshader" if optic else "res://works_gate/works_machine.gdshader")
+        return out
+    if optic:
+        out.shader = load("res://works_gate/works_trim_optic.gdshader")
+    else:      # 本編にあるのは、部品をまとめて描く版だけ。同じ中身を、部品1つずつの版で使う
+        out.shader = Shader.new()
+        out.shader.code = "shader_type spatial;\n#define TRIM\n#include \"res://works_gate/works_machine.gdshaderinc\"\n"
+    out.set_shader_parameter("trim_sheet", load("res://works_gate/models/trim_sheet.res"))
+    return out
+
+
 ## 見た目の形。並びは book.joints と同じ
 static func shapes(book: Resource) -> Array[ArrayMesh]:
     var out: Array[ArrayMesh] = []

@@ -4,7 +4,6 @@ extends RefCounted
 ## 塗りの値と、腿に合わせて跳ねる腰板の式は、works_player_look.gd と同じ。
 const WorksBook := preload("res://machine_registry/works_book.gd")
 const Look := preload("res://works_gate/works_player_look.gd")
-const PLAIN := preload("res://works_gate/works_machine.gdshader")
 const SLOTS := {"head": ["Head", "Neck"], "torso": ["Chest", "Torso"], "arms": ["Shoulder", "UpperArm", "Elbow", "Forearm", "Hand"],
     "legs": ["Waist", "Thigh", "Knee", "LowerLeg", "Foot"]}
 
@@ -12,12 +11,11 @@ const SLOTS := {"head": ["Head", "Neck"], "torso": ["Chest", "Torso"], "arms": [
 ## {meshes, skirts, slots}。元の部品は残し(動きの計算が使う)、数えるのは返した形だけにする
 static func dress(rig: Node3D, path: String) -> Dictionary:
     var book: Resource = load(path)
-    var skin := ShaderMaterial.new()
-    skin.shader = PLAIN
+    var skin := WorksBook.paint(book, false)
+    var visor := WorksBook.paint(book, true)
     for row in [["world_key", 0.0], ["led_gap", 0.0125], ["near_reach", 0.80], ["grain", 0.0042], ["shade_depth", 0.50]]:
         skin.set_shader_parameter(row[0], row[1])
-    var visor := skin.duplicate() as ShaderMaterial
-    visor.shader = Look.OPTIC
+        visor.set_shader_parameter(row[0], row[1])
     visor.set_shader_parameter("optic", 3.0)
     var hosts := {}
     for part: MeshInstance3D in rig.find_children("*", "MeshInstance3D", true, false):

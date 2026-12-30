@@ -2,7 +2,8 @@ extends "res://machine_registry/bake_player.gd"
 ## 「白色工廠」のセラホワイト。骨組みと動きはセラホワイト(WHT)のまま、形と塗りだけが本編の works_gate の物。
 ## 引数は bake_player.gd と同じ: 出力先, ID(コンマ区切り)
 const Dress := preload("res://machine_registry/works_dress.gd")
-const BOOKS := {"WHT_WORKS": "res://works_gate/models/sera_white.res", "WHT_MILLION": "res://works_gate/models/sera_white_million.res"}
+const BOOKS := {"WHT_WORKS": "res://works_gate/models/sera_white.res", "WHT_MILLION": "res://works_gate/models/sera_white_million.res",
+    "WHT_SLIM": "res://works_gate/models/sera_white_slim.res"}
 var look := {}
 var book := ""
 

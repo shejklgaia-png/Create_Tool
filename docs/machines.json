@@ -1497,6 +1497,29 @@
    }
   },
   {
+   "id": "BITTARAN_SLIM",
+   "name": "ビットタラン 100万最適化版",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ビットタラン 100万最適化版",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」から戦えます）",
+   "release": "更新309で配信",
+   "note": "100万版の見た目を保って軽くした形。骨組み、動き、戦い方は100万版と同じ。画面で1画素に満たない細部を外し、溝、ねじ、ボルトをノーマルマップへ移した。装甲の分割線は、部品を貫く折れ曲がった線に増やした。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて122,756三角形（100万版は287,573）。",
+   "studio": {
+    "machine": "bittaran-works"
+   },
+   "search": "Bittaran slim optimized normal map 白色工廠 四脚 軽量 ノーマルマップ 分割線 122756 絞り レールガン",
+   "budget": "100万最適化版",
+   "triangles": "122,756",
+   "pack": {
+    "file": "BITTARAN_SLIM-r1.pck",
+    "bytes": 5934192,
+    "sha256": "cd115a8eb40982c27a2cbfabb206872b3222b1fea6d2907e7dcf73e3fd7778e0",
+    "model_sha256": "3302ee07edd3ce4daa034e81940272a0d8254a2014318caa6f174ab2cf6b8d22",
+    "built_from": "SERA v827"
+   }
+  },
+  {
    "id": "BITTARAN_ARSENAL",
    "name": "ビットタラン・アーセナル",
    "kind": "boss",
@@ -4216,7 +4239,7 @@
    "note": "着地の衝撃、蹴り上げ、剣の当たり、レールガン、背中の噴射の5つ。ゲームの中で動いている所を記録した。見た目の作りは20万版と同じで、煙の粒、破片、稲妻、噴射の炎を細かい形にした。",
    "search": "effects 煙 火花 光線 ハイポリ 1M polygons 白色工廠",
    "source": {
-    "works_gate/works_million_ground_fx.gd": "d862c1ca582d0e147d5f6f2f44c596eb37553ed31027ba56c59496d8eb86dbc4",
+    "works_gate/works_million_ground_fx.gd": "fba511ac639321452df5c1f87b4267390fc6807f49264e172caad8c153813988",
     "works_gate/works_million_hit_burst.gd": "16ceb14d306710e20b41ef0f8c76fb1d705eff4d08caaf1f15f76ed06501932f",
     "works_gate/works_million_railgun_look.gd": "f4af2baa4a01bc5cda322faecb4ce654bd72d56e1d5d5bbac0c857cc72ed4286"
    },
@@ -4226,6 +4249,124 @@
     "sha256": "4588094353e61ab53acce2110e56c418dffc3e511c0d1a4cf6adb59cce25dc5e",
     "model_sha256": "fc6ec92229d6bcbb839b7658679bf0be9a52370d885c1fb6afa1322a7b718d6f",
     "built_from": "SERA v820"
+   }
+  },
+  {
+   "id": "WHT_SLIM",
+   "name": "セラホワイト 100万最適化版",
+   "kind": "player",
+   "state": "done",
+   "budget": "100万最適化版",
+   "triangles": "44,430",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
+   "release": "更新309で配信",
+   "note": "100万版の見た目を保って軽くした自機。骨組みと動きは今のセラホワイトと同じ。溝とねじはノーマルマップで描く。三角形数は剣と盾を含む（100万版は98,017）。",
+   "search": "Sera white slim optimized normal map 軽量 ノーマルマップ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+   },
+   "pack": {
+    "file": "WHT_SLIM-r1.pck",
+    "bytes": 1705584,
+    "sha256": "45230f6bb76ddc83f4dff8b522f71c0ef8ba22fdbf6020812e9a068780c109ea",
+    "model_sha256": "f45fdbc02368d461c3cffaec9f76e89bcad1124d9ab8f08f1ccaad2212d10cde",
+    "built_from": "SERA v827"
+   }
+  },
+  {
+   "id": "SWORD_SLIM",
+   "name": "メカニカルソード 100万最適化版",
+   "kind": "weapon_r",
+   "state": "done",
+   "budget": "100万最適化版",
+   "triangles": "2,695",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
+   "release": "更新309で配信",
+   "note": "セラホワイト 100万最適化版が持つ剣。長さと持つ所、動きは今のメカニカルソードと同じ（100万版は6,538三角形）。",
+   "search": "片手剣 mechanical sword slim optimized normal map 軽量 ノーマルマップ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+   },
+   "pack": {
+    "file": "SWORD_SLIM-r1.pck",
+    "bytes": 1424576,
+    "sha256": "a873489e26445bb5612044b834658fa13f89d37f98b480c960de941b5ebe5da5",
+    "model_sha256": "1bd50ec9778db4185b45efcca631c0de8f909fb0f7995e08927d9f44692e4c64",
+    "built_from": "SERA v827"
+   }
+  },
+  {
+   "id": "SHIELD_SLIM",
+   "name": "メカニカルシールド 100万最適化版",
+   "kind": "weapon_l",
+   "state": "done",
+   "budget": "100万最適化版",
+   "triangles": "3,861",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
+   "release": "更新309で配信",
+   "note": "セラホワイト 100万最適化版が持つ盾。大きさと持つ所、動きは今のメカニカルシールドと同じ（100万版は8,371三角形）。",
+   "search": "盾 mechanical shield slim optimized normal map 軽量 ノーマルマップ 白色工廠",
+   "source": {
+    "works_gate/models/sera_white_slim.res": "56b4644575e666a0cfb802b7d264e74f7a2ec48bce905f1c1542327a79ea0a70",
+    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+   },
+   "pack": {
+    "file": "SHIELD_SLIM-r1.pck",
+    "bytes": 1364224,
+    "sha256": "0066363d48c2e1f284a10a2d0879abe5243bb62e625c062358f261472fd680f3",
+    "model_sha256": "11d363ba0c8b6445913726bce28ff01d1b8f7acd211c9b7aa0db545f42858d31",
+    "built_from": "SERA v827"
+   }
+  },
+  {
+   "id": "STAGE_SLIM",
+   "name": "白色工廠 100万最適化版",
+   "kind": "stage",
+   "state": "done",
+   "budget": "100万最適化版",
+   "triangles": "1画面で最大 282,111",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
+   "release": "更新309で配信",
+   "note": "ビットタランと戦う、丸い組み立て工場。100万版の見た目を保ち、遠い物ほど細部を外した（100万版は1画面で最大394,584）。全周の部品を全部数えると775,625三角形で、ゲームでは見えている区画だけを描く。「全体を上から」は、ゲームでは見ない向き。",
+   "search": "white works factory 工場 slim optimized normal map 軽量 ノーマルマップ 白色工廠",
+   "source": {
+    "works_gate/models/stage_slim.res": "f6ac9be0569a15837b1d94df0b511f6d83a66df6d0a2294f2af82fafb27d488c"
+   },
+   "pack": {
+    "file": "STAGE_SLIM-r1.pck",
+    "bytes": 5254100,
+    "sha256": "d85cd263329a56677bd74b1747f52624699a52f901adcfec97b43cd3a4f5e06a",
+    "model_sha256": "128900c2f25bb87df1e5d125a8131654f1e6858add63d27a87bf4f087da44d1e",
+    "built_from": "SERA v827"
+   }
+  },
+  {
+   "id": "FX_SLIM",
+   "name": "エフェクト 100万最適化版",
+   "kind": "effect",
+   "state": "done",
+   "budget": "100万最適化版",
+   "triangles": "戦闘中に最大 122,208",
+   "game": "登録済み（ゲートの「ビットタラン 100万最適化版」で使う。装備には選べません）",
+   "release": "更新309で配信",
+   "note": "着地の衝撃、蹴り上げ、剣の当たり、剣の斬撃、レールガン、背中の噴射の6つ。ゲームの中で動いている所を記録した。斬撃は、絵を貼った板をやめ、厚みのある透ける刃にした（一緒に散る細かい粒は載せていない）。",
+   "search": "effects 煙 火花 光線 斬撃 透ける刃 slash slim optimized normal map 軽量 ノーマルマップ 白色工廠",
+   "source": {
+    "works_gate/works_slim_ground_fx.gd": "5f245fb13a457f29b42fbcfcc46ebbb4d3afb4cf89e1b919f43db32c9c24d18e",
+    "works_gate/works_million_ground_fx.gd": "fba511ac639321452df5c1f87b4267390fc6807f49264e172caad8c153813988",
+    "works_gate/works_million_hit_burst.gd": "16ceb14d306710e20b41ef0f8c76fb1d705eff4d08caaf1f15f76ed06501932f",
+    "works_gate/works_slim_railgun_look.gd": "9fb94db6b1bb1adef619f3b48d7936d7c1488c8aa7db989da3f32078a915485d",
+    "works_gate/works_slim_slash.gd": "1cf81948b4fb27c94063f194843f9e02afb7baae072e18d8b863348a16c654ee",
+    "works_gate/works_slim_slash.gdshader": "f611c178830d7b9b41283b4f3e9ca0fc7c9710f00ad83df937193e86a3396daa"
+   },
+   "pack": {
+    "file": "FX_SLIM-r1.pck",
+    "bytes": 507832,
+    "sha256": "a117514af47eeb7809ea8c073b3163eed1faee9c01418010b624cc9fedf3a1d6",
+    "model_sha256": "a97d2df48e72eca6fa606eb48e8638bf1a8e2623b89e8c6545ec6debc937126a",
+    "built_from": "SERA v827"
    }
   }
  ]

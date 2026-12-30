@@ -3,7 +3,8 @@ extends "res://machine_registry/bake_weapon.gd"
 ## 引数は bake_weapon.gd と同じ: 出力先, ID(コンマ区切り)
 const Dress := preload("res://machine_registry/works_dress.gd")
 const ITEMS := {"SWORD_WORKS": ["WR04", "sera_white"], "SHIELD_WORKS": ["WL03", "sera_white"],
-    "SWORD_MILLION": ["WR04", "sera_white_million"], "SHIELD_MILLION": ["WL03", "sera_white_million"]}
+    "SWORD_MILLION": ["WR04", "sera_white_million"], "SHIELD_MILLION": ["WL03", "sera_white_million"],
+    "SWORD_SLIM": ["WR04", "sera_white_slim"], "SHIELD_SLIM": ["WL03", "sera_white_slim"]}
 var look := {}
 var book := ""
 
