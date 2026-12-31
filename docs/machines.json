@@ -1615,20 +1615,20 @@
    "state": "done",
    "game_name": "ビットタラン 100万最適化版",
    "game": "登録済み（ゲートの「ビットタラン 100万最適化版」から戦えます）",
-   "release": "更新311で配信",
-   "note": "100万版の見た目を保って軽くした形。骨組み、動き、戦い方は100万版と同じ。画面で1画素に満たない細部を外し、溝、ねじ、ボルトをノーマルマップへ移した。装甲の分割線は、部品を貫く折れ曲がった線に増やした。ゲーム用モデルは、脚が伸びる時に出る筒まで入れて120,760三角形（100万版は287,573）。ボルトとねじは、装甲の分割線に合わせて板ごとに並べ直した（本編 v829）。",
+   "release": "更新311で登場。更新319で装甲と溝を更新",
+   "note": "100万版の骨組みと動きを保ち、脚の伸縮筒を含めて119,028三角形に軽量化しました。装甲を切り分けていた22か所の継ぎ目を溝の絵に置き換え、まぶたの線の黒ずみと途切れを直しました（本編 v911）。",
    "studio": {
     "machine": "bittaran-works"
    },
-   "search": "Bittaran slim optimized normal map 白色工廠 四脚 軽量 ノーマルマップ 分割線 120760 ボルト 絞り レールガン",
+   "search": "Bittaran slim optimized normal map 白色工廠 四脚 軽量 ノーマルマップ 分割線 溝 119028 ボルト 絞り レールガン",
    "budget": "100万最適化版",
-   "triangles": "120,760",
+   "triangles": "119,028",
    "pack": {
-    "file": "BITTARAN_SLIM-r2.pck",
-    "bytes": 5882864,
-    "sha256": "6993272f7eb1822f6c5b6b371733250e4ce2ea552592fcd9ffbd6cf6deff7864",
-    "model_sha256": "0e081e29adbdb90dd63625cc465f61ed98f8e3f26b1e83e27775477868357ef6",
-    "built_from": "SERA v829"
+    "file": "BITTARAN_SLIM-r3.pck",
+    "bytes": 5874752,
+    "sha256": "a6b6d55156f9c886857e574dae51a08067255c2eb9b012b16ae0a5721b72bf23",
+    "model_sha256": "3c325d3e94c3fc9fb52bf3cfe94e43c1c223c1877f961b793572bda2c82b3e7b",
+    "built_from": "SERA v967"
    }
   },
   {

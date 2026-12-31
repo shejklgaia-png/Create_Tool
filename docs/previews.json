@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-31T17:19:42Z",
+      "updated_at": "2026-12-31T17:29:34Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -35,7 +35,7 @@
             "packs/BITTARAN_HOVER-r2.pck": "070cfab46b23c91a57cb4f4ce28394b4912fa2bb1ac031f833ee43922930f285",
             "packs/BITTARAN_MILLION-r1.pck": "001917b37b0b3991f4e95c91f0f9d6827724d18de9299300ad1954757f23817e",
             "packs/BITTARAN_SERPENT-r4.pck": "bf2f7ccc145511591afeb627073936c99c91e8c900dbb66d5c88fa666e114e67",
-            "packs/BITTARAN_SLIM-r2.pck": "6993272f7eb1822f6c5b6b371733250e4ce2ea552592fcd9ffbd6cf6deff7864",
+            "packs/BITTARAN_SLIM-r3.pck": "a6b6d55156f9c886857e574dae51a08067255c2eb9b012b16ae0a5721b72bf23",
             "packs/BITTARAN_WORKS-r2.pck": "3c4740518238de48d070b2d39be89e2bd9cb3abc54d9b7be84da7435ac701dba",
             "packs/BLADERABBIT-r1.pck": "bb4440ee28b8c887f01a540da182c52f2c9bd8088b97fb59817241615a405893",
             "packs/BLD-r7.pck": "a8f7c162d14dd5176bad8315857e3be70b389f0738bf687ef98e1e1565a9e4a7",
