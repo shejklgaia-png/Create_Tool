@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-31T17:29:34Z",
+      "updated_at": "2026-12-31T17:38:40Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -87,7 +87,7 @@
             "packs/QUAD-r6.pck": "2953d67bd8fd32d1bdff3b1d711f07d141ec43f22590767e0d8d25eaf520daaf",
             "packs/QUADOUTRIGGER-r1.pck": "39fca21839eb7d909dc86f8b39f8603a56f002f71859ce1c095e4af9d6f988e2",
             "packs/QUADTYPE2-r3.pck": "7c12f89fec46d9df461c8fc71e4d440de569dc9f4fd7d102df9285005fd67459",
-            "packs/R07-r8.pck": "92747ad2428a620c3d2d68f3913e968cead6594e9ddbf4ac076f4d7fb21316c8",
+            "packs/R07-r9.pck": "4128069db4ccfdb1a345df5486f98a51fb96bd31ff0bf34a5e31b92d2b7ead93",
             "packs/RAI-r4.pck": "312e7c1f1e1c43816f742c6cdc77855a926aaba0ce732d9f30b5e5d3f48b515a",
             "packs/RAMPART-r1.pck": "f89c778b6fa7df124282b446b2b67adcd8290d1d6c96297d29c1010b77d0901c",
             "packs/RBA-r7.pck": "6d5445e63f0faa4e858062afff1dc107f77cf253c06c1ade0a32279934c853ff",
@@ -126,7 +126,7 @@
             "packs/VSP-r8.pck": "8f5d68617ab3bfc15c72440540fd043afa261aef75d333a2f39cfb3b22f031fc",
             "packs/WHL-r8.pck": "f924ebc3668f8b13c7b3879ef98eefe73058c17068cd70730555102b37959875",
             "packs/WHT-r9.pck": "a30def28ca49f789b0c48ee0a3101c9ca3276e9107d3682dd7ae61384e99a95f",
-            "packs/WHT_HI-r1.pck": "3232aa351a5b15321967cec03c44c5670e89e0884439387879a8de919a6ae160",
+            "packs/WHT_HI-r2.pck": "1756b3670a791575d877fdb253585fa117be5d6e8ef4926b3cc5c3c81c4aa45f",
             "packs/WHT_MILLION-r1.pck": "65bed5fed5e313d68ffb842042e07c2d8758a91ad39b03d857ceb3951e60e0aa",
             "packs/WHT_SLIM-r3.pck": "5ebbe0bbe980402591b09700571e3b4362b6f9d45f373a63489fe2561ee1a1e1",
             "packs/WHT_WORKS-r1.pck": "26aceb7330168a2b4969a9661f220515f0c968fc118416f830e4af29723232c0",

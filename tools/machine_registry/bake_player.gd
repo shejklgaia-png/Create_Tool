@@ -44,6 +44,8 @@ var shown := {}
 ## The energy round the fists of RAI, TAR and FUJ (sera_energy_fist.gd): its pieces swell, spin and brighten by themselves.
 ## Every row ends with one entry of theirs: [place in the hand joint, brightness, seen] for each piece.
 var glow := []
+## These four sleeves are hidden at rest. The game moves them in chest space as the shoulder extends.
+var shoulder_links := []
 ## The shapes are already cut and packed for the viewer (bake_works_player.gd): take them, and everything written on them, as they are.
 var ready_made := false
 
@@ -191,6 +193,8 @@ func _new_rig(ids: Array) -> void:
     gear.select_part("weapon_l", hands[1], false)
     for i in 30:
         rig._process(1.0 / 60.0)
+    shoulder_links = rig.find_children("LINK_*", "MeshInstance3D", true, false).filter(
+        func(m: MeshInstance3D) -> bool: return m.get_parent().name == &"Chest" and not m.is_queued_for_deletion())
     glow = []
     var energy: Variant = rig.twin_arms.get("energy") if rig.get("twin_arms") != null else null
     if energy != null and energy.worn != "":
@@ -318,6 +322,8 @@ func _chain(meshes: Array) -> Array:
 func _row(nodes: Array) -> Array:
     var row := nodes.map(func(n: Node3D) -> Transform3D:
         return (rig.transform * n.transform) if n.get_parent() == rig else n.transform)
+    if not shoulder_links.is_empty():
+        row.append(shoulder_links.map(func(m: MeshInstance3D) -> Array: return [m.transform, m.is_visible_in_tree()]))
     if not glow.is_empty():
         row.append(glow.map(func(m: MeshInstance3D) -> Array:
             return [(m.get_parent() as Node3D).transform * m.transform, float((m.material_override as ShaderMaterial).get_shader_parameter("power")), m.visible]))
@@ -393,6 +399,8 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
     if OS.get_environment("MOVES_ONLY") == "1":
         _save_moves(path, nodes, clips)
         return
+    # Keep _meshes() intact: Studio uses it to report meshes that appear mid-attack.
+    meshes = meshes.filter(func(m: MeshInstance3D) -> bool: return not shoulder_links.has(m))
     var top := Node3D.new()
     top.name = "Machine"
     var copy := {rig: top}
@@ -405,7 +413,8 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
         copy[nodes[k]] = node
     var materials := {}
     var made := {}
-    for item: Array in meshes.map(func(one: Node) -> Array: return [one, null]) + solo:
+    var relays := []
+    for item: Array in (meshes + shoulder_links).map(func(one: Node) -> Array: return [one, null]) + solo:
         var m: MeshInstance3D = item[0]
         var at_glow := glow.find(m)
         var part := MeshInstance3D.new()
@@ -436,6 +445,17 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
             part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
             part.set_meta("slot", "arms")
             copy[m.get_parent().get_parent()].add_child(part)
+        elif m in shoulder_links:
+            # The viewer hides the mesh itself when inspecting a single part.
+            # Animate a parent instead so a clip cannot override that filter.
+            var relay := Node3D.new()
+            relay.name = "Slide_" + String(m.name)
+            relay.visible = false
+            copy[m.get_parent()].add_child(relay)
+            relay.owner = top
+            relay.add_child(part)
+            part.transform = Transform3D.IDENTITY
+            relays.append(relay)
         else:
             (copy[m.get_parent()] if item[1] == null else top).add_child(part)
         part.owner = top
@@ -466,6 +486,23 @@ func _save(path: String, meshes: Array, nodes: Array, rest: Array, clips: Dictio
                     var time := minf(f * motion.length / maxf(rows.size() - 1, 1), motion.length)
                     motion.position_track_insert_key(place, time, rows[f][k].origin)
                     motion.rotation_track_insert_key(turn, time, rows[f][k].basis.get_rotation_quaternion())
+            for k in relays.size():
+                var where := top.get_path_to(relays[k])
+                var place := motion.add_track(Animation.TYPE_POSITION_3D)
+                var turn := motion.add_track(Animation.TYPE_ROTATION_3D)
+                var seen := motion.add_track(Animation.TYPE_VALUE)
+                motion.track_set_path(place, where)
+                motion.track_set_path(turn, where)
+                motion.track_set_path(seen, NodePath(str(where) + ":visible"))
+                motion.value_track_set_update_mode(seen, Animation.UPDATE_DISCRETE)
+                for f in rows.size():
+                    var time := minf(f * motion.length / maxf(rows.size() - 1, 1), motion.length)
+                    var link: Array = rows[f][nodes.size()][k]
+                    var at: Transform3D = link[0]
+                    motion.position_track_insert_key(place, time, at.origin)
+                    motion.rotation_track_insert_key(turn, time, at.basis.get_rotation_quaternion())
+                    if f == 0 or link[1] != rows[f - 1][nodes.size()][k][1]:
+                        motion.track_insert_key(seen, time, link[1])
             motion.optimize(0.0004, 0.002)
             for k in glow.size():
                 _glow_tracks(motion, top.get_path_to(made[glow[k]]), rows.map(func(row: Array) -> Array: return row[-1][k]))
