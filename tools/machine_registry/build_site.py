@@ -31,6 +31,10 @@ swap(r"const engine = new Engine\(GODOT_CONFIG\);\n\n\(function \(\) \{", "windo
 swap(r"\}\(\)\);\n\t\t</script>\n\t</body>", "});\n\t\t</script>\n\t</body>")
 (site/"index.html").write_text(html, encoding="utf-8"); shared_engine.point(site/"index.html", engine.resolve())
 book = docs/"machines.json"; data = json.loads(book.read_text(encoding="utf-8")); by = {m["id"]: m for m in data["machines"]+data["weapons"]+data.get("models", [])}
+# The alternate model shares the machine ID, parts, registration and all deep links.
+for m in data["machines"]:
+    if m.get("high"):
+        by[m["id"] + "_HI"] = m["high"]
 packs = Path(sys.argv[1])
 for name in sys.argv[2:] or sorted(p.stem for p in packs.glob("*.pck")):
     src = packs/(name+".pck"); made = json.loads((packs/(name+".json")).read_text()); old = by[name].get("pack")

@@ -19,7 +19,6 @@ import numpy as np
 import tuning_stamp as T
 from make_studio_glb import rot, write
 here = Path(__file__).resolve().parent; docs = here.parents[1]/"docs"
-SPEED = {"run_front": (4.0625, 0), "run_back": (-4.0625, 0), "run_left": (0, 4.0625), "run_right": (0, -4.0625), "boost": (6.09375, 0)}   # m/s ahead, left
 
 def load(path):
     b = Path(path).read_bytes(); n = int.from_bytes(b[12:16], "little"); return json.loads(b[20:20+n]), bytearray(b[28+n:])
@@ -33,7 +32,11 @@ def stale(studio):
     rows = T.entries(studio/T.DATA); book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); old, packs, folders = {}, {}, {}
     for m in book["machines"]:
         if m["kind"] != "player" or m["state"] != "done": continue
-        packs[m["id"]] = differs(T.stamps(rows, m["id"], T.player(m["id"])), m.get("pack", {}).get("tuning", {}))
+        want = T.stamps(rows, m["id"], T.player(m["id"]))
+        changed = set(differs(want, m.get("pack", {}).get("tuning", {})))
+        if m.get("high"):
+            changed.update(differs(want, m["high"].get("pack", {}).get("tuning", {})))
+        packs[m["id"]] = sorted(changed)
         folder = (m.get("studio") or {}).get("machine")
         if not folder or not (studio/"machines"/folder/"model.glb").is_file(): continue
         folders[m["id"]] = folder; hand = hands(studio, folder)
@@ -143,13 +146,15 @@ def pack(j, d):
         one["byteOffset"] = len(out); out += d[a:a+one["byteLength"]]; views.append(one)
     j["bufferViews"] = views; return j, out
 
-def travel(path, raw, clips):
+def travel(path, machine, clips):
+    # Use the displacement measured with the actual loadout, including weight and directional effects.
+    tracks = {c["id"]: c["travel"] for c in machine["clips"] if c.get("travel")}
     t = path.read_text(encoding="utf-8"); start = t.index('"travel"')
     for name in clips:
-        if T.STUDIO[name] not in SPEED: continue
-        s = raw["clips"][name]["length"]; ahead, left = SPEED[T.STUDIO[name]]; num = r"-?[\d.]+"; row = r"\[\s*"+r"\s*,\s*".join([num]*5)+r"\s*\]"
+        if T.STUDIO[name] not in tracks: continue
+        s, left, _, ahead, _ = tracks[T.STUDIO[name]][-1]; num = r"-?[\d.]+"; row = r"\[\s*"+r"\s*,\s*".join([num]*5)+r"\s*\]"
         found = re.compile(rf'"{re.escape(name)}"\s*:\s*\[\s*{row}\s*,\s*({row})\s*\]').search(t, start); assert found, f"{path}: travel of {name}"
-        values = iter([f"{round(s, 4):g}", str(round(left*s, 3)), "0", str(round(ahead*s, 3)), "0"])
+        values = iter([f"{round(s, 4):g}", str(round(left, 3)), "0", str(round(ahead, 3)), "0"])
         t = t[:found.start(1)]+re.sub(num, lambda _: next(values), found[1])+t[found.end(1):]
     json.loads(t); path.write_text(t, encoding="utf-8")
 
@@ -174,7 +179,7 @@ def main(game, studio, godot, work, only, since=None):
     with ThreadPoolExecutor(2) as pool: list(pool.map(lambda job: prepare(*job), ready))
     if moved:
         book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); weapons = [m["id"] for m in book["weapons"] if m.get("pack", {}).get("tuning") or since and m.get("pack")]      # the values only shape some weapons, the game's own scripts all of them
-        def play(job): i, to = job; run(f"moves-{to.name}-{i}", godot, "--headless", "--path", to, "-s", f"res://machine_registry/bake_{'weapon' if i in weapons else 'player'}.gd", "--", work/f"moves-{to.name}", i, MOVES_ONLY="1")
+        def play(job): i, to = job; run(f"moves-{to.name}-{i}", godot, "--headless", "--fixed-fps", "60", "--path", to, "-s", f"res://machine_registry/bake_{'weapon' if i in weapons else 'player'}.gd", "--", work/f"moves-{to.name}", i, MOVES_ONLY="1")
         ids = [m["id"] for m in book["machines"] if m["kind"] == "player" and m["state"] == "done" and m.get("pack")]+weapons; print("動きの計算が変わったので、前と後を比べる", len(ids), "件")
         with ThreadPoolExecutor(4) as pool: list(pool.map(play, [(i, to) for i in ids for to in (work/"before", copy)]))
         for i in ids:
@@ -186,20 +191,26 @@ def main(game, studio, godot, work, only, since=None):
                 old[i] = sorted({*old.get(i, []), *(n for n, c in T.STUDIO.items() if c in clips and n in have)})
         old = {k: v for k, v in old.items() if v}
     chosen = [i for i in {**old, **packs} if not only or i in only]; print("記録するのは", *(chosen or ["なし"]))
+    high = {m["id"] for m in json.loads((docs/"machines.json").read_text(encoding="utf-8"))["machines"] if m.get("high") and m["kind"] == "player"}
     def one(i):
-        if i in old: run(f"studio-{i}", godot, "--headless", "--path", copy, "-s", "res://machine_registry/studio_player.gd", "--", work/"raw", i, ",".join(hands(studio, folders[i])))
+        if i in old: run(f"studio-{i}", godot, "--headless", "--fixed-fps", "60", "--path", copy, "-s", "res://machine_registry/studio_player.gd", "--", work/"raw", i, ",".join(hands(studio, folders[i])))
         if i in packs:
-            run(f"portal-{i}", godot, "--headless", "--path", copy, "-s", f"res://machine_registry/bake_{'weapon' if i in arms else 'player'}.gd", "--", work/"baked", i)
-            (work/"packs"/f"{i}.json").write_text(run(f"pack-{i}", sys.executable, here/"build_pack.py", copy, work/"baked"/i, work/"stage"/i, godot, work/"packs"/f"{i}.pck").splitlines()[-1])
+            for variant in (["", "_HI"] if i in high else [""]):
+                name = i + variant
+                tool = "record_hi" if variant else "bake_weapon" if i in arms else "bake_player"
+                output = work/("baked" + variant)
+                run(f"portal-{name}", godot, "--headless", "--fixed-fps", "60", "--path", copy, "-s", f"res://machine_registry/{tool}.gd", "--", output, i)
+                (work/"packs"/f"{name}.json").write_text(run(f"pack-{name}", sys.executable, here/"build_pack.py", copy, output/i, work/"stage"/name, godot, work/"packs"/f"{name}.pck").splitlines()[-1])
     with ThreadPoolExecutor(4) as pool: list(pool.map(one, chosen))
     rows = T.entries(copy/"assets/sera_part_tuning_data.gd")
     for i in chosen:
         if i not in old: continue
         folder = studio/"machines"/folders[i]; raw = json.loads((work/"raw"/i/"raw.json").read_text()); hand = hands(studio, folders[i]); print("モーションスタジオ", folders[i])
-        splice(folder/"model.glb", raw, old[i], {n: T.stamp(rows, i, T.STUDIO[n], *hand) for n in old[i]}, i+"_"); travel(folder/"config.json", raw, old[i])
+        splice(folder/"model.glb", raw, old[i], {n: T.stamp(rows, i, T.STUDIO[n], *hand) for n in old[i]}, i+"_"); travel(folder/"config.json", json.loads((work/"raw"/i/"machine.json").read_text()), old[i])
         fixed = [n for n in old[i] if n in json.loads((folder/"config.json").read_text(encoding="utf-8")).get("thumbs", {})]
         if fixed: print("  一覧の一枚(thumbs)の秒を見直す:", *fixed)
     made = [i for i in chosen if i in packs]
+    made += [i + "_HI" for i in made if i in high]
     if made: print(run("site", sys.executable, here/"build_site.py", work/"packs", *made).strip()); print(run("portal", sys.executable, here/"build_portal.py").strip())
     if moved:
         book = json.loads((docs/"machines.json").read_text(encoding="utf-8")); book = {"schema": book["schema"], "tuning_calc": T.calc_now(studio), **{k: v for k, v in book.items() if k not in ("schema", "tuning_calc")}}

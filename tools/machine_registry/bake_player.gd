@@ -3,6 +3,7 @@ extends SceneTree
 ## Records what the live SeraRig really shows for each full player set: the NEXUS stand,
 ## idle, four running directions, boost and the slashes. One folder per machine.
 ## args: output folder, comma separated rig sets [, right and left weapon sets such as LNC,AST]
+const PartStats = preload("res://scripts/sera_part_stats.gd")
 const Rig = preload("res://scripts/sera_rig.gd")
 const NexusPose = preload("res://scripts/sera_nexus_exhibit_pose.gd")
 const VespaPose = preload("res://scripts/sera_vespa_pose.gd")
@@ -26,6 +27,8 @@ const OWN := {"KILN": "大槌", "WINCH": "吊り鉤", "SCYTHE": "長刃", "TSUBO
 ## The first word of each strike in the game -> combo set. The rabbits' strikes are not named after their set.
 const STAGE := {"BUD": "TSUBOMI", "CASK": "TARU", "PETAL": "FUJIMAI"}
 var player: CharacterBody3D
+var locomotion := {}
+var last_velocity := Vector3.ZERO
 var rig: Node3D
 var gear: RefCounted
 ## What it carries: the plain sword and shield unless the third argument names others.
@@ -77,11 +80,13 @@ func _bake(out: String, id: String) -> void:
     var meshes := _meshes()
     nodes = _chain(meshes)
     var rest := _row(nodes)
-    clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
+    clips["wait"] = await _cycle(nodes, null, false, 60, 480, 100)
     for move in [["run_front", 0.0], ["run_back", 180.0], ["run_right", 90.0], ["run_left", -90.0]]:
-        clips[move[0]] = _cycle(nodes, move[1], false, 150, 130, 20)
+        clips[move[0]] = await _cycle(nodes, move[1], false, 150, 130, 20)
+        locomotion[move[0]] = last_velocity
         _settle()
-    clips["boost"] = _cycle(nodes, 0.0, true, 60, 130, 20)
+    clips["boost"] = await _cycle(nodes, 0.0, true, 60, 130, 20)
+    locomotion["boost"] = last_velocity
     _settle()
     # The fighting arms (RBD) and the twin blade arms (TWN) carry nothing: they strike with their own fists or blades, through the clips of the claws.
     var fists: bool = gear.claw_equipped()
@@ -120,6 +125,10 @@ func _bake(out: String, id: String) -> void:
     var list := []
     for clip: String in clips:
         list.append({"id": clip, "label": _label(clip, id, LABELS), "loop": not _strikes(clip) and not HURTS.any(func(hurt: Array) -> bool: return hurt[0] == clip), "box": boxes[clip]})
+        if locomotion.has(clip):
+            var seconds: float = clips[clip][1]
+            var delta: Vector3 = locomotion[clip] * seconds
+            list[-1]["travel"] = [[0,0,0,0,0], [seconds, -delta.x, 0.0, -delta.z, 0.0]]
         for hurt: Array in HURTS:
             if hurt[0] == clip:
                 list[-1]["travel"] = _thrown(hurt, clips[clip][1])
@@ -164,7 +173,9 @@ func _new_rig(ids: Array) -> void:
         await process_frame
     player = CharacterBody3D.new()
     root.add_child(player)
+    root.set_meta("sera_quad_lazy_loadout", true)
     rig = Rig.new()
+    rig.set_meta("sera_fixed_loadout", {})
     rig.set_meta("sera_combat_neck_fit", true)
     rig.position.y = 0.195
     player.add_child(rig)
@@ -240,17 +251,33 @@ func _settle() -> void:
 
 func _cycle(nodes: Array, heading: Variant, boost: bool, skip: int, count: int, shortest: int) -> Array:
     var rows := []
+    var selected := {}
+    for slot: String in SLOTS + ["weapon_r", "weapon_l"]:
+        selected[slot] = rig.get_equipment_selection(slot)
+    var stats := PartStats.build(selected)
+    var maximum := float(stats.get("run_speed", 4.875))
+    if boost:
+        maximum = float(stats.get("boost_speed", 6.09375)) * float(stats.get("boost_speed_mult", 1.0))
     for i in skip + count:
         if heading == null:
             rig.set_moving(false, false, Vector2(0, 1), false)
         else:
             var a := deg_to_rad(heading)
-            var speed: Vector3 = rig.v107_move_velocity(Vector3(sin(a), 0, -cos(a)) * 4.0625, 4.0625, 1.0 / 60.0, boost)
+            var speed: Vector3 = rig.v107_move_velocity(Vector3(sin(a), 0, -cos(a)) * maximum, maximum, 1.0 / 60.0, boost)
+            rig.v107_visual_forward(Vector3.FORWARD)
             rig.set_moving(true, boost, Vector2(sin(a), cos(a)), false)
+            # The procedural gait plants the soles in world space. Keep the row local
+            # and give the viewer the matching travel separately.
+            player.position += speed / 60.0
+            last_velocity = speed
             rig.set_run_gait_speed(speed.length())
         rig._process(1.0 / 60.0)
         if i >= skip:
             rows.append(_row(nodes))
+        # Both arm collision passes need their own process frame.
+        if heading != null:
+            await process_frame
+    player.position = Vector3.ZERO
     # One period: the later frame closest to the first one.
     var best := INF
     var period := shortest

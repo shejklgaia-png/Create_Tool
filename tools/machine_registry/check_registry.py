@@ -25,7 +25,7 @@ for key, slots in re.findall(r'^\s*([\w.]+|"\w+"): \[(.*?)\]', table, re.M):
     elif not need <= set(by[one].get("parts", {})): bad.append(f"{one} の部位の型式が足りない")
 gates = re.search(r"const BOSS_ENTRIES = \[(.*?)\n\]", (game/"scripts/command_nexus.gd").read_text(encoding="utf-8"), re.S)[1]
 for name in re.findall(r'"name": "(.+?)  /', gates):
-    if not any(m["kind"] == "boss" and m.get("game_name", "").startswith(name) for m in machines): bad.append(f"ゲームのボス {name} がポータルにない")
+    if not any(m["kind"] == "boss" and (m.get("game_name", "").startswith(name) or (m.get("high") and name == m.get("game_name", "") + " ハイ版")) for m in machines): bad.append(f"ゲームのボス {name} がポータルにない")
 # Portal and Motion Studio
 folders = {p.name for p in (studio/"machines").iterdir() if p.is_dir()}; used = set()
 for m in machines:
@@ -33,6 +33,11 @@ for m in machines:
     if pack:
         f = docs/"previews/modeling/machine-viewer/r01/packs"/pack["file"]
         if not f.is_file() or sha(f) != pack["sha256"]: bad.append(f'{m["id"]} の3Dデータが台帳と違う')
+    if "high" in m:
+        high = m["high"].get("pack", {})
+        f = docs / "previews/modeling/machine-viewer/r01/packs" / high.get("file", "")
+        if not f.is_file() or sha(f) != high.get("sha256"):
+            bad.append(f'{m["id"]} のハイモデルの3Dデータがないか、台帳と違う')
     if not (docs/f'machines/{m["id"]}.webp').is_file(): bad.append(f'{m["id"]} の画像がない')
     if f'machines/{m["id"]}.webp"' not in page: bad.append(f'{m["id"]} が一覧ページにない(build_portal.py を実行)')
     if "machine" in where:

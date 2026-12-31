@@ -39,6 +39,12 @@ var combo_of := {}
 var chains := {}
 
 func _bake(out: String, id: String) -> void:
+    # A previous greatsword may have finished on FLOW. Start each recording
+    # with the normal combo before deciding which strikes and guards it has.
+    HandRules.combo_slots = {}
+    combo_of.clear()
+    chains.clear()
+    now = ""
     var spec: Dictionary = Catalog.spec(id)
     var kind := String(spec.slot)
     var item := String(spec.rig_set)
@@ -67,7 +73,7 @@ func _bake(out: String, id: String) -> void:
     var clips := {"solo": [[rest, rest], 1.0]}
     for m: Node in shown:
         shown[m]["wait"] = [m.is_visible_in_tree()]
-    clips["wait"] = _cycle(nodes, null, false, 60, 480, 100)
+    clips["wait"] = await _cycle(nodes, null, false, 60, 480, 100)
     if kind == "weapon_r":
         var strikes: Array = Claw.STRIKES if claw else Hammer.STRIKES if Hammer.is_hammer(item) else HeavySword.CLIPS if gear.HandRules.swings_greatsword(item) else ["Melee_katana", "Melee_katana2"] if katana else ["melee1", "Melee2", "Melee3"]
         var group := "LONG" if long else String(gear.HandRules.ARMS.get(item, ""))

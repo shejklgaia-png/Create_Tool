@@ -1,6 +1,6 @@
 {
  "schema": "sera.machines.v1",
- "tuning_calc": "6ff0ebe3e516",
+ "tuning_calc": "b531b3e8ddc2",
  "states": {
   "done": "実装済み：配信しているゲームで遊べる",
   "ready": "未実装：モデルはできているが、ゲーム本編にまだ入っていない",
@@ -27,11 +27,11 @@
    },
    "search": "SERA13 重装型 重装13 セラ13",
    "pack": {
-    "file": "S13-r9.pck",
-    "bytes": 3847948,
-    "sha256": "2ca5cc2cd9cfb2d5cb27232ff6fe456db11c2c21d3dd1606792fbe3e73f7d079",
-    "model_sha256": "48a2d766b874a31c1a65e83a5e0cd7a98c1b688a54c09ca7f4a6640df3765276",
-    "built_from": "SERA v827",
+    "file": "S13-r10.pck",
+    "bytes": 3826380,
+    "sha256": "63fb4ccb1cc45279c7e196b2d3bdd3579ff8bc2c7fa6ec89ac1b707db8462d0b",
+    "model_sha256": "b2559e419e8ade14e9d4ae9236f18f9c3513e104453614285f901776f765e2c6",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "784d94d89cc9",
      "run_back": "784d94d89cc9",
@@ -61,25 +61,41 @@
    "assembly": "WHT",
    "search": "Sera white",
    "pack": {
-    "file": "WHT-r8.pck",
-    "bytes": 1039924,
-    "sha256": "d070a4d90916792a97230996f366744018dc244bed91bb78a22d4b676b7b186a",
-    "model_sha256": "1bc055531b47a4aa9422228b191d82b3b5e3129e0481e410c51e4ebf37acc96a",
-    "built_from": "SERA v827",
+    "file": "WHT-r9.pck",
+    "bytes": 1027388,
+    "sha256": "a30def28ca49f789b0c48ee0a3101c9ca3276e9107d3682dd7ae61384e99a95f",
+    "model_sha256": "d0e3496c16a6de85f7453754ec81264b22a67a520191504f561f05df51f346c6",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "748c4f858ce3",
      "run_back": "748c4f858ce3",
      "run_right": "748c4f858ce3",
      "run_left": "748c4f858ce3"
     }
+   },
+   "high": {
+    "id": "WHT_HI",
+    "pack": {
+     "file": "WHT_HI-r1.pck",
+     "bytes": 1826600,
+     "sha256": "3232aa351a5b15321967cec03c44c5670e89e0884439387879a8de919a6ae160",
+     "model_sha256": "c3edc8501ed79a9ccfa2eb45b7a5161925a035e47b2e245944c0c6fd4647ddbb",
+     "built_from": "SERA v967",
+     "tuning": {
+      "run_front": "748c4f858ce3",
+      "run_back": "748c4f858ce3",
+      "run_right": "748c4f858ce3",
+      "run_left": "748c4f858ce3"
+     }
+    }
    }
   },
   {
    "id": "D02",
-   "name": "破損シタホワイト外装",
+   "name": "破損セラホワイト",
    "kind": "player",
    "state": "done",
-   "game_name": "破損シタホワイト外装",
+   "game_name": "破損セラホワイト",
    "parts": {
     "head": "H08",
     "torso": "T06",
@@ -94,13 +110,23 @@
     "machine": "d02"
    },
    "assembly": "D02",
-   "search": "はそん 破損D02 破損",
+   "search": "はそん 破損D02 破損 破損シタホワイト外装",
    "pack": {
-    "file": "D02-r7.pck",
-    "bytes": 9698108,
-    "sha256": "23b72353eaec60bd8f724229ed97f0ab265a0214dc14280c87996c7f85284af2",
-    "model_sha256": "27a390e65422dd81daccbd44ddb778a2c7709b13e540c7376ae02143bd7389cb",
-    "built_from": "SERA v827"
+    "file": "D02-r8.pck",
+    "bytes": 9752036,
+    "sha256": "6769a52ee6bb527b615c4d2bdd98fea32674a0b035847ff7361039b0d34fdb1d",
+    "model_sha256": "696edc9950ba785c0fe94182a0ad82ce27862755b60bb390684ab7234312cf95",
+    "built_from": "SERA v967"
+   },
+   "high": {
+    "id": "D02_HI",
+    "pack": {
+     "file": "D02_HI-r1.pck",
+     "bytes": 4173008,
+     "sha256": "3a9a607e1d81f6f5dc8abb89b78e29909e9a69b9c0ca9cd346151bfc355413f7",
+     "model_sha256": "5b41f689fa2ecf3084c7b31c9204cac0196c3d3d57ddb9336f0c20bcf92b7aef",
+     "built_from": "SERA v967"
+    }
    }
   },
   {
@@ -125,11 +151,11 @@
    "assembly": "VSP",
    "search": "Vespa",
    "pack": {
-    "file": "VSP-r7.pck",
-    "bytes": 1503180,
-    "sha256": "859bb41e076df846590f693ba22fe4c6762b5223df645dac5f0c48a512956a64",
-    "model_sha256": "76b0e393dc76746dfc030bd5d2463a5b80cf6d4d90c90483b5988ee45cb8cded",
-    "built_from": "SERA v827",
+    "file": "VSP-r8.pck",
+    "bytes": 1300112,
+    "sha256": "8f5d68617ab3bfc15c72440540fd043afa261aef75d333a2f39cfb3b22f031fc",
+    "model_sha256": "261d999091be16d6d9a2b516c060950bea775f3fe84c3f6496811ae79e6d6df4",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "92ecad5ecf33",
      "run_back": "92ecad5ecf33",
@@ -158,11 +184,11 @@
    "assembly": "S04",
    "search": "旧式重装備04 旧式重装機04",
    "pack": {
-    "file": "S04-r10.pck",
-    "bytes": 3631264,
-    "sha256": "f2e6b550c90b3a4d0aa06a88e8cebf5707514ef87b22544fb737634e550ce9c1",
-    "model_sha256": "315acc1ab65b2ae9f341540404f7eb8bbd32c01c028a93d262f8af073ba50526",
-    "built_from": "SERA v853",
+    "file": "S04-r11.pck",
+    "bytes": 3644044,
+    "sha256": "4bf7fec2e23c6b90bb60006f3f09c7638595e8e3d1d8baf39b7aef1936e435a7",
+    "model_sha256": "eac9b65a74fc8783f359b63cc1d6ac9cf4ae5f78c6b15365832b75c21b5801b8",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "0853636c2d46",
      "run_back": "0853636c2d46",
@@ -190,11 +216,11 @@
     "machine": "neon"
    },
    "pack": {
-    "file": "NEON-r8.pck",
-    "bytes": 1354300,
-    "sha256": "93b8937dcd4d55f84455aa12b47217b339a75ed97768ccbe0b762aa3524811f5",
-    "model_sha256": "44b983e7d7c3660b4fef153178b5f3c898439ab1b406246d4cc522b8dc52f1ac",
-    "built_from": "SERA v827"
+    "file": "NEON-r9.pck",
+    "bytes": 4254140,
+    "sha256": "6a23f76b2f9530c467cc04518c3319a38c253de5bf5f00527e529f4619a545bb",
+    "model_sha256": "86a086aa63a42492a25e99cea256582b7510cd82b1d4f6a6dbdb74a19b5f919b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -217,11 +243,11 @@
    },
    "search": "Finmech フィンメック フィン機 重装セラ",
    "pack": {
-    "file": "FIN-r7.pck",
-    "bytes": 2650724,
-    "sha256": "0b9e33e8a757e1def20bf19f396db87ec19cf863db4db83d1a486a6568a988b5",
-    "model_sha256": "30238be0b6dc13733f2359077bd2abdda406a26f1948fbd1650f51459ec72ac6",
-    "built_from": "SERA v827",
+    "file": "FIN-r8.pck",
+    "bytes": 2022636,
+    "sha256": "94df2108f6da2a5a96eb7f634674e1e27ca06c2dbb668b5216a8fe4cf1e44d61",
+    "model_sha256": "de782f0844feca4097c6c0da100b4947148af7c69ed7adb7561cd793c9d8a7df",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "ae7b9507be52",
      "run_back": "ae7b9507be52",
@@ -247,11 +273,11 @@
     "machine": "classic"
    },
    "pack": {
-    "file": "TIN-r7.pck",
-    "bytes": 2330620,
-    "sha256": "4fd724d4f6d592943d8e633e3a4d3a4ecbe036deac92add9d43e35852d5232e1",
-    "model_sha256": "826c3d65c6669210c9d9b281629df9456210923f7d91e2a810126c661c35c785",
-    "built_from": "SERA v827",
+    "file": "TIN-r8.pck",
+    "bytes": 5710412,
+    "sha256": "85c60abf836d406d1b574172e5a93ebb53bbfc827aca576356866f2e9c291eb7",
+    "model_sha256": "b3ad6d08ac961277c78b4fb7b56379c25576ece9b5326453383d42c58cd893d2",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "b7596072857b",
      "run_back": "b7596072857b",
@@ -280,11 +306,11 @@
    },
    "search": "Backpack バックパック機",
    "pack": {
-    "file": "PAK-r8.pck",
-    "bytes": 1667536,
-    "sha256": "7ce86854fdf071405c222eebb7f512ff304ee405010fca067a6ea961e662b8cd",
-    "model_sha256": "d454b7385c75df6f8f2b01e21f4e59c3fa130f76a58bf439ceeb2bef0f490281",
-    "built_from": "SERA v853",
+    "file": "PAK-r9.pck",
+    "bytes": 1824844,
+    "sha256": "0bdf693fbb55a15d377e521403e9a06f5566ccb65b5acf466d3e6cc344b710db",
+    "model_sha256": "dd1f68553dcf23cdcd298b3f93ea1888a5ca7141160628b098a12a1ff1794a7c",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "ae7b9507be52",
      "run_back": "ae7b9507be52",
@@ -313,11 +339,11 @@
    },
    "search": "Orange オレンジ機",
    "pack": {
-    "file": "ORG-r7.pck",
-    "bytes": 3508100,
-    "sha256": "c6d9bd1023c65cc8e514039e04e98f2702af83931f56e89be50a62350301c1ac",
-    "model_sha256": "3b0c216e71059e71fcb8ee4ea6db1461bed00c831a01313a5981983be9baa802",
-    "built_from": "SERA v853",
+    "file": "ORG-r8.pck",
+    "bytes": 3578528,
+    "sha256": "f961af0d45b2819f3ed201d4892467fa2900fd005d22fdf8017deab4ea551ed6",
+    "model_sha256": "2b67795fad871660483efcdb992da88ebf53339ac9836825ea2a651988dd894f",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "11477e3b551d",
      "run_back": "11477e3b551d",
@@ -348,11 +374,11 @@
    },
    "search": "HWT ヘビーホワイト Heavy white R23 R07 Fit 重装ホワイト",
    "pack": {
-    "file": "R07-r7.pck",
-    "bytes": 3397476,
-    "sha256": "311286f18114ce4e2d93b557ce8410247f1c4891f0f7da96ab7fedf9afd79210",
-    "model_sha256": "8dbd5c2d1b01da2f9fb1fe9e74ba6f911bd31bd35c503b30661db9f564ec85ab",
-    "built_from": "SERA v827",
+    "file": "R07-r8.pck",
+    "bytes": 1925580,
+    "sha256": "92747ad2428a620c3d2d68f3913e968cead6594e9ddbf4ac076f4d7fb21316c8",
+    "model_sha256": "34eac7e6eaf7becbe412a8cf57858fbab47f2e6a394b786beabc2d11b330672b",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "517ba786a024",
      "run_back": "517ba786a024",
@@ -377,11 +403,11 @@
    "game": "登録済み（装備して遊べます）",
    "search": "Raven kurogane 黒鋼機",
    "pack": {
-    "file": "KRG-r11.pck",
-    "bytes": 1977368,
-    "sha256": "151c84bcfb20cd84e54b641f021327f2b0ec3418cc8bffea211492e0b088fc80",
-    "model_sha256": "ae2cef75844864b5f922d1d2023fb1e9bc6e3de836ea3af50fb8b59c4f9be634",
-    "built_from": "SERA v853",
+    "file": "KRG-r12.pck",
+    "bytes": 2007188,
+    "sha256": "f37188912891bfed77c0f350f0990d840a11807ff27074e7613a27a932ad9a83",
+    "model_sha256": "b3edf0421fbfd813713ec81432a640cb1458d55a24515520598da165e57f9af5",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "d427327cda67",
      "run_back": "d427327cda67",
@@ -415,11 +441,11 @@
    },
    "search": "Astra アストラ 星 騎士 角 白 金 アストラ機",
    "pack": {
-    "file": "AST-r11.pck",
-    "bytes": 4155244,
-    "sha256": "df013d2256d0c0a4b86d4c0a2f2eed6ee5e6ff139f070af7edf32b37f58d128a",
-    "model_sha256": "0a8404d255b717e81c998206d130d11908fe523780e1d5682c39b00d28ae6042",
-    "built_from": "SERA v827",
+    "file": "AST-r12.pck",
+    "bytes": 5352364,
+    "sha256": "c35117f57aeb5847acc8afef27f76eec3c62673053a38b5403d9e7dfd862828a",
+    "model_sha256": "a0c191679bde7697f77865f2d8cb48c2e2249c08884ee9d9205ec7d1514c6200",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "6ef484c6419c",
      "run_back": "6ef484c6419c",
@@ -448,11 +474,11 @@
    },
    "search": "IVR Hakujin 白刃 はくじん 白 流線 細身 長脚 白刃機",
    "pack": {
-    "file": "IVR-r8.pck",
-    "bytes": 1118812,
-    "sha256": "9a10442f8f98ffed77bf8cbc73d105262ee2d2436719916a598f507ddd4ce02a",
-    "model_sha256": "8307945853e3790cf7103fafc25b769ba4331330a578f04eeb39ad205cb0475f",
-    "built_from": "SERA v827",
+    "file": "IVR-r9.pck",
+    "bytes": 2285700,
+    "sha256": "92c9a36a203db6e7b726fa7f991b8ac1af3dd0469dd2f15a4cf7a979f94bff47",
+    "model_sha256": "23bfef010fa68e30f80eb5b1e0f1d18caba707f6a397cc845e03cabd1eeb8521",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "66cebef2c3a3",
      "run_back": "66cebef2c3a3",
@@ -482,11 +508,11 @@
    },
    "search": "SUI Suiran 翠嵐 すいらん 青緑 緑 軽量 細身 ツインアイ バイザー 翠嵐機",
    "pack": {
-    "file": "SUI-r6.pck",
-    "bytes": 1148068,
-    "sha256": "51e6859f5546c91528a2feccbd36108021b38971fa381dbab92000d787570888",
-    "model_sha256": "95606a2d69fe7cec7917ec7cea503a548b535c31fac3c21d79056cef0db636cd",
-    "built_from": "SERA v827"
+    "file": "SUI-r7.pck",
+    "bytes": 4839500,
+    "sha256": "be957a84367dbe6491acbfc4aa09e2303802bc6800a068b36ee2cba0bb5cac84",
+    "model_sha256": "261c4ad4ac2aec360a1e45f24d562d32ae104a5acfc10fe1194e5989dc442c86",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -510,11 +536,11 @@
    },
    "search": "RBA Houto 砲兎 ほうと うさぎ 兎 rabbit 白 薄紫 紫 耳 細身 砲兎機",
    "pack": {
-    "file": "RBA-r6.pck",
-    "bytes": 3597460,
-    "sha256": "8bf84c209ad5189769cff18eef67ac9643bed5aa1e0fad66b9f9b7349bf608d4",
-    "model_sha256": "46588026c1177840909d97cc70f1337664a635008b28937e1185cd18a9c694e0",
-    "built_from": "SERA v827"
+    "file": "RBA-r7.pck",
+    "bytes": 2185596,
+    "sha256": "6d5445e63f0faa4e858062afff1dc107f77cf253c06c1ade0a32279934c853ff",
+    "model_sha256": "a938016b65568f257934d13707d8edc425ae849fb5a140c4f9047f1d586cbe8a",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -538,11 +564,11 @@
    },
    "search": "RBC Kuto 駆兎 くと うさぎ 兎 rabbit 白 青緑 緑 車輪 ローラー 耳 駆兎機",
    "pack": {
-    "file": "RBC-r7.pck",
-    "bytes": 3390916,
-    "sha256": "3d3e3c432b199edee2469bff935b2f925b2de452c39a9e23a57aa490a4a666fa",
-    "model_sha256": "78a7d2a883450bf6bc2f5381ca1d625db6fc9880f6024d888496da4aa352c0e3",
-    "built_from": "SERA v827"
+    "file": "RBC-r8.pck",
+    "bytes": 1993436,
+    "sha256": "9d16d5ad0a2f392ed1cc6633aac8125bb12841fecb99497f9e479983bd54b3cb",
+    "model_sha256": "a17f81eba7efb8a00ae4b0d881cae6c357a56719428479269c487170d2b62fa2",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -566,11 +592,11 @@
    },
    "search": "RBD Kento 拳兎 けんと うさぎ 兎 rabbit 橙 オレンジ 拳 格闘 格闘腕 パンチ 重量 耳 拳兎機",
    "pack": {
-    "file": "RBD-r5.pck",
-    "bytes": 3304868,
-    "sha256": "0d1c9502552e6ead5cb49075999353973d3d446fbea2eedad9395c5163e202c0",
-    "model_sha256": "3933adf1c95b11a6acbe6272e9eb207e90eaf80950b49ae53a5ae4e5a7127d72",
-    "built_from": "SERA v827"
+    "file": "RBD-r6.pck",
+    "bytes": 1639584,
+    "sha256": "9028c14ac51522cd4452b4ecb8840c1a8dfb705ea3b8d394fa52aa1879d5f995",
+    "model_sha256": "87624ac87cc318771e792b6549f3de0c66471e04bbf6355a0e1a6a75d537b030",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -594,11 +620,11 @@
    },
    "search": "RBG Junto 盾兎 じゅんと たてと うさぎ 兎 rabbit 白 臙脂 赤 重量 大盾 耳 盾兎機",
    "pack": {
-    "file": "RBG-r7.pck",
-    "bytes": 3614500,
-    "sha256": "b3b93b5e74af0efbef089923856b50e2783b4c1dabe8368d3f17f2928010bda9",
-    "model_sha256": "352c0c4e89c89e87339cf7c4d6f96b319f770aa22ed22bfd78a4e5d889f978dd",
-    "built_from": "SERA v827"
+    "file": "RBG-r8.pck",
+    "bytes": 1986188,
+    "sha256": "074ed903f578dd6ff9373b54ae91cdc9a16603d360d1aeb9892dde97c70b1e9b",
+    "model_sha256": "dcbad065a1be8df4cfb9e4c02f0cb344abb617c5fd0230d7ef0ad6987eb89080",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -622,11 +648,11 @@
    },
    "search": "RBH Shouto 翔兎 しょうと うさぎ 兎 rabbit 紫 白 浮遊 ホバー 翼 耳 翔兎機",
    "pack": {
-    "file": "RBH-r7.pck",
-    "bytes": 3473668,
-    "sha256": "8a6805323c33a1406e365b1083dc7ea394a99e02a53028d3a29b1782fcb2df73",
-    "model_sha256": "cf70528e0103736445dc481417ed20a3a01796ca7adea98137aca86d0c25735f",
-    "built_from": "SERA v827"
+    "file": "RBH-r8.pck",
+    "bytes": 1942476,
+    "sha256": "8d021eb86193fded650dfea0ab1ed12e08d02d6f9ed4ca9ed2647abdc95b65d9",
+    "model_sha256": "dece916f3157bdb580eab657b1b5932bbe25cd62efdc4de9b419d2cae15615d7",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -649,11 +675,11 @@
    },
    "search": "MAR Marusou 丸装甲 まるそうこう 丸い 白 黒 単眼 一つ目 タービン 襟 丸装甲機",
    "pack": {
-    "file": "MAR-r6.pck",
-    "bytes": 1085772,
-    "sha256": "71858ea457cbfdd4dc542642f2977071df850e16d231fddba5d36669ba4117dd",
-    "model_sha256": "254fd274765c6306d4039e26fbd29d55fbe3e44da14a5fd31d8dea45a4558f76",
-    "built_from": "SERA v827"
+    "file": "MAR-r7.pck",
+    "bytes": 1816788,
+    "sha256": "c92a9d8605e407b3f6d119cf83fe4920da4983a4c7892cc1cf30932ad4043f32",
+    "model_sha256": "d8f055c6d8af183c87947f14cd2ecbb8c46b7e09e6c6c1b355b245d577332027",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -676,11 +702,11 @@
    },
    "search": "TWN Souken 双剣 そうけん ツインブレード twin blade 剣 腕 白 灰 襟 格子 双剣機",
    "pack": {
-    "file": "TWN-r6.pck",
-    "bytes": 719324,
-    "sha256": "2101e548fc6c6ef26d90c33801daff79aec7827eb593d54e5da2e635f3264b92",
-    "model_sha256": "32a03688e4e71647b688cedb5db4c34a08a1155254b27f12e3129b9f31cc1923",
-    "built_from": "SERA v827"
+    "file": "TWN-r7.pck",
+    "bytes": 1382468,
+    "sha256": "33ce2eef0f774751cd0df553aa0db52fdf84df6f16d6523426a3caee3ef90743",
+    "model_sha256": "0d6277a16bf1dc986165954f47959ffc7ee4d784a68bfbc71602a6cfa060b8a4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -704,11 +730,11 @@
    },
    "search": "GAI Gaishi 碍子 がいし 錆 サビ 廃材 変電 コイル 白い碍子 はさみ 碍子機",
    "pack": {
-    "file": "GAI-r6.pck",
-    "bytes": 2187508,
-    "sha256": "d85fceddc93d046e0fa5ee57e225ed51425817e9bf1b020d184b3f93fdb1c9f5",
-    "model_sha256": "2ab49d1e42601094adb2a5d5558fc487815a501562d9f3bcd1bc8ce67bdbcbc5",
-    "built_from": "SERA v827",
+    "file": "GAI-r7.pck",
+    "bytes": 3604444,
+    "sha256": "6252dd8ec37704853f8706ebb000055b3feb705ff3dc2b1a3a5940dd9f36510c",
+    "model_sha256": "29fbe36bb086c3c8f3ec96d967c272a3f4676adf1d307dc3195202a4fb5e25af",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "f97deebb98b4",
      "run_back": "f97deebb98b4",
@@ -738,11 +764,11 @@
    },
    "search": "KAM Kamado 釜胴 かまどう 釜 ボイラー 錆 サビ 廃材 重量 煙突 槌 ペンチ 特殊武器腕 大槌 火ばさみ 釜胴機",
    "pack": {
-    "file": "KAM-r5.pck",
-    "bytes": 2047848,
-    "sha256": "44ce229f74524560969d2ed543f870518d53f6ad18659c3423c97234b4ae8297",
-    "model_sha256": "22bcd79c1ae466c9633206797bc471e36694eaab79e38b1d143a73f35abe8d2d",
-    "built_from": "SERA v827"
+    "file": "KAM-r6.pck",
+    "bytes": 3602480,
+    "sha256": "4f36acb944043f907f358646df0adf6467bb014259c4e21bd91aee603e8591c1",
+    "model_sha256": "c734de1db9554aa088536c40af95f1b6fd9e1068d886669bd32bd9d92fe97056",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -766,11 +792,11 @@
    },
    "search": "BEN Benikabuto 紅甲 べにかぶと 紅 赤 錆 サビ 廃材 エンジン 排気管 兜 紅甲機",
    "pack": {
-    "file": "BEN-r5.pck",
-    "bytes": 2197668,
-    "sha256": "2366cd5b7d429288defda9f6f248aae67ba0b8d9c2400465c589aa10d19da4bb",
-    "model_sha256": "0d80ad30cc0a949b01026c66aa8ce3324ab773ae038a85db475a31c8b92afbb0",
-    "built_from": "SERA v827"
+    "file": "BEN-r6.pck",
+    "bytes": 3974428,
+    "sha256": "b64795bd266c2d20a1d39c843317bf12887afb3ce86e1e58b0faee29aa1347a7",
+    "model_sha256": "465977edbf68c1a99e96806e119763da0a9458e67f36fdbb2b276408d8e5e60b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -793,11 +819,11 @@
    },
    "search": "BAN 板バネ いたばね 板ばね バネ 錆 サビ 廃材 細身 双眼 真ちゅう 板バネ機",
    "pack": {
-    "file": "BAN-r7.pck",
-    "bytes": 2254740,
-    "sha256": "0f40a1051e5bf464e8e4febad6b6d0ea392f07a7994b1aef54f443f195e23a34",
-    "model_sha256": "781e0ae0dcc7bccbe2b989072b367a5fb40cb570f78471102e2fcb58abb6cb8d",
-    "built_from": "SERA v827",
+    "file": "BAN-r8.pck",
+    "bytes": 3903820,
+    "sha256": "c4948182ab7b9f7b2e2da2b954f89dc15819d2ca2d6d6c8c043d7c5f9b1ace73",
+    "model_sha256": "96970eddc5c979cccfbce25d69a8f14071c9454feb2a292b583484f3d0d1db0c",
+    "built_from": "SERA v967",
     "tuning": {
      "run_front": "f97deebb98b4",
      "run_back": "f97deebb98b4",
@@ -827,11 +853,11 @@
    },
    "search": "MAK Makiage 巻上 まきあげ 潜水兜 ウインチ 縄 錆 サビ 廃材 重量 鉤 フック クレーン 特殊武器腕 吊り鉤 つかみ具 巻上機",
    "pack": {
-    "file": "MAK-r6.pck",
-    "bytes": 2051912,
-    "sha256": "1d5b12f64a735f5d47e9d525cb928137bf18cccf9ebc993ddda77bf9b53455d0",
-    "model_sha256": "43c796a14062f0c80c80f08bd0604011380c0e60b28879432626647d4bdc79d5",
-    "built_from": "SERA v827"
+    "file": "MAK-r7.pck",
+    "bytes": 3684288,
+    "sha256": "0ee296a296cc79e723ddac7ba96aabb304f1b18bc4f20c9e04ccd21791d5e951",
+    "model_sha256": "30f8479a8c6d3b6c7bc0982200126f2fa335d91dc403f9e5328703b855b23701",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -854,11 +880,11 @@
    },
    "search": "HKG Hakuga 白牙 はくが 白 黒 重装 角張った 装甲 青い目 白牙機",
    "pack": {
-    "file": "HKG-r7.pck",
-    "bytes": 3376496,
-    "sha256": "62d910c309466dc7ec9743c19ee0eee10c076f98d69a04d7f98c67458ec6a005",
-    "model_sha256": "703b521e663263da7110960c8dfab0d681a730ab06edc618a8857489ab69e6d3",
-    "built_from": "SERA v853"
+    "file": "HKG-r8.pck",
+    "bytes": 3448444,
+    "sha256": "640a8543957f9ba398d63f668cef9be3071e5aae7b9cfde438801689b826d992",
+    "model_sha256": "c173de2c413de760c0994324cc9b481ead942ef919ef7fc892c2a9aadb8acc46",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -881,11 +907,11 @@
    },
    "search": "HWK Souyou 蒼鷹 そうよう 鷹 紺 青 銀 羽根 針 細身 蒼鷹機",
    "pack": {
-    "file": "HWK-r5.pck",
-    "bytes": 2622612,
-    "sha256": "1c3f323e1c32bd238eec3c3b1523112fa7706475fbb5e36542c6cccbd8ade823",
-    "model_sha256": "1d7c54083f948291261f7affa995088617df3237a9e0427083be844b64ea622b",
-    "built_from": "SERA v827"
+    "file": "HWK-r6.pck",
+    "bytes": 4390660,
+    "sha256": "c311fad00549e16e95c76f52bb0e38a05ae32ca0ee5fc9ee232ee4f8ac9f02ba",
+    "model_sha256": "be847eba42e0c49d347791c7620771735217c14095d00d680d0de52138e8cd9f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -908,11 +934,11 @@
    },
    "search": "DOM Hakutou 白陶 はくとう 白 橙 丸い 重装 ヘルメット 白陶機",
    "pack": {
-    "file": "DOM-r7.pck",
-    "bytes": 2463668,
-    "sha256": "d5eea568a7ab518c3c4c55f1e3e066b8fffa3d5aece176c6f50f66b9a37eea1c",
-    "model_sha256": "c1c21a2a5c9dc953edd507e0acb58d7bed14aef43fc8b53c2af6d77af404af15",
-    "built_from": "SERA v827"
+    "file": "DOM-r8.pck",
+    "bytes": 1764292,
+    "sha256": "77b655f8b018e90ff2c32ca3402adbaf104eb4af0fda0e27759f8d8b2d236aa7",
+    "model_sha256": "716ade45d483cfa41e5a679dcf95cb99561945a490ba0e485499163630de325f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -936,11 +962,11 @@
    },
    "search": "RIN Sourin 双輪 そうりん 白 金 黄 ファン 丸い 緑の目 双輪機",
    "pack": {
-    "file": "RIN-r6.pck",
-    "bytes": 2346996,
-    "sha256": "df67194206f36c83297577a369a0da8d397829ace02a0c7df9c60688685a57d6",
-    "model_sha256": "835bb41e86cb6f55e5c6d8ffe29bf4111889f318a91cd214d5ea10baebd22fb0",
-    "built_from": "SERA v827"
+    "file": "RIN-r7.pck",
+    "bytes": 4252116,
+    "sha256": "5d8fd5d33c82c37c0a4947822da1b0652aceba6208b80ac99068aeb5da5e5394",
+    "model_sha256": "2a8056d00496c04c81ae50b6d0894f0ff7b31f0a6c087585e6954a878aef9b1d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -963,11 +989,11 @@
    },
    "search": "VAL Hakuyoku 白翼 はくよく 白 金 羽根 騎士 裾 角 白翼機",
    "pack": {
-    "file": "VAL-r6.pck",
-    "bytes": 2492228,
-    "sha256": "9f2049bd1bf2e56b952676aa94910ee9345396f7bb251b215fad7593d309276e",
-    "model_sha256": "52cc9b5f9e236772429e9f8669ae1e64474034094a80dd3dd7302670d87424c6",
-    "built_from": "SERA v827"
+    "file": "VAL-r7.pck",
+    "bytes": 4034244,
+    "sha256": "5a129f87b33b2aefa7bcd26658d96a5e0663487419628d1c68568f77e5d6c86f",
+    "model_sha256": "5062746cef6f89ef7429120e0892c567c979b2a9cbba84fe64ded3b2da349aaa",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -990,11 +1016,11 @@
    },
    "search": "OBS Shishou 紫晶 ししょう 紫 水晶 結晶 角 赤い目 紫晶機",
    "pack": {
-    "file": "OBS-r6.pck",
-    "bytes": 2566788,
-    "sha256": "a9ba06d014655a3036c63c2df74e541a6f19b8aa1c4e1c0b4bd3930c4ffe0a88",
-    "model_sha256": "a49dfc2f450f82ebe41742f688b1741783a4d4061aa2645c290ab0162889ec62",
-    "built_from": "SERA v827"
+    "file": "OBS-r7.pck",
+    "bytes": 4092804,
+    "sha256": "659bd0138da0df3730e222efc5bfb9ded8da96c72bf1c571d32081a4fbed7e10",
+    "model_sha256": "9a2f9bcb38cfe987ea8eeb226caa3d9f767dc4017ab2b3d5ab956b3d4b15a8e9",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1018,11 +1044,11 @@
    },
    "search": "SND Soukyou 蒼響 そうきょう 青 白 ヘッドホン ファン 音 蒼響機",
    "pack": {
-    "file": "SND-r5.pck",
-    "bytes": 2483892,
-    "sha256": "3860f04e353043ce92947f6cfcfee564db399b9d3c9ecc390f86c183d943e41a",
-    "model_sha256": "47677c206906be9626f72ac21bb556c5dc3e1b98f98634e8cdeaac17c316de26",
-    "built_from": "SERA v827"
+    "file": "SND-r6.pck",
+    "bytes": 4357876,
+    "sha256": "e32fc83a3780cd1bc7acc7f0e71e66bef47a7c4952b9bae1e91a8bd425f50c69",
+    "model_sha256": "c3c9155b32d790eaf684e2fcca7c488cf2c4b11eef727fa25b1dd468f990715c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1046,11 +1072,11 @@
    },
    "search": "SWF Touyoku 橙翼 とうよく 白 橙 オレンジ 翼 角 細身 橙翼機",
    "pack": {
-    "file": "SWF-r7.pck",
-    "bytes": 2387028,
-    "sha256": "701e4e3df2d839c1e850ac5e5b1563a64cc35bdf4762593d1516b298cc3600fa",
-    "model_sha256": "ce9de13f709c7e5f4d2f44be964bba79f8b23d0d36fce8a95d0cd0cbbc7bf7c0",
-    "built_from": "SERA v827"
+    "file": "SWF-r8.pck",
+    "bytes": 4016660,
+    "sha256": "9bb6d47ab91f230f0cba66efe14fd8ddfb259c3e7f2d03a011b73e0fa79b354e",
+    "model_sha256": "a258aa57739713688ba8326a7b265f914ec904f897c71c457ae275758398b55b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1074,11 +1100,11 @@
    },
    "search": "RNG Kanyoku 環翼 かんよく 輪 リング 翼 ring wing 白 橙 二足 環翼機",
    "pack": {
-    "file": "RNG-r7.pck",
-    "bytes": 1960556,
-    "sha256": "3bb785cfa2807780f2036ebad2b6999ef75a1b5d202859d71236a121f048dc78",
-    "model_sha256": "cb8520bf8ca9447f218f8e767b1cdc631e9a89e8fac730543e8b0a901c9a2e68",
-    "built_from": "SERA v827"
+    "file": "RNG-r8.pck",
+    "bytes": 1808836,
+    "sha256": "bba481510a925adebd684f350fca153af1febd536262bbcd4ef437e3f1d26bc0",
+    "model_sha256": "5aa1984e196e30ca97e6d934eaae3e6501d87f5d04b7f3c6731233b0ddea19d6",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1101,11 +1127,11 @@
    },
    "search": "MNO Tangan 単眼 たんがん 一つ目 赤い目 mono eye 白 爪 大きな肩 単眼機",
    "pack": {
-    "file": "MNO-r7.pck",
-    "bytes": 1856812,
-    "sha256": "3d6c32cb520f33feaf16bbc31f7c2bf179da382741dee15399bbf226cf59a129",
-    "model_sha256": "f6f9f2e38b0a97b244cb10a40b05f114e6b96216f6707780e416ce48300c6e49",
-    "built_from": "SERA v827"
+    "file": "MNO-r8.pck",
+    "bytes": 1783588,
+    "sha256": "67092d327a927777f10eb0f74d9504ac43614ded2654663e6a63fc2b8b24ef84",
+    "model_sha256": "54c8b4a250f0ce30b75e761f7e320dae463a51d21f3934a0083a500c052dede5",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1128,11 +1154,11 @@
    },
    "search": "SPK Kyokukan 棘冠 きょくかん とげ 冠 棘 spike crown 白 黄 棘冠機",
    "pack": {
-    "file": "SPK-r7.pck",
-    "bytes": 1902476,
-    "sha256": "d68e03a71cb893faa161072807ae2668b96ac230fafbfeae2255c9bc2d576b2e",
-    "model_sha256": "af599316fd33754b6fdf61720383c7b35032238e7f00f9da7b435d63128861ec",
-    "built_from": "SERA v827"
+    "file": "SPK-r8.pck",
+    "bytes": 1900132,
+    "sha256": "0a6f8b356ca738762c8baf1b283bc9fd15bd33e30f7eff58db2bb3e1ce22f694",
+    "model_sha256": "5f7895ebaad63f64a62a7773ec53404a9f7b299613744c3ea07e229e5b008312",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1156,11 +1182,11 @@
    },
    "search": "TAL Bijin 尾刃 びじん 尾 しっぽ サソリ tail blade 爪 白 尾刃機",
    "pack": {
-    "file": "TAL-r6.pck",
-    "bytes": 2118988,
-    "sha256": "985cd604f70eb7d90836ceebf23dabedbf460a1f5b5f28f701fdc8ac64600a8d",
-    "model_sha256": "74d7c3ae65113537a152de116cd30820759b8df8348dcf8157db736af15e89a4",
-    "built_from": "SERA v827"
+    "file": "TAL-r7.pck",
+    "bytes": 1809220,
+    "sha256": "89dbbf86f7ea6a72f395076bb4e583a1eb005ae6bd9cac09016d4af87a47488b",
+    "model_sha256": "c012b222c8940e10d124e8986eee75051cb03e825c92bc095e9c912af56a51f4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1183,11 +1209,11 @@
    },
    "search": "BLD Chojin 長刃 ちょうじん 角 アンテナ 刃 特殊武器腕 腕の長刃 long blade 細身 白 青 長刃機",
    "pack": {
-    "file": "BLD-r6.pck",
-    "bytes": 1588672,
-    "sha256": "c0ca270d389848e7c46b50d12a16390f9d5797ad715d065d2fb1e14443af5f86",
-    "model_sha256": "840790c273855d14df87330c5d92ccb4286c1748c173744ca5a473d4793c0ee2",
-    "built_from": "SERA v827"
+    "file": "BLD-r7.pck",
+    "bytes": 1503432,
+    "sha256": "a8f7c162d14dd5176bad8315857e3be70b389f0738bf687ef98e1e1565a9e4a7",
+    "model_sha256": "6acd07e69788f96eb1385de968d7d1d9e30f3b0956e97176d1b7bd2cc1775b9c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1210,11 +1236,11 @@
    },
    "search": "WHL Sharin 車輪 しゃりん 車輪 タイヤ wheel 金 白 黄 車輪機",
    "pack": {
-    "file": "WHL-r7.pck",
-    "bytes": 1961052,
-    "sha256": "37df95e44a7da857f696c900524b96150d4c93eaa06609734210b9ce5d54de67",
-    "model_sha256": "38bf1fc9e6cdc57124c4b21594cf9ff7e1c6051b58aea1927362fd6fa77fa5f4",
-    "built_from": "SERA v827"
+    "file": "WHL-r8.pck",
+    "bytes": 1810756,
+    "sha256": "f924ebc3668f8b13c7b3879ef98eefe73058c17068cd70730555102b37959875",
+    "model_sha256": "8dd9f008cc6ba8c539bdbc0191546bec27f0f74af3732d70831e1a057e1b1b78",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1237,11 +1263,11 @@
    },
    "search": "DME Dome ドーム 宇宙服 宇宙飛行士 アストロノート 丸い 兜 卵 重量 白 ドーム機",
    "pack": {
-    "file": "DME-r6.pck",
-    "bytes": 2906332,
-    "sha256": "12379d3a81b1fc0c1d6efe9a9947affdc1f7050122fcf78338f542becb387636",
-    "model_sha256": "71615656be3489385ee7ef6b7e9d5b67721668a933df576bae41dcec7201eff0",
-    "built_from": "SERA v827"
+    "file": "DME-r7.pck",
+    "bytes": 1835340,
+    "sha256": "5081197e047956731220f5009ff7553f6556259f413558bfa89a6dbfe53ec3a9",
+    "model_sha256": "27b984a791d68517ed95b2f661f6de8d5b50a2cbf97952be1ea547a1a2370919",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1265,11 +1291,11 @@
    },
    "search": "SOH 双砲 そうほう 二連砲 キャノン 大砲 砲 角 白 紺 双砲機",
    "pack": {
-    "file": "SOH-r6.pck",
-    "bytes": 2993436,
-    "sha256": "9e583ec96af2be77fa52bd40bf836c04db9c19f915aa901317eefef07e2a711b",
-    "model_sha256": "6a35277c95abb9928d4ddde5d5dffc738d0d741216d3b3bc7d46f89d3a1f2165",
-    "built_from": "SERA v827"
+    "file": "SOH-r7.pck",
+    "bytes": 1964460,
+    "sha256": "8f98a1aa81328fd9beb938d2a8b3daf4e1891217095a57f3f87730aca8bc60a2",
+    "model_sha256": "ee2621377d641455312462aa42cd415c66820459cb9a488d93c15e5172d2aa27",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1292,11 +1318,11 @@
    },
    "search": "RAI Sakura さくら 桜 うさぎ 兎 rabbit バニー 蕾 つぼみ 結晶 クリスタル 桃 ピンク 白 黒 細身 耳 格闘 拳 エネルギー 特殊武器腕 結晶拳 つぼみの結晶拳 蕾兎機",
    "pack": {
-    "file": "RAI-r3.pck",
-    "bytes": 2279236,
-    "sha256": "20e03743e4da5e3be1948ad5bb727579f2144a4537bf9e17e8cc13ea883fba80",
-    "model_sha256": "5486fb2b1fbd1e4385db5ccda1526a283b8e0b2ad5f2a19be402b7797a3ec9d4",
-    "built_from": "SERA v827"
+    "file": "RAI-r4.pck",
+    "bytes": 1498952,
+    "sha256": "312e7c1f1e1c43816f742c6cdc77855a926aaba0ce732d9f30b5e5d3f48b515a",
+    "model_sha256": "c0ccc26f69c84674f767e45a75f9a3819fc66ab26b0232b138dbc06db9db627f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1319,11 +1345,11 @@
    },
    "search": "TAR Taruto たると うさぎ 兎 rabbit バニー 樽 たる 砲口 水色 白 丸い 耳 格闘 拳 噴射 エネルギー 特殊武器腕 砲拳 たるの砲拳 樽兎機",
    "pack": {
-    "file": "TAR-r4.pck",
-    "bytes": 2482372,
-    "sha256": "8e66ed1285216caeae01e74455c33a134fbb5c5300330825d325505740fd3d36",
-    "model_sha256": "0983be7615459f5d68f651674c7e926859abadd987bf3a6d60c09ad584c4bd89",
-    "built_from": "SERA v827"
+    "file": "TAR-r5.pck",
+    "bytes": 1644552,
+    "sha256": "8824d82d98be2cdccd86c727158eda15637789c170131c480c37d440a0aff585",
+    "model_sha256": "74a92b5b3a90213a37ced365780942ba113a26f0e9004145d3f32ccfda859911",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1346,11 +1372,11 @@
    },
    "search": "FUJ Fuji ふじ 藤 うさぎ 兎 rabbit バニー 花 花びら 花芯 紫 薄紫 耳 格闘 拳 エネルギー 特殊武器腕 花籠手 花の籠手 藤兎機",
    "pack": {
-    "file": "FUJ-r3.pck",
-    "bytes": 2292740,
-    "sha256": "1f48f1079b928045d5995253d1921c7fa89c7cb715170cffcd21f90e25d455de",
-    "model_sha256": "b7ab59c51ba7a5ede14e44c70cf685d1531a3c90b99d1e41bd329427a3c84e89",
-    "built_from": "SERA v827"
+    "file": "FUJ-r4.pck",
+    "bytes": 1693672,
+    "sha256": "cd4b308c06eb0381a66c13060be1d0b5ace1006655d4daff8b3268ca80a9f31a",
+    "model_sha256": "edbb5f3aa26001019c1d5c995a505df1fa7813ecb57afe6fc0e89bc20644f367",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1374,11 +1400,11 @@
    },
    "search": "LPS Lapis らぴす 瑠璃 るり 青い結晶 クリスタル 青 白 ドーム 耳 翼 バインダー 刃 瑠璃機",
    "pack": {
-    "file": "LPS-r6.pck",
-    "bytes": 1168868,
-    "sha256": "b9338cfdf43cb7bc6894c3a6e2f07d9cd2b84a83eac3644c7bc967a1e7c11fe3",
-    "model_sha256": "42c2c2c45a332977988bd0413f9fb6662b7b1c01c2e346c133192008e0eeebf5",
-    "built_from": "SERA v827"
+    "file": "LPS-r7.pck",
+    "bytes": 1860156,
+    "sha256": "cbe489d61e8cb3ac67b0c5772bf1f6b2492eaf64f616d95f38440911fa37e6d5",
+    "model_sha256": "29aaaaf1af200aceda96660d93286ba9144cbf434ea8c720f851e3a61dc9f3c4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1401,11 +1427,11 @@
    },
    "search": "SHR Shrike もずき 百舌 もず 流線 黒 ガンメタル 灰色 角 配線 骨組み 細身 鳥",
    "pack": {
-    "file": "SHR-r4.pck",
-    "bytes": 2887204,
-    "sha256": "6d4ddab178b5c882e43fd9b598685562875f895fe4a981d1b0d0e32e778b8f11",
-    "model_sha256": "cde03f42a27f528af9c86c60a87b946cfaa51440929c72fdb36478108a1ecaeb",
-    "built_from": "SERA v827"
+    "file": "SHR-r5.pck",
+    "bytes": 1958196,
+    "sha256": "869a86001594341306cc1c197bd2e0283dc784155d296c5848aa3cf05fd6b023",
+    "model_sha256": "655a28d13130703c5f3f51be921b124cfeb7c9f10b173704d96036da72059adf",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1429,11 +1455,11 @@
    },
    "search": "LNX Lynx りんくす 山猫 白 細身 流線 翼 角 青い目",
    "pack": {
-    "file": "LNX-r2.pck",
-    "bytes": 3572328,
-    "sha256": "b7cbf54623e9b0586e1fd6ece3483daa587389dbb076ed2018fd78142085c618",
-    "model_sha256": "b7cad8d5160907d126c5a12bf7248bb0d20625966bf7eefd2319de8a8de9617c",
-    "built_from": "SERA v864"
+    "file": "LNX-r3.pck",
+    "bytes": 3758484,
+    "sha256": "0074835a9cba3a39ce8ac08587227867d2649a32247fc5c99338cea416fbf4e8",
+    "model_sha256": "8c8df4026a38f34c5f4a42f5e962b0f3d71311515a063da51e67d5db0c9a72ef",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1456,11 +1482,11 @@
    },
    "search": "GRN Granite ぐらないと 花崗岩 重装 厚い 灰色 橙の目",
    "pack": {
-    "file": "GRN-r1.pck",
-    "bytes": 2112280,
-    "sha256": "4adbfbcf51a96f65bce06476efdad595c8603084731f46f349d2704a61b04e22",
-    "model_sha256": "1abd4d6f6403a56d24bc6df38d493d9c8a8380bcfcac33b2aead773382e99383",
-    "built_from": "SERA v853"
+    "file": "GRN-r2.pck",
+    "bytes": 2153844,
+    "sha256": "46e8becddefdd78987d9af50b8d2095d9a211e7db242912b6fdb24c6b6facc71",
+    "model_sha256": "adab1fba45626ed878368d9a9639c9be19e8f323919cddd2e92b934a5021946d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1484,11 +1510,38 @@
    },
    "search": "CRW Crow Yata やた 八咫烏 からす 烏 黒 羽 マント 緑の目 角",
    "pack": {
-    "file": "CRW-r2.pck",
-    "bytes": 2056332,
-    "sha256": "2deda2a95f55820f98d9e267a0b691077ca780addde526319154ad2632b3150a",
-    "model_sha256": "9829f83366be6de86d3d7af27aa71b22e77ac2a4e4b44ff2728f16feb41a8efb",
-    "built_from": "SERA v864"
+    "file": "CRW-r3.pck",
+    "bytes": 2159800,
+    "sha256": "ead6a45be81a61679ba5131b2d520cb61445fc3484a3870064600dfe7bda964b",
+    "model_sha256": "eb03be385a5dca90a0ada230ee948ff2160bf2712266b3c2870024001db68b66",
+    "built_from": "SERA v967"
+   }
+  },
+  {
+   "id": "FLR",
+   "name": "フレア",
+   "kind": "player",
+   "state": "done",
+   "game_name": "フレア",
+   "parts": {
+    "head": "H58",
+    "torso": "T56",
+    "arms": "A56",
+    "legs": "L57"
+   },
+   "game": "登録済み（装備して遊べます）",
+   "note": "白い装甲を重ねた流線形の機体。頭部、胴部、腕部、脚部を個別に表示できます。",
+   "studio": {
+    "machine": "flare",
+    "parts": true
+   },
+   "search": "Flare ふれあ",
+   "pack": {
+    "file": "FLR-r1.pck",
+    "bytes": 1765860,
+    "sha256": "50356eb48374712dd431026480a4972cdb73d403d588631cb2cff2b859fba6d9",
+    "model_sha256": "51d27d0874d8a79fe39158e0152f899a6028eba77969b49b2d46a04e7be41d00",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1649,11 +1702,21 @@
     "machine": "kite"
    },
    "pack": {
-    "file": "KITE-r3.pck",
-    "bytes": 2034716,
-    "sha256": "0e61c5ac3f4ae1dcc325ff2c1c5fc356bb7846fdcb79384599d9cfa129fd99e3",
-    "model_sha256": "3efe702cd057792e6077ce55998d61a3364b7fb8f894d9589d03c7120c2f29c3",
-    "built_from": "SERA v642"
+    "file": "KITE-r4.pck",
+    "bytes": 3973844,
+    "sha256": "63435ad2efb2e50af234c0d0fad2221e9d8fca2cd813c341fa402f1292e68827",
+    "model_sha256": "6f9af0a85df71f66571d67e58d8ca20d18b2576fb465ae74e498433ba5bf16df",
+    "built_from": "SERA v967"
+   },
+   "high": {
+    "id": "KITE_HI",
+    "pack": {
+     "file": "KITE_HI-r1.pck",
+     "bytes": 6278636,
+     "sha256": "2b5f6d39b3f0a395ec2a40a2e1e6e7e9ca5f85a9f554ddc1f87d616f7a61a8ab",
+     "model_sha256": "fa3d90f5c92bdf87b4e4ed5e7ef401951990325355cb173d318043b649948ccc",
+     "built_from": "SERA v967"
+    }
    }
   },
   {
@@ -1724,11 +1787,11 @@
    "note": "履帯で進む、全長およそ80mの重機。よじ登り、砲台と頭を壊し、荷台から内部へ入って、奥の核を壊す。厚い鋼板の傷、くぼみの汚れ、雨だれ、泥はねまで描いた形で、下あごの前歯は縦長の刃（本編 v897）。ここでは、ゲームで離れて見る時の段の細かさで表示し、ゲームで映らない反対側は、映る側の形で埋めてある。アプリ706の更新318で配信。",
    "search": "MEGA MACHINE mega めが 巨大 重機 履帯 ダンプ 黄色 登る 核",
    "pack": {
-    "file": "MEGA-r2.pck",
-    "bytes": 28564632,
-    "sha256": "db83eadcd7148408530253b37a87d5be7c4e0f7ffe9e8c5d24381cccb88fd61f",
-    "model_sha256": "b7aa426280882fa8e0e574c63f59ab87dce9a69f6f2f66eaf2deae7dc3dc8c1c",
-    "built_from": "SERA v897"
+    "file": "MEGA-r3.pck",
+    "bytes": 28774440,
+    "sha256": "1b8771c66b2761734a6fe90fe02883bfaf2ceaedcebce1df8b9a551f1c92c49d",
+    "model_sha256": "13c55390eb996e9549aa60a489621567dae228d2ae2c58212a5ebf6f5bb874cd",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1779,11 +1842,11 @@
    },
    "search": "Quad 四脚 多脚 戦車 灰",
    "pack": {
-    "file": "QUAD-r5.pck",
-    "bytes": 2484860,
-    "sha256": "743c8330d2047d7db8aae3ebc5ac893260b03714d5af77763fb97bc04d0e03f1",
-    "model_sha256": "014efdf65d7edbf4a37fe4108c22c723235b10aa72f58d133b9e4301c100e800",
-    "built_from": "SERA v672"
+    "file": "QUAD-r6.pck",
+    "bytes": 2507844,
+    "sha256": "2953d67bd8fd32d1bdff3b1d711f07d141ec43f22590767e0d8d25eaf520daaf",
+    "model_sha256": "dbf912b09dd0aecd71f08085a5daac3e40e331fac6da9665aa1717ff06ac63ae",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -1798,11 +1861,11 @@
    },
    "search": "Quad Type 2 四脚 多脚 戦車 緑 クアッド タイプ2",
    "pack": {
-    "file": "QUADTYPE2-r2.pck",
-    "bytes": 4060588,
-    "sha256": "92d558e5db4c7e129ee4305d28d57ee88f1d02ca49671fe09e761fc0b336626c",
-    "model_sha256": "838534af0ec02ab0c41ae5b5e82fb692bf34663c8d0976290a70e6be57707871",
-    "built_from": "SERA v672"
+    "file": "QUADTYPE2-r3.pck",
+    "bytes": 4060916,
+    "sha256": "7c12f89fec46d9df461c8fc71e4d440de569dc9f4fd7d102df9285005fd67459",
+    "model_sha256": "3b2bbb49608ffa88de539fc84a84618f842935596a8c441ecbae069ed3dccc66",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2146,6 +2209,66 @@
    }
   },
   {
+   "id": "DREADNOUGHT",
+   "name": "ドレッドノート",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ドレッドノート",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "左右の連装砲を展開して戦う二足歩行の重機。",
+   "studio": {
+    "machine": "dreadnought"
+   },
+   "search": "Dreadnought RENSO 連装砲",
+   "pack": {
+    "file": "DREADNOUGHT-r1.pck",
+    "bytes": 2020068,
+    "sha256": "3a5b3f5e47116db9a73b004ad73d447d27ad04ad4ea378114fd62d44a3a310fa",
+    "model_sha256": "ebf24c90f949b52bf7f11011f1c42dfece3058bc80090417c3ee10d5975fec65",
+    "built_from": "SERA v967"
+   }
+  },
+  {
+   "id": "DOWNBURST",
+   "name": "ダウンバースト",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "ダウンバースト",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "左右の送風機で浮き、背中の巨大送風機を前へ倒して風を送ります。",
+   "studio": {
+    "machine": "downburst"
+   },
+   "search": "Downburst 送風機 浮遊",
+   "pack": {
+    "file": "DOWNBURST-r1.pck",
+    "bytes": 3493728,
+    "sha256": "7969fe2c26c18cdee36dcab5f83581c34863239ebafca523686f5eff50721b73",
+    "model_sha256": "59b38e386a70875ed1c4502082945df9394f8c7796f31d4627ffc627ba2610e1",
+    "built_from": "SERA v967"
+   }
+  },
+  {
+   "id": "QUADOUTRIGGER",
+   "name": "クアッド・アウトリガー",
+   "kind": "boss",
+   "state": "done",
+   "game_name": "クアッド・アウトリガー",
+   "game": "登録済み（ゲートから戦えます）",
+   "note": "二つの車輪で移動し、四つの脚を地面に固定して砲撃します。",
+   "studio": {
+    "machine": "quadoutrigger"
+   },
+   "search": "Quad Outrigger QUADTWIN 二輪 自走砲",
+   "pack": {
+    "file": "QUADOUTRIGGER-r1.pck",
+    "bytes": 1996660,
+    "sha256": "39fca21839eb7d909dc86f8b39f8603a56f002f71859ce1c095e4af9d6f988e2",
+    "model_sha256": "ce6377a15b44c95cf1bb39b195f9cf12cbfe09faf35fbdc487831b87f537a2a6",
+    "built_from": "SERA v967"
+   }
+  },
+  {
    "id": "TARGET",
    "name": "ターゲット",
    "kind": "npc",
@@ -2179,11 +2302,11 @@
    },
    "search": "刀 日本刀 katana 鞘",
    "pack": {
-    "file": "WR03-r6.pck",
-    "bytes": 804972,
-    "sha256": "930350883f4c2fd57ebb99b3d4458a1b069ee20f94ee5cb5895b81d6c8f12c54",
-    "model_sha256": "d7b33d00ad8027752457a657a03953ecec62abb7b16a6eab843220325f5b1510",
-    "built_from": "SERA v827"
+    "file": "WR03-r7.pck",
+    "bytes": 813140,
+    "sha256": "e58be465d05e95672d9049a734d91c0e502edcd2d9820e48f2f7e4e99bb43ea8",
+    "model_sha256": "9ffad0b02df0dcfc7051632927781b423213ef702ddb31e0d8e3877d0402bbc8",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2198,11 +2321,11 @@
    },
    "search": "片手剣 mechanical sword",
    "pack": {
-    "file": "WR04-r7.pck",
-    "bytes": 805780,
-    "sha256": "2117528595183848700b3f74957346a7a38a7d2dac8225e31084afacef44c554",
-    "model_sha256": "b5bf43ae96470720cfc4857e35485b73adb1c0b395bce49e63b8a105cf4cef6f",
-    "built_from": "SERA v827"
+    "file": "WR04-r8.pck",
+    "bytes": 822492,
+    "sha256": "1c0273cd1424b4fcb5468e91b81d737dade34996bea8fe2b418a0fad53c60017",
+    "model_sha256": "44756930cbb87a7dbbf1d144aa6150a38d06480a8cd2bf3fc04e2077faf5efad",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2218,11 +2341,11 @@
    },
    "search": "両手剣 heavy greatsword フロウ flow",
    "pack": {
-    "file": "WR05-r8.pck",
-    "bytes": 1072820,
-    "sha256": "0e5e490581a623f68a57837efe3be9b4ef7da1786b9856ac58057e7d635f04ba",
-    "model_sha256": "73e998b22faef20fcc6196f16c438c31ab6b7e6d58a2130b92919530b4e38bca",
-    "built_from": "SERA v827",
+    "file": "WR05-r9.pck",
+    "bytes": 1108252,
+    "sha256": "3e09d9b7f69e5bb6cd20b815547b60ed46227b83581660f468708f9cab6f71fb",
+    "model_sha256": "290b9cab8cb32e5e6fd9137aad56b61824231876eb26a5cdca37f8d9f47114f1",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2244,11 +2367,11 @@
    },
    "search": "片手剣 ダンコウ danko 鉈 マチェット",
    "pack": {
-    "file": "WR06-r7.pck",
-    "bytes": 844428,
-    "sha256": "2fb244fad9dd8923b74322fa89c77a7397bb7b79dbbbb114321cce892461c7ad",
-    "model_sha256": "32e1774e4e2539ef2096e6ffeec7e1db74d31aef5d454b4bc5ff4655baa95cb2",
-    "built_from": "SERA v827"
+    "file": "WR06-r8.pck",
+    "bytes": 909396,
+    "sha256": "816a22b6218c5388a3ea999c1d14cdd53d6d482b9fa01d79e1cb46ce83b1279e",
+    "model_sha256": "ff6f8b6edff7842104eb588c1e059ba3c88ce15c067c04c997fc7fa971157d1c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2264,11 +2387,11 @@
    },
    "search": "片手剣 レッコウ rekkou マチェット machete 鉈",
    "pack": {
-    "file": "WR07-r7.pck",
-    "bytes": 851468,
-    "sha256": "3f9b5dba1da0d9d280c31478a3024995af1265cac84a20ad0b6c442548263aef",
-    "model_sha256": "caec03331a10e3f28961fb97295db9f6f40fbe91bcedb8492081c8189ffb3cac",
-    "built_from": "SERA v827"
+    "file": "WR07-r8.pck",
+    "bytes": 916660,
+    "sha256": "514dae63ff35d06a4e5fae4540a5232e09560f8478a6100669f3dec3afb2e66f",
+    "model_sha256": "1305ab76419649265a9a57b1644c96c4357ecbe0cc53532c6d949db6ff8c7310",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2284,11 +2407,11 @@
    },
    "search": "片手斧 アックス 斧 axe ライコウ raikou コイル 銅 白",
    "pack": {
-    "file": "WR08-r7.pck",
-    "bytes": 849484,
-    "sha256": "0dd5566fc29242dc653ad58a676a84b13cce0f09c98f33ca41ead6aa2e2d4da6",
-    "model_sha256": "fb72dd6610a2997da44347dc2ba5b57c296d73ed6d155837cbe4941f5ae8fb07",
-    "built_from": "SERA v827"
+    "file": "WR08-r8.pck",
+    "bytes": 890548,
+    "sha256": "64f5e9bafff4c667ba304a67ada915c143296b1be49ff3221b6dea14d3b6dc14",
+    "model_sha256": "a0cebf247085c79681ce96339bafe2d7a6570010bc3ef18a143deadf4dbc0016",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2304,11 +2427,11 @@
    },
    "search": "片手斧 アックス 斧 axe ヨクコウ yokukou 翼 青 wing",
    "pack": {
-    "file": "WR09-r7.pck",
-    "bytes": 854844,
-    "sha256": "9b9164d6fb5a5602b7c0b05d02bf386c327a23b2ba1f68ba13245cf5b74da4a9",
-    "model_sha256": "01335720d8fb070d3445decdbebb63aa393c5184187421ade833253231c5e628",
-    "built_from": "SERA v827"
+    "file": "WR09-r8.pck",
+    "bytes": 896276,
+    "sha256": "e638ccd0f8fdb50653ca79ace04b0504eb6a6cefde0d28e6af6e1b46ec1051e0",
+    "model_sha256": "4ef5453c180dd0a74051c25ed468e877d5704c4e2f18bcb4b1c7ddc7adc5d882",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2324,11 +2447,11 @@
    },
    "search": "片手斧 アックス 斧 axe サイコウ saikou ハンマー 槌 赤 hammer",
    "pack": {
-    "file": "WR10-r7.pck",
-    "bytes": 854748,
-    "sha256": "68e0048a3c73784192850b8a95d657096c0dfd162438570eadf2d76cc286c054",
-    "model_sha256": "c056f13e8e531755be54b314a1d0fc6884c7e830cf6bc7d20433448d15e9d50f",
-    "built_from": "SERA v827"
+    "file": "WR10-r8.pck",
+    "bytes": 900276,
+    "sha256": "9cf82750e4aa83852356586e69fa55fdb63342ea928602adf46edbb34b2dbf43",
+    "model_sha256": "5a18dc1ea6615cbc649304a6f49121d77921c81e2ce58bb8715a2e165fcc9e39",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2344,11 +2467,11 @@
    },
    "search": "片手斧 アックス 斧 axe ゲンコウ genkou 三日月 緑 オリーブ",
    "pack": {
-    "file": "WR11-r7.pck",
-    "bytes": 840252,
-    "sha256": "b60dce8341ecee6547d42a41609d749f631b80ef84362899b5713b7df0911264",
-    "model_sha256": "9c71db1ef4c8c349d30a2fa1abd65602384ca384e1b5216446e7bd2322e92deb",
-    "built_from": "SERA v827"
+    "file": "WR11-r8.pck",
+    "bytes": 863188,
+    "sha256": "7ede4abc87f8fbb2de2c0e32f498c8f1daa2656b330d71944edd993c2c6e8c42",
+    "model_sha256": "2e23371d8b2e5431e884857fbd9c172e22b6e5b10ee52d7bda33e6b5e2b5b0a2",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2364,11 +2487,11 @@
    },
    "search": "片手斧 アックス 斧 axe シャッコウ shakkou 橙 発光",
    "pack": {
-    "file": "WR12-r7.pck",
-    "bytes": 843564,
-    "sha256": "da891d748e2f62d491bf022e3b94478e50ae584e78027baf3be31b28e073f103",
-    "model_sha256": "7f0705ab914c967d7f844fc915ff4b6e349a16b810bbe2631e143baaa550a816",
-    "built_from": "SERA v827"
+    "file": "WR12-r8.pck",
+    "bytes": 868916,
+    "sha256": "b650c56cf6b877e2c0a5db85c9a795f83acd3bc2471598e8705d4b9107463a78",
+    "model_sha256": "22e216ff21f06bd1bfa917ca7352a5e3e29cc999703eb4e8fc32fda498455c5f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2384,11 +2507,11 @@
    },
    "search": "片手斧 アックス 斧 axe エンコウ enkou 円盤 丸 緑",
    "pack": {
-    "file": "WR13-r7.pck",
-    "bytes": 875820,
-    "sha256": "a5ca039dc07eaabd6d8299fc8c06e5ff15ceafea06cced4c0ef6badc4b1e3fec",
-    "model_sha256": "30b607a9d302b91334be78833623e85f4ec4f6e5239df6173d07c1b499e8d504",
-    "built_from": "SERA v827"
+    "file": "WR13-r8.pck",
+    "bytes": 927348,
+    "sha256": "1070bb93d66a9095dfc77f3cc9ec215d924b904543e4eeac0d691c89e7878edb",
+    "model_sha256": "cfef98c84ece334b0d6fa7ff32bac1e8dfdae6cb1d97ac68ed5496ab5208f6fd",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2404,11 +2527,11 @@
    },
    "search": "片手斧 アックス 斧 axe ココウ kokou 弧 白 軽い",
    "pack": {
-    "file": "WR14-r7.pck",
-    "bytes": 834540,
-    "sha256": "d35a5e60a9e40219cc0adc4f6bb2c9d6c4c7677899adfa5b8605e3fed18ed51a",
-    "model_sha256": "d60eea8ec27dcd79963c270cd72f2789d6146a2901e57a63f27eac7d9153cc96",
-    "built_from": "SERA v827"
+    "file": "WR14-r8.pck",
+    "bytes": 906932,
+    "sha256": "63316359e8c7a4dd4d56d8c21818344bb014469e9cca1bff30b0fd618682e80b",
+    "model_sha256": "89afb43cff2a82f85914bb9ad914d0f7dbc7a978500f854ceb498b4671f575d3",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2424,11 +2547,11 @@
    },
    "search": "両手斧 両手武器 斧 axe greataxe heavy ソウコウ soukou 両刃 紫 double 大型 フロウ flow",
    "pack": {
-    "file": "WR15-r9.pck",
-    "bytes": 1047036,
-    "sha256": "6de6b6aa44258f72c8a29ff9d40e4a5bfa54b6e419712931361294acad9a7b12",
-    "model_sha256": "c99fe975388d979d162527d020d3570d5284a2fed472dc2bca9b61b57320c3db",
-    "built_from": "SERA v827",
+    "file": "WR15-r10.pck",
+    "bytes": 1086292,
+    "sha256": "1f45162fee374b4f0b93e044562a9d1ecd706143821442b43acd165a7f11ee6b",
+    "model_sha256": "e495cf9fed8090b12a6db1139bea99cd998328b41f477287836dbae7e3c3a424",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2450,11 +2573,11 @@
    },
    "search": "片手斧 アックス 斧 axe フンコウ funkou 噴射 橙 ブースター",
    "pack": {
-    "file": "WR16-r7.pck",
-    "bytes": 853980,
-    "sha256": "ad43a09f991d768a36ce1151e1d8ef51893a73ea875555600cead0d009a2aaf7",
-    "model_sha256": "14ea9e5ac7942bdabc58931d9bd2357014d6e3ec0483c19f49df56834d062b2c",
-    "built_from": "SERA v827"
+    "file": "WR16-r8.pck",
+    "bytes": 891028,
+    "sha256": "060d1fcdcca843771a8eacfd665ced00b52c45ac68257c46dc6633a846780756",
+    "model_sha256": "826627547d847a548dd3fce8b9cbb8b320af085701a36846970c604391717298",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2470,11 +2593,11 @@
    },
    "search": "片手斧 アックス 斧 axe ガコウ gakou 牙 鎌 紫 scythe",
    "pack": {
-    "file": "WR17-r7.pck",
-    "bytes": 844332,
-    "sha256": "454519ca865d1b4cbfb873b54d9e6979b109131e5f15b1ddc1af34b4b67a1f35",
-    "model_sha256": "59e844d73d0332630af6ad437387789b1f6533abeaf1d56dc19dfbcb82b29f48",
-    "built_from": "SERA v827"
+    "file": "WR17-r8.pck",
+    "bytes": 890452,
+    "sha256": "b3470aea65a17e77554d83435393385de20fef3f66df5ae2f3bf7d821953e483",
+    "model_sha256": "7d616705693d7b77d434bd979e2e09b6d6a62027907958247bbbca2fd7c142e3",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2490,11 +2613,11 @@
    },
    "search": "クロー 爪 両手 claw ショウコウ shoukou 結晶 白 琥珀 三本爪 crystal",
    "pack": {
-    "file": "WR18-r5.pck",
-    "bytes": 632548,
-    "sha256": "0395ed6482b139386740bf3cc028e8c82a01b1fd777252bbe5191c0139230ef4",
-    "model_sha256": "14699792c0aca77897e3cfabc3378bbd61cc7eae788c4396e36cc289e9add13d",
-    "built_from": "SERA v827"
+    "file": "WR18-r6.pck",
+    "bytes": 628380,
+    "sha256": "8c02e28e770a4bee293512abe926ddd0994489f72cb202ce3f5288dc8191a20d",
+    "model_sha256": "4cea63a3f5f90f199f7c58ba2dec993e53994e5c14f65f1e41f753c280beda6c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2510,11 +2633,11 @@
    },
    "search": "クロー 爪 両手 claw アコウ akou カラス 鴉 紫 羽根 raven",
    "pack": {
-    "file": "WR19-r5.pck",
-    "bytes": 742628,
-    "sha256": "630b82dd5f9cf725fb7e2508f7029a431252f84dbbcec4f2da86bf3125b00a8d",
-    "model_sha256": "f42ab3422120385da0c84213626b41096287b264db3d9bd5fc96ff49c771c2a6",
-    "built_from": "SERA v827"
+    "file": "WR19-r6.pck",
+    "bytes": 740860,
+    "sha256": "7ebf24718ae68409c17422b05aa9146a941f907a2dd2afd88fef5eb98b911e89",
+    "model_sha256": "90eb755842188e2efe247e64d040f01897821b9424989028db15a6a5aeb8e002",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2530,11 +2653,11 @@
    },
    "search": "クロー 爪 両手 claw ドウコウ doukou 目 瞳 五本爪 eye",
    "pack": {
-    "file": "WR20-r5.pck",
-    "bytes": 668500,
-    "sha256": "75f5f8726d4e0f56a67b7d01f1806bf4e68320f4734de70442df850d362df5f9",
-    "model_sha256": "cb586c35a12c85a3349bb2d9f2e4ede54d1af1c4727374190e55b2d7fa622a7c",
-    "built_from": "SERA v827"
+    "file": "WR20-r6.pck",
+    "bytes": 664732,
+    "sha256": "03b7148c6802af547be1823a3d221897da7a88aab2c515ab15583dcd60780f0d",
+    "model_sha256": "9600711c13be3ab8104ac077351f6c1aed56b94f4e78f52de76e22f35805931f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2550,11 +2673,11 @@
    },
    "search": "クロー 爪 両手 claw ユウコウ yuukou 熊 橙 オレンジ 四本爪 bear",
    "pack": {
-    "file": "WR21-r5.pck",
-    "bytes": 690116,
-    "sha256": "19c14639c55cc4bda783b8a16fd344f372a8dd3968605de0a34069732f4d20dc",
-    "model_sha256": "10d22b8853e78beba3050572e9dfc2243389fd7803094f4f06c9aa3dece3c1b7",
-    "built_from": "SERA v827"
+    "file": "WR21-r6.pck",
+    "bytes": 688796,
+    "sha256": "683b9f1f8f17cb38406f4ca52a7104fd55a36dc6343bcc425185e88f3ac7b038",
+    "model_sha256": "7f30362a3229b4665c4932bfa23af12d532ba22ab3c52227ecf0fc5832a46212",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2570,11 +2693,11 @@
    },
    "search": "クロー 爪 両手 claw シュンコウ shunkou ハヤブサ 隼 青 大爪 falcon",
    "pack": {
-    "file": "WR22-r5.pck",
-    "bytes": 638004,
-    "sha256": "b8f0d569f28bb52fc274f6a7778a3d3a14d1240d6dffde4383fb13155d4d4535",
-    "model_sha256": "cf6ca7c2018abcc17da3d75464baa9e44a1ed420079ee97225a6bc0922fb23ef",
-    "built_from": "SERA v827"
+    "file": "WR22-r6.pck",
+    "bytes": 636572,
+    "sha256": "2255080084597201cda99043fa2a008fdb4b7d577d009a36eef244df582ae8e0",
+    "model_sha256": "d6bb79e483b566b564ea726106aa7bee1ad1e8e061539fe0a23f46d28b3a4bbc",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2590,11 +2713,11 @@
    },
    "search": "クロー 爪 両手 claw ガイコウ gaikou 骨 髑髏 五本指 skull bone",
    "pack": {
-    "file": "WR23-r5.pck",
-    "bytes": 778180,
-    "sha256": "6aec589d7849146c879af459ad8aeb858df4f60ff93b86cccc7fd102605505de",
-    "model_sha256": "5bb6fcd81c3b7f99538aacfd5b26d02a2f9caf6512c812bb5ef9b6d2db08189a",
-    "built_from": "SERA v827"
+    "file": "WR23-r6.pck",
+    "bytes": 788892,
+    "sha256": "82b962083f99c84f8e7cb6e80d7870dd1c66039b4d3a33ffd252e3cba591fb44",
+    "model_sha256": "bf692eeae5c7f9b9fe17fad90acee3733f83685d451b7316151bb75268c1c435",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2610,11 +2733,11 @@
    },
    "search": "クロー 爪 両手 claw コウコウ koukou 鉤 赤 二本爪 hook",
    "pack": {
-    "file": "WR24-r5.pck",
-    "bytes": 719108,
-    "sha256": "fa561bf193b6e46b3c90a6760b772074267891edd6ad8df10d231967e67382cf",
-    "model_sha256": "247c5189afc0c0afbbb0d7a268b094824f0df5f31bf524474842a91e8900db87",
-    "built_from": "SERA v827"
+    "file": "WR24-r6.pck",
+    "bytes": 723580,
+    "sha256": "c5c50ef8f74156c84f79b828e90f15b23d62820ff5959fdcc6df3bd515e13882",
+    "model_sha256": "e90a871703c80ee4ade8a97472ae7a46e013f0489b158a930910b3be59c8a042",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2630,11 +2753,11 @@
    },
    "search": "クロー 爪 両手 claw ソウコウ soukou 操り 人形 五本指 puppet",
    "pack": {
-    "file": "WR25-r5.pck",
-    "bytes": 769844,
-    "sha256": "5fd4b610742d407574f3219fba283315bc6dfe982b7bc6f788c44098011212fe",
-    "model_sha256": "415bedf836787d249d0ba439013e39e93b7a8766381127f2120aca7128086c7c",
-    "built_from": "SERA v827"
+    "file": "WR25-r6.pck",
+    "bytes": 775356,
+    "sha256": "109f3c78e76941a292d39b7ebc411423b63cddbda94a3d5f2a08b659353f1305",
+    "model_sha256": "267ec72ebbf302cdfbb8dc11623e1d2064b12c4db3eba45548bf13b037d891bf",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2650,11 +2773,11 @@
    },
    "search": "クロー 爪 両手 claw ヒョウコウ hyoukou 氷 水色 青 五本刃 ice",
    "pack": {
-    "file": "WR26-r5.pck",
-    "bytes": 668516,
-    "sha256": "8b3cfc7dbe194ba19a8be46d3e4d096fee653bb49c1822840b023c94eae23892",
-    "model_sha256": "55deb5762afc05aacf530f4a9130082825380ab1b60726bf44f6a26a72712fd5",
-    "built_from": "SERA v827"
+    "file": "WR26-r6.pck",
+    "bytes": 666684,
+    "sha256": "1f223e2d154ff44905e365164aa921c9f12efde76af774901a5d93bcfa8cbc23",
+    "model_sha256": "3f17eb994ed688b537459ffb4c11e9278b6bdc2fee630777612ed422a8f698fc",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2670,11 +2793,11 @@
    },
    "search": "クロー 爪 両手 claw シュウコウ shuukou クワガタ 鍬 角 stag beetle",
    "pack": {
-    "file": "WR27-r5.pck",
-    "bytes": 622580,
-    "sha256": "5a7e33b4c88981ef5d342827af5ee38a0a0dfc8add52c2847d34eee33570d2eb",
-    "model_sha256": "89c7716c2156f07a3b501561c0319040a2741dc867727f59f3e3b12e34999166",
-    "built_from": "SERA v827"
+    "file": "WR27-r6.pck",
+    "bytes": 619356,
+    "sha256": "bdd8d5da3e851b486d9996a126a666268cc9bcbea3b66f5bba953e89b79d31af",
+    "model_sha256": "4b0f6fc69567847a1b105c2a874230480b743a60944230775bcf379d9757ead1",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2690,11 +2813,11 @@
    },
    "search": "ランス 槍 突き lance spear アストラ Astra 星 セイコウ seikou 星鋼",
    "pack": {
-    "file": "WR28-r8.pck",
-    "bytes": 1814836,
-    "sha256": "a750951dd8bed106ebbaebc06bd2819bd708432df05f74a9779d614b0393172d",
-    "model_sha256": "6110a018b0e08ce47c4b3137b83540496fe51abb07579911336d9bc9db614526",
-    "built_from": "SERA v827"
+    "file": "WR28-r9.pck",
+    "bytes": 1824700,
+    "sha256": "96e4fc6583ffa73ce4b80a34222ac156f76465e43c044abc76120920a25afff2",
+    "model_sha256": "2aa4e3abe31fd1a670bbc4df0151b4aa4ffc0552ac36da3161b4caf69d1ec5a2",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2710,11 +2833,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade リュウコウ ryukou 流 反り 細い 銀 黒",
    "pack": {
-    "file": "WR29-r7.pck",
-    "bytes": 901548,
-    "sha256": "4c1fde14ca0f31817808dcdbcf27ba87a9a7a898ba7c13ff672cd13ec35cd3e6",
-    "model_sha256": "81e77cf82a208c2f0d312bb6fe166a09c096bccf0be9cf823eae1b989fc3ddea",
-    "built_from": "SERA v827"
+    "file": "WR29-r8.pck",
+    "bytes": 923732,
+    "sha256": "5580cde5a26667a8e7ec5fa0753930f92c7e8705cbd74bd900c8c3c921789fc8",
+    "model_sha256": "53f1e8dda0b86dec561d588091568faa4f00bd80e4b28777ac2fe059c49d7a87",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2730,11 +2853,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade ゴウコウ goukou 剛 直刀 幅広 重い 銀 黒",
    "pack": {
-    "file": "WR30-r7.pck",
-    "bytes": 903644,
-    "sha256": "232b50b9ea3d4d95add1fa8bd6ed017c0bddfec1f36d139bf57637a062fd1379",
-    "model_sha256": "8b779538620577edfbbdb309d87aecacc5411a589a4cfb6cd9bbefbd4ed0cec2",
-    "built_from": "SERA v827"
+    "file": "WR30-r8.pck",
+    "bytes": 925268,
+    "sha256": "ac6fc9efa7532f0e262bd6a37afb72705d6d18d7f7fdc36fd0d02756ff49d858",
+    "model_sha256": "3409ed277e9c4f5aba84a2a67cf68f74d223b73c9c09fc3a89abfdee50ae241c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2750,11 +2873,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade エンコウ enkou 燕 針 細い 軽い 銀 黒",
    "pack": {
-    "file": "WR31-r7.pck",
-    "bytes": 899308,
-    "sha256": "a2014244b3e083a147dbbcce71557cce967401bd811b4efaecff3433eedd55d3",
-    "model_sha256": "abc8300285a42a98c99478a79a835a518e37976270651dd8de6ea2d5a5c1880e",
-    "built_from": "SERA v827"
+    "file": "WR31-r8.pck",
+    "bytes": 916916,
+    "sha256": "7161906f4743edaaaad19e6381045e4604757f4b5285511fda87758d0f8d8ca5",
+    "model_sha256": "d55616703222b8e4cf0e0b1eeb0b619a53ae6603b25083b143743e9be187f04c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2770,11 +2893,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade カイコウ kaikou 廻 円盤 窓 銀 黒",
    "pack": {
-    "file": "WR32-r7.pck",
-    "bytes": 925468,
-    "sha256": "d3728259d0e8ed8b3bea75766c7bec6f91cac85773c60cdca9cb8f69e5339a98",
-    "model_sha256": "b589c9e02093e3e252222362d66bb5de86379f71676abffae56e25887602b430",
-    "built_from": "SERA v827"
+    "file": "WR32-r8.pck",
+    "bytes": 948532,
+    "sha256": "925ce8009c543c46d4ebc75645cdb3f65ab4721f605d72322b20dd1cb35260eb",
+    "model_sha256": "78d260b116b504753aea1fe69cb3e6a41752965d6c60b26f91a3cbca50dc03e8",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2790,11 +2913,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade ゲッコウ gekkou 月 銀 黒 幅広",
    "pack": {
-    "file": "WR33-r7.pck",
-    "bytes": 895180,
-    "sha256": "bee4c771bc1b93d443e17ab84ee883882fe967564609c9ee765bf752c792e468",
-    "model_sha256": "75087951a9f7e0469bcbaca7f5fc074996f1134d9aa02d0b89573f362d6ce3f6",
-    "built_from": "SERA v827"
+    "file": "WR33-r8.pck",
+    "bytes": 911828,
+    "sha256": "470ec4c2d11da2db12f86612615286c15f852c85eb1fbaf630a05f32b7b4ba06",
+    "model_sha256": "d6b1d979c1c37f9c532ae14e44ad8cac294d379344e2bb86c273d61871169661",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2810,11 +2933,11 @@
    },
    "search": "レイピア 細剣 突き 剣 rapier sword センコウ senkou 閃 銀 紫 椀",
    "pack": {
-    "file": "WR34-r5.pck",
-    "bytes": 939604,
-    "sha256": "e80f1b918065585d61e86c41b0a63e534c6d6152e063b68fa01e5c7fe30e1c68",
-    "model_sha256": "a6e97e22b159cda0dac7792a023793fed644238f78073d605b87c46e48d80779",
-    "built_from": "SERA v827"
+    "file": "WR34-r6.pck",
+    "bytes": 960988,
+    "sha256": "ca15370ee45e439ada3e2e82c2c727e041cb67504ada33a829bf525c0e0b4e59",
+    "model_sha256": "0b9a673833747ca32e76a0b1ceea1df2e063f033c3219899834ba786e3ad55e4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2830,11 +2953,11 @@
    },
    "search": "レイピア 細剣 突き 剣 rapier sword テンコウ tenkou 天 天球儀 輪 青紫 金",
    "pack": {
-    "file": "WR35-r5.pck",
-    "bytes": 912980,
-    "sha256": "e9bd348ea6ffbd97a42e78b2e6e15e3659edf4ba3b422286311ba0d61de89621",
-    "model_sha256": "128864adc7fcc9a03eca0e1bd618c78da3d597e676f28707f3f403e02921374a",
-    "built_from": "SERA v827"
+    "file": "WR35-r6.pck",
+    "bytes": 922140,
+    "sha256": "f211177b2a2f105da09822b54bcef46ad7937c5fe7d01e8bd59128096ffd4600",
+    "model_sha256": "0b5b6c0895a77954a329bb2984f9005309a68aa2e982c9c76de944f83ff847d2",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2850,11 +2973,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade シコウ shikou 獅子 ライオン lion 金 緑",
    "pack": {
-    "file": "WR36-r7.pck",
-    "bytes": 942292,
-    "sha256": "a34281cbf261bf5325790c0ef8e7b3a14b5b13472795d14620c1a8c469fa56b4",
-    "model_sha256": "812aaf2f2a9e00700561356c3e7ea2af7c9e0bd931d2339e8919b55825697ed6",
-    "built_from": "SERA v827"
+    "file": "WR36-r8.pck",
+    "bytes": 954044,
+    "sha256": "1e618211fc4b81eafff6e475b32dcd3b016de654403d29ad20a0941236d6d4b8",
+    "model_sha256": "af7ddc695f69992e7a1d0b3f46831c26a778eb2dfd3165fa35e40bbbae72f43a",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2870,11 +2993,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade リュウコウ ryukou 竜 龍 ドラゴン dragon 波 フランベルジュ 赤",
    "pack": {
-    "file": "WR37-r7.pck",
-    "bytes": 1062148,
-    "sha256": "3a34c7bde26a7efce927ae4a84d456a85ece434733a892142b0d1450f31efb67",
-    "model_sha256": "7e69081da46a646f261ff3a14e438ee5eaf89b12bb89dedd1e728ae09791a67c",
-    "built_from": "SERA v827"
+    "file": "WR37-r8.pck",
+    "bytes": 1072316,
+    "sha256": "144e261f167701ef6859dda880e8ddc54580cd6390b0c3befdc8cbc2aee88ef5",
+    "model_sha256": "eb54be59ef4044163b1ca3e1834b38c7bd7945a46d5fdf4f09887efd2abc433f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2890,11 +3013,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade トウコウ toukou 塔 大聖堂 cathedral 窓 青",
    "pack": {
-    "file": "WR38-r7.pck",
-    "bytes": 991380,
-    "sha256": "0e11308f1d8b971586779c5609952b2b11a47036f6be002a20bcfca920e8cb23",
-    "model_sha256": "7fa5313f9e6880071c3145ed643067db11ec34a7f3b3086d710f36a6a613fd92",
-    "built_from": "SERA v827"
+    "file": "WR38-r8.pck",
+    "bytes": 1000860,
+    "sha256": "631ca2d02cfcb85e58574f889d56759174e73bad4d92e406da0f21177ee88e50",
+    "model_sha256": "6327674f38497b8cda19e79c6fca091551e3e4bec7faaca0bf8c77120ad448c0",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2910,11 +3033,11 @@
    },
    "search": "片手剣 ブレード 剣 曲刀 サーベル sabre sword blade シュウコウ shuukou 鷲 eagle 枝 反り",
    "pack": {
-    "file": "WR39-r7.pck",
-    "bytes": 1010452,
-    "sha256": "dba2c9af52918f307de6d86d8364d58e931c04ef5c45874b8bb54eb8b679fe8e",
-    "model_sha256": "002a27b1a1f499b8e836ea5b89ca45ba4f0aebc5800d7af42e6593ed9ad4a89c",
-    "built_from": "SERA v827"
+    "file": "WR39-r8.pck",
+    "bytes": 1035932,
+    "sha256": "8c73b63851c56328adeaa28588e58df334c4faed0dcef08fb6690bb435b55ea0",
+    "model_sha256": "9bb93098cc2297ee6b5f8afdf3ac27c3be9d60a51d973833a971d4bf14eca351",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2930,11 +3053,11 @@
    },
    "search": "片手剣 ブレード 剣 sword blade ヒョウコウ hyoukou 豹 leopard 籠 緑",
    "pack": {
-    "file": "WR40-r7.pck",
-    "bytes": 1013588,
-    "sha256": "54701736fa1f578b414efc23ad27c6dd45c806ef3f1395af5e60cf35c5906d6a",
-    "model_sha256": "38ef62ea714261f49183cb779ecf89ac6f4f387ca98c225df1b35defca671b5b",
-    "built_from": "SERA v827"
+    "file": "WR40-r8.pck",
+    "bytes": 1039964,
+    "sha256": "5771732c5aeca8b5e416c7cc43a84d8126d99efd13a0d1f08fb3a2784ecf2b46",
+    "model_sha256": "843ae99a6f9c97d156d8f0c608fc6dac25421ceba3e4ac3becae242695bca4a0",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -2950,11 +3073,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ホウコウ houkou 鵬 翼 舵輪 機械 大型 フロウ flow",
    "pack": {
-    "file": "WR41-r8.pck",
-    "bytes": 1123796,
-    "sha256": "dbcbcaf53bf9d6e9f8edd2c683b97a3a48259538a1141b05ea13a345c6b75f46",
-    "model_sha256": "9a5b57b056a14abdbae689b0b825494a6ea80c72dd7ab54d1fbb3accaae30258",
-    "built_from": "SERA v827",
+    "file": "WR41-r9.pck",
+    "bytes": 1160732,
+    "sha256": "ab72309df7a4b88468ef91a0a14aa7be5aab304ec48f3f05b34788fef2c2bbb4",
+    "model_sha256": "494d12a67c4d34212d6512cb15c30b8aa9bf2bbab8f122a3f378ea24843d9b3c",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -2976,11 +3099,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ロコウ rokou 炉 火 四角 大型 フロウ flow",
    "pack": {
-    "file": "WR42-r8.pck",
-    "bytes": 1195828,
-    "sha256": "53d37c2f84fa0aa17d3ba013b8a09e52dfbfbcd1bcd25afec4d2f7112f8270aa",
-    "model_sha256": "69b6aa4009df20579cd21eda8fc7cd39e589f2f7bcaef07a550f9fc0fd169741",
-    "built_from": "SERA v827",
+    "file": "WR42-r9.pck",
+    "bytes": 1237244,
+    "sha256": "97646a0bc7bab93d79dba1f6830481c9a59bc97fb0958f99d7a7a2b90946836b",
+    "model_sha256": "294e0bb7b898c722788492dbaa228078679b895bb892d55111fc2835a510d44d",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -3002,11 +3125,11 @@
    },
    "search": "両手剣 両手武器 大剣 剣 greatsword heavy ショコウ shokou 曙 光 銀 金 装甲 大型 フロウ flow",
    "pack": {
-    "file": "WR43-r8.pck",
-    "bytes": 1122420,
-    "sha256": "e1e76420e8ad102f66c1612c4758110f072a6b89a59e32a54aa97b092f445994",
-    "model_sha256": "62163602265385ea849c749e2e2e9c8db5c49840ba124ebf1c8b7a51e576edc7",
-    "built_from": "SERA v827",
+    "file": "WR43-r9.pck",
+    "bytes": 1176636,
+    "sha256": "735baee01936d31da13d6c0a8d7af6bdf22ab3fa126720744f6808e174553198",
+    "model_sha256": "e7b58c96314c107560d02f8b70ad0163c8794832981251ba7e3f4c473e5e468c",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Heavy_01": "9bbec6256ce8",
@@ -3028,11 +3151,11 @@
    },
    "search": "両手槌 両手武器 ハンマー 槌 hammer maul heavy ゴウコウ goukou 轟 噴射 ジェット 白 紺 大型 轟鋼",
    "pack": {
-    "file": "WR44-r6.pck",
-    "bytes": 1587092,
-    "sha256": "c7b6e92faec6f77b70e747c5212e691b5b37d3736c776ca818838703ddc0c8fa",
-    "model_sha256": "91bb7aff24d2a4a10e8c0fa90751d93512d2ea7ccdc67034ee36bf82592edd79",
-    "built_from": "SERA v827",
+    "file": "WR44-r7.pck",
+    "bytes": 1612220,
+    "sha256": "a360fcae0e1acc1baea50c627bd5c9490802d56ab971ce5ae10fd1f5a1e24662",
+    "model_sha256": "b92a387b02d02235e3f269d8cf73598bc69512852b4aabc7387f127cfdd827ea",
+    "built_from": "SERA v967",
     "tuning": {
      "wait": "3e69c5d71081",
      "Hammer_01": "0587aa559789",
@@ -3054,11 +3177,11 @@
    },
    "search": "ツインブレード 双剣 二刀 twin blades チョッコウ chokkou 両手武器 コンボセット 直刃 straight 直鋼",
    "pack": {
-    "file": "WR45-r5.pck",
-    "bytes": 892684,
-    "sha256": "84aa155e6314ceb57bf64e6856b2d1484db546333955a2faf673a79f8fe1c49e",
-    "model_sha256": "24dfa80b205e458f796ceee2f256470ce5e7e91a5cfbf861fd253f0176d65b00",
-    "built_from": "SERA v827"
+    "file": "WR45-r6.pck",
+    "bytes": 902100,
+    "sha256": "a8de36cad5a2bf5ee785456e26293a7e2fc98f15df9156bcd048e8234690f3d8",
+    "model_sha256": "d50da6e5178efefacfb5b9a0142b7e9da02801255caee4a89ed054fed6d31c29",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3074,11 +3197,11 @@
    },
    "search": "ツインブレード 双剣 二刀 twin blades シンコウ shinkou 両手武器 コンボセット 振動刃 vibro 水色 振鋼",
    "pack": {
-    "file": "WR46-r5.pck",
-    "bytes": 909468,
-    "sha256": "0eefce6345e8ef1a069a46ef8ac32af88bad826632740bb225f843e288d2026c",
-    "model_sha256": "90a3f49412dd08a8b4fce7ac8516ebbe24261728a916858f215bf601044cacec",
-    "built_from": "SERA v827"
+    "file": "WR46-r6.pck",
+    "bytes": 918676,
+    "sha256": "e308018b0ea6118c9f2247f2711c1dc771b20b9452c64485d8a1d9d288e522e2",
+    "model_sha256": "111d1bd07e97582563ea73c642999109ab30b6ff6f9321959062ac28726bae02",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3094,11 +3217,11 @@
    },
    "search": "ツインブレード 双剣 二刀 twin blades ナタコウ natakou 両手武器 コンボセット 鉈 マチェット machete オリーブ 鉈鋼",
    "pack": {
-    "file": "WR47-r5.pck",
-    "bytes": 919852,
-    "sha256": "71af0153e1e3b49385dee6aeb8db1c38bcf1e836e49584d2fc700915ddd8124a",
-    "model_sha256": "8f04242562c6f222ff518264c6a8ce6ab7f765faf07424ae79d320a7183db240",
-    "built_from": "SERA v827"
+    "file": "WR47-r6.pck",
+    "bytes": 929108,
+    "sha256": "de672efe45e8c241a2b5a39a28246582713efceb712058e35eac916e3b3f48a0",
+    "model_sha256": "a9697de916c691ff2ffaab453a17d6275bf7d3b026d7633cfe992943eff01bca",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3114,11 +3237,11 @@
    },
    "search": "ツインブレード 双剣 二刀 twin blades ザンコウ zankou 両手武器 コンボセット 両刃 短剣 trench 砂色 塹鋼",
    "pack": {
-    "file": "WR48-r5.pck",
-    "bytes": 868796,
-    "sha256": "0876d6754cc975e64f6183958b2735dac07244a1a2a580b5698ed1964cfe80dd",
-    "model_sha256": "770da4a65da693a4a4ff769149ccea6300bc84dae8dc756f9dfa3022eb712e40",
-    "built_from": "SERA v827"
+    "file": "WR48-r6.pck",
+    "bytes": 878644,
+    "sha256": "bc71ae9b747261a0030c78cd09912e3a61f4dfb80d0fc9b7b0972a10c32bfd76",
+    "model_sha256": "a3113d4073a29c73d8dc08c3662e57b8ec3657c13c4d680753bc93704a51f621",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3134,11 +3257,11 @@
    },
    "search": "ツインブレード 双剣 二刀 twin blades セッコウ sekkou 両手武器 コンボセット 折りたたみ folding 橙 折鋼",
    "pack": {
-    "file": "WR49-r5.pck",
-    "bytes": 914684,
-    "sha256": "064bfc445d3916a28bb8d97e55d1509e02c98dbefc3c4638388b7dcc385c84ae",
-    "model_sha256": "eb000c2bf6982e4ac3cf34121bf71444c7f44c7c3efcf7b712f88eed6f42ed27",
-    "built_from": "SERA v827"
+    "file": "WR49-r6.pck",
+    "bytes": 921972,
+    "sha256": "d5beb4504e881c7367526c13c5d2e84718823b18866522f0fce0f04e7058c0d6",
+    "model_sha256": "60e86fd336cc5cec52eda58d42da5172a09ee5fb1c6d64234e70a62fc46af31a",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3154,11 +3277,11 @@
    },
    "search": "ナックル 拳 格闘 knuckle fist アッコウ akkou 両手武器 コンボセット 緩衝器 ピストン piston 圧鋼",
    "pack": {
-    "file": "WR50-r5.pck",
-    "bytes": 650588,
-    "sha256": "a97db137c08de9aeae46615fc8f89271408ae3b5801094657925d7c163824404",
-    "model_sha256": "cd11d66dc65547a0257a6580517faa6730816241360e8921b2a9585dfc6d8a83",
-    "built_from": "SERA v827"
+    "file": "WR50-r6.pck",
+    "bytes": 657108,
+    "sha256": "7d82c189110b51f99865f413c4db2c21b92a13f305406362a8a79523686aaa67",
+    "model_sha256": "0e875f64df84cfd250b4f6304d6210a7f5d1b01b87a13494616be04c1270f8a6",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3174,11 +3297,11 @@
    },
    "search": "ナックル 拳 格闘 knuckle fist バンコウ bankou 両手武器 コンボセット 装甲板 plate オリーブ 鈑鋼",
    "pack": {
-    "file": "WR51-r5.pck",
-    "bytes": 655084,
-    "sha256": "49f144aa5211ee2f9c78797b6afd61f770c69e79f9af123d6c174bdaaed64e15",
-    "model_sha256": "def9eef5c1e81b22e11d59430c8ad0dbc2c49f6096c03b1907b7cef4c619399c",
-    "built_from": "SERA v827"
+    "file": "WR51-r6.pck",
+    "bytes": 660436,
+    "sha256": "ba93499443fa03f28cb453571abd4678e6933894d5421e78b19e4b5d320a76df",
+    "model_sha256": "2f52bce8e39f50bd5ba305062ee4dee9f9d3ef9bfa088e0f10e68eea09241c19",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3194,11 +3317,11 @@
    },
    "search": "ナックル 拳 格闘 knuckle fist ハコウ hakou 両手武器 コンボセット くさび 歯 breacher 破鋼",
    "pack": {
-    "file": "WR52-r5.pck",
-    "bytes": 644412,
-    "sha256": "9585c2c558e0f8c03015fbefe49cedd0790942aad7b418d45508e1a58ffb256c",
-    "model_sha256": "30c184da655276b101b0a422a9e698c170c613faff5ea12346e942c41f4c2718",
-    "built_from": "SERA v827"
+    "file": "WR52-r6.pck",
+    "bytes": 651572,
+    "sha256": "36bd86994111bdc1bb4190c0da33541d02a629d928cc2a9e3cfe1f195b786d79",
+    "model_sha256": "989ec16aa8d231923dc9fa14f98eb157fef1cb4c7bdb1cb9eaf046af7fe98077",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3214,11 +3337,11 @@
    },
    "search": "ナックル 拳 格闘 knuckle fist デンコウ denkou 両手武器 コンボセット 電極 スタン stun 砂色 電鋼",
    "pack": {
-    "file": "WR53-r5.pck",
-    "bytes": 625036,
-    "sha256": "f51d61266bd15c4ebd6ee78800664e0e9efb2b1e70d43830c0dfb71cc75225fe",
-    "model_sha256": "1f96d21f3c0ad85197c96df5b31b0e4665c8a0e248a0ca7028af23e110ed5029",
-    "built_from": "SERA v827"
+    "file": "WR53-r6.pck",
+    "bytes": 633364,
+    "sha256": "c8fb8e0d66558a32d40bebf6605abcd95b90129e8fa8cdb99e124bf2772deaf3",
+    "model_sha256": "8efefd6492e398ac83abb8dd9890e3e7127fc75f5d5f5ea03fb3de41a6a54ddf",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3234,11 +3357,11 @@
    },
    "search": "ナックル 拳 格闘 knuckle fist ワッコウ wakkou 両手武器 コンボセット フレーム frame 軽量 枠鋼",
    "pack": {
-    "file": "WR54-r5.pck",
-    "bytes": 615676,
-    "sha256": "617189d434838b6f7f763ccf52d566abe1f06f30cc421282053d6b5a408c447e",
-    "model_sha256": "778107d177ad05b524c215cc74bea650553bfd262889007b31a020c6a48566f6",
-    "built_from": "SERA v827"
+    "file": "WR54-r6.pck",
+    "bytes": 623508,
+    "sha256": "cf23d977f08a162cf4ed02980b04a46f0720f8033ab4d55df1180cb0e9d7b0ae",
+    "model_sha256": "3af278cf5c414a56593b92b53f0ba7facead25c737d58320f4a8d2dadd039a23",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3254,11 +3377,11 @@
    },
    "search": "ポール 長柄 polearm pole ショウコウ shoukou 両手武器 コンボセット 槍 推進器 thruster lance 衝鋼",
    "pack": {
-    "file": "WR55-r5.pck",
-    "bytes": 1001868,
-    "sha256": "e53f6b23c544378909db1aa09ca33385825c423c8cc6d2ba4d9b52f9817cfc9b",
-    "model_sha256": "1ec955e7c923121ac3581c88147a8284a6dbf8c6864548eb700eeee44b2f3451",
-    "built_from": "SERA v827"
+    "file": "WR55-r6.pck",
+    "bytes": 1011956,
+    "sha256": "a93fc380b0bcec9826d6912ef5a0b9a5d4899220ae7ad1eac13b8f7152db5a97",
+    "model_sha256": "45e98cdd07ca870db59722afaf0e63432ce99a689acb779b7ff6fa0edbbb1aa3",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3274,11 +3397,11 @@
    },
    "search": "ポール 長柄 polearm pole チコウ chikou 両手武器 コンボセット 薙刀 なぎなた glaive naginata 薙鋼",
    "pack": {
-    "file": "WR56-r5.pck",
-    "bytes": 995788,
-    "sha256": "b69e26c29cf9fe5a7dbb8146e78e5f4d30e7d90afc88beba20b19c4cf93101ad",
-    "model_sha256": "b254b5a6e46a1c1437afb3c0ac53cf420e509f14177ec1d605b29ff6c9fbb8a0",
-    "built_from": "SERA v827"
+    "file": "WR56-r6.pck",
+    "bytes": 1005716,
+    "sha256": "0905793024f5552654897f42d6cf21e28f9e01280189629cc17695247145e18c",
+    "model_sha256": "cf905c7a17992c7d12312eb074ba145a9e749973e6e352a824e64dcbf4d1d4cf",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3294,11 +3417,11 @@
    },
    "search": "ポール 長柄 polearm pole ジョウコウ joukou 両手武器 コンボセット 杖 棒 警杖 staff baton 杖鋼",
    "pack": {
-    "file": "WR57-r5.pck",
-    "bytes": 990876,
-    "sha256": "e270c76ac4d8a968af8e814b89aeff8188ad69a45675ed7d8b2afa318e539371",
-    "model_sha256": "6916e201d25fe30580839db4397df6e725034f72d268361f0209a35a49d271ff",
-    "built_from": "SERA v827"
+    "file": "WR57-r6.pck",
+    "bytes": 999092,
+    "sha256": "8b941af801a1f57691983538691c165f3f69680fe6a0ae38f24b2630bba8564b",
+    "model_sha256": "00e3316e8867b72ef7d7693c60a299c55a231757a8eeed760397a9f613e13a12",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3314,11 +3437,11 @@
    },
    "search": "ポール 長柄 polearm pole トッコウ tokkou 両手武器 コンボセット ピック くさび 突入工具 breaching 突鋼",
    "pack": {
-    "file": "WR58-r5.pck",
-    "bytes": 1001196,
-    "sha256": "2d2ca38ee7249eaccce774fc95283304187ab722ad9b46a81c3f23478058f592",
-    "model_sha256": "3b51a8e8154918586facead172394dd6d8296576b21a01c1f5d7d298fbf38512",
-    "built_from": "SERA v827"
+    "file": "WR58-r6.pck",
+    "bytes": 1008276,
+    "sha256": "62dbca5eac284f2e89503d75ba4ea5e52f3c265dfef40ad20f60cba3c5c9dcb0",
+    "model_sha256": "136d86c28bd33bb654a6ce5bfa51808675635cb11b5de5fe790349606b68a7e2",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3334,11 +3457,11 @@
    },
    "search": "ポール 長柄 polearm pole レンコウ renkou 両手武器 コンボセット 両刃 連結 double blade 連鋼",
    "pack": {
-    "file": "WR59-r5.pck",
-    "bytes": 1009020,
-    "sha256": "a300073d6fd22c77c378578254cd1b8be1b188e0f2fb9e7dc507e04a541285f9",
-    "model_sha256": "bfe9d8fc1c04bfed6b0de857dbbe02566d1d724bcd29f2e035d9182ab6fe849e",
-    "built_from": "SERA v827"
+    "file": "WR59-r6.pck",
+    "bytes": 1015220,
+    "sha256": "c74ea767055316f06be48e0148f5ed9505ba9cded5f78ecce1ad2da314b4610e",
+    "model_sha256": "b9cee40f5128750fd9e2ea96fab8ed6e8ce09d01637f29767819d35580c12e9e",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3354,11 +3477,11 @@
    },
    "search": "レイピア 細剣 突き 剣 rapier sword ジャコウ jakou 蛇 へび 護拳 バジリスク 紫 蛇鋼",
    "pack": {
-    "file": "WR60-r5.pck",
-    "bytes": 894212,
-    "sha256": "80eab13217f5148df8641eeaa5378354b1ec422979105dd11a7936024a26ad0f",
-    "model_sha256": "0cf1361cc1b7a8505097303cc2e1b942ade13044ec4f11d8e1040d58049cf15c",
-    "built_from": "SERA v827"
+    "file": "WR60-r6.pck",
+    "bytes": 919004,
+    "sha256": "dc8b668f75fe199d1c682c18d70852b7e68027a64fcb72e2ca388d8e64833e3e",
+    "model_sha256": "abfa5910c7333c99b78944820e0922f89f250e03e59fb62a1a5894a7406fc16e",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3373,11 +3496,11 @@
    },
    "search": "盾 mechanical shield",
    "pack": {
-    "file": "WL03-r6.pck",
-    "bytes": 789188,
-    "sha256": "10a1559ec85228a285cd101cde94d848776a60f2dd40b22836ed8983aa87950b",
-    "model_sha256": "6c3b332dc96dacef4c5e457f74eddce9599d70b561130a3ae0dc4995b9f15d6e",
-    "built_from": "SERA v827"
+    "file": "WL03-r7.pck",
+    "bytes": 801436,
+    "sha256": "0dd9e3f5aa413c660c90538f3871d4e0be2a2dbeab4a3edd46dccb5f74d918ab",
+    "model_sha256": "b9a45ca817a34bb28a635c451343a845b75c84ea35c12ef0e4f5257cb4f6e251",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3392,11 +3515,11 @@
    },
    "search": "盾 KRG クロガネ 黒鋼シールド",
    "pack": {
-    "file": "WL04-r6.pck",
-    "bytes": 1032068,
-    "sha256": "728e2450f810ff69c2a4aad3f6056e7ba8a9fc146697f7f14435212a48a85bb1",
-    "model_sha256": "6478b0d41fa4589b9dc94350a01393618e8846d38e6d0b27611a615ed5b35139",
-    "built_from": "SERA v827"
+    "file": "WL04-r7.pck",
+    "bytes": 1044860,
+    "sha256": "2584c804a229e19a28252d1b6c8b90bf60d57e536df66ee16920f6ba5c588b78",
+    "model_sha256": "7f29e3ed6e4cf8899055bb3b5a2ad85e80ec5ff891305e34328ed1a958c969c5",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3412,11 +3535,11 @@
    },
    "search": "盾 shield J01 kite 五角",
    "pack": {
-    "file": "WL05-r5.pck",
-    "bytes": 485924,
-    "sha256": "cd399b308e6ef3a59e803e8a9011cfc07616b9d1a7388be9b7ebfdd9926a8416",
-    "model_sha256": "361d6dc6678039c9fcf70e30492558befa44546b826ea872bfade4725e914041",
-    "built_from": "SERA v827"
+    "file": "WL05-r6.pck",
+    "bytes": 498748,
+    "sha256": "5e2be14587d83c9002b21532212e02400f30472df833108483daaaa53c10e654",
+    "model_sha256": "dd955a8ee0fd9880701fac0d471274db9c390ef82c0db31a77ef5158efc3e885",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3432,11 +3555,11 @@
    },
    "search": "盾 shield J02 tower 四角 大盾",
    "pack": {
-    "file": "WL06-r5.pck",
-    "bytes": 504036,
-    "sha256": "487c99c7edfd908285685a464503ea0590e411a89b682dfe332acdd56ef1081b",
-    "model_sha256": "61bc95b2faf1bdc36cc1b8dd64b24759f92a11003ed5d3f0b061f25f2edb3439",
-    "built_from": "SERA v827"
+    "file": "WL06-r6.pck",
+    "bytes": 515260,
+    "sha256": "0e02b64ec0378d2b0aac8c81f20e26b405d5acfd410fa25d8429787900c09745",
+    "model_sha256": "1a2f3d8b4ab240a0305448ccac3640adce23a90ec2d833940bafeee8066a4837",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3452,11 +3575,11 @@
    },
    "search": "盾 shield J03 round 円形 丸",
    "pack": {
-    "file": "WL07-r5.pck",
-    "bytes": 551716,
-    "sha256": "0406346cd76a0f8cb5ed68e76641b7e3e8cbaf243f44e9c2a9bd00f636e66cab",
-    "model_sha256": "0b9728715d9266d6ea217ff83f26b739afe5a22e8554f62577d7500ab8ff8342",
-    "built_from": "SERA v827"
+    "file": "WL07-r6.pck",
+    "bytes": 563036,
+    "sha256": "cd6556d73d68daf99536cbb470d662c01730a29b4d513a3455502e94df12c391",
+    "model_sha256": "f7ea6ffb01134715d7c11cf05994f77c779f9e1a114e006eebaf366218d16e6b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3472,11 +3595,11 @@
    },
    "search": "盾 shield J04 fang 細身 刃 大型 大盾",
    "pack": {
-    "file": "WL08-r6.pck",
-    "bytes": 471460,
-    "sha256": "b8b82eb4a5df3623d818b120b1868523930a56908c924230fcb5db5608dce9b8",
-    "model_sha256": "24115483135ec93e7a0fe9a87be633524dee863a3e4beb1cd0099f7bf0b5f619",
-    "built_from": "SERA v827"
+    "file": "WL08-r7.pck",
+    "bytes": 481660,
+    "sha256": "df8f7e77d4ba76d2057456976158438371021c04e71311307042a1a1274c7e86",
+    "model_sha256": "8b871a75d601e431a0bd2fac12bc35c14949cf5125631d464907414d9f645be1",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3492,11 +3615,11 @@
    },
    "search": "盾 shield J05 chevron 胸当て 六角",
    "pack": {
-    "file": "WL09-r5.pck",
-    "bytes": 501572,
-    "sha256": "73a8fb9121ff70aa4a8c4498d8d2aae43288182c386cd533a91c90fdacdac286",
-    "model_sha256": "250afdc6a73f953381fa16d3dfca0eca4dbf35da3292b958586ceedaec531e70",
-    "built_from": "SERA v827"
+    "file": "WL09-r6.pck",
+    "bytes": 514428,
+    "sha256": "ca0e5a0d79f9c0e6c42e9c13c54d53119ab01f05d62f587969831e7de3c6f720",
+    "model_sha256": "0de253642aeff47567dee74c190b21df406b6bd6a9c2447cff58b63187bad55e",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3512,11 +3635,11 @@
    },
    "search": "盾 shield J06 wing 片翼 非対称",
    "pack": {
-    "file": "WL10-r5.pck",
-    "bytes": 516804,
-    "sha256": "dcb7a6daa4e8c0eba38df969bb7234f45f35f0de922353e02ec57d711b54b08c",
-    "model_sha256": "33619f8798f2558be8b0fd036bff8049bee71dae6ff0f09a7ea5437a6e3188d6",
-    "built_from": "SERA v827"
+    "file": "WL10-r6.pck",
+    "bytes": 528380,
+    "sha256": "b26eb0befa91483b2963c874076ec889a653ed4582b975c0fab72c0009ba2d27",
+    "model_sha256": "22bf5e7acede905e21c24ced68a07db78973c41b4cee1ef5c21ce431215ad36d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3532,11 +3655,11 @@
    },
    "search": "盾 shield J07 fork 二股",
    "pack": {
-    "file": "WL11-r5.pck",
-    "bytes": 518292,
-    "sha256": "d981b23ecd328003625eefc3d37f8ae3de0bb0512eee9437ab0bc8206fda7c62",
-    "model_sha256": "6a02866de74101edcb80c6613e78e8dd3269d8764751aadcffde3fa8eaf4f41d",
-    "built_from": "SERA v827"
+    "file": "WL11-r6.pck",
+    "bytes": 530812,
+    "sha256": "1c473548feed5b97457661ada4bbacbf9fa207297b2285835d4dae72442245a3",
+    "model_sha256": "7728410a48b700bd76d8aa1e86ebb9f2379549e0e497afb9fa0fb5f0292fcebc",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3552,11 +3675,11 @@
    },
    "search": "盾 shield J08 shell 小判 甲羅",
    "pack": {
-    "file": "WL12-r5.pck",
-    "bytes": 545924,
-    "sha256": "6b313882eabf6a81107d197be915f8a07daa93a305880e1caa3ad5809ac1db49",
-    "model_sha256": "37a97eb0412adeb3a43d79b65d7fd03e21f0fd5919cc791f44ad87bd8cdec920",
-    "built_from": "SERA v827"
+    "file": "WL12-r6.pck",
+    "bytes": 557148,
+    "sha256": "3718e52fa681834b07467f2da1040f509e83000816be28f0177dcb2cde3c3212",
+    "model_sha256": "526cfe2b5aa4045a1eb65a0fbde7abe2846e37dcdb0668b8fb2696e462140c04",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3572,11 +3695,11 @@
    },
    "search": "盾 shield J09 peak 三角 大型 大盾",
    "pack": {
-    "file": "WL13-r6.pck",
-    "bytes": 524788,
-    "sha256": "af3fad4631295332fc5fe28276488e1e489bce5f3a2e81a26092ccbe3b1925c2",
-    "model_sha256": "98dc8259a6817e73fbf1cbb4d3885646681770887190f4aeb659b8d059ee0b07",
-    "built_from": "SERA v827"
+    "file": "WL13-r7.pck",
+    "bytes": 535708,
+    "sha256": "f24299510dcdc2cbb92392847037447b5e6d4b1b90b2409e0a760dee87f31669",
+    "model_sha256": "9f42e82f7a60445268fdbff7359721f11d0fe54626148430fc6558e01dfcbe24",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3592,11 +3715,11 @@
    },
    "search": "盾 shield J10 crown 冠 大型 大盾",
    "pack": {
-    "file": "WL14-r6.pck",
-    "bytes": 523588,
-    "sha256": "21c8edac0fd32833c9345c7921b9e5277ffaf1d9c32b893311a5c624d678b257",
-    "model_sha256": "f8bb5c3dbc279598a4f1770deebe03b956f8859dfc9c4fcd84657a251edf333c",
-    "built_from": "SERA v827"
+    "file": "WL14-r7.pck",
+    "bytes": 535068,
+    "sha256": "83a84a4dbbfe0c00cb7b74c9f3447b578b317915b0a6fe130c83ca7d82a4ee95",
+    "model_sha256": "2d71668234d5707559edb71fe6a242069970ac849ab359c8101c62da42a70685",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3612,11 +3735,11 @@
    },
    "search": "盾 shield 円盾 丸盾 round アストラ Astra 星 セイコウ seikou 星鋼シールド",
    "pack": {
-    "file": "WL15-r5.pck",
-    "bytes": 1228308,
-    "sha256": "8e84eebb8a73eb54427a459adf6a2f1778743f694327c07535402e9db95b5072",
-    "model_sha256": "262c03d85dd12753e65e5acb61411a529a97c64f1a480203c5e63affa53d5530",
-    "built_from": "SERA v827"
+    "file": "WL15-r6.pck",
+    "bytes": 1242140,
+    "sha256": "f85ab95f25da687358b0087210190c9095883de130685796185bb3162f7a4b19",
+    "model_sha256": "32fe75c2a5b0773d5e4ba657c57a71c34857decbdbce882f946db37f7db31ad4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3632,11 +3755,11 @@
    },
    "search": "盾 shield 大盾 縦長 鱗 盾兎 うさぎ リンコウ rinkou 鱗鋼シールド",
    "pack": {
-    "file": "WL16-r5.pck",
-    "bytes": 1012748,
-    "sha256": "459d883aa3d7373db85e3b49f391e74c818ebb57ef4d62b264c0594dec3b673d",
-    "model_sha256": "62b231816aac9fc04f46671db4043d23a3f5c99fb2038d3e9f54318e8468dd6f",
-    "built_from": "SERA v827"
+    "file": "WL16-r6.pck",
+    "bytes": 1023684,
+    "sha256": "e66f849cc64bb9e7d87c600ba1e842fbee46d4fb21920d4e0a75d44af19dc84a",
+    "model_sha256": "1126b3c59e1ea9d8a13b5ee3010a85878dcc904b3828a378e0e61bff2987bb7d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3652,11 +3775,11 @@
    },
    "search": "盾 shield 円盾 丸盾 十字 蛇 へび ジャコウ jakou バジリスク 紫 蛇鋼シールド",
    "pack": {
-    "file": "WL17-r5.pck",
-    "bytes": 501492,
-    "sha256": "61b14328bd30a8684350335794d9ba85b38accf53a4f2ee5e219280023bb1667",
-    "model_sha256": "f9248e60430615cf0efd36ea1bcb1646360f5d463a900ae7767d90bcc2cd1b14",
-    "built_from": "SERA v827"
+    "file": "WL17-r6.pck",
+    "bytes": 511228,
+    "sha256": "af58d31de1e54920d76d1ce968702bc4c793ee474a75839209052ad93c28bdec",
+    "model_sha256": "4a5a54e9b7c5b55094956845451074137f29b5dd4bf838528c33370c04153cbc",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3672,11 +3795,11 @@
    },
    "search": "盾 shield J12 dusk 黒 金 青 夕闇 杖",
    "pack": {
-    "file": "WL18-r5.pck",
-    "bytes": 533812,
-    "sha256": "dc5b157336d693e3d7ee167c86ef31e74f6a5e839f2f5a212bd10734b8184df0",
-    "model_sha256": "45875f593f2a6f1aafc7ef042e0df2808320362bda34587f8a1b3752088d882b",
-    "built_from": "SERA v827"
+    "file": "WL18-r6.pck",
+    "bytes": 547452,
+    "sha256": "e4ac32971ecefde743bac0d791fd39a49d912f236f2d410fbebf21e4b16b277a",
+    "model_sha256": "5f3a33130e13af48977881ecb38fb746a6f5daeade70008cf384546cc548dfd9",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3692,11 +3815,11 @@
    },
    "search": "盾 shield J13 seraph 白 青 金 三角 天使",
    "pack": {
-    "file": "WL19-r5.pck",
-    "bytes": 490980,
-    "sha256": "0bafd148052b3c21d86dfbc56e0719326f9b1369467326ed6ac51d6fd226a1b2",
-    "model_sha256": "88eca2e20796b8989c5044063757af7d4a046312c1600e2e13afdb5d9648ee24",
-    "built_from": "SERA v827"
+    "file": "WL19-r6.pck",
+    "bytes": 504060,
+    "sha256": "c33a08f3b9ba9946c715a59a8622054663e1b7d58a152a4604f297011d40691c",
+    "model_sha256": "a5c280542d021640c51625c0d7818b3c40fef479b917821c325d7eca1de3a8a9",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3712,11 +3835,11 @@
    },
    "search": "盾 shield J14 bastion 白 黒 大盾 長方形 要塞",
    "pack": {
-    "file": "WL20-r5.pck",
-    "bytes": 458260,
-    "sha256": "80be2b0eca6441a732b397485d1e7f117230d1210a93c50962e4ea6af1db477e",
-    "model_sha256": "7ae716d431146c9d71157ff1a5be9ebb40b92af0e64358ba53cb1fa9ecd1416b",
-    "built_from": "SERA v827"
+    "file": "WL20-r6.pck",
+    "bytes": 469852,
+    "sha256": "db259db13682f66172984991e55778a42302a5a1bcfdc073d0716eb7b339e5f7",
+    "model_sha256": "9b6b94844ea998407047b7ced6546b7c73f2190ce909a605e0362f8f94a3be21",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3732,11 +3855,11 @@
    },
    "search": "盾 shield J15 helix 紺 金 青 渦 円盾 丸盾 らせん 螺旋",
    "pack": {
-    "file": "WL21-r5.pck",
-    "bytes": 558980,
-    "sha256": "4b67b29d1e90f9792361589ee1e9a2730ac314edce0762c19bb356a910a41d89",
-    "model_sha256": "90ffc85a4d67df10d55a794dbf8be2913bf983c8a334916dc42bbda6bd9f77d4",
-    "built_from": "SERA v827"
+    "file": "WL21-r6.pck",
+    "bytes": 571452,
+    "sha256": "0c7d3dc07f301d4fd7f9504663c1defaaf7fc3f4b1dfbf7a8d6d3a101074c265",
+    "model_sha256": "9b8bab43cac8b9483064a983fd61ff79a0c78db173fecba8b2d272cbf62a2eda",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3752,11 +3875,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSA sapphire 青 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR61-r7.pck",
-    "bytes": 1165844,
-    "sha256": "574e89217a37d7bcc185dfba294a8f171390a7423c4e2547f7f108fee9b1ceb8",
-    "model_sha256": "3d78ce08fbcf18718498a55533005aed1d2496f8322d36eacf52ee3207db2989",
-    "built_from": "SERA v827"
+    "file": "WR61-r8.pck",
+    "bytes": 1203612,
+    "sha256": "99e77f42af9e0786c5a9467ca3660f58a67ec5f31192b97ffdce6fdbb63459c1",
+    "model_sha256": "9aa4dc4cbcdbcb08f1168a43ed60fc70aa5e2fb739687beb84ba017ae31133d6",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3772,11 +3895,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSB crescent 三日月 赤 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR62-r7.pck",
-    "bytes": 1146900,
-    "sha256": "816900ec20b39f389e853962c10e780631e320d723626c60c68cd764647147d4",
-    "model_sha256": "e2c42721fd4bd472bdda8c4b37a6a57bba45e1767bd69f9dc57b1a29e08ec2e1",
-    "built_from": "SERA v827"
+    "file": "WR62-r8.pck",
+    "bytes": 1185916,
+    "sha256": "51d099e2a90c5e2eeeb99ce153f4cc6a95a3a6c93ed2db6b31ee7480c5edf417",
+    "model_sha256": "206af0ba4d0a7bb6a3d9cfe823ea2bcb46fc288644840f3a7c38bff0118e05c4",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3792,11 +3915,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSC wing 翼 橙 幅広 両刃 フロウ flow",
    "pack": {
-    "file": "WR63-r7.pck",
-    "bytes": 1208948,
-    "sha256": "cd4fd344448946134e3d960a80364f23d8cebe24c38d6d404bd05653ccd215e9",
-    "model_sha256": "ba6e7a9c8f2511237d11487f170114463be1b8150e25ac45ff21bcd8f56e9576",
-    "built_from": "SERA v827"
+    "file": "WR63-r8.pck",
+    "bytes": 1250492,
+    "sha256": "2d8e8f7d35a7586510309051376388ba6ba331bca561c1bc1d0e411725abf81b",
+    "model_sha256": "71ef3c7964297f2e23e5280157ac34fce313ea07c59eb35fe61e694c5e5fdf88",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3812,11 +3935,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSD knight 騎士 十字 金 両刃 フロウ flow",
    "pack": {
-    "file": "WR64-r7.pck",
-    "bytes": 1133396,
-    "sha256": "73d3b83c4974838403a92296674b7ac2283e75e6d9143eb7186cf8271800f8c8",
-    "model_sha256": "f585ee42158cecf2c3685c826574fbc18fa90c90db50d2b36c3c350f8812b601",
-    "built_from": "SERA v827"
+    "file": "WR64-r8.pck",
+    "bytes": 1172540,
+    "sha256": "e89c88305aae38e4d2feb8785998d6d35956460b4577e091c23a9fd7698d432d",
+    "model_sha256": "0bf975b18c3d711914299f3183bd268b6e9aa75bcc050d888c01dbc668f00d16",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3832,11 +3955,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSE flamberge 炎 波 紫 宝石 両刃 フロウ flow",
    "pack": {
-    "file": "WR65-r7.pck",
-    "bytes": 1207364,
-    "sha256": "d4e91dacde1b96c459786933e8ab451cb5ffced8aa08a45da00cfcfef0146f34",
-    "model_sha256": "2329ad37cb74733a1a39a782ac61dd5023d5ac9beeff449508b504c9c9d5efe2",
-    "built_from": "SERA v827"
+    "file": "WR65-r8.pck",
+    "bytes": 1245308,
+    "sha256": "79cd72dec5b573801369b3c6cc264489d9395d3be2d721abee5e9fcd2674c6d4",
+    "model_sha256": "033f79fd0be524cff28d6c303a2e8c45679b43e044b471d0bc412c33d254fd62",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3852,11 +3975,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSF curved 反り 片刃 黒 フロウ flow",
    "pack": {
-    "file": "WR66-r7.pck",
-    "bytes": 1180420,
-    "sha256": "d9417760eb0c09730ab5cdb1df1f35673a58a707d3134f4e9ecc0463963ae4d9",
-    "model_sha256": "e47c38be0aba870828df2405a5d889b69e5f4a471b2de6e63d028a0bc399230c",
-    "built_from": "SERA v827"
+    "file": "WR66-r8.pck",
+    "bytes": 1219164,
+    "sha256": "289de8b905865963b266443088c55f3e87df2dac58a3f6afac1259f3b03733f6",
+    "model_sha256": "cd56bb2e44c066d666faf5fd247c50a63a286878275fcba7924f41613db8a88b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3872,11 +3995,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSG piston 機械 白 装甲 片刃 フロウ flow",
    "pack": {
-    "file": "WR67-r7.pck",
-    "bytes": 1180788,
-    "sha256": "fcf8e16fb5f992664d00e5ade0ebf64cd90f9710bea67a1ab9832f1920a505ff",
-    "model_sha256": "c476dee87df53e07ee56d4abaf2583238bdad3a9c43bb14ee582b9b5db4ddc38",
-    "built_from": "SERA v827"
+    "file": "WR67-r8.pck",
+    "bytes": 1220284,
+    "sha256": "5c31a119621920c99d6d76ac4ca785c3e18be0df3c69c8fd3177d77d4f1a7bdc",
+    "model_sha256": "4dc351046c7545d2f714c0bd7bd139155c91cee804f287b49ed87d9067411c8d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3892,11 +4015,11 @@
    },
    "search": "長剣 ロングソード longsword long sword 剣 両手武器 コンボセット ロイヤル royal LSH leaf 葉 橙 両刃 フロウ flow",
    "pack": {
-    "file": "WR68-r7.pck",
-    "bytes": 1158740,
-    "sha256": "d1b8da1a50218911f1f276b1c030fa92f6f01214502d8e21f186c751b52a80b4",
-    "model_sha256": "0f6553e75c479b145991ec68b1f67df746c639e2674bce32022df19819f29561",
-    "built_from": "SERA v827"
+    "file": "WR68-r8.pck",
+    "bytes": 1195676,
+    "sha256": "2d7efca7031c885490f195c4808d9a2c5de583ddb4fb1c3511ecdb06c4d0f641",
+    "model_sha256": "8473e22006d4b283b8352942d9972d9882b8643ee382b51727e998b45820cb37",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3912,11 +4035,11 @@
    },
    "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTA chokuto 直刀 黒 紫",
    "pack": {
-    "file": "WR69-r6.pck",
-    "bytes": 652932,
-    "sha256": "9e429bbf005ba58661e4d7c422c837a52d7fb00f22bae44dfefc0d85f390f052",
-    "model_sha256": "ba24fbbe958c3b4a7e67d23080afc821b82884f77de94d1d612a8d1583b464f6",
-    "built_from": "SERA v827"
+    "file": "WR69-r7.pck",
+    "bytes": 661852,
+    "sha256": "ba1d6219ca5adb40cefabaec72e4b90e8fa117078746bd481693a4c1ba043cbb",
+    "model_sha256": "966462f1cb7b2758d928e844fa8100e29a786962d8703b4df0fae17fb72bb884",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3932,11 +4055,11 @@
    },
    "search": "刀 日本刀 カタナ katana 鞘 両手武器 KTB tachi 太刀 白 紺 水色",
    "pack": {
-    "file": "WR70-r6.pck",
-    "bytes": 639380,
-    "sha256": "1980d1e1b7e06adfb408a5874dad8604836e7687b85e283d51d533a95b21f13e",
-    "model_sha256": "b03bb305e24b8c2b548ca740181549ad1bd8642c662b90366d1f5e6026fa7b98",
-    "built_from": "SERA v827"
+    "file": "WR70-r7.pck",
+    "bytes": 648252,
+    "sha256": "cd146124974fce986b2ee916feadc48c5f727788845255ee658a9cfdb356df09",
+    "model_sha256": "a6b37f229d1aed101d2015a61524c2dcf63ceeaa9620dc9af6dd91a082b879aa",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3952,11 +4075,11 @@
    },
    "search": "ランス 槍 突き lance spear LNA dusk 黒 金 白 青 花弁 夕闇",
    "pack": {
-    "file": "WR71-r5.pck",
-    "bytes": 951732,
-    "sha256": "e39951f191a711eb3d1f7f8044443a8f6a375ae30424a668003bae1e6768869d",
-    "model_sha256": "dcb663de91bc8a3fb75e46755a2e0ffbec54269f77c0a24084632f0b149af0c7",
-    "built_from": "SERA v827"
+    "file": "WR71-r6.pck",
+    "bytes": 971516,
+    "sha256": "3ce527f6ba829f65674bb34f482fb41b61694f0f143e6ed14ab5de9896f0efd4",
+    "model_sha256": "cf94e81949cb7f35c68528d8d10377234e5f7f4a843af705b6b26eb7f70e6d2d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3972,11 +4095,11 @@
    },
    "search": "ランス 槍 突き lance spear LNB seraph 白 青 金 羽 天使",
    "pack": {
-    "file": "WR72-r5.pck",
-    "bytes": 856644,
-    "sha256": "ad38658e1ab2931b930fc8d7008cdd4be9e77f8c02f9e3429240d9a101638ef7",
-    "model_sha256": "78a0d247c8f151fb83f9dfcc31d203140370d3705c6130f524e905f7c8b6ade6",
-    "built_from": "SERA v827"
+    "file": "WR72-r6.pck",
+    "bytes": 874492,
+    "sha256": "0e7272e4a6861f5a2075aebc1e366517167fdb8241a747d85abb1281a90213fd",
+    "model_sha256": "e31903eb8e3293732b04be90cd6b81a023f6d61c5601dd22db2e5a16c0bdff66",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -3992,11 +4115,11 @@
    },
    "search": "ランス 槍 突き lance spear LND bastion 白 黒 重装 要塞 油圧",
    "pack": {
-    "file": "WR73-r5.pck",
-    "bytes": 856580,
-    "sha256": "c8fed09436e80bf5be9a76dfaf06a87d4b56d1f58a882a30d428de001f0d6d73",
-    "model_sha256": "0ec4b6bdbde20322d8ddc4a281382a12112b2f75e54747903c065fb03cb2431e",
-    "built_from": "SERA v827"
+    "file": "WR73-r6.pck",
+    "bytes": 876412,
+    "sha256": "b639fde6a006660a70fdf7540df3e0ccfae601bf6063c48a005efee752b421c7",
+    "model_sha256": "c051196d4bc4af894186b08e9058ba4c6e2e1dd67d2eaeaf7efe436794e6cd5d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4012,11 +4135,11 @@
    },
    "search": "ランス 槍 突き lance spear LNE helix 紺 銀 青 渦 らせん 螺旋",
    "pack": {
-    "file": "WR74-r5.pck",
-    "bytes": 1032980,
-    "sha256": "7d614440a8f9c76849985424cf633d0325a2e2fc739e695e5c953d3a9382b847",
-    "model_sha256": "ff1b37dcf1d60e8e94b0990fe0226ec0a25da71269c297f198813cb103f51a3f",
-    "built_from": "SERA v827"
+    "file": "WR74-r6.pck",
+    "bytes": 1056828,
+    "sha256": "fb0bf4ae50029317f0a00ca264948121bbcaf721136f7278d6480ff5acf84488",
+    "model_sha256": "559f13ad4a75f0d898b2b99ea8caee1011de45dd3ddda7c48bbd503bae1cf009",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4032,11 +4155,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 くい 両手武器 PBA breach 爪 輪胴",
    "pack": {
-    "file": "WR75-r1.pck",
-    "bytes": 490900,
-    "sha256": "5e92b814612ab1e58bd4b2840e3e96fdf7443929a8dc6f1d324ac3d93d7a5a3d",
-    "model_sha256": "57b3f7c59c5605e87d8f33dbc342545f09116b4dbc4e8b93780f21d012cad8dd",
-    "built_from": "SERA v827"
+    "file": "WR75-r2.pck",
+    "bytes": 499836,
+    "sha256": "8a57bae6993d24b99efb35a1d54bfd58c8e9e2273eae499674f63034457fd423",
+    "model_sha256": "7dca31e6bb12161e4651ea7ae801ac9e300cf2de3fc28b7222a787ee23d7039c",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4052,11 +4175,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 両手武器 白 PBB slide 遊底 火薬 排気",
    "pack": {
-    "file": "WR76-r1.pck",
-    "bytes": 500916,
-    "sha256": "d3953a2b4f3eeb79845538c5393bd527bbdfb2891d260fe9ae4ee34ede020798",
-    "model_sha256": "0f9edfb9422361a3d9afffc62c90efb4d52222c61360c45478d6fe047197f744",
-    "built_from": "SERA v822"
+    "file": "WR76-r2.pck",
+    "bytes": 508764,
+    "sha256": "af7b430c014475cc81b947be442c86cfac71e45d9c659ec55a4c0f75932b797c",
+    "model_sha256": "68e337af7f7ffc4301df70096b07296e28d847f60240656a747cf04060f4773f",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4072,11 +4195,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 両手武器 白 PBC gate 電磁 コイル",
    "pack": {
-    "file": "WR77-r1.pck",
-    "bytes": 520996,
-    "sha256": "9ae6262dc7f8fead7dacde25cb81094a38a2b947579073a711aa7f5bf071913f",
-    "model_sha256": "8fac711127fbd26b3e4402e3d1fd5bc8be7481feba947990e0a7e2a45fe306c6",
-    "built_from": "SERA v822"
+    "file": "WR77-r2.pck",
+    "bytes": 528348,
+    "sha256": "603ef3985c896cedff2342f55d5e0213d3c22b9d1dfc9a15931630d33c0c9685",
+    "model_sha256": "5e525a08a4b2dabd981362fcd1a576c67ab8c695138b66e0d087c3f1b4e6ac7d",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4092,11 +4215,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 両手武器 白 PBD shield 盾 牙",
    "pack": {
-    "file": "WR78-r1.pck",
-    "bytes": 514260,
-    "sha256": "7afd2fa2edbd801fc4057bde9635063719b53a3b7a698d2de9c639ba49894909",
-    "model_sha256": "c3eba7c883c1027fe632725d86e71421f77b7998fdc0e1d91e6ffb27146b05cd",
-    "built_from": "SERA v822"
+    "file": "WR78-r2.pck",
+    "bytes": 523324,
+    "sha256": "f23b636bd763a2e120b9fbb9f0ef62ed7838419fe077ea9cd59b3331a87d7d96",
+    "model_sha256": "1d38a8f8ed18c6c491c5bf757e81228cdbad2be2f314940b92d19b8b6f0b81b1",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4112,11 +4235,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 両手武器 白 PBE triple 3連発 回転 三連",
    "pack": {
-    "file": "WR79-r1.pck",
-    "bytes": 534148,
-    "sha256": "82d4fa62dc7b9e3ade8106e1bcce3772ff2a1eb48f708c932ac365b67321f2b7",
-    "model_sha256": "9f74a0fbab0855f7081441e8d0c291e5fcbbca778c592db59c274645e0553453",
-    "built_from": "SERA v822"
+    "file": "WR79-r2.pck",
+    "bytes": 544156,
+    "sha256": "045846a20569c01719574c9cd814cc324b544a369738eed3a4359b137e026106",
+    "model_sha256": "af290e516f1eb9824526cdd1e056f0631bbff55458cbe557e69272c57602b64b",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4132,11 +4255,11 @@
    },
    "search": "パイルバンカー pile bunker 杭 両手武器 白 PBF rail レール 刃",
    "pack": {
-    "file": "WR80-r1.pck",
-    "bytes": 553124,
-    "sha256": "98566eb308b492e1012934f246e8e6a4409a09e5d81f7bf535f1ff81a4b449c1",
-    "model_sha256": "757cf3b427e41c4730fe6413dabaeddc824720b07c5bde063b063a3e5811871f",
-    "built_from": "SERA v822"
+    "file": "WR80-r2.pck",
+    "bytes": 562620,
+    "sha256": "aaa1221866d02fdffc8dbb6bd9bbf54afba33e64b65d04fca353c211538417ac",
+    "model_sha256": "075bb4d93c42d06f7d754345a4b16d6913374d0fb9a2a1ad787358dea382e097",
+    "built_from": "SERA v967"
    }
   }
  ],
@@ -4378,14 +4501,14 @@
    "search": "Sera white slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
     "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
-    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+    "works_gate/models/trim_sheet.res": "e7ce20906b3d1298a1e4c044231c4bb533751b900bf28eaedcda1db0eedf6178"
    },
    "pack": {
-    "file": "WHT_SLIM-r2.pck",
-    "bytes": 1696304,
-    "sha256": "81d0b119ea7747f5f0ba025902068bb128852b0bc0ee334611e1030e647d0ef5",
-    "model_sha256": "3e2320155a4c0d111e9a7619f0148e3d1ddadb9ce68f192aeac90d1b82e250e7",
-    "built_from": "SERA v829"
+    "file": "WHT_SLIM-r3.pck",
+    "bytes": 1697168,
+    "sha256": "5ebbe0bbe980402591b09700571e3b4362b6f9d45f373a63489fe2561ee1a1e1",
+    "model_sha256": "a69769c7fecdef91e34ddd9118c9cd4c3e972379b776f537601271ae309a3420",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4401,14 +4524,14 @@
    "search": "片手剣 mechanical sword slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
     "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
-    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+    "works_gate/models/trim_sheet.res": "e7ce20906b3d1298a1e4c044231c4bb533751b900bf28eaedcda1db0eedf6178"
    },
    "pack": {
-    "file": "SWORD_SLIM-r2.pck",
-    "bytes": 1416992,
-    "sha256": "e23823c8bbf9640e4aaf84a3da164cb24060fc74e9711053033e6dd0af8ba8b8",
-    "model_sha256": "1c30855475bc00cd49a334c3c2601ab223e807bcd10e38e6bdb272c6455ad92a",
-    "built_from": "SERA v829"
+    "file": "SWORD_SLIM-r3.pck",
+    "bytes": 1444816,
+    "sha256": "3605f9a166ca8e1ba76cc45f3ec17b81de8a9cd82996a2083bd4e73089ac41c5",
+    "model_sha256": "167572948b0d7e3079132f7a07ed7c6e75ecd15583c09ed61c08d40cce0248dc",
+    "built_from": "SERA v967"
    }
   },
   {
@@ -4424,14 +4547,14 @@
    "search": "盾 mechanical shield slim optimized normal map 軽量 ノーマルマップ 白色工廠",
    "source": {
     "works_gate/models/sera_white_slim.res": "f928ee32706d40d68e246cecc774816bad4511f8dd601cfa6f00f73a49333a92",
-    "works_gate/models/trim_sheet.res": "da25720eedf393a6a89bb45b470bc1b2cd693436462bb05e5b6da43074a27ca6"
+    "works_gate/models/trim_sheet.res": "e7ce20906b3d1298a1e4c044231c4bb533751b900bf28eaedcda1db0eedf6178"
    },
    "pack": {
-    "file": "SHIELD_SLIM-r2.pck",
-    "bytes": 1356336,
-    "sha256": "cdc268076c7afc862e44bbc83650aac317243c711eb654b6968fe3e0a7c01acb",
-    "model_sha256": "698869b7eb78ada244ac63409c6d285e4e94b5e881d4f0e61be7ec30d3c48909",
-    "built_from": "SERA v829"
+    "file": "SHIELD_SLIM-r3.pck",
+    "bytes": 1384048,
+    "sha256": "45be8900f266f17b969c2c89537f4dd4fe63a826d2e744c38e680667261b9e28",
+    "model_sha256": "9d760da46a001f61f3522580f0b1b12e2e58e95a2071df3ed54827f9dc809b3f",
+    "built_from": "SERA v967"
    }
   },
   {

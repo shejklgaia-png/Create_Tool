@@ -130,6 +130,7 @@ button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7fdbe0;outline-offset:2px}button:disabled,input:disabled{opacity:.45}
 .page{min-height:150px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:166px;overflow-y:auto;overscroll-behavior:contain}
+#detail{margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}.many{grid-template-columns:repeat(3,minmax(0,1fr))}
 .row{margin-top:8px;align-items:center}.row input{flex:1;min-width:0}#play{flex:0 0 74px}#speed{flex:0 0 64px}
 input[type=range]{accent-color:var(--mark);height:32px;margin:0}
@@ -152,6 +153,9 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}dd a{color:var(--mark)}
  <div class="page" id="parts" hidden><div class="grid three" id="slots"></div></div>
  <div class="page" id="look" hidden>
   <div class="grid three"><button data-toggle="outline" aria-pressed="true">枠線</button><button data-toggle="weapon" aria-pressed="true">武器</button><button data-toggle="floor" aria-pressed="true">床</button></div>
+  <div id="detail" class="grid three" role="group" aria-label="モデルの細かさ" hidden>
+   <button data-detail="normal">通常モデル</button><button data-detail="high">ハイモデル</button>
+  </div>
   <p class="note">1本指で回転、2本指で移動と拡大。床の1マスは0.5mです。色と枠線は、ゲーム本編と同じ描画を使っています。</p>
  </div>
  <div class="page" id="facts" hidden><dl id="list"></dl></div>
@@ -225,6 +229,22 @@ window.machineBoot=(()=>{
    const book=await(await fetch('../../../../machines.json',{cache:'no-cache'})).json(),list=[...book.machines,...book.weapons||[],...book.models||[]];
    entry=list.find(m=>m.id===ask.get('m')&&m.pack);
    if(!entry){fail('この機体・武装は見つかりません。「← 一覧」から選んでください。');return null}
+   if(entry.high?.pack){
+    const high=ask.get('detail')==='high';
+    if(high)entry.pack=entry.high.pack;
+    $('detail').hidden=false;
+    all('[data-detail]').forEach(b=>{
+     const selected=high===(b.dataset.detail==='high');
+     b.setAttribute('aria-pressed',String(selected));
+     b.onclick=()=>{
+      if(selected)return;
+      const url=new URL(location.href);
+      if(high)url.searchParams.delete('detail');else url.searchParams.set('detail','high');
+      if(state.part)url.searchParams.set('part',state.part);else url.searchParams.delete('part');
+      location.assign(url.href);
+     };
+    });
+   }
    describe();
    config.mainPack='packs/'+entry.pack.file;config.fileSizes={[config.mainPack]:entry.pack.bytes,[config.executable+'.wasm']:config.fileSizes[config.executable+'.wasm']};
    return config;

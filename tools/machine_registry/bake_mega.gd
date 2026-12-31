@@ -52,6 +52,8 @@ func _machine() -> Dictionary:
     root.add_child(fx)
     show.setup()
     show.aim_at = Vector3(14, 0, 60)
+    # v910 のベルトは 82 枚がそれぞれ動く。黄色い印も板に付いたまま収録する。
+    show.parts.conv_belt.set_meta("record_belt", true)
     _far_side(show.parts)
     for i in 60:
         show.advance(1.0 / 60.0)
@@ -175,7 +177,7 @@ func _record(from: Node3D, clips: Dictionary, put := Transform3D.IDENTITY) -> Di
     var watched := []
     for node: GeometryInstance3D in from.find_children("*", "GeometryInstance3D", true, false):
         if node is MeshInstance3D and node.mesh != null or node is MultiMeshInstance3D and node.multimesh != null and node.multimesh.mesh != null:
-            if node is MultiMeshInstance3D and node.multimesh.instance_count <= 24:      # 支えの腕など。まとめ描きの1本ずつが動くので、1つずつの部品にする
+            if node is MultiMeshInstance3D and (node.multimesh.instance_count <= 24 or node.has_meta("record_belt")):      # 支えの腕など。まとめ描きの1本ずつが動くので、1つずつの部品にする
                 for i: int in node.multimesh.instance_count:
                     watched.append({"from": node, "to": null, "one": i})
             else:
@@ -207,6 +209,23 @@ func _record(from: Node3D, clips: Dictionary, put := Transform3D.IDENTITY) -> Di
                 one[id][1].append(seen)
                 if seen and one.to == null:
                     one.to = _copy(node, one.has("one"))
+                    if node.has_meta("record_belt"):
+                        # 個別の色は MultiMesh の値で、頂点色に焼くと明るい黄色が飽和する。
+                        var plate := MultiMesh.new()
+                        plate.transform_format = MultiMesh.TRANSFORM_3D
+                        plate.use_colors = true
+                        plate.mesh = one.to.mesh
+                        plate.instance_count = 1
+                        plate.set_instance_transform(0, Transform3D.IDENTITY)
+                        plate.set_instance_color(0, node.multimesh.get_instance_color(one.one))
+                        var belt := MultiMeshInstance3D.new()
+                        belt.name = "Conveyor_%02d" % one.one
+                        belt.multimesh = plate
+                        belt.material_override = one.to.material_override
+                        belt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                        one.to.free()
+                        _top.add_child(belt)
+                        one.to = belt
                 if seen and node is MeshInstance3D and f % 3 == 0:
                     var here: AABB = at * (node.mesh as Mesh).get_aabb()
                     box = here if first else box.merge(here)
@@ -234,6 +253,7 @@ func _record(from: Node3D, clips: Dictionary, put := Transform3D.IDENTITY) -> Di
                     if one[id][1][f] != was:
                         was = one[id][1][f]
                         motion.track_insert_key(track, f / FPS, was)
+        motion.optimize(0.002, 0.002, 3)
         library.add_animation(id, motion)
     var animator := AnimationPlayer.new()
     animator.name = "AnimationPlayer"
@@ -256,7 +276,6 @@ func _track(motion: Animation, path: String, rows: Array) -> void:
             motion.rotation_track_insert_key(turn, f / FPS, at.basis.orthonormalized().get_rotation_quaternion())
         if f == 0 or not scale.is_equal_approx(rows[f - 1].basis.get_scale()) or f == rows.size() - 1:
             motion.scale_track_insert_key(size, f / FPS, scale)
-    motion.optimize(0.002, 0.002, 3)
 
 func _copy(node: GeometryInstance3D, single := false) -> GeometryInstance3D:
     var out: GeometryInstance3D

@@ -17,7 +17,11 @@ func _initialize() -> void:
     var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
     for id: String in args[2].split(","):
         needs = {}
-        await _bake(id, source[id], args[1] + "/" + id, args[3] if args.size() > 3 else "")
+        var base := id.trim_suffix("_HI") if id == "KITE_HI" else id
+        var spec: Dictionary = source[base].duplicate(true)
+        if id == "KITE_HI":
+            spec["kite_high"] = true
+        await _bake(base, spec, args[1] + "/" + id, args[3] if args.size() > 3 else "")
     quit()
 
 func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
@@ -44,6 +48,8 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
             player.root_node = NodePath("..")
             player.add_animation_library("", load(spec.bank))
             _bank_travel(load(spec.bank).get_meta("clips", {}))
+        if spec.has("kite_high"):
+            _kite_high(model)
         if spec.has("dress"):
             _dress_works(model, spec.dress)
         if spec.has("weld"):
@@ -58,7 +64,7 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
     for mesh: MeshInstance3D in top.find_children("*", "MeshInstance3D", true, false):
         if mesh.mesh == null or not mesh.is_visible_in_tree():
             continue
-        if not spec.has("dress") and not spec.has("weld") and not (spec.has("eyes") and mesh.material_override != null):
+        if not spec.has("kite_high") and not spec.has("dress") and not spec.has("weld") and not (spec.has("eyes") and mesh.material_override != null):
             Cel.apply_imported_character_surfaces(mesh)
         if mesh.skin != null:
             mesh.set_meta(&"sera_outline_share_skin", true)
@@ -73,6 +79,8 @@ func _bake(id: String, spec: Dictionary, out: String, local: String) -> void:
         for wanted: String in labels:
             var motion := (player.get_animation(wanted) as Animation).duplicate(true) as Animation
             var loop: bool = wanted.ends_with("-loop") or wanted in spec.get("loops", [])
+            if id == "KITE":
+                _kite_parts(motion, player.get_node(player.root_node), wanted)
             motion.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
             for key in motion.get_meta_list():
                 motion.remove_meta(key)
@@ -248,9 +256,17 @@ func _unweld(model: Node3D, look: String) -> void:
     var ink := model.find_child("Ink", true, false) as MeshInstance3D
     var info: Dictionary = JSON.parse_string(whole.get_meta("extras").join)
     var paint := ShaderMaterial.new()
-    paint.shader = code.PAINT
-    paint.set_shader_parameter("wear_map", code.WEAR)
-    paint.set_shader_parameter("groove_map", code.GROOVE)
+    if look.ends_with("/downburst_look.gd"):
+        # Reuse the game's tones, lamps and eye lenses. It separates the
+        # eight fan blades into their own joints before the first frame.
+        var appearance: Node = code.attach(model)
+        paint = appearance.paint
+        info.joints.append_array(appearance.blades)
+        appearance.free()
+    else:
+        paint.shader = code.PAINT
+        paint.set_shader_parameter("wear_map", code.WEAR)
+        paint.set_shader_parameter("groove_map", code.GROOVE)
     var rows := PackedVector4Array()
     for i in code.ROWS:
         rows.append([Vector4(1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 0, 1, 0)][i % 3])
@@ -276,9 +292,14 @@ func _unweld(model: Node3D, look: String) -> void:
     ink.free()
 
 ## The triangles of each joint. The joint is UV.x of the shape, UV.y of the outline's shape (whose UV.x counts the parts: start at 0 again).
-func _by_joint(mesh: Mesh, outline: bool, count: int) -> Array:
+func _by_joint(mesh: Mesh, outline: bool, count: int, color_index: bool = false) -> Array:
     var all := mesh.surface_get_arrays(0)
-    var uv: PackedVector2Array = all[Mesh.ARRAY_TEX_UV]
+    var uv: PackedVector2Array
+    if color_index:
+        for c: Color in all[Mesh.ARRAY_COLOR]:
+            uv.append(Vector2(c.a * 255.0, 0.0))
+    else:
+        uv = all[Mesh.ARRAY_TEX_UV]
     var order: PackedInt32Array = all[Mesh.ARRAY_INDEX]
     var out := []
     out.resize(count)
@@ -396,3 +417,55 @@ func _write(path: String, value: Variant) -> void:
     var file := FileAccess.open(path, FileAccess.WRITE)
     file.store_string(JSON.stringify(value))
     file.close()
+
+## Match the destroyed joints used by kite_actor. Each clip resets all three
+## breaks so switching from a broken stance back to the entrance is reversible.
+func _kite_parts(motion: Animation, base: Node, action: String) -> void:
+    var bare := action in ["半身・軽", "両翼折れ", "撃破・半身", "低い突進", "低い突進・左", "床払い", "平手落とし・左", "転輪爪", "飛び退き・軽"]
+    var left := bare or action in ["片翼折れ", "半身・片翼"]
+    var right := bare or action in ["片翼折れ・右", "半身・片翼・右"]
+    var torn := left or right or action in ["下半身破壊", "半身・浮遊", "のけぞり・半身", "爪の連打", "平手落とし"]
+    var states := {"Wing_L": not left, "Wing_R": not right, "Pelvis": not torn,
+        "Stump_L": left, "Stump_R": right, "Stump_W": torn}
+    for joint: String in states:
+        var node := base.find_child(joint, true, false)
+        var track := motion.add_track(Animation.TYPE_VALUE)
+        motion.track_set_path(track, NodePath(String(base.get_path_to(node)) + ":visible"))
+        motion.value_track_set_update_mode(track, Animation.UPDATE_DISCRETE)
+        motion.track_insert_key(track, 0.0, states[joint])
+
+## The high-detail Kite keeps every joint and clip of the ordinary machine.
+## The armour resource stores its joint index in the alpha byte, the ink
+## resource uses UV.y. Keep the lamps and the visor from the game's own rig.
+func _kite_high(model: Node3D) -> void:
+    var look: GDScript = load("res://kite_gate/kite_look.gd")
+    var parts := model.find_children("*", "MeshInstance3D", true, false)
+    var high: Resource = load(look.HI)
+    assert(high.group_sizes[0] == parts.size())
+    var armors := _by_joint(high.groups[0], false, parts.size(), true)
+    var edges := _by_joint(high.ink, true, parts.size())
+    var rows := PackedVector4Array()
+    for i in 288:
+        rows.append([Vector4(1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 0, 1, 0)][i % 3])
+    var skin := ShaderMaterial.new()
+    skin.shader = look.FINE
+    skin.set_shader_parameter("joint_rows", rows)
+    for i in parts.size():
+        var part: MeshInstance3D = parts[i]
+        if not look._surfaces(part, true).is_empty():
+            var lamp := MeshInstance3D.new()
+            lamp.mesh = look._whole([part], true, false)
+            var glow := ShaderMaterial.new()
+            glow.shader = look.LAMP_FINE
+            glow.set_shader_parameter("joint_rows", rows)
+            if part.name == "Head":
+                glow.set_shader_parameter("visor", 0)
+            lamp.material_override = glow
+            lamp.set_meta(&"sera_skip_common_id_outline", true)
+            part.add_child(lamp)
+        part.mesh = armors[i]
+        if part.mesh != null:
+            part.material_override = skin
+            if edges[i] != null:
+                part.set_meta(&"sera_id_parts", 1)
+                part.mesh.set_meta(&"sera_id_mesh", edges[i])
