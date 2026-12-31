@@ -1,0 +1,33 @@
+name: Assemble SERA mega967 release data
+on:
+  push:
+    branches: [sera-delivery-mega967]
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.repository == 'shejklgaia-png/Create_Tool' && github.ref == 'refs/heads/sera-delivery-mega967'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            sera-delivery/mega967
+            .github/workflows
+      - name: Join the prebuilt data and store the original PCK on the delivery branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd sera-delivery/mega967
+          cat part000 part001 part002 part003 > mega967.pck
+          test "$(stat -c %s mega967.pck)" = '28774440'
+          echo '1b8771c66b2761734a6fe90fe02883bfaf2ceaedcebce1df8b9a551f1c92c49d  mega967.pck' | sha256sum -c -
+          test "$(git hash-object mega967.pck)" = 'b358927c383b82f9c3d09477673c0e0ed4618ccd'
+          git add -f -- mega967.pck
+          git rm -- part[0-9][0-9][0-9]
+          cd ../..
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store assembled SERA mega967 release data [skip ci]'
+          git push origin HEAD:refs/heads/sera-delivery-mega967
