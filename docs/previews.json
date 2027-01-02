@@ -6,7 +6,7 @@
       "tool": "modeling",
       "title": "全機体・武装 共通ビューワー",
       "latest": "R01",
-      "updated_at": "2026-12-31T17:38:40Z",
+      "updated_at": "2027-01-02T13:13:44Z",
       "updated_for": "R01:1",
       "versions": [
         {
@@ -48,7 +48,7 @@
             "packs/DOM-r8.pck": "77b655f8b018e90ff2c32ca3402adbaf104eb4af0fda0e27759f8d8b2d236aa7",
             "packs/DOWNBURST-r1.pck": "7969fe2c26c18cdee36dcab5f83581c34863239ebafca523686f5eff50721b73",
             "packs/DREADNOUGHT-r1.pck": "3a5b3f5e47116db9a73b004ad73d447d27ad04ad4ea378114fd62d44a3a310fa",
-            "packs/FIN-r8.pck": "94df2108f6da2a5a96eb7f634674e1e27ca06c2dbb668b5216a8fe4cf1e44d61",
+            "packs/FIN-r9.pck": "cb419d9a9d38c95fecefc99c3c8bb063a64c28b36e74f87501b7cf9ad4bb9cbe",
             "packs/FLR-r1.pck": "50356eb48374712dd431026480a4972cdb73d403d588631cb2cff2b859fba6d9",
             "packs/FUJ-r4.pck": "cd4b308c06eb0381a66c13060be1d0b5ace1006655d4daff8b3268ca80a9f31a",
             "packs/FX_MILLION-r1.pck": "4588094353e61ab53acce2110e56c418dffc3e511c0d1a4cf6adb59cce25dc5e",

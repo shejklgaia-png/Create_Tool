@@ -243,11 +243,11 @@
    },
    "search": "Finmech フィンメック フィン機 重装セラ",
    "pack": {
-    "file": "FIN-r8.pck",
-    "bytes": 2022636,
-    "sha256": "94df2108f6da2a5a96eb7f634674e1e27ca06c2dbb668b5216a8fe4cf1e44d61",
-    "model_sha256": "de782f0844feca4097c6c0da100b4947148af7c69ed7adb7561cd793c9d8a7df",
-    "built_from": "SERA v967",
+    "file": "FIN-r9.pck",
+    "bytes": 2032804,
+    "sha256": "cb419d9a9d38c95fecefc99c3c8bb063a64c28b36e74f87501b7cf9ad4bb9cbe",
+    "model_sha256": "3d0c9516383ec7eb8bef1c53a15bc0cf767ee2e1e2c2bf978846b13d2e1db4cf",
+    "built_from": "SERA v1039",
     "tuning": {
      "run_front": "ae7b9507be52",
      "run_back": "ae7b9507be52",
